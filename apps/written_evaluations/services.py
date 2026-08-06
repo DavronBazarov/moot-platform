@@ -42,9 +42,7 @@ def assign_judges(season, actor, request=None) -> dict:
     Hisobga oladi: faqat approved hakamlar, yuklama limiti, conflict,
     takroriy biriktirmaslik, imkon qadar teng taqsimot.
     """
-    judges = list(
-        JudgeProfile.objects.filter(status=JudgeStatus.APPROVED).select_related("user")
-    )
+    judges = list(JudgeProfile.objects.filter(status=JudgeStatus.APPROVED).select_related("user"))
     if len(judges) < JUDGES_PER_MEMORANDUM:
         raise ValidationError("Not enough approved judges to assign.")
 
@@ -74,9 +72,7 @@ def assign_judges(season, actor, request=None) -> dict:
             )
         )
         # teng taqsimot: eng kam yuklamali hakamlar birinchi; tenglikda tasodifiy
-        candidates = sorted(
-            judges, key=lambda j: (counts.get(j.pk, 0), secrets.randbelow(1000))
-        )
+        candidates = sorted(judges, key=lambda j: (counts.get(j.pk, 0), secrets.randbelow(1000)))
         picked = []
         for judge in candidates:
             if len(picked) == needed:

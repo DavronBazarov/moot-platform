@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Written evaluation assignments — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<h1 class="mb-2 text-2xl font-semibold tracking-tight">Written evaluation assignments</h1>
+<p class="mb-6 text-sm text-slate-500">
+  Memoranda are shown by anonymous code only. Team names and institutions are never
+  disclosed to judges.
+</p>
+
+{% if rows %}
+  <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide
+                     text-slate-500">
+        <tr>
+          <th class="px-4 py-2">Team code</th>
+          <th class="px-4 py-2">Side</th>
+          <th class="px-4 py-2">Deadline</th>
+          <th class="px-4 py-2">Status</th>
+          <th class="px-4 py-2"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for row in rows %}
+          <tr>
+            <td class="whitespace-nowrap px-4 py-2 font-mono">
+              {{ row.assignment.memorandum.team.anonymous_code }}
+            </td>
+            <td class="whitespace-nowrap px-4 py-2">
+              {{ row.assignment.memorandum.get_side_display }}
+            </td>
+            <td class="whitespace-nowrap px-4 py-2">
+              {% if row.assignment.deadline %}
+                {{ row.assignment.deadline|date:"Y-m-d H:i" }}
+              {% else %}
+                —
+              {% endif %}
+            </td>
+            <td class="whitespace-nowrap px-4 py-2">
+              <span class="rounded-full border px-2 py-0.5 text-xs font-medium
+                           {{ row.status_badge_class }}">
+                {{ row.status_label }}
+              </span>
+            </td>
+            <td class="whitespace-nowrap px-4 py-2 text-right">
+              <a href="{% url 'written_evaluations:evaluate' row.assignment.pk %}"
+                 class="text-slate-700 underline hover:text-slate-900">
+                Open
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-slate-500">No written evaluation assignments yet.</p>
+{% endif %}
+
+<p class="mt-6">
+  <a href="{% url 'judges:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
+    Back to dashboard
+  </a>
+</p>
+{% endblock %}

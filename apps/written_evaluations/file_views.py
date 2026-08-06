@@ -28,7 +28,5 @@ def assigned_memorandum_pdf(request, assignment_id):
     if version is None or not version.pdf_file:
         raise Http404
     memorandum = assignment.memorandum
-    safe_name = (
-        f"{memorandum.team.anonymous_code}-{memorandum.side}-v{version.version_number}.pdf"
-    )
+    safe_name = f"{memorandum.team.anonymous_code}-{memorandum.side}-v{version.version_number}.pdf"
     return FileResponse(version.pdf_file.open("rb"), as_attachment=True, filename=safe_name)

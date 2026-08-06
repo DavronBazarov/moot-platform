@@ -15,9 +15,7 @@ class AssignmentStatus(models.TextChoices):
 class WrittenAssignment(BaseModel):
     """TZ FR-ASG-001..003: memorandum–hakam biriktirmasi (har memorandumga 2 hakam)."""
 
-    memorandum = models.ForeignKey(
-        Memorandum, on_delete=models.CASCADE, related_name="assignments"
-    )
+    memorandum = models.ForeignKey(Memorandum, on_delete=models.CASCADE, related_name="assignments")
     judge = models.ForeignKey(
         JudgeProfile, on_delete=models.CASCADE, related_name="written_assignments"
     )
@@ -25,9 +23,7 @@ class WrittenAssignment(BaseModel):
         max_length=20, choices=AssignmentStatus.choices, default=AssignmentStatus.ASSIGNED
     )
     deadline = models.DateTimeField(null=True, blank=True)
-    assigned_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL
-    )
+    assigned_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
     reassigned_from = models.ForeignKey(
         "self", null=True, blank=True, on_delete=models.SET_NULL, related_name="reassigned_to"
     )

@@ -90,14 +90,12 @@ def test_assign_two_judges_each(season, admin, monkeypatch):
     report = services.assign_judges(season, actor=admin)
     assert report["assigned"] == 6
     assert not report["skipped"]
-    for assignment_count in WrittenAssignment.objects.values("memorandum").distinct().count(), 3:
-        pass
     from django.db.models import Count
 
     per_memo = (
-        WrittenAssignment.objects.values("memorandum").annotate(n=Count("id")).values_list(
-            "n", flat=True
-        )
+        WrittenAssignment.objects.values("memorandum")
+        .annotate(n=Count("id"))
+        .values_list("n", flat=True)
     )
     assert set(per_memo) == {2}
 
@@ -113,9 +111,7 @@ def test_assign_respects_conflict(season, admin, monkeypatch):
 
     services.assign_judges(season, actor=admin)
     judges = set(
-        WrittenAssignment.objects.filter(memorandum=memorandum).values_list(
-            "judge_id", flat=True
-        )
+        WrittenAssignment.objects.filter(memorandum=memorandum).values_list("judge_id", flat=True)
     )
     assert judges == {clean_a.pk, clean_b.pk}
 
@@ -170,15 +166,11 @@ def test_scores_validated(season, admin, monkeypatch):
 
     bad = dict(GOOD_SCORES, legal_analysis_score="11")  # max 10
     with pytest.raises(ValidationError, match="between 0 and 10"):
-        services.save_evaluation(
-            assignment, bad, "", actor=assignment.judge.user, submit=True
-        )
+        services.save_evaluation(assignment, bad, "", actor=assignment.judge.user, submit=True)
 
     bad_step = dict(GOOD_SCORES, facts_score="3.3")  # step 0.5
     with pytest.raises(ValidationError, match="steps of"):
-        services.save_evaluation(
-            assignment, bad_step, "", actor=assignment.judge.user, submit=True
-        )
+        services.save_evaluation(assignment, bad_step, "", actor=assignment.judge.user, submit=True)
 
 
 def test_submit_locks_and_reopen_unlocks(season, admin, monkeypatch):
@@ -228,9 +220,7 @@ def test_two_judge_average_with_penalty_floor(season, admin, monkeypatch):
         "structure_score": "2",
         "formatting_score": "3",
     }  # 13
-    services.save_evaluation(
-        assignments[1], low, "", actor=assignments[1].judge.user, submit=True
-    )
+    services.save_evaluation(assignments[1], low, "", actor=assignments[1].judge.user, submit=True)
 
     result = services.memorandum_written_score(memorandum)
     assert result["complete"]
