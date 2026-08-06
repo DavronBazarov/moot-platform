@@ -43,7 +43,7 @@ STATUS_LABELS = {
 }
 
 STATUS_BADGE_CLASSES = {
-    STATUS_IN_PROGRESS: "border-slate-300 bg-slate-50 text-slate-700",
+    STATUS_IN_PROGRESS: "border-gray-300 bg-gray-50 text-gray-700",
     STATUS_DRAFT_SAVED: "border-amber-300 bg-amber-50 text-amber-800",
     STATUS_SUBMITTED: "border-green-300 bg-green-50 text-green-800",
 }

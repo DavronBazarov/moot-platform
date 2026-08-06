@@ -5,9 +5,9 @@
 
 {% block content %}
 <div class="mx-auto max-w-3xl">
-  <h1 class="text-3xl font-bold tracking-tight">{% translate "About the Competition" %}</h1>
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">{% translate "About the Competition" %}</h1>
 
-  <div class="prose prose-slate mt-6 max-w-none space-y-4 text-slate-700">
+  <div class="prose prose-gray mt-6 max-w-none space-y-4 text-gray-500">
     <p>
       {% blocktranslate trimmed %}The <strong>International Digital Law Moot</strong> is an official competition organized
       by Tashkent State University of Law (TSUL), bringing together student teams from law
@@ -29,9 +29,9 @@
     {% url 'content:calendar' as calendar_url %}
     <p>
       {% blocktranslate trimmed %}For the full set of rules, see the
-      <a href="{{ rules_url }}" class="font-medium text-slate-900 hover:underline">Rules and Regulations</a>
+      <a href="{{ rules_url }}" class="font-medium text-primary-700 hover:underline">Rules and Regulations</a>
       page. For key dates, see the
-      <a href="{{ calendar_url }}" class="font-medium text-slate-900 hover:underline">Calendar</a>.{% endblocktranslate %}
+      <a href="{{ calendar_url }}" class="font-medium text-primary-700 hover:underline">Calendar</a>.{% endblocktranslate %}
     </p>
   </div>
 </div>

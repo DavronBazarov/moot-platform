@@ -37,16 +37,16 @@ from apps.teams.services import MAX_MEMBERS, MIN_MEMBERS
 EDITABLE_STATUSES = (TeamStatus.DRAFT, TeamStatus.NEEDS_CORRECTION)
 
 STATUS_BADGE_CLASSES = {
-    TeamStatus.DRAFT: "border-slate-300 bg-slate-50 text-slate-700",
+    TeamStatus.DRAFT: "border-gray-300 bg-gray-50 text-gray-700",
     TeamStatus.SUBMITTED: "border-blue-300 bg-blue-50 text-blue-800",
     TeamStatus.UNDER_REVIEW: "border-amber-300 bg-amber-50 text-amber-800",
     TeamStatus.NEEDS_CORRECTION: "border-orange-300 bg-orange-50 text-orange-800",
     TeamStatus.APPROVED: "border-green-300 bg-green-50 text-green-800",
     TeamStatus.REJECTED: "border-red-300 bg-red-50 text-red-800",
-    TeamStatus.WITHDRAWN: "border-slate-300 bg-slate-100 text-slate-600",
+    TeamStatus.WITHDRAWN: "border-gray-300 bg-gray-100 text-gray-600",
     TeamStatus.DISQUALIFIED: "border-red-300 bg-red-100 text-red-900",
 }
-DEFAULT_BADGE_CLASS = "border-slate-300 bg-slate-50 text-slate-700"
+DEFAULT_BADGE_CLASS = "border-gray-300 bg-gray-50 text-gray-700"
 
 
 # -- Public sign-up -----------------------------------------------------------

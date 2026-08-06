@@ -1,91 +1,100 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Members" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mb-6 flex items-center justify-between">
-  <h1 class="text-2xl font-semibold tracking-tight">{% translate "Team members" %}</h1>
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold tracking-tight text-gray-900">{% translate "Team members" %}</h1>
   {% if can_edit %}
     <a href="{% url 'teams:member-add' %}"
-       class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-              hover:bg-slate-800">
-      {% translate "Add member" %}
+       class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
+              text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+      {% icon "plus" "h-4 w-4" %}{% translate "Add member" %}
     </a>
   {% endif %}
 </div>
 
-<p class="mb-4 text-sm text-slate-500">
+<p class="mb-4 text-sm text-gray-500">
   {% blocktranslate with min=min_members max=max_members count_now=members|length %}A team must have between {{ min }} and {{ max }} active members. Currently: {{ count_now }}.{% endblocktranslate %}
 </p>
 
 {% if not can_edit %}
-  <div class="mb-4 rounded-md border border-slate-300 bg-slate-50 px-4 py-3 text-sm
-              text-slate-600">
-    {% blocktranslate with status=team.get_status_display %}The member list cannot be edited while the application is in "{{ status }}" status.{% endblocktranslate %}
+  <div class="mb-4 flex items-start gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">
+    <span class="mt-px flex-shrink-0">{% icon "information-circle" "h-4 w-4 text-gray-400" %}</span>
+    <div class="flex-1">
+      {% blocktranslate with status=team.get_status_display %}The member list cannot be edited while the application is in "{{ status }}" status.{% endblocktranslate %}
+    </div>
   </div>
 {% endif %}
 
 {% if members %}
-  <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-    <table class="min-w-full divide-y divide-slate-200 text-sm">
-      <thead class="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide
-                     text-slate-500">
-        <tr>
-          <th class="px-4 py-2">{% translate "Name" %}</th>
-          <th class="px-4 py-2">{% translate "Email" %}</th>
-          <th class="px-4 py-2">{% translate "Study level" %}</th>
-          <th class="px-4 py-2">{% translate "Documents" %}</th>
-          {% if can_edit %}<th class="px-4 py-2"></th>{% endif %}
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-100">
-        {% for member in members %}
+  <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-gray-500">
+        <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
           <tr>
-            <td class="whitespace-nowrap px-4 py-2">{{ member.last_name }} {{ member.first_name }}</td>
-            <td class="whitespace-nowrap px-4 py-2">{{ member.email }}</td>
-            <td class="whitespace-nowrap px-4 py-2">{{ member.get_study_level_display }}</td>
-            <td class="whitespace-nowrap px-4 py-2">
-              {% if member.student_document %}
-                <a href="{% url 'team_files:member-document' member.pk 'student' %}"
-                   class="text-slate-700 underline hover:text-slate-900">
-                  {% translate "Student doc" %}
-                </a>
-              {% endif %}
-              {% if member.translated_document %}
-                <a href="{% url 'team_files:member-document' member.pk 'translated' %}"
-                   class="ml-2 text-slate-700 underline hover:text-slate-900">
-                  {% translate "Translation" %}
-                </a>
-              {% endif %}
-            </td>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Name" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Email" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Study level" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Documents" %}</th>
             {% if can_edit %}
-              <td class="whitespace-nowrap px-4 py-2 text-right">
-                <a href="{% url 'teams:member-edit' member.pk %}"
-                   class="text-slate-700 underline hover:text-slate-900">
-                  {% translate "Edit" %}
-                </a>
-                <form method="post" action="{% url 'teams:member-remove' member.pk %}"
-                      class="inline">
-                  {% csrf_token %}
-                  <button type="submit" class="ml-2 text-red-600 underline hover:text-red-800">
-                    {% translate "Remove" %}
-                  </button>
-                </form>
-              </td>
+              <th scope="col" class="px-4 py-3 font-semibold"><span class="sr-only">{% translate "Actions" %}</span></th>
             {% endif %}
           </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {% for member in members %}
+            <tr class="hover:bg-gray-50">
+              <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">{{ member.last_name }} {{ member.first_name }}</td>
+              <td class="whitespace-nowrap px-4 py-3">{{ member.email }}</td>
+              <td class="whitespace-nowrap px-4 py-3">{{ member.get_study_level_display }}</td>
+              <td class="whitespace-nowrap px-4 py-3">
+                {% if member.student_document %}
+                  <a href="{% url 'team_files:member-document' member.pk 'student' %}"
+                     class="inline-flex items-center gap-1 font-medium text-primary-700 hover:underline">
+                    {% icon "document-text" "h-4 w-4" %}{% translate "Student doc" %}
+                  </a>
+                {% endif %}
+                {% if member.translated_document %}
+                  <a href="{% url 'team_files:member-document' member.pk 'translated' %}"
+                     class="ml-3 inline-flex items-center gap-1 font-medium text-primary-700 hover:underline">
+                    {% icon "translate" "h-4 w-4" %}{% translate "Translation" %}
+                  </a>
+                {% endif %}
+              </td>
+              {% if can_edit %}
+                <td class="whitespace-nowrap px-4 py-3 text-right">
+                  <a href="{% url 'teams:member-edit' member.pk %}"
+                     class="inline-flex justify-center rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                     title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-4 w-4" %}</a>
+                  <form method="post" action="{% url 'teams:member-remove' member.pk %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit"
+                            class="inline-flex justify-center rounded-lg p-2 text-gray-500 hover:bg-red-50 hover:text-red-700"
+                            title="{% translate 'Remove' %}">{% icon "trash" "h-4 w-4" %}</button>
+                  </form>
+                </td>
+              {% endif %}
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 {% else %}
-  <p class="text-slate-500">{% translate "No members added yet." %}</p>
+  <div class="rounded-lg border border-gray-200 bg-white p-10 text-center shadow-sm">
+    <div class="flex flex-col items-center gap-2 text-gray-400">
+      {% icon "user-group" "h-8 w-8" %}
+      <span class="text-sm">{% translate "No members added yet." %}</span>
+    </div>
+  </div>
 {% endif %}
 
 <p class="mt-6">
-  <a href="{% url 'teams:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
-    {% translate "Back to dashboard" %}
+  <a href="{% url 'teams:dashboard' %}"
+     class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-700">
+    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

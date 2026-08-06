@@ -38,10 +38,10 @@ from apps.teams.models import Team, TeamStatus
 from apps.teams.selectors import get_team_for
 from apps.teams.views import RepresentativeRequiredMixin
 
-DEFAULT_BADGE_CLASS = "border-slate-300 bg-slate-50 text-slate-700"
+DEFAULT_BADGE_CLASS = "border-gray-300 bg-gray-50 text-gray-700"
 
 MEMORANDUM_STATUS_BADGE_CLASSES = {
-    MemorandumStatus.NOT_SUBMITTED: "border-slate-300 bg-slate-50 text-slate-700",
+    MemorandumStatus.NOT_SUBMITTED: "border-gray-300 bg-gray-50 text-gray-700",
     MemorandumStatus.SUBMITTED: "border-green-300 bg-green-50 text-green-800",
     MemorandumStatus.DISQUALIFIED: "border-red-300 bg-red-100 text-red-900",
 }
@@ -56,7 +56,7 @@ ANONYMITY_LABELS = {
     AnonymityStatus.FLAGGED: _lazy("Under review by organizers"),
 }
 SCAN_BADGE_CLASSES = {
-    ScanStatus.PENDING: "border-slate-300 bg-slate-50 text-slate-700",
+    ScanStatus.PENDING: "border-gray-300 bg-gray-50 text-gray-700",
     ScanStatus.CLEAN: "border-green-300 bg-green-50 text-green-800",
     ScanStatus.INFECTED: "border-red-300 bg-red-100 text-red-900",
     ScanStatus.ERROR: "border-orange-300 bg-orange-50 text-orange-800",

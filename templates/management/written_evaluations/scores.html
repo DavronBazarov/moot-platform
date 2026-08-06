@@ -1,19 +1,19 @@
 {% extends "management/base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Written evaluation scores" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
-<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-  <h1 class="text-2xl font-bold tracking-tight">{% translate "Written evaluation scores" %}</h1>
-  <a href="{% url 'wev_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "Written Evaluations" %}</a>
-</div>
+{% translate "Written Evaluations" as parent_label %}{% url 'wev_mgmt:list' as parent_url %}
+{% translate "Written evaluation scores" as page_title %}
+{% include "management/includes/page_header.html" with title=page_title parent_url=parent_url parent_label=parent_label %}
 
 <form method="get" class="mb-6 flex flex-wrap items-end gap-3">
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Season" %}</label>
-    <select name="season" onchange="this.form.submit()"
-            class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+    <label for="filter-season" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Season" %}</label>
+    <select name="season" id="filter-season" onchange="this.form.submit()"
+            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
+                   focus:border-primary-500 focus:ring-primary-500">
       <option value="">{% translate "Current" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
@@ -24,51 +24,56 @@
   </div>
 </form>
 
-<div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
-  <table class="w-full text-sm">
-    <thead>
-      <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
-        <th class="px-4 py-3 font-medium">{% translate "Team" %}</th>
-        <th class="px-4 py-3 font-medium">{% translate "Side" %}</th>
-        <th class="px-4 py-3 font-medium">{% translate "Judge 1" %}</th>
-        <th class="px-4 py-3 font-medium">{% translate "Judge 2" %}</th>
-        <th class="px-4 py-3 font-medium">{% translate "Average" %}</th>
-        <th class="px-4 py-3 font-medium">{% translate "Penalty" %}</th>
-        <th class="px-4 py-3 font-medium">{% translate "Final" %}</th>
-        <th class="px-4 py-3 font-medium">{% translate "Completeness" %}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for row in rows %}
-        <tr class="border-b border-slate-200 last:border-0">
-          <td class="px-4 py-3">
-            <span class="font-mono text-xs">{{ row.memorandum.team.anonymous_code|default:"—" }}</span>
-            <div class="text-xs text-slate-400">{{ row.memorandum.team.name }}</div>
-          </td>
-          <td class="px-4 py-3">{{ row.memorandum.get_side_display }}</td>
-          <td class="px-4 py-3">{{ row.evaluations.0.total_score|default:"—" }}</td>
-          <td class="px-4 py-3">{{ row.evaluations.1.total_score|default:"—" }}</td>
-          <td class="px-4 py-3">{{ row.score.average|default:"—" }}</td>
-          <td class="px-4 py-3">{{ row.memorandum.penalty_points }}</td>
-          <td class="px-4 py-3 font-semibold">{{ row.score.final|default:"—" }}</td>
-          <td class="px-4 py-3">
-            {% if row.score.complete %}
-              <span class="inline-flex items-center rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-                {% translate "Complete" %}
-              </span>
-            {% else %}
-              <span class="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
-                {% blocktranslate with count=row.score.count %}{{ count }} of 2{% endblocktranslate %}
-              </span>
-            {% endif %}
-          </td>
-        </tr>
-      {% empty %}
+<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm text-gray-500">
+      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
         <tr>
-          <td colspan="8" class="px-4 py-6 text-center text-slate-400">{% translate "No submitted memorandums yet." %}</td>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Team" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Side" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Judge 1" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Judge 2" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Average" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Penalty" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Final" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Completeness" %}</th>
         </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        {% for row in rows %}
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3">
+              <span class="font-mono text-xs text-gray-900">{{ row.memorandum.team.anonymous_code|default:"—" }}</span>
+              <div class="text-xs text-gray-400">{{ row.memorandum.team.name }}</div>
+            </td>
+            <td class="px-4 py-3">{{ row.memorandum.get_side_display }}</td>
+            <td class="px-4 py-3">{{ row.evaluations.0.total_score|default:"—" }}</td>
+            <td class="px-4 py-3">{{ row.evaluations.1.total_score|default:"—" }}</td>
+            <td class="px-4 py-3">{{ row.score.average|default:"—" }}</td>
+            <td class="px-4 py-3">{{ row.memorandum.penalty_points }}</td>
+            <td class="px-4 py-3 font-semibold text-gray-900">{{ row.score.final|default:"—" }}</td>
+            <td class="px-4 py-3">
+              {% if row.score.complete %}
+                <span class="{% badge_class 'green' %}">{% translate "Complete" %}</span>
+              {% else %}
+                <span class="{% badge_class 'amber' %}">
+                  {% blocktranslate with count=row.score.count %}{{ count }} of 2{% endblocktranslate %}
+                </span>
+              {% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="8" class="px-4 py-10 text-center">
+              <div class="flex flex-col items-center gap-2 text-gray-400">
+                {% icon "chart-bar" "h-8 w-8" %}
+                <span class="text-sm">{% translate "No submitted memorandums yet." %}</span>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </div>
 {% endblock %}

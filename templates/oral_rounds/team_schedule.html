@@ -1,86 +1,81 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Oral schedule" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-2 text-2xl font-semibold tracking-tight">{% translate "Oral schedule" %}</h1>
-<p class="mb-6 text-sm text-slate-500">
+<h1 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">{% translate "Oral schedule" %}</h1>
+<p class="mb-6 text-sm text-gray-500">
   {% translate "Opponents are shown by anonymous code only." %}
 </p>
 
 {% if not team %}
-  <p class="text-slate-500">{% translate "No team application found for the current season." %}</p>
+  <p class="text-sm text-gray-500">{% translate "No team application found for the current season." %}</p>
 {% elif rows %}
-  <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-    <table class="min-w-full divide-y divide-slate-200 text-sm">
-      <thead class="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide
-                     text-slate-500">
-        <tr>
-          <th class="px-4 py-2">{% translate "Stage" %}</th>
-          <th class="px-4 py-2">{% translate "Round" %}</th>
-          <th class="px-4 py-2">{% translate "Starts at" %}</th>
-          <th class="px-4 py-2">{% translate "Venue / link" %}</th>
-          <th class="px-4 py-2">{% translate "Opponent" %}</th>
-          <th class="px-4 py-2">{% translate "Status" %}</th>
-          <th class="px-4 py-2">{% translate "Result" %}</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-100">
-        {% for row in rows %}
+  <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-gray-500">
+        <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
           <tr>
-            <td class="whitespace-nowrap px-4 py-2">{{ row.round.stage.name }}</td>
-            <td class="whitespace-nowrap px-4 py-2">#{{ row.round.round_number }}</td>
-            <td class="whitespace-nowrap px-4 py-2">
-              {% if row.round.starts_at %}
-                {{ row.round.starts_at|date:"Y-m-d H:i T" }}
-              {% else %}
-                —
-              {% endif %}
-            </td>
-            <td class="whitespace-nowrap px-4 py-2">
-              {% if row.round.venue %}
-                {{ row.round.venue.name }}
-                {% if row.round.venue.room %}({{ row.round.venue.room }}){% endif %}
-                {% if row.round.venue.meeting_url %}
-                  <br>
-                  <a href="{{ row.round.venue.meeting_url }}" target="_blank" rel="noopener"
-                     class="text-slate-700 underline hover:text-slate-900">
-                    {% translate "Join link" %}
-                  </a>
-                {% endif %}
-              {% else %}
-                —
-              {% endif %}
-            </td>
-            <td class="whitespace-nowrap px-4 py-2 font-mono">{{ row.opponent_code }}</td>
-            <td class="whitespace-nowrap px-4 py-2">{{ row.round.get_status_display }}</td>
-            <td class="whitespace-nowrap px-4 py-2">
-              {% if row.result == "Won" %}
-                <span class="rounded-full border border-green-300 bg-green-50 px-2 py-0.5
-                             text-xs font-medium text-green-800">
-                  {% translate "Won" %}
-                </span>
-              {% elif row.result == "Lost" %}
-                <span class="rounded-full border border-red-300 bg-red-50 px-2 py-0.5
-                             text-xs font-medium text-red-800">
-                  {% translate "Lost" %}
-                </span>
-              {% else %}
-                —
-              {% endif %}
-            </td>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Stage" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Round" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Starts at" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Venue / link" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Opponent" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Result" %}</th>
           </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {% for row in rows %}
+            <tr class="hover:bg-gray-50">
+              <td class="whitespace-nowrap px-4 py-3 text-gray-900">{{ row.round.stage.name }}</td>
+              <td class="whitespace-nowrap px-4 py-3">#{{ row.round.round_number }}</td>
+              <td class="whitespace-nowrap px-4 py-3">
+                {% if row.round.starts_at %}
+                  {{ row.round.starts_at|date:"Y-m-d H:i T" }}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td class="whitespace-nowrap px-4 py-3">
+                {% if row.round.venue %}
+                  {{ row.round.venue.name }}
+                  {% if row.round.venue.room %}({{ row.round.venue.room }}){% endif %}
+                  {% if row.round.venue.meeting_url %}
+                    <br>
+                    <a href="{{ row.round.venue.meeting_url }}" target="_blank" rel="noopener"
+                       class="font-medium text-primary-700 hover:underline">
+                      {% translate "Join link" %}
+                    </a>
+                  {% endif %}
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+              <td class="whitespace-nowrap px-4 py-3 font-mono text-gray-900">{{ row.opponent_code }}</td>
+              <td class="whitespace-nowrap px-4 py-3">{{ row.round.get_status_display }}</td>
+              <td class="whitespace-nowrap px-4 py-3">
+                {% if row.result == "Won" %}
+                  <span class="{% badge_class 'green' %}">{% translate "Won" %}</span>
+                {% elif row.result == "Lost" %}
+                  <span class="{% badge_class 'red' %}">{% translate "Lost" %}</span>
+                {% else %}
+                  —
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 {% else %}
-  <p class="text-slate-500">{% translate "No oral rounds scheduled yet." %}</p>
+  <p class="text-sm text-gray-500">{% translate "No oral rounds scheduled yet." %}</p>
 {% endif %}
 
 <p class="mt-6">
-  <a href="{% url 'teams:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
+  <a href="{% url 'teams:dashboard' %}" class="text-sm font-medium text-gray-500 hover:text-primary-700">
     {% translate "Back to dashboard" %}
   </a>
 </p>

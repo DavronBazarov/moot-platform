@@ -1,58 +1,70 @@
 {% extends "management/base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Sponsors" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
-<div class="mb-6 flex items-center justify-between">
-  <h1 class="text-2xl font-bold tracking-tight">{% translate "Sponsors" %}</h1>
-</div>
+{% translate "Sponsors" as page_title %}
+{% include "management/includes/page_header.html" with title=page_title %}
 
 {% url 'content_mgmt:sponsors_create' as create_url %}
 {% translate "New sponsor" as create_label %}
 {% translate "Search by name…" as search_placeholder %}
 {% include "management/includes/list_toolbar.html" with create_url=create_url create_label=create_label search_placeholder=search_placeholder %}
 
-<div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
-  <table class="w-full text-sm">
-    <thead>
-      <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
-        <th class="px-4 py-3 font-medium">{% translate "Name" %}</th>
-        <th class="px-4 py-3 font-medium">{% translate "Level" %}</th>
-        <th class="px-4 py-3 font-medium">{% translate "Order" %}</th>
-        <th class="px-4 py-3 font-medium">{% translate "Active" %}</th>
-        <th class="px-4 py-3 font-medium"></th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for sponsor in sponsors %}
-        <tr class="border-b border-slate-200 last:border-0">
-          <td class="px-4 py-3">
-            <a href="{% url 'content_mgmt:sponsors_edit' sponsor.pk %}" class="text-slate-900 hover:underline">
-              {{ sponsor.name }}
-            </a>
-          </td>
-          <td class="px-4 py-3">{{ sponsor.get_level_display }}</td>
-          <td class="px-4 py-3">{{ sponsor.display_order }}</td>
-          <td class="px-4 py-3">
-            {% if sponsor.is_active %}
-              <span class="inline-flex items-center rounded-full border border-green-300 bg-green-50 px-2.5 py-0.5 text-xs font-medium text-green-700">{% translate "Active" %}</span>
-            {% else %}
-              <span class="text-slate-400">&mdash;</span>
-            {% endif %}
-          </td>
-          <td class="px-4 py-3 text-right">
-            <a href="{% url 'content_mgmt:sponsors_edit' sponsor.pk %}" class="text-slate-600 hover:underline">{% translate "Edit" %}</a>
-            <a href="{% url 'content_mgmt:sponsors_delete' sponsor.pk %}" class="ml-3 text-red-600 hover:underline">{% translate "Delete" %}</a>
-          </td>
-        </tr>
-      {% empty %}
+<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm text-gray-500">
+      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
         <tr>
-          <td colspan="5" class="px-4 py-6 text-center text-slate-400">{% translate "No sponsors yet." %}</td>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Name" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Level" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Order" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Active" %}</th>
+          <th scope="col" class="px-4 py-3 font-semibold"></th>
         </tr>
-      {% endfor %}
-    </tbody>
-  </table>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        {% for sponsor in sponsors %}
+          <tr class="hover:bg-gray-50">
+            <td class="px-4 py-3">
+              <a href="{% url 'content_mgmt:sponsors_edit' sponsor.pk %}" class="font-medium text-gray-900 hover:text-primary-700">
+                {{ sponsor.name }}
+              </a>
+            </td>
+            <td class="px-4 py-3">{{ sponsor.get_level_display }}</td>
+            <td class="px-4 py-3">{{ sponsor.display_order }}</td>
+            <td class="px-4 py-3">
+              {% if sponsor.is_active %}
+                <span class="{% badge_class 'green' %}">{% translate "Active" %}</span>
+              {% else %}
+                <span class="text-gray-400">&mdash;</span>
+              {% endif %}
+            </td>
+            <td class="px-4 py-3">
+              <div class="flex items-center justify-end gap-1">
+                <a href="{% url 'content_mgmt:sponsors_edit' sponsor.pk %}"
+                   class="inline-flex justify-center rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                   title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-4 w-4" %}</a>
+                <a href="{% url 'content_mgmt:sponsors_delete' sponsor.pk %}"
+                   class="inline-flex justify-center rounded-lg p-2 text-gray-500 hover:bg-red-50 hover:text-red-700"
+                   title="{% translate 'Delete' %}">{% icon "trash" "h-4 w-4" %}</a>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="5" class="px-4 py-10 text-center">
+              <div class="flex flex-col items-center gap-2 text-gray-400">
+                {% icon "star" "h-8 w-8" %}
+                <span class="text-sm">{% translate "No sponsors yet." %}</span>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </div>
 
 {% include "management/includes/pagination.html" %}

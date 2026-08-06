@@ -1,22 +1,25 @@
 {% extends "management/base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% blocktranslate with type=type_label %}Delete {{ type }}{% endblocktranslate %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
-<div class="max-w-lg rounded-md border border-slate-200 bg-white p-6">
-  <h1 class="text-xl font-bold tracking-tight">{% blocktranslate with type=type_label %}Delete {{ type }}?{% endblocktranslate %}</h1>
-  <p class="mt-2 text-sm text-slate-600">
+{% blocktranslate with type=type_label asvar page_title %}Delete {{ type }}?{% endblocktranslate %}
+{% include "management/includes/page_header.html" with title=page_title parent_url=list_url parent_label=type_label %}
+
+<div class="max-w-lg rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+  <p class="text-sm text-gray-500">
     {% blocktranslate %}Are you sure you want to delete <strong>{{ object }}</strong>? This action cannot be undone.{% endblocktranslate %}
   </p>
 
   <form method="post" class="mt-6 flex items-center gap-3">
     {% csrf_token %}
     <button type="submit"
-            class="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500">
+            class="inline-flex items-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm font-medium
+                   text-white hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-300">
       {% translate "Delete" %}
     </button>
-    <a href="{{ list_url }}" class="text-sm text-slate-500 hover:underline">{% translate "Cancel" %}</a>
+    <a href="{{ list_url }}" class="text-sm font-medium text-gray-500 hover:text-primary-700">{% translate "Cancel" %}</a>
   </form>
 </div>
 {% endblock %}

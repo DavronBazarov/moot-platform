@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
 </head>
-<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+<body class="min-h-screen bg-gray-950 text-gray-100 antialiased">
 {% if denied %}
   <main class="flex min-h-screen items-center justify-center p-6">
     <div class="max-w-sm rounded-lg border border-red-800 bg-red-950/40 px-6 py-5 text-center">
@@ -28,57 +28,57 @@
         data-state-url="{% url 'oral_rounds:operator-state' oral_round.pk token %}"
         data-action-url="{% url 'oral_rounds:operator-action' oral_round.pk token %}">
     <header class="mb-8 text-center">
-      <p class="text-xs font-medium uppercase tracking-widest text-slate-400">
+      <p class="text-xs font-medium uppercase tracking-widest text-gray-400">
         {{ oral_round.stage.name }} &middot; {% blocktranslate with n=oral_round.round_number %}Round {{ n }}{% endblocktranslate %}
       </p>
       <h1 class="mt-2 font-mono text-3xl font-semibold tracking-tight">
         {{ oral_round.claimant_team.anonymous_code }}
-        <span class="mx-2 text-slate-500">{% translate "vs" %}</span>
+        <span class="mx-2 text-gray-500">{% translate "vs" %}</span>
         {{ oral_round.respondent_team.anonymous_code }}
       </h1>
     </header>
 
     <p id="operator-error"
-       class="mb-6 hidden rounded-md border border-red-800 bg-red-950/40 px-4 py-3 text-center
+       class="mb-6 hidden rounded-lg border border-red-800 bg-red-950/40 px-4 py-3 text-center
               text-sm text-red-300"></p>
 
     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
       {% for row in segments %}
-        <div class="segment-card rounded-xl border border-slate-800 bg-slate-900 p-6 shadow-lg"
+        <div class="segment-card rounded-xl border border-gray-800 bg-gray-900 p-6 shadow-lg"
              data-segment="{{ row.segment }}" data-status="{{ row.status }}">
-          <p class="text-xs font-medium uppercase tracking-widest text-slate-400">
+          <p class="text-xs font-medium uppercase tracking-widest text-gray-400">
             {{ row.segment_label }}
           </p>
           <p class="segment-remaining mt-3 font-mono text-6xl font-bold tabular-nums text-white">
             {{ row.remaining_display }}
           </p>
-          <p class="mt-2 text-xs text-slate-500">
-            {% translate "Status:" %} <span class="segment-status font-medium text-slate-300">{{ row.status_label }}</span>
+          <p class="mt-2 text-xs text-gray-500">
+            {% translate "Status:" %} <span class="segment-status font-medium text-gray-300">{{ row.status_label }}</span>
             &middot; {% translate "Allocated" %} {{ row.allocated_display }}
           </p>
           <div class="mt-5 flex flex-wrap gap-2">
             <button type="button" data-action="start"
-                    class="timer-action-btn rounded-md bg-emerald-700 px-3 py-1.5 text-sm
+                    class="timer-action-btn rounded-lg bg-emerald-700 px-3 py-2 text-sm
                            font-medium text-white hover:bg-emerald-600">
               {% translate "Start" %}
             </button>
             <button type="button" data-action="pause"
-                    class="timer-action-btn rounded-md bg-amber-700 px-3 py-1.5 text-sm
+                    class="timer-action-btn rounded-lg bg-amber-700 px-3 py-2 text-sm
                            font-medium text-white hover:bg-amber-600">
               {% translate "Pause" %}
             </button>
             <button type="button" data-action="resume"
-                    class="timer-action-btn rounded-md bg-sky-700 px-3 py-1.5 text-sm
+                    class="timer-action-btn rounded-lg bg-sky-700 px-3 py-2 text-sm
                            font-medium text-white hover:bg-sky-600">
               {% translate "Resume" %}
             </button>
             <button type="button" data-action="finish"
-                    class="timer-action-btn rounded-md bg-slate-700 px-3 py-1.5 text-sm
-                           font-medium text-white hover:bg-slate-600">
+                    class="timer-action-btn rounded-lg bg-gray-700 px-3 py-2 text-sm
+                           font-medium text-white hover:bg-gray-600">
               {% translate "Finish" %}
             </button>
             <button type="button" data-action="reset"
-                    class="timer-action-btn reset-btn rounded-md border border-red-800 px-3 py-1.5
+                    class="timer-action-btn reset-btn rounded-lg border border-red-800 px-3 py-2
                            text-sm font-medium text-red-300 hover:bg-red-950">
               {% translate "Reset" %}
             </button>

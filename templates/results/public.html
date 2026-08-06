@@ -1,63 +1,65 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Results" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">{% translate "Results" %}</h1>
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">{% translate "Results" %}</h1>
   {% if season %}
-    <p class="mt-2 text-slate-600">{{ season.name }}</p>
+    <p class="mt-2 text-gray-500">{{ season.name }}</p>
   {% endif %}
 </div>
 
 {% if results %}
-  <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
-    <table class="min-w-full divide-y divide-slate-200 text-sm">
-      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
-        <tr>
-          <th class="px-4 py-3">{% translate "Rank" %}</th>
-          <th class="px-4 py-3">{% translate "Team" %}</th>
-          <th class="px-4 py-3">{% translate "Written %" %}</th>
-          <th class="px-4 py-3">{% translate "Oral %" %}</th>
-          <th class="px-4 py-3">{% translate "Final score" %}</th>
-          <th class="px-4 py-3">{% translate "Wins" %}</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-slate-100">
-        {% for result in results %}
+  <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-gray-500">
+        <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
           <tr>
-            <td class="px-4 py-3 font-medium text-slate-900">{{ result.rank }}</td>
-            <td class="px-4 py-3">
-              <p class="font-medium text-slate-900">{{ result.team.name }}</p>
-              {% if result.team.institution %}
-                <p class="text-xs text-slate-500">{{ result.team.institution.name }}</p>
-              {% endif %}
-            </td>
-            <td class="px-4 py-3 text-slate-700">
-              {{ result.written_percent|default:"—" }}
-            </td>
-            <td class="px-4 py-3 text-slate-700">
-              {{ result.oral_percent|default:"—" }}
-            </td>
-            <td class="px-4 py-3 font-semibold text-slate-900">
-              {{ result.final_score|default:"—" }}
-            </td>
-            <td class="px-4 py-3 text-slate-700">{{ result.wins }}</td>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Rank" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Team" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Written %" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Oral %" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Final score" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Wins" %}</th>
           </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {% for result in results %}
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-medium text-gray-900">{{ result.rank }}</td>
+              <td class="px-4 py-3">
+                <p class="font-medium text-gray-900">{{ result.team.name }}</p>
+                {% if result.team.institution %}
+                  <p class="text-xs text-gray-500">{{ result.team.institution.name }}</p>
+                {% endif %}
+              </td>
+              <td class="px-4 py-3">
+                {{ result.written_percent|default:"—" }}
+              </td>
+              <td class="px-4 py-3">
+                {{ result.oral_percent|default:"—" }}
+              </td>
+              <td class="px-4 py-3 font-semibold text-gray-900">
+                {{ result.final_score|default:"—" }}
+              </td>
+              <td class="px-4 py-3">{{ result.wins }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 
   {% if awards %}
     <div class="mt-10">
-      <h2 class="mb-4 text-xl font-semibold tracking-tight">{% translate "Awards" %}</h2>
+      <h2 class="mb-4 text-xl font-semibold tracking-tight text-gray-900">{% translate "Awards" %}</h2>
       <ul class="grid gap-4 md:grid-cols-2">
         {% for award in awards %}
-          <li class="rounded-lg border border-slate-200 bg-white p-4">
-            <p class="font-semibold text-slate-900">{{ award.title }}</p>
-            <p class="mt-1 text-sm text-slate-600">
+          <li class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+            <p class="font-semibold text-gray-900">{{ award.title }}</p>
+            <p class="mt-1 text-sm text-gray-500">
               {% if award.team %}
                 {{ award.team.name }}
               {% elif award.team_member %}
@@ -72,8 +74,11 @@
     </div>
   {% endif %}
 {% else %}
-  <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    {% translate "Results have not been published yet." %}
-  </p>
+  <div class="rounded-lg border border-gray-200 bg-white px-4 py-10 shadow-sm">
+    <div class="flex flex-col items-center gap-2 text-gray-400">
+      {% icon "chart-bar" "h-8 w-8" %}
+      <span class="text-sm">{% translate "Results have not been published yet." %}</span>
+    </div>
+  </div>
 {% endif %}
 {% endblock %}

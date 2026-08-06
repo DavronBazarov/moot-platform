@@ -35,9 +35,9 @@ QUESTION_STATUS_BADGE_CLASSES = {
     QuestionStatus.UNDER_REVIEW: "border-amber-300 bg-amber-50 text-amber-800",
     QuestionStatus.ACCEPTED: "border-green-300 bg-green-50 text-green-800",
     QuestionStatus.REJECTED: "border-red-300 bg-red-50 text-red-800",
-    QuestionStatus.INCLUDED: "border-slate-300 bg-slate-100 text-slate-700",
+    QuestionStatus.INCLUDED: "border-gray-300 bg-gray-100 text-gray-700",
 }
-DEFAULT_QUESTION_BADGE_CLASS = "border-slate-300 bg-slate-50 text-slate-700"
+DEFAULT_QUESTION_BADGE_CLASS = "border-gray-300 bg-gray-50 text-gray-700"
 
 
 # -- Public: Case (Fabula) --------------------------------------------------------

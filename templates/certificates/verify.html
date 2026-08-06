@@ -1,30 +1,34 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Certificate Verification" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <section class="mx-auto max-w-xl py-12">
-  <h1 class="text-2xl font-bold tracking-tight">{% translate "Certificate Verification" %}</h1>
-  <p class="mt-2 text-sm text-slate-600">
+  <h1 class="text-2xl font-bold tracking-tight text-gray-900">{% translate "Certificate Verification" %}</h1>
+  <p class="mt-2 text-sm text-gray-500">
     {% translate "Enter the certificate number or scan the QR code on the certificate." %}
   </p>
 
   <form method="get" class="mt-6 flex gap-2">
     <input type="text" name="code" value="{{ code }}" placeholder="{% translate 'e.g. IDL-2026-C00001' %}"
-           class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
+           class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
+                  placeholder-gray-400 focus:border-primary-500 focus:ring-primary-500">
     <button type="submit"
-            class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      {% translate "Verify" %}
+            class="inline-flex shrink-0 items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
+                   text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+      {% icon "search" "h-4 w-4" %}{% translate "Verify" %}
     </button>
   </form>
 
   {% if searched %}
     <div class="mt-8">
       {% if certificate and certificate.is_valid %}
-        <div class="rounded-md border border-green-300 bg-green-50 p-5">
-          <p class="font-semibold text-green-800">✓ {% translate "Valid certificate" %}</p>
-          <dl class="mt-3 space-y-1 text-sm text-slate-700">
+        <div class="rounded-lg border border-green-200 bg-green-50 p-5">
+          <p class="flex items-center gap-2 font-semibold text-green-800">
+            {% icon "check-circle" "h-5 w-5" %}{% translate "Valid certificate" %}
+          </p>
+          <dl class="mt-4 space-y-1 text-sm text-gray-700">
             <div><dt class="inline font-medium">{% translate "Number:" %}</dt> <dd class="inline">{{ certificate.serial_number }}</dd></div>
             <div><dt class="inline font-medium">{% translate "Holder:" %}</dt> <dd class="inline">{{ certificate.recipient_name }}</dd></div>
             <div><dt class="inline font-medium">{% translate "Type:" %}</dt> <dd class="inline">{{ certificate.get_recipient_type_display }}</dd></div>
@@ -35,21 +39,26 @@
             <div><dt class="inline font-medium">{% translate "Issued:" %}</dt> <dd class="inline">{{ certificate.issued_at|date:"d M Y" }}</dd></div>
           </dl>
           <a href="{% url 'certificates:download' certificate.verification_code %}"
-             class="mt-4 inline-block rounded-md border border-green-400 px-4 py-2 text-sm font-medium text-green-800 hover:bg-green-100">
-            {% translate "Download PDF" %}
+             class="mt-4 inline-flex items-center gap-2 rounded-lg border border-green-300 bg-white px-4 py-2 text-sm
+                    font-medium text-green-800 hover:bg-green-100 focus:outline-none focus:ring-4 focus:ring-green-200">
+            {% icon "download" "h-4 w-4" %}{% translate "Download PDF" %}
           </a>
         </div>
       {% elif certificate %}
-        <div class="rounded-md border border-red-300 bg-red-50 p-5">
-          <p class="font-semibold text-red-800">✗ {% translate "Certificate revoked" %}</p>
-          <p class="mt-2 text-sm text-slate-700">
+        <div class="rounded-lg border border-red-200 bg-red-50 p-5">
+          <p class="flex items-center gap-2 font-semibold text-red-800">
+            {% icon "x-circle" "h-5 w-5" %}{% translate "Certificate revoked" %}
+          </p>
+          <p class="mt-2 text-sm text-gray-700">
             {% blocktranslate with serial=certificate.serial_number %}Certificate {{ serial }} was issued but has been revoked.{% endblocktranslate %}
           </p>
         </div>
       {% else %}
-        <div class="rounded-md border border-red-300 bg-red-50 p-5">
-          <p class="font-semibold text-red-800">✗ {% translate "Not found" %}</p>
-          <p class="mt-2 text-sm text-slate-700">{% translate "No certificate matches this number or code." %}</p>
+        <div class="rounded-lg border border-red-200 bg-red-50 p-5">
+          <p class="flex items-center gap-2 font-semibold text-red-800">
+            {% icon "x-circle" "h-5 w-5" %}{% translate "Not found" %}
+          </p>
+          <p class="mt-2 text-sm text-gray-700">{% translate "No certificate matches this number or code." %}</p>
         </div>
       {% endif %}
     </div>

@@ -1,96 +1,106 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Media" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">{% translate "Media" %}</h1>
-  <p class="mt-2 text-slate-600">{% translate "Photo gallery, video materials, live stream links and press releases." %}</p>
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">{% translate "Media" %}</h1>
+  <p class="mt-2 text-gray-500">{% translate "Photo gallery, video materials, live stream links and press releases." %}</p>
 </div>
 
 <section class="mb-12">
-  <h2 class="mb-4 text-xl font-semibold tracking-tight">{% translate "Photo Gallery" %}</h2>
+  <h2 class="mb-4 text-xl font-semibold tracking-tight text-gray-900">{% translate "Photo Gallery" %}</h2>
   {% if photos %}
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
       {% for item in photos %}
-        <figure class="overflow-hidden rounded-md border border-slate-200 bg-white">
+        <figure class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
           {% if item.thumbnail %}
             <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}" class="h-32 w-full object-cover">
           {% elif item.file %}
             <img src="{{ item.file.url }}" alt="{{ item.title }}" class="h-32 w-full object-cover">
           {% endif %}
-          <figcaption class="px-2 py-2 text-xs text-slate-600">{{ item.title }}</figcaption>
+          <figcaption class="px-2 py-2 text-xs text-gray-500">{{ item.title }}</figcaption>
         </figure>
       {% endfor %}
     </div>
   {% else %}
-    <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-      {% translate "No photos published yet." %}
-    </p>
+    <div class="flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-10 text-center
+                text-gray-400 shadow-sm">
+      {% icon "photograph" "h-8 w-8" %}
+      <span class="text-sm">{% translate "No photos published yet." %}</span>
+    </div>
   {% endif %}
 </section>
 
 <section class="mb-12">
-  <h2 class="mb-4 text-xl font-semibold tracking-tight">{% translate "Video & Live Stream" %}</h2>
+  <h2 class="mb-4 text-xl font-semibold tracking-tight text-gray-900">{% translate "Video & Live Stream" %}</h2>
   {% if videos %}
-    <ul class="divide-y divide-slate-200 overflow-hidden rounded-md border border-slate-200 bg-white">
-      {% for item in videos %}
-        <li class="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
-          <div>
-            <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100
-                         px-2.5 py-0.5 text-xs font-medium text-slate-700">
-              {{ item.get_type_display }}
-            </span>
-            <p class="mt-1 font-medium text-slate-900">{{ item.title }}</p>
-          </div>
-          {% if item.external_url %}
-            <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
-               class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium
-                      text-slate-700 hover:bg-slate-100">
-              {% translate "Watch" %} &rarr;
-            </a>
-          {% elif item.file %}
-            <a href="{{ item.file.url }}"
-               class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium
-                      text-slate-700 hover:bg-slate-100">
-              {% translate "Open" %}
-            </a>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
+    <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+      <ul class="divide-y divide-gray-100">
+        {% for item in videos %}
+          <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+            <div>
+              <span class="{% badge_class 'primary' %}">{{ item.get_type_display }}</span>
+              <p class="mt-1 font-medium text-gray-900">{{ item.title }}</p>
+            </div>
+            {% if item.external_url %}
+              <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+                        text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4
+                        focus:ring-gray-200">
+                {% icon "external-link" "h-4 w-4" %}{% translate "Watch" %}
+              </a>
+            {% elif item.file %}
+              <a href="{{ item.file.url }}"
+                 class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+                        text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4
+                        focus:ring-gray-200">
+                {% icon "play" "h-4 w-4" %}{% translate "Open" %}
+              </a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
   {% else %}
-    <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-      {% translate "No video or live stream links yet." %}
-    </p>
+    <div class="flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-10 text-center
+                text-gray-400 shadow-sm">
+      {% icon "play" "h-8 w-8" %}
+      <span class="text-sm">{% translate "No video or live stream links yet." %}</span>
+    </div>
   {% endif %}
 </section>
 
 <section>
-  <h2 class="mb-4 text-xl font-semibold tracking-tight">{% translate "Press Releases" %}</h2>
+  <h2 class="mb-4 text-xl font-semibold tracking-tight text-gray-900">{% translate "Press Releases" %}</h2>
   {% if press_items %}
-    <ul class="divide-y divide-slate-200 overflow-hidden rounded-md border border-slate-200 bg-white">
-      {% for item in press_items %}
-        <li class="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
-          <p class="font-medium text-slate-900">{{ item.title }}</p>
-          {% if item.external_url %}
-            <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
-               class="text-sm font-medium text-slate-700 hover:underline">
-              {% translate "View" %} &rarr;
-            </a>
-          {% elif item.file %}
-            <a href="{{ item.file.url }}" class="text-sm font-medium text-slate-700 hover:underline">
-              {% translate "Download" %}
-            </a>
-          {% endif %}
-        </li>
-      {% endfor %}
-    </ul>
+    <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+      <ul class="divide-y divide-gray-100">
+        {% for item in press_items %}
+          <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+            <p class="font-medium text-gray-900">{{ item.title }}</p>
+            {% if item.external_url %}
+              <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:underline">
+                {% translate "View" %}{% icon "arrow-right" "h-4 w-4" %}
+              </a>
+            {% elif item.file %}
+              <a href="{{ item.file.url }}"
+                 class="inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:underline">
+                {% icon "download" "h-4 w-4" %}{% translate "Download" %}
+              </a>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
   {% else %}
-    <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-      {% translate "No press releases yet." %}
-    </p>
+    <div class="flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-10 text-center
+                text-gray-400 shadow-sm">
+      {% icon "newspaper" "h-8 w-8" %}
+      <span class="text-sm">{% translate "No press releases yet." %}</span>
+    </div>
   {% endif %}
 </section>
 {% endblock %}

@@ -1,95 +1,94 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Conflict declarations" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-2 text-2xl font-semibold tracking-tight">{% translate "Conflict of interest declarations" %}</h1>
+<h1 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">{% translate "Conflict of interest declarations" %}</h1>
 
 {% if not season %}
-  <p class="mb-6 text-slate-500">{% translate "No competition season is currently configured." %}</p>
+  <p class="mb-6 text-gray-500">{% translate "No competition season is currently configured." %}</p>
 {% else %}
-  <p class="mb-6 text-sm text-slate-500">{{ season.name }}</p>
+  <p class="mb-6 text-sm text-gray-500">{{ season.name }}</p>
 
   {% if declarations %}
-    <div class="mb-6 overflow-x-auto rounded-lg border border-slate-200 bg-white">
-      <table class="min-w-full divide-y divide-slate-200 text-sm">
-        <thead class="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide
-                       text-slate-500">
-          <tr>
-            <th class="px-4 py-2">{% translate "Type" %}</th>
-            <th class="px-4 py-2">{% translate "Scope" %}</th>
-            <th class="px-4 py-2">{% translate "Conflict?" %}</th>
-            <th class="px-4 py-2">{% translate "Details" %}</th>
-            <th class="px-4 py-2">{% translate "Status" %}</th>
-            <th class="px-4 py-2"></th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100">
-          {% for declaration in declarations %}
+    <div class="mb-6 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-sm text-gray-500">
+          <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
             <tr>
-              <td class="whitespace-nowrap px-4 py-2">
-                {{ declaration.get_declaration_type_display }}
-              </td>
-              <td class="whitespace-nowrap px-4 py-2">
-                {% if declaration.team %}
-                  <span class="font-mono">{{ declaration.team.anonymous_code }}</span>
-                {% elif declaration.institution %}
-                  {{ declaration.institution.name }}
-                {% else %}
-                  {% translate "Whole season" %}
-                {% endif %}
-              </td>
-              <td class="whitespace-nowrap px-4 py-2">
-                {% if declaration.has_conflict %}
-                  <span class="rounded-full border border-red-300 bg-red-50 px-2 py-0.5 text-xs
-                               font-medium text-red-800">{% translate "Conflict" %}</span>
-                {% else %}
-                  <span class="rounded-full border border-green-300 bg-green-50 px-2 py-0.5
-                               text-xs font-medium text-green-800">{% translate "No conflict" %}</span>
-                {% endif %}
-              </td>
-              <td class="px-4 py-2">{{ declaration.details|default:"—" }}</td>
-              <td class="whitespace-nowrap px-4 py-2">
-                {% if declaration.confirmed_at %}
-                  <span class="rounded-full border border-slate-300 bg-slate-50 px-2 py-0.5
-                               text-xs font-medium text-slate-700">
-                    {% blocktranslate with confirmed_date=declaration.confirmed_at|date:"Y-m-d H:i" %}Confirmed {{ confirmed_date }}{% endblocktranslate %}
-                  </span>
-                {% else %}
-                  <span class="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5
-                               text-xs font-medium text-amber-800">{% translate "Unconfirmed" %}</span>
-                {% endif %}
-              </td>
-              <td class="whitespace-nowrap px-4 py-2 text-right">
-                {% if not declaration.confirmed_at %}
-                  <form method="post"
-                        action="{% url 'judges:conflict-confirm' declaration.pk %}" class="inline">
-                    {% csrf_token %}
-                    <button type="submit" class="text-slate-700 underline hover:text-slate-900">
-                      {% translate "Confirm" %}
-                    </button>
-                  </form>
-                {% endif %}
-              </td>
+              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Type" %}</th>
+              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Scope" %}</th>
+              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Conflict?" %}</th>
+              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Details" %}</th>
+              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
+              <th scope="col" class="px-4 py-3"></th>
             </tr>
-          {% endfor %}
-        </tbody>
-      </table>
+          </thead>
+          <tbody class="divide-y divide-gray-100">
+            {% for declaration in declarations %}
+              <tr class="hover:bg-gray-50">
+                <td class="whitespace-nowrap px-4 py-3">
+                  {{ declaration.get_declaration_type_display }}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3">
+                  {% if declaration.team %}
+                    <span class="font-mono">{{ declaration.team.anonymous_code }}</span>
+                  {% elif declaration.institution %}
+                    {{ declaration.institution.name }}
+                  {% else %}
+                    {% translate "Whole season" %}
+                  {% endif %}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3">
+                  {% if declaration.has_conflict %}
+                    <span class="{% badge_class 'red' %}">{% translate "Conflict" %}</span>
+                  {% else %}
+                    <span class="{% badge_class 'green' %}">{% translate "No conflict" %}</span>
+                  {% endif %}
+                </td>
+                <td class="px-4 py-3">{{ declaration.details|default:"—" }}</td>
+                <td class="whitespace-nowrap px-4 py-3">
+                  {% if declaration.confirmed_at %}
+                    <span class="{% badge_class 'gray' %}">
+                      {% blocktranslate with confirmed_date=declaration.confirmed_at|date:"Y-m-d H:i" %}Confirmed {{ confirmed_date }}{% endblocktranslate %}
+                    </span>
+                  {% else %}
+                    <span class="{% badge_class 'amber' %}">{% translate "Unconfirmed" %}</span>
+                  {% endif %}
+                </td>
+                <td class="whitespace-nowrap px-4 py-3 text-right">
+                  {% if not declaration.confirmed_at %}
+                    <form method="post"
+                          action="{% url 'judges:conflict-confirm' declaration.pk %}" class="inline">
+                      {% csrf_token %}
+                      <button type="submit" class="text-sm font-medium text-primary-700 hover:underline">
+                        {% translate "Confirm" %}
+                      </button>
+                    </form>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </div>
   {% else %}
-    <p class="mb-6 text-slate-500">{% translate "No declarations yet." %}</p>
+    <p class="mb-6 text-gray-500">{% translate "No declarations yet." %}</p>
   {% endif %}
 
-  <div class="max-w-lg rounded-lg border border-slate-200 bg-white p-6">
-    <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+  <div class="max-w-lg rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
       {% translate "New declaration" %}
     </h3>
     {% if form.non_field_errors %}
-      <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-        {% for error in form.non_field_errors %}
-          <p>{{ error }}</p>
-        {% endfor %}
+      <div class="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+           role="alert">
+        <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+        <div class="flex-1 font-medium">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
       </div>
     {% endif %}
     <form method="post" class="space-y-4" novalidate>
@@ -98,8 +97,9 @@
         {% include "judges/_form_field.html" %}
       {% endfor %}
       <button type="submit"
-              class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-                     hover:bg-slate-800">
+              class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
+                     font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
+                     focus:ring-primary-300">
         {% translate "Submit declaration" %}
       </button>
     </form>
@@ -107,8 +107,9 @@
 {% endif %}
 
 <p class="mt-6">
-  <a href="{% url 'judges:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
-    {% translate "Back to dashboard" %}
+  <a href="{% url 'judges:dashboard' %}"
+     class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700">
+    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

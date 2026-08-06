@@ -1,36 +1,37 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "News" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">{% translate "News" %}</h1>
-  <p class="mt-2 text-slate-600">{% translate "Latest updates from the competition." %}</p>
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">{% translate "News" %}</h1>
+  <p class="mt-2 text-gray-500">{% translate "Latest updates from the competition." %}</p>
 </div>
 
 {% if news_list %}
   <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {% for news in news_list %}
-      <article class="flex flex-col overflow-hidden rounded-md border border-slate-200 bg-white">
+      <article class="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm
+                      transition hover:shadow-md">
         {% if news.cover_image %}
           <img src="{{ news.cover_image.url }}" alt="{{ news.title }}" class="h-40 w-full object-cover">
         {% endif %}
         <div class="flex flex-1 flex-col p-5">
-          <p class="text-xs font-medium uppercase tracking-wide text-slate-400">
+          <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
             {{ news.published_at|date:"D, d M Y" }}
           </p>
-          <h2 class="mt-2 text-lg font-semibold">
-            <a href="{% url 'content:news_detail' news.slug %}" class="hover:underline">
+          <h2 class="mt-2 text-lg font-semibold text-gray-900">
+            <a href="{% url 'content:news_detail' news.slug %}" class="hover:text-primary-700">
               {{ news.title }}
             </a>
           </h2>
           {% if news.excerpt %}
-            <p class="mt-2 flex-1 text-sm text-slate-600">{{ news.excerpt }}</p>
+            <p class="mt-2 flex-1 text-sm text-gray-500">{{ news.excerpt }}</p>
           {% endif %}
           <a href="{% url 'content:news_detail' news.slug %}"
-             class="mt-4 text-sm font-medium text-slate-900 hover:underline">
-            {% translate "Read more" %} &rarr;
+             class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:underline">
+            {% translate "Read more" %}{% icon "arrow-right" "h-4 w-4" %}
           </a>
         </div>
       </article>
@@ -42,27 +43,31 @@
       <div>
         {% if page_obj.has_previous %}
           <a href="?page={{ page_obj.previous_page_number }}"
-             class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-            &larr; {% translate "Previous" %}
+             class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+                    text-sm font-medium text-gray-700 hover:bg-gray-100">
+            {% icon "arrow-left" "h-4 w-4" %}{% translate "Previous" %}
           </a>
         {% endif %}
       </div>
-      <p class="text-slate-500">
+      <p class="text-gray-500">
         {% blocktranslate with num=page_obj.number total=paginator.num_pages %}Page {{ num }} of {{ total }}{% endblocktranslate %}
       </p>
       <div>
         {% if page_obj.has_next %}
           <a href="?page={{ page_obj.next_page_number }}"
-             class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-            {% translate "Next" %} &rarr;
+             class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+                    text-sm font-medium text-gray-700 hover:bg-gray-100">
+            {% translate "Next" %}{% icon "arrow-right" "h-4 w-4" %}
           </a>
         {% endif %}
       </div>
     </nav>
   {% endif %}
 {% else %}
-  <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    {% translate "No news published yet." %}
-  </p>
+  <div class="flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-10 text-center
+              text-gray-400 shadow-sm">
+    {% icon "newspaper" "h-8 w-8" %}
+    <span class="text-sm">{% translate "No news published yet." %}</span>
+  </div>
 {% endif %}
 {% endblock %}

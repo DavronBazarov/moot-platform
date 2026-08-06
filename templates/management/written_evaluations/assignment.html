@@ -1,66 +1,103 @@
 {% extends "management/base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{{ assignment.memorandum.team.anonymous_code }} — {% translate "Assignment" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
-<div class="mb-6">
-  <a href="{% url 'wev_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "Written Evaluations" %}</a>
-  <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold tracking-tight">
-      {{ assignment.memorandum.team.anonymous_code|default:"—" }} — {{ assignment.memorandum.get_side_display }}
-    </h1>
-    <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
-      {{ assignment.get_status_display }}
-    </span>
-  </div>
-  <p class="mt-1 text-sm text-slate-500">{{ assignment.memorandum.team.name }}</p>
+{% translate "Written Evaluations" as parent_label %}{% url 'wev_mgmt:list' as parent_url %}
+{% include "management/includes/page_header.html" with title=assignment.memorandum.team.anonymous_code|default:"—" parent_url=parent_url parent_label=parent_label subtitle=assignment.memorandum.team.name %}
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <p class="text-sm text-gray-500">{{ assignment.memorandum.get_side_display }}</p>
+  <span class="{% badge_class 'gray' %}">{{ assignment.get_status_display }}</span>
 </div>
 
 <div class="grid gap-6 lg:grid-cols-3">
   <div class="space-y-6 lg:col-span-2">
 
-    <section class="rounded-md border border-slate-200 bg-white p-5">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{% translate "Assignment" %}</h2>
-      <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-        <div><dt class="text-slate-500">{% translate "Judge" %}</dt><dd>{{ assignment.judge.user.email }}</dd></div>
-        <div><dt class="text-slate-500">{% translate "Organization" %}</dt><dd>{{ assignment.judge.organization|default:"—" }}</dd></div>
-        <div><dt class="text-slate-500">{% translate "Deadline" %}</dt><dd>{{ assignment.deadline|default:"—" }}</dd></div>
-        <div><dt class="text-slate-500">{% translate "Assigned by" %}</dt><dd>{{ assignment.assigned_by|default:"—" }}</dd></div>
-        <div><dt class="text-slate-500">{% translate "Assigned at" %}</dt><dd>{{ assignment.created_at }}</dd></div>
+    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">{% translate "Assignment" %}</h2>
+      <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+        <div>
+          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Judge" %}</dt>
+          <dd class="mt-1 text-sm text-gray-900">{{ assignment.judge.user.email }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Organization" %}</dt>
+          <dd class="mt-1 text-sm text-gray-900">{{ assignment.judge.organization|default:"—" }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Deadline" %}</dt>
+          <dd class="mt-1 text-sm text-gray-900">{{ assignment.deadline|default:"—" }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Assigned by" %}</dt>
+          <dd class="mt-1 text-sm text-gray-900">{{ assignment.assigned_by|default:"—" }}</dd>
+        </div>
+        <div>
+          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Assigned at" %}</dt>
+          <dd class="mt-1 text-sm text-gray-900">{{ assignment.created_at }}</dd>
+        </div>
         {% if assignment.reassigned_from %}
-          <div class="col-span-2">
-            <dt class="text-slate-500">{% translate "Reassigned from" %}</dt>
-            <dd>{{ assignment.reassigned_from.judge.user.email }}</dd>
+          <div class="sm:col-span-2">
+            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Reassigned from" %}</dt>
+            <dd class="mt-1 text-sm text-gray-900">{{ assignment.reassigned_from.judge.user.email }}</dd>
           </div>
         {% endif %}
       </dl>
     </section>
 
-    <section class="rounded-md border border-slate-200 bg-white p-5">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{% translate "Evaluation" %}</h2>
+    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">{% translate "Evaluation" %}</h2>
       {% with evaluation=assignment.evaluation %}
         {% if evaluation %}
-          <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-            <div><dt class="text-slate-500">{% translate "Legal analysis" %}</dt><dd>{{ evaluation.legal_analysis_score|default:"—" }} / 10</dd></div>
-            <div><dt class="text-slate-500">{% translate "Facts" %}</dt><dd>{{ evaluation.facts_score|default:"—" }} / 5</dd></div>
-            <div><dt class="text-slate-500">{% translate "Sources" %}</dt><dd>{{ evaluation.sources_score|default:"—" }} / 3</dd></div>
-            <div><dt class="text-slate-500">{% translate "Structure" %}</dt><dd>{{ evaluation.structure_score|default:"—" }} / 5</dd></div>
-            <div><dt class="text-slate-500">{% translate "Formatting" %}</dt><dd>{{ evaluation.formatting_score|default:"—" }} / 7</dd></div>
-            <div><dt class="text-slate-500">{% translate "Total" %}</dt><dd class="font-semibold">{{ evaluation.total_score|default:"—" }} / 30</dd></div>
-            <div><dt class="text-slate-500">{% translate "Draft saved at" %}</dt><dd>{{ evaluation.draft_saved_at|default:"—" }}</dd></div>
-            <div><dt class="text-slate-500">{% translate "Submitted at" %}</dt><dd>{{ evaluation.submitted_at|default:"—" }}</dd></div>
+          <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
             <div>
-              <dt class="text-slate-500">{% translate "Anonymity violation flagged" %}</dt>
-              <dd>{% if evaluation.anonymity_violation_flag %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</dd>
+              <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Legal analysis" %}</dt>
+              <dd class="mt-1 text-sm text-gray-900">{{ evaluation.legal_analysis_score|default:"—" }} / 10</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Facts" %}</dt>
+              <dd class="mt-1 text-sm text-gray-900">{{ evaluation.facts_score|default:"—" }} / 5</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Sources" %}</dt>
+              <dd class="mt-1 text-sm text-gray-900">{{ evaluation.sources_score|default:"—" }} / 3</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Structure" %}</dt>
+              <dd class="mt-1 text-sm text-gray-900">{{ evaluation.structure_score|default:"—" }} / 5</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Formatting" %}</dt>
+              <dd class="mt-1 text-sm text-gray-900">{{ evaluation.formatting_score|default:"—" }} / 7</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Total" %}</dt>
+              <dd class="mt-1 text-sm font-semibold text-gray-900">{{ evaluation.total_score|default:"—" }} / 30</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Draft saved at" %}</dt>
+              <dd class="mt-1 text-sm text-gray-900">{{ evaluation.draft_saved_at|default:"—" }}</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Submitted at" %}</dt>
+              <dd class="mt-1 text-sm text-gray-900">{{ evaluation.submitted_at|default:"—" }}</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Anonymity violation flagged" %}</dt>
+              <dd class="mt-1 text-sm text-gray-900">{% if evaluation.anonymity_violation_flag %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</dd>
             </div>
             {% if evaluation.comments %}
-              <div class="col-span-2"><dt class="text-slate-500">{% translate "Comments" %}</dt><dd>{{ evaluation.comments }}</dd></div>
+              <div class="sm:col-span-2">
+                <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Comments" %}</dt>
+                <dd class="mt-1 text-sm text-gray-900">{{ evaluation.comments }}</dd>
+              </div>
             {% endif %}
             {% if evaluation.reopened_at %}
-              <div class="col-span-2">
-                <dt class="text-slate-500">{% translate "Last reopened" %}</dt>
-                <dd>{% blocktranslate with reopened_at=evaluation.reopened_at reopened_by=evaluation.reopened_by|default:"—" reopen_reason=evaluation.reopen_reason %}{{ reopened_at }} by {{ reopened_by }} — {{ reopen_reason }}{% endblocktranslate %}</dd>
+              <div class="sm:col-span-2">
+                <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Last reopened" %}</dt>
+                <dd class="mt-1 text-sm text-gray-900">{% blocktranslate with reopened_at=evaluation.reopened_at reopened_by=evaluation.reopened_by|default:"—" reopen_reason=evaluation.reopen_reason %}{{ reopened_at }} by {{ reopened_by }} — {{ reopen_reason }}{% endblocktranslate %}</dd>
               </div>
             {% endif %}
           </dl>
@@ -69,43 +106,47 @@
               {% csrf_token %}
               {% include "management/includes/form_fields.html" with form=reopen_form %}
               <button type="submit"
-                      class="rounded-md border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-medium text-amber-700 hover:bg-amber-100">
+                      class="inline-flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2.5
+                             text-sm font-medium text-amber-800 hover:bg-amber-100 focus:outline-none focus:ring-4
+                             focus:ring-amber-200">
                 {% translate "Reopen evaluation (FR-WEV-004)" %}
               </button>
             </form>
           {% endif %}
         {% else %}
-          <p class="text-sm text-slate-400">{% translate "No evaluation started yet." %}</p>
+          <p class="text-sm text-gray-400">{% translate "No evaluation started yet." %}</p>
         {% endif %}
       {% endwith %}
     </section>
   </div>
 
   <div class="space-y-4">
-    <section class="rounded-md border border-slate-200 bg-white p-5">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
         {% translate "Reassign (FR-ASG-003)" %}
       </h2>
       <form method="post" action="{% url 'wev_mgmt:reassign' assignment.pk %}" class="space-y-3">
         {% csrf_token %}
         {% include "management/includes/form_fields.html" with form=reassign_form %}
         <button type="submit"
-                class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5
+                       text-sm font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
+                       focus:ring-primary-300">
           {% translate "Reassign" %}
         </button>
       </form>
     </section>
 
-    <section class="rounded-md border border-slate-200 bg-white p-5">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{% translate "Assignment history" %}</h2>
+    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">{% translate "Assignment history" %}</h2>
       <ul class="space-y-2 text-sm">
         {% for other in history %}
-          <li class="flex items-center justify-between gap-3 border-b border-slate-100 pb-2 last:border-0">
+          <li class="flex items-center justify-between gap-3 border-b border-gray-100 pb-2 last:border-0">
             <a href="{% url 'wev_mgmt:assignment' other.pk %}"
-               class="hover:underline {% if other.pk == assignment.pk %}font-semibold{% endif %}">
+               class="hover:text-primary-700 {% if other.pk == assignment.pk %}font-semibold text-gray-900{% else %}text-gray-500{% endif %}">
               {{ other.judge.user.email }}
             </a>
-            <span class="text-xs text-slate-400">{{ other.get_status_display }}</span>
+            <span class="text-xs text-gray-400">{{ other.get_status_display }}</span>
           </li>
         {% endfor %}
       </ul>

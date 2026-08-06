@@ -1,116 +1,125 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}
   {% blocktranslate with code=assignment.memorandum.team.anonymous_code %}Evaluate {{ code }}{% endblocktranslate %} — International Digital Law Moot
 {% endblock %}
 
 {% block content %}
-<h1 class="mb-2 text-2xl font-semibold tracking-tight">
+<h1 class="mb-2 text-2xl font-semibold tracking-tight text-gray-900">
   {% translate "Written evaluation" %} — <span class="font-mono">{{ assignment.memorandum.team.anonymous_code }}</span>
 </h1>
 
-<div class="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-slate-200
-            bg-white p-4 text-sm">
+<div class="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-gray-200
+            bg-white p-4 text-sm shadow-sm">
   <div>
-    <span class="text-slate-500">{% translate "Side:" %}</span>
-    <span class="font-medium">{{ assignment.memorandum.get_side_display }}</span>
+    <span class="text-gray-500">{% translate "Side:" %}</span>
+    <span class="font-medium text-gray-900">{{ assignment.memorandum.get_side_display }}</span>
   </div>
   <div>
-    <span class="text-slate-500">{% translate "Deadline:" %}</span>
-    <span class="font-medium">
+    <span class="text-gray-500">{% translate "Deadline:" %}</span>
+    <span class="font-medium text-gray-900">
       {% if assignment.deadline %}{{ assignment.deadline|date:"Y-m-d H:i" }}{% else %}—{% endif %}
     </span>
   </div>
   <div>
     <a href="{% url 'evaluation_files:assigned-memorandum' assignment.pk %}"
-       class="rounded-md border border-slate-300 px-3 py-1.5 font-medium text-slate-700
-              hover:bg-slate-100">
-      {% translate "Download memorandum (PDF)" %}
+       class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+              text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
+              focus:ring-gray-200">
+      {% icon "download" "h-4 w-4" %}{% translate "Download memorandum (PDF)" %}
     </a>
   </div>
 </div>
 
 {% if evaluation %}
   {# -- Read-only summary: FR-WEV-004, a submitted evaluation cannot be edited here -- #}
-  <div class="rounded-lg border border-slate-200 bg-white p-6">
-    <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+    <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
       {% translate "Submitted evaluation" %}
     </h2>
-    <dl class="mb-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-      <div>
-        <dt class="text-slate-500">{% translate "Legal analysis" %}</dt>
-        <dd class="font-medium">
+    <dl class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div class="rounded-lg border border-gray-200 bg-gray-50 p-4">
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">{% translate "Legal analysis" %}</dt>
+        <dd class="mt-1 text-lg font-semibold text-gray-900">
           {{ evaluation.legal_analysis_score }} / {{ criteria_max.legal_analysis_score }}
         </dd>
       </div>
-      <div>
-        <dt class="text-slate-500">{% translate "Facts" %}</dt>
-        <dd class="font-medium">{{ evaluation.facts_score }} / {{ criteria_max.facts_score }}</dd>
+      <div class="rounded-lg border border-gray-200 bg-gray-50 p-4">
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">{% translate "Facts" %}</dt>
+        <dd class="mt-1 text-lg font-semibold text-gray-900">{{ evaluation.facts_score }} / {{ criteria_max.facts_score }}</dd>
       </div>
-      <div>
-        <dt class="text-slate-500">{% translate "Sources" %}</dt>
-        <dd class="font-medium">{{ evaluation.sources_score }} / {{ criteria_max.sources_score }}</dd>
+      <div class="rounded-lg border border-gray-200 bg-gray-50 p-4">
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">{% translate "Sources" %}</dt>
+        <dd class="mt-1 text-lg font-semibold text-gray-900">{{ evaluation.sources_score }} / {{ criteria_max.sources_score }}</dd>
       </div>
-      <div>
-        <dt class="text-slate-500">{% translate "Structure" %}</dt>
-        <dd class="font-medium">
+      <div class="rounded-lg border border-gray-200 bg-gray-50 p-4">
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">{% translate "Structure" %}</dt>
+        <dd class="mt-1 text-lg font-semibold text-gray-900">
           {{ evaluation.structure_score }} / {{ criteria_max.structure_score }}
         </dd>
       </div>
-      <div>
-        <dt class="text-slate-500">{% translate "Formatting" %}</dt>
-        <dd class="font-medium">
+      <div class="rounded-lg border border-gray-200 bg-gray-50 p-4">
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">{% translate "Formatting" %}</dt>
+        <dd class="mt-1 text-lg font-semibold text-gray-900">
           {{ evaluation.formatting_score }} / {{ criteria_max.formatting_score }}
         </dd>
       </div>
-      <div>
-        <dt class="text-slate-500">{% translate "Total" %}</dt>
-        <dd class="text-lg font-semibold">{{ evaluation.total_score }} / 30</dd>
+      <div class="rounded-lg border border-primary-200 bg-primary-50 p-4">
+        <dt class="text-xs font-medium uppercase tracking-wide text-primary-800">{% translate "Total" %}</dt>
+        <dd class="mt-1 text-lg font-semibold text-primary-900">{{ evaluation.total_score }} / 30</dd>
       </div>
     </dl>
 
     {% if evaluation.comments %}
       <div class="mb-4">
-        <p class="text-slate-500">{% translate "Comments" %}</p>
-        <p class="whitespace-pre-line">{{ evaluation.comments }}</p>
+        <p class="text-gray-500">{% translate "Comments" %}</p>
+        <p class="whitespace-pre-line text-gray-900">{{ evaluation.comments }}</p>
       </div>
     {% endif %}
 
     {% if evaluation.anonymity_violation_flag %}
-      <p class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-        {% translate "You flagged this document as revealing the team's identity." %}
-      </p>
+      <div class="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm
+                  text-red-800" role="alert">
+        <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+        <div class="flex-1 font-medium">
+          {% translate "You flagged this document as revealing the team's identity." %}
+        </div>
+      </div>
     {% endif %}
 
-    <p class="text-sm text-slate-500">
+    <p class="text-sm text-gray-500">
       {% blocktranslate with submitted_at=evaluation.submitted_at|date:"Y-m-d H:i" %}Submitted {{ submitted_at }}. Submitted evaluations are locked — contact the organizers if this needs to be reopened.{% endblocktranslate %}
     </p>
   </div>
 {% else %}
   {# -- Editable form: draft (partial scores allowed) or final submit (all required) -- #}
   {% if form.non_field_errors %}
-    <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-      {% for error in form.non_field_errors %}
-        <p>{{ error }}</p>
-      {% endfor %}
+    <div class="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm
+                text-red-800" role="alert">
+      <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+      <div class="flex-1 font-medium">
+        {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+      </div>
     </div>
   {% endif %}
 
-  <form method="post" class="space-y-6 rounded-lg border border-slate-200 bg-white p-6"
+  <form method="post" class="space-y-6 rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
         novalidate>
     {% csrf_token %}
 
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
       {% for field in form %}
         {% if field.name in criteria_max %}
-          {% include "judges/_form_field.html" %}
+          <div class="rounded-lg border border-gray-200 bg-gray-50 p-4">
+            {% include "judges/_form_field.html" %}
+          </div>
         {% endif %}
       {% endfor %}
     </div>
 
-    <div class="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
-      {% translate "Running total:" %} <span id="eval-total" class="font-semibold">0</span> / 30
+    <div class="rounded-lg border border-primary-200 bg-primary-50 px-4 py-3 text-sm text-primary-900">
+      {% translate "Running total:" %} <span id="eval-total" class="text-base font-semibold">0</span> / 30
     </div>
 
     {% include "judges/_form_field.html" with field=form.comments %}
@@ -118,15 +127,17 @@
 
     <div class="flex flex-wrap gap-3">
       <button type="submit" name="action" value="draft"
-              class="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium
-                     text-slate-700 hover:bg-slate-100">
+              class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4
+                     py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none
+                     focus:ring-4 focus:ring-gray-200">
         {% translate "Save draft" %}
       </button>
       {% translate "Once submitted, this evaluation is locked and cannot be changed by you. Continue?" as submit_confirm %}
       <button type="submit" name="action" value="submit"
               onclick="return confirm('{{ submit_confirm|escapejs }}');"
-              class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-                     hover:bg-slate-800">
+              class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
+                     font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
+                     focus:ring-primary-300">
         {% translate "Submit final evaluation" %}
       </button>
     </div>
@@ -135,7 +146,7 @@
 
 <p class="mt-6">
   <a href="{% url 'written_evaluations:assignments' %}"
-     class="text-sm text-slate-500 hover:text-slate-700">
+     class="text-sm text-gray-500 hover:text-gray-700">
     {% translate "Back to assignments" %}
   </a>
 </p>

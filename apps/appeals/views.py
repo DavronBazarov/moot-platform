@@ -33,9 +33,9 @@ STATUS_BADGE_CLASSES = {
     AppealStatus.INFO_REQUESTED: "border-orange-300 bg-orange-50 text-orange-800",
     AppealStatus.SATISFIED: "border-green-300 bg-green-50 text-green-800",
     AppealStatus.REJECTED: "border-red-300 bg-red-100 text-red-900",
-    AppealStatus.CLOSED: "border-slate-300 bg-slate-100 text-slate-600",
+    AppealStatus.CLOSED: "border-gray-300 bg-gray-100 text-gray-600",
 }
-DEFAULT_BADGE_CLASS = "border-slate-300 bg-slate-50 text-slate-700"
+DEFAULT_BADGE_CLASS = "border-gray-300 bg-gray-50 text-gray-700"
 EXCERPT_LENGTH = 160
 
 

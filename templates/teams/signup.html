@@ -1,47 +1,57 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Register your team" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-md">
-  <h1 class="mb-6 text-2xl font-semibold tracking-tight">{% translate "Register your team" %}</h1>
+  <h1 class="mb-6 text-2xl font-bold tracking-tight text-gray-900">{% translate "Register your team" %}</h1>
 
   {% if registration_closed_notice %}
-    <div class="mb-4 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-      {% if season %}
-        {% blocktranslate with season_name=season.name %}Registration for the {{ season_name }} season is not currently open. You can still
+    <div class="mb-4 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm
+                text-amber-800" role="alert">
+      <span class="mt-px flex-shrink-0">{% icon "exclamation" %}</span>
+      <div class="flex-1">
+        {% if season %}
+          {% blocktranslate with season_name=season.name %}Registration for the {{ season_name }} season is not currently open. You can still
         create an account now — submission will be enforced against the season deadline.{% endblocktranslate %}
-      {% else %}
-        {% translate "No competition season is configured yet. You can still create an account now and start a draft application once registration opens." %}
-      {% endif %}
+        {% else %}
+          {% translate "No competition season is configured yet. You can still create an account now and start a draft application once registration opens." %}
+        {% endif %}
+      </div>
     </div>
   {% endif %}
 
   {% if form.non_field_errors %}
-    <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-      {% for error in form.non_field_errors %}
-        <p>{{ error }}</p>
-      {% endfor %}
+    <div class="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+         role="alert">
+      <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+      <div class="flex-1 font-medium">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
     </div>
   {% endif %}
 
-  <form method="post" class="space-y-4" novalidate>
-    {% csrf_token %}
-    {% for field in form %}
-      {% include "teams/_form_field.html" %}
-    {% endfor %}
+  <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+    <form method="post" class="space-y-5" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        {% include "teams/_form_field.html" %}
+      {% endfor %}
 
-    <button type="submit"
-            class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-                   hover:bg-slate-800">
-      {% translate "Create account" %}
-    </button>
-  </form>
+      <button type="submit"
+              class="w-full rounded-lg bg-primary-700 px-5 py-3 text-base font-medium text-white
+                     hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+        {% translate "Create account" %}
+      </button>
+    </form>
+  </div>
 
-  <p class="mt-4 text-sm text-slate-500">
+  <p class="mt-6 text-center text-sm text-gray-500">
     {% translate "Already have an account?" %}
-    <a href="{% url 'accounts:login' %}" class="text-slate-700 underline hover:text-slate-900">
+    <a href="{% url 'accounts:login' %}" class="font-medium text-primary-700 hover:underline">
       {% translate "Sign in" %}
     </a>
   </p>

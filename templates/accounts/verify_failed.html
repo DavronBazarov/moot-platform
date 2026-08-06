@@ -1,20 +1,23 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Verification failed" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-md text-center">
-  <h1 class="mb-4 text-2xl font-semibold tracking-tight text-red-700">
+  <span class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-100 text-red-600">
+    {% icon "x-circle" "h-6 w-6" %}
+  </span>
+  <h1 class="mb-4 text-2xl font-bold text-gray-900">
     {% translate "Verification link invalid" %}
   </h1>
-  <p class="text-slate-600">
+  <p class="text-gray-500">
     {% blocktranslate trimmed %}This email verification link is invalid or has expired. Please sign in and request a new
     verification email, or contact the organizers if the problem persists.{% endblocktranslate %}
   </p>
   <a href="{% url 'accounts:login' %}"
-     class="mt-6 inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-            hover:bg-slate-800">
+     class="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium text-white
+            hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
     {% translate "Back to sign in" %}
   </a>
 </div>

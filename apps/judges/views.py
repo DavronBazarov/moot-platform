@@ -41,14 +41,14 @@ from apps.judges.models import (
 EDITABLE_STATUSES = (JudgeStatus.DRAFT,)
 
 STATUS_BADGE_CLASSES = {
-    JudgeStatus.DRAFT: "border-slate-300 bg-slate-50 text-slate-700",
+    JudgeStatus.DRAFT: "border-gray-300 bg-gray-50 text-gray-700",
     JudgeStatus.SUBMITTED: "border-blue-300 bg-blue-50 text-blue-800",
     JudgeStatus.UNDER_REVIEW: "border-amber-300 bg-amber-50 text-amber-800",
     JudgeStatus.APPROVED: "border-green-300 bg-green-50 text-green-800",
     JudgeStatus.REJECTED: "border-red-300 bg-red-50 text-red-800",
     JudgeStatus.SUSPENDED: "border-orange-300 bg-orange-50 text-orange-800",
 }
-DEFAULT_BADGE_CLASS = "border-slate-300 bg-slate-50 text-slate-700"
+DEFAULT_BADGE_CLASS = "border-gray-300 bg-gray-50 text-gray-700"
 
 
 # -- Public sign-up -----------------------------------------------------------

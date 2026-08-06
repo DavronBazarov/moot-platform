@@ -1,63 +1,61 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Calendar" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">{% translate "Calendar" %}</h1>
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">{% translate "Calendar" %}</h1>
   {% if current_season %}
-    <p class="mt-2 text-slate-600">
+    <p class="mt-2 text-gray-500">
       {% blocktranslate trimmed with season=current_season.name tz=current_season.timezone %}Key dates for {{ season }}. All times are shown in
       {{ tz }}.{% endblocktranslate %}
     </p>
   {% else %}
-    <p class="mt-2 text-slate-600">{% translate "No active season is currently configured." %}</p>
+    <p class="mt-2 text-gray-500">{% translate "No active season is currently configured." %}</p>
   {% endif %}
 </div>
 
 {% if deadlines %}
-  <div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
-    <table class="w-full text-sm">
-      <thead>
-        <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
-          <th class="px-4 py-3 font-medium">{% translate "Stage" %}</th>
-          <th class="px-4 py-3 font-medium">{% translate "Opens" %}</th>
-          <th class="px-4 py-3 font-medium">{% translate "Deadline" %}</th>
-          <th class="px-4 py-3 font-medium">{% translate "Type" %}</th>
-          <th class="px-4 py-3 font-medium">{% translate "Notes" %}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for deadline in deadlines %}
-          <tr class="border-b border-slate-200 last:border-0">
-            <td class="px-4 py-3 font-medium text-slate-900">{{ deadline.get_type_display }}</td>
-            <td class="px-4 py-3 text-slate-600">
-              {% if deadline.starts_at %}{{ deadline.starts_at|date:"D, d M Y H:i" }}{% else %}&mdash;{% endif %}
-            </td>
-            <td class="px-4 py-3 text-slate-600">{{ deadline.ends_at|date:"D, d M Y H:i" }}</td>
-            <td class="px-4 py-3">
-              {% if deadline.is_hard_deadline %}
-                <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100
-                             px-2.5 py-0.5 text-xs font-medium text-slate-700">
-                  {% translate "Hard deadline" %}
-                </span>
-              {% else %}
-                <span class="inline-flex items-center rounded-full border border-slate-300 bg-white
-                             px-2.5 py-0.5 text-xs font-medium text-slate-500">
-                  {% translate "Indicative date" %}
-                </span>
-              {% endif %}
-            </td>
-            <td class="px-4 py-3 text-slate-500">{{ deadline.description|default:"—" }}</td>
+  <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm text-gray-500">
+        <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Stage" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Opens" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Deadline" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Type" %}</th>
+            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Notes" %}</th>
           </tr>
-        {% endfor %}
-      </tbody>
-    </table>
+        </thead>
+        <tbody class="divide-y divide-gray-100">
+          {% for deadline in deadlines %}
+            <tr class="hover:bg-gray-50">
+              <td class="px-4 py-3 font-medium text-gray-900">{{ deadline.get_type_display }}</td>
+              <td class="px-4 py-3">
+                {% if deadline.starts_at %}{{ deadline.starts_at|date:"D, d M Y H:i" }}{% else %}&mdash;{% endif %}
+              </td>
+              <td class="px-4 py-3">{{ deadline.ends_at|date:"D, d M Y H:i" }}</td>
+              <td class="px-4 py-3">
+                {% if deadline.is_hard_deadline %}
+                  <span class="{% badge_class 'red' %}">{% translate "Hard deadline" %}</span>
+                {% else %}
+                  <span class="{% badge_class 'gray' %}">{% translate "Indicative date" %}</span>
+                {% endif %}
+              </td>
+              <td class="px-4 py-3">{{ deadline.description|default:"—" }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
   </div>
 {% else %}
-  <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    {% translate "No deadlines published for the current season yet." %}
-  </p>
+  <div class="flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-10 text-center
+              text-gray-400 shadow-sm">
+    {% icon "calendar" "h-8 w-8" %}
+    <span class="text-sm">{% translate "No deadlines published for the current season yet." %}</span>
+  </div>
 {% endif %}
 {% endblock %}

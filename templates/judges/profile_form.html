@@ -1,67 +1,85 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Judge profile" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-2xl">
-  <h1 class="mb-6 text-2xl font-semibold tracking-tight">{% translate "Judge profile" %}</h1>
+  <h1 class="mb-6 text-2xl font-bold tracking-tight text-gray-900">{% translate "Judge profile" %}</h1>
 
   {% if not can_edit %}
-    <div class="mb-4 rounded-md border border-slate-300 bg-slate-50 px-4 py-3 text-sm
-                text-slate-600">
-      {% blocktranslate with status=profile.get_status_display %}Your profile can no longer be edited while your application is in
-      "{{ status }}" status. Contact the Organizing Committee if you need
-      to make a change.{% endblocktranslate %}
+    <div class="mb-4 flex items-start gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600"
+         role="status">
+      <span class="mt-px flex-shrink-0">{% icon "information-circle" %}</span>
+      <div class="flex-1">
+        {% blocktranslate with status=profile.get_status_display %}Your profile can no longer be edited while your application is in
+        "{{ status }}" status. Contact the Organizing Committee if you need
+        to make a change.{% endblocktranslate %}
+      </div>
     </div>
 
-    <dl class="space-y-3 rounded-lg border border-slate-200 bg-white p-6 text-sm">
-      <div><dt class="font-medium text-slate-500">{% translate "Phone" %}</dt><dd>{{ profile.phone|default:"—" }}</dd></div>
+    <dl class="grid grid-cols-1 gap-x-6 gap-y-4 rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:grid-cols-2">
       <div>
-        <dt class="font-medium text-slate-500">{% translate "Organization" %}</dt>
-        <dd>{{ profile.organization|default:"—" }}</dd>
-      </div>
-      <div><dt class="font-medium text-slate-500">{% translate "Position" %}</dt><dd>{{ profile.position|default:"—" }}</dd></div>
-      <div><dt class="font-medium text-slate-500">{% translate "Country" %}</dt><dd>{{ profile.country|default:"—" }}</dd></div>
-      <div>
-        <dt class="font-medium text-slate-500">{% translate "Years of experience" %}</dt>
-        <dd>{{ profile.years_of_experience|default:"—" }}</dd>
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Phone" %}</dt>
+        <dd class="mt-1 text-sm text-gray-900">{{ profile.phone|default:"—" }}</dd>
       </div>
       <div>
-        <dt class="font-medium text-slate-500">{% translate "Languages" %}</dt>
-        <dd>{{ profile.languages|default:"—" }}</dd>
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Organization" %}</dt>
+        <dd class="mt-1 text-sm text-gray-900">{{ profile.organization|default:"—" }}</dd>
       </div>
       <div>
-        <dt class="font-medium text-slate-500">{% translate "Biography" %}</dt>
-        <dd class="whitespace-pre-line">{{ profile.biography|default:"—" }}</dd>
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Position" %}</dt>
+        <dd class="mt-1 text-sm text-gray-900">{{ profile.position|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Country" %}</dt>
+        <dd class="mt-1 text-sm text-gray-900">{{ profile.country|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Years of experience" %}</dt>
+        <dd class="mt-1 text-sm text-gray-900">{{ profile.years_of_experience|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Languages" %}</dt>
+        <dd class="mt-1 text-sm text-gray-900">{{ profile.languages|default:"—" }}</dd>
+      </div>
+      <div class="sm:col-span-2">
+        <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Biography" %}</dt>
+        <dd class="mt-1 whitespace-pre-line text-sm text-gray-900">{{ profile.biography|default:"—" }}</dd>
       </div>
     </dl>
   {% else %}
-    {% if form.non_field_errors %}
-      <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-        {% for error in form.non_field_errors %}
-          <p>{{ error }}</p>
+    <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+      {% if form.non_field_errors %}
+        <div class="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+             role="alert">
+          <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+          <div class="flex-1 font-medium">
+            {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      <form method="post" class="space-y-4" novalidate>
+        {% csrf_token %}
+        {% for field in form %}
+          {% include "judges/_form_field.html" %}
         {% endfor %}
-      </div>
-    {% endif %}
 
-    <form method="post" class="space-y-4" novalidate>
-      {% csrf_token %}
-      {% for field in form %}
-        {% include "judges/_form_field.html" %}
-      {% endfor %}
-
-      <button type="submit"
-              class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-                     hover:bg-slate-800">
-        {% translate "Save" %}
-      </button>
-    </form>
+        <button type="submit"
+                class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
+                       font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
+                       focus:ring-primary-300">
+          {% translate "Save" %}
+        </button>
+      </form>
+    </div>
   {% endif %}
 
   <p class="mt-6">
-    <a href="{% url 'judges:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
-      {% translate "Back to dashboard" %}
+    <a href="{% url 'judges:dashboard' %}"
+       class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700">
+      {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
     </a>
   </p>
 </div>

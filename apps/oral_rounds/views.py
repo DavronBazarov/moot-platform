@@ -57,12 +57,6 @@ EVAL_STATUS_LABELS = {
     EVAL_STATUS_SUBMITTED: _lazy("Submitted"),
 }
 
-EVAL_STATUS_BADGE_CLASSES = {
-    EVAL_STATUS_NOT_STARTED: "border-slate-300 bg-slate-50 text-slate-700",
-    EVAL_STATUS_IN_PROGRESS: "border-amber-300 bg-amber-50 text-amber-800",
-    EVAL_STATUS_SUBMITTED: "border-green-300 bg-green-50 text-green-800",
-}
-
 
 def _format_mmss(total_seconds: int) -> str:
     total_seconds = max(0, int(total_seconds))
@@ -198,7 +192,6 @@ class JudgeRoundsListView(JudgeRequiredMixin, TemplateView):
                         "team": team,
                         "status": status,
                         "status_label": EVAL_STATUS_LABELS[status],
-                        "status_badge_class": EVAL_STATUS_BADGE_CLASSES[status],
                     }
                 )
             rows.append({"round": oral_round, "teams": teams})

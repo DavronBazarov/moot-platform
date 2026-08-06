@@ -1,17 +1,17 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Judge dashboard" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-6 text-2xl font-semibold tracking-tight">{% translate "Judge dashboard" %}</h1>
+<h1 class="mb-6 text-2xl font-bold tracking-tight text-gray-900">{% translate "Judge dashboard" %}</h1>
 
-<div class="mb-6 rounded-lg border border-slate-200 bg-white p-6">
+<div class="mb-6 rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h2 class="text-lg font-semibold text-slate-900">{{ profile.user.email }}</h2>
+      <h2 class="text-lg font-semibold text-gray-900">{{ profile.user.email }}</h2>
       {% if season %}
-        <p class="text-sm text-slate-500">{{ season.name }}</p>
+        <p class="text-sm text-gray-500">{{ season.name }}</p>
       {% endif %}
     </div>
     <span class="rounded-full border px-3 py-1 text-xs font-medium {{ status_badge_class }}">
@@ -20,35 +20,43 @@
   </div>
 
   {% if profile.status == 'rejected' and profile.rejection_reason %}
-    <div class="mt-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-      <p class="font-medium">{% translate "Rejection reason:" %}</p>
-      <p>{{ profile.rejection_reason }}</p>
+    <div class="mt-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+         role="alert">
+      <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+      <div class="flex-1">
+        <p class="font-medium">{% translate "Rejection reason:" %}</p>
+        <p>{{ profile.rejection_reason }}</p>
+      </div>
     </div>
   {% endif %}
 
   <div class="mt-6 flex flex-wrap gap-3 text-sm">
     <a href="{% url 'judges:profile' %}"
-       class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-      {% translate "Profile" %}
+       class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+              font-medium text-gray-900 hover:bg-gray-100">
+      {% icon "user-circle" "h-4 w-4 text-gray-400" %}{% translate "Profile" %}
     </a>
     <a href="{% url 'judges:expertise' %}"
-       class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-      {% translate "Expertise" %}
+       class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+              font-medium text-gray-900 hover:bg-gray-100">
+      {% icon "academic-cap" "h-4 w-4 text-gray-400" %}{% translate "Expertise" %}
     </a>
     <a href="{% url 'judges:documents' %}"
-       class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-      {% translate "Documents" %}
+       class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+              font-medium text-gray-900 hover:bg-gray-100">
+      {% icon "paper-clip" "h-4 w-4 text-gray-400" %}{% translate "Documents" %}
     </a>
     <a href="{% url 'judges:availability' %}"
-       class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-      {% translate "Availability" %}
+       class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+              font-medium text-gray-900 hover:bg-gray-100">
+      {% icon "clock" "h-4 w-4 text-gray-400" %}{% translate "Availability" %}
     </a>
     <a href="{% url 'judges:conflicts' %}"
-       class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-      {% translate "Conflict declarations" %}
+       class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+              font-medium text-gray-900 hover:bg-gray-100">
+      {% icon "shield-check" "h-4 w-4 text-gray-400" %}{% translate "Conflict declarations" %}
       {% if pending_conflicts_count %}
-        <span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium
-                     text-amber-800">
+        <span class="{% badge_class 'amber' %}">
           {% blocktranslate count counter=pending_conflicts_count %}{{ counter }} pending{% plural %}{{ counter }} pending{% endblocktranslate %}
         </span>
       {% endif %}
@@ -56,8 +64,8 @@
   </div>
 </div>
 
-<div class="rounded-lg border border-slate-200 bg-white p-6">
-  <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+<div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+  <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
     {% translate "Application progress" %}
   </h3>
   <ul class="space-y-2 text-sm">
@@ -66,9 +74,9 @@
         {% if item.done %}
           <span class="text-green-600">&#10003;</span>
         {% else %}
-          <span class="text-slate-300">&#9675;</span>
+          <span class="text-gray-300">&#9675;</span>
         {% endif %}
-        <span class="{% if item.done %}text-slate-700{% else %}text-slate-400{% endif %}">
+        <span class="{% if item.done %}text-gray-700{% else %}text-gray-400{% endif %}">
           {{ item.label }}
         </span>
       </li>
@@ -79,8 +87,9 @@
     <form method="post" action="{% url 'judges:submit' %}" class="mt-6">
       {% csrf_token %}
       <button type="submit"
-              class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-                     hover:bg-slate-800">
+              class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
+                     font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
+                     focus:ring-primary-300">
         {% translate "Submit application" %}
       </button>
     </form>

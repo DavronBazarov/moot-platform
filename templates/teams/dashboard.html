@@ -1,14 +1,14 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Team dashboard" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-6 text-2xl font-semibold tracking-tight">{% translate "Team dashboard" %}</h1>
+<h1 class="mb-6 text-2xl font-bold tracking-tight text-gray-900">{% translate "Team dashboard" %}</h1>
 
 {% if not team %}
-  <div class="rounded-lg border border-slate-200 bg-white p-6">
-    <p class="mb-4 text-slate-600">
+  <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
+    <p class="mb-4 text-gray-500">
       {% if season %}
         {% blocktranslate with season_name=season.name %}You have not started a team application for {{ season_name }} yet.{% endblocktranslate %}
       {% else %}
@@ -16,95 +16,121 @@
       {% endif %}
     </p>
     <a href="{% url 'teams:apply' %}"
-       class="inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-              hover:bg-slate-800">
-      {% translate "Create application" %}
+       class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
+              text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+      {% icon "plus" "h-4 w-4" %}{% translate "Create application" %}
     </a>
   </div>
 {% else %}
-  <div class="mb-6 rounded-lg border border-slate-200 bg-white p-6">
+  <div class="mb-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
-        <h2 class="text-lg font-semibold text-slate-900">{{ team.name }}</h2>
-        <p class="text-sm text-slate-500">{{ season.name }}</p>
+        <h2 class="text-lg font-semibold text-gray-900">{{ team.name }}</h2>
+        <p class="text-sm text-gray-500">{{ season.name }}</p>
       </div>
-      <span class="rounded-full border px-3 py-1 text-xs font-medium {{ status_badge_class }}">
-        {{ status_label }}
-      </span>
+      {% if team.status == "approved" %}
+        <span class="{% badge_class 'green' %}">{{ status_label }}</span>
+      {% elif team.status == "rejected" or team.status == "disqualified" %}
+        <span class="{% badge_class 'red' %}">{{ status_label }}</span>
+      {% elif team.status == "under_review" or team.status == "needs_correction" %}
+        <span class="{% badge_class 'amber' %}">{{ status_label }}</span>
+      {% elif team.status == "submitted" %}
+        <span class="{% badge_class 'blue' %}">{{ status_label }}</span>
+      {% else %}
+        <span class="{% badge_class 'gray' %}">{{ status_label }}</span>
+      {% endif %}
     </div>
 
     {% if team.anonymous_code %}
-      <p class="mt-4 text-sm text-slate-600">
+      <p class="mt-4 text-sm text-gray-500">
         {% translate "Anonymous code:" %}
-        <span class="font-mono font-medium text-slate-900">{{ team.anonymous_code }}</span>
+        <span class="font-mono font-medium text-gray-900">{{ team.anonymous_code }}</span>
       </p>
     {% endif %}
 
     {% if team.status == 'needs_correction' and team.admin_comment %}
-      <div class="mt-4 rounded-md border border-orange-300 bg-orange-50 px-4 py-3 text-sm
-                  text-orange-800">
-        <p class="font-medium">{% translate "Correction requested:" %}</p>
-        <p>{{ team.admin_comment }}</p>
+      <div class="mt-4 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm
+                  text-amber-800" role="alert">
+        <span class="mt-px flex-shrink-0">{% icon "exclamation" %}</span>
+        <div class="flex-1">
+          <p class="font-medium">{% translate "Correction requested:" %}</p>
+          <p class="mt-1">{{ team.admin_comment }}</p>
+        </div>
       </div>
     {% endif %}
 
     {% if team.status == 'rejected' and team.rejection_reason %}
-      <div class="mt-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-        <p class="font-medium">{% translate "Rejection reason:" %}</p>
-        <p>{{ team.rejection_reason }}</p>
+      <div class="mt-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm
+                  text-red-800" role="alert">
+        <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+        <div class="flex-1">
+          <p class="font-medium">{% translate "Rejection reason:" %}</p>
+          <p class="mt-1">{{ team.rejection_reason }}</p>
+        </div>
       </div>
     {% endif %}
 
-    <div class="mt-6 flex flex-wrap gap-3 text-sm">
+    <div class="mt-6 flex flex-wrap gap-3">
       {% if can_edit %}
         <a href="{% url 'teams:edit' %}"
-           class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-          {% translate "Edit profile" %}
+           class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
+                  text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
+                  focus:ring-gray-200">
+          {% icon "pencil-alt" "h-4 w-4" %}{% translate "Edit profile" %}
         </a>
       {% endif %}
       <a href="{% url 'teams:members' %}"
-         class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-        {% translate "Members" %}
+         class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
+                text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
+                focus:ring-gray-200">
+        {% icon "user-group" "h-4 w-4" %}{% translate "Members" %}
       </a>
       <a href="{% url 'teams:coach' %}"
-         class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-        {% translate "Coach" %}
+         class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
+                text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
+                focus:ring-gray-200">
+        {% icon "academic-cap" "h-4 w-4" %}{% translate "Coach" %}
       </a>
       {% if team.status == 'approved' %}
         <a href="{% url 'teams:change-requests' %}"
-           class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-          {% translate "Change requests" %}
+           class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
+                  text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
+                  focus:ring-gray-200">
+          {% icon "refresh" "h-4 w-4" %}{% translate "Change requests" %}
         </a>
       {% endif %}
     </div>
   </div>
 
-  <div class="rounded-lg border border-slate-200 bg-white p-6">
-    <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+    <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-500">
       {% translate "Application progress" %}
     </h3>
-    <ul class="space-y-2 text-sm">
+    <ol class="mt-5 space-y-4">
       {% for item in checklist %}
-        <li class="flex items-center gap-2">
-          {% if item.done %}
-            <span class="text-green-600">&#10003;</span>
-          {% else %}
-            <span class="text-slate-300">&#9675;</span>
-          {% endif %}
-          <span class="{% if item.done %}text-slate-700{% else %}text-slate-400{% endif %}">
+        <li class="flex items-center gap-3">
+          <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full
+                       {% if item.done %}bg-green-100 text-green-600{% else %}border-2 border-gray-200 text-gray-300{% endif %}">
+            {% if item.done %}
+              {% icon "check" "h-4 w-4" %}
+            {% else %}
+              <span class="h-2 w-2 rounded-full bg-gray-300"></span>
+            {% endif %}
+          </span>
+          <span class="text-sm font-medium {% if item.done %}text-gray-900{% else %}text-gray-400{% endif %}">
             {{ item.label }}
           </span>
         </li>
       {% endfor %}
-    </ul>
+    </ol>
 
     {% if can_edit %}
       <form method="post" action="{% url 'teams:submit' %}" class="mt-6">
         {% csrf_token %}
         <button type="submit"
-                class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-                       hover:bg-slate-800">
-          {% translate "Submit application" %}
+                class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
+                       text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+          {% icon "check" "h-4 w-4" %}{% translate "Submit application" %}
         </button>
       </form>
     {% endif %}

@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Opportunities" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">{% translate "Opportunities" %}</h1>
-  <p class="mt-2 text-slate-600">
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">{% translate "Opportunities" %}</h1>
+  <p class="mt-2 text-gray-500">
     {% blocktranslate trimmed %}Grants, scholarships, internships and other opportunities that may be awarded to
     winning teams or participants. This page is informational — it is not an application form.{% endblocktranslate %}
   </p>
@@ -15,19 +15,16 @@
 {% if opportunities %}
   <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
     {% for opportunity in opportunities %}
-      <div class="flex flex-col rounded-md border border-slate-200 bg-white p-5">
-        <span class="inline-flex w-fit items-center rounded-full border border-slate-300 bg-slate-100
-                     px-2.5 py-0.5 text-xs font-medium text-slate-700">
-          {{ opportunity.get_category_display }}
-        </span>
-        <h2 class="mt-3 text-lg font-semibold">{{ opportunity.title }}</h2>
+      <div class="flex flex-col rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+        <span class="{% badge_class 'primary' %} w-fit">{{ opportunity.get_category_display }}</span>
+        <h2 class="mt-3 text-lg font-semibold text-gray-900">{{ opportunity.title }}</h2>
         {% if opportunity.provider %}
-          <p class="mt-1 text-sm text-slate-500">{% blocktranslate with provider=opportunity.provider %}Provided by {{ provider }}{% endblocktranslate %}</p>
+          <p class="mt-1 text-sm text-gray-500">{% blocktranslate with provider=opportunity.provider %}Provided by {{ provider }}{% endblocktranslate %}</p>
         {% endif %}
         {% if opportunity.description %}
-          <p class="mt-2 flex-1 text-sm text-slate-600">{{ opportunity.description }}</p>
+          <p class="mt-2 flex-1 text-sm text-gray-500">{{ opportunity.description }}</p>
         {% endif %}
-        <div class="mt-4 space-y-1 text-xs text-slate-500">
+        <div class="mt-4 space-y-1 text-xs text-gray-500">
           {% if opportunity.deadline %}
             <p>{% blocktranslate with d=opportunity.deadline|date:"d M Y" %}Deadline: {{ d }}{% endblocktranslate %}</p>
           {% endif %}
@@ -37,20 +34,23 @@
         </div>
         {% if opportunity.external_url %}
           <a href="{{ opportunity.external_url }}" target="_blank" rel="noopener noreferrer"
-             class="mt-4 text-sm font-medium text-slate-900 hover:underline">
-            {% translate "Learn more" %} &rarr;
+             class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:underline">
+            {% translate "Learn more" %}{% icon "arrow-right" "h-4 w-4" %}
           </a>
         {% elif opportunity.file %}
-          <a href="{{ opportunity.file.url }}" class="mt-4 text-sm font-medium text-slate-900 hover:underline">
-            {% translate "View details" %} &rarr;
+          <a href="{{ opportunity.file.url }}"
+             class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:underline">
+            {% translate "View details" %}{% icon "arrow-right" "h-4 w-4" %}
           </a>
         {% endif %}
       </div>
     {% endfor %}
   </div>
 {% else %}
-  <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    {% translate "No opportunities published yet." %}
-  </p>
+  <div class="flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-10 text-center
+              text-gray-400 shadow-sm">
+    {% icon "briefcase" "h-8 w-8" %}
+    <span class="text-sm">{% translate "No opportunities published yet." %}</span>
+  </div>
 {% endif %}
 {% endblock %}

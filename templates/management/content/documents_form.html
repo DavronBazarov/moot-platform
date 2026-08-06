@@ -1,25 +1,32 @@
 {% extends "management/base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% if document %}{% translate "Edit Document" %}{% else %}{% translate "New Document" %}{% endif %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
-<div class="mb-6">
-  <a href="{% url 'content_mgmt:documents_list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "Documents" %}</a>
-  <h1 class="mt-2 text-2xl font-bold tracking-tight">
-    {% if document %}{% blocktranslate with title=document.title %}Edit {{ title }}{% endblocktranslate %}{% else %}{% translate "New document" %}{% endif %}
-  </h1>
+{% translate "Documents" as parent_label %}{% url 'content_mgmt:documents_list' as parent_url %}
+{% if document %}
+  {% blocktranslate with title=document.title asvar page_title %}Edit {{ title }}{% endblocktranslate %}
+{% else %}
+  {% translate "New document" as page_title %}
+{% endif %}
+{% include "management/includes/page_header.html" with title=page_title parent_url=parent_url parent_label=parent_label %}
+
+<div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+  <form method="post" enctype="multipart/form-data" class="max-w-2xl space-y-5">
+    {% csrf_token %}
+    {% include "management/includes/form_fields.html" %}
+
+    <div class="flex items-center gap-3 pt-2">
+      <button type="submit"
+              class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
+                     text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+        {% translate "Save" %}
+      </button>
+      <a href="{% url 'content_mgmt:documents_list' %}" class="text-sm font-medium text-gray-500 hover:text-primary-700">
+        {% translate "Cancel" %}
+      </a>
+    </div>
+  </form>
 </div>
-
-<form method="post" enctype="multipart/form-data" class="max-w-2xl space-y-5 rounded-md border border-slate-200 bg-white p-6">
-  {% csrf_token %}
-  {% include "management/includes/form_fields.html" %}
-
-  <div class="flex items-center gap-3 pt-2">
-    <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      {% translate "Save" %}
-    </button>
-    <a href="{% url 'content_mgmt:documents_list' %}" class="text-sm text-slate-500 hover:underline">{% translate "Cancel" %}</a>
-  </div>
-</form>
 {% endblock %}

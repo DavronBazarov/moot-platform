@@ -5,14 +5,15 @@
 
 {% block content %}
 <div class="mx-auto max-w-md text-center">
-  <h1 class="mb-4 text-2xl font-semibold tracking-tight">{% translate "Check your email" %}</h1>
-  <p class="text-slate-600">
+  <h1 class="mb-4 text-2xl font-bold tracking-tight text-gray-900">{% translate "Check your email" %}</h1>
+  <p class="text-gray-600">
     {% blocktranslate with email=user.email %}We've sent a verification link to <strong>{{ email }}</strong>. Open it to activate
     your account, then sign in to start your judge application.{% endblocktranslate %}
   </p>
   <a href="{% url 'accounts:login' %}"
-     class="mt-6 inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-            hover:bg-slate-800">
+     class="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
+            font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
+            focus:ring-primary-300">
     {% translate "Go to sign in" %}
   </a>
 </div>

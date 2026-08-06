@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-06 15:47+0500\n"
+"POT-Creation-Date: 2026-08-06 20:05+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: English\n"
@@ -16,15 +16,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/forms.py:17 templates/management/judges/detail.html:25
-#: templates/management/judges/list.html:42
-#: templates/management/teams/detail.html:62
-#: templates/management/teams/detail.html:106 templates/public/contact.html:20
-#: templates/teams/members_list.html:36
+#: apps/accounts/forms.py:14 templates/management/judges/detail.html:36
+#: templates/management/judges/list.html:56
+#: templates/management/teams/detail.html:99
+#: templates/management/teams/detail.html:160 templates/public/contact.html:29
+#: templates/teams/members_list.html:38
 msgid "Email"
 msgstr ""
 
-#: apps/accounts/forms.py:23 apps/judges/forms.py:68 apps/teams/forms.py:56
+#: apps/accounts/forms.py:20 apps/judges/forms.py:59 apps/teams/forms.py:47
 msgid "Password"
 msgstr ""
 
@@ -34,9 +34,9 @@ msgstr ""
 
 #: apps/accounts/models.py:17 apps/certificates/models.py:15
 #: templates/management/judges/conflicts.html:37
-#: templates/management/written_evaluations/assignment.html:26
-#: templates/management/written_evaluations/list.html:77
-#: templates/management/written_evaluations/list.html:99
+#: templates/management/written_evaluations/assignment.html:22
+#: templates/management/written_evaluations/list.html:83
+#: templates/management/written_evaluations/list.html:109
 msgid "Judge"
 msgstr ""
 
@@ -51,7 +51,7 @@ msgstr ""
 #: apps/accounts/services.py:31 templates/judges/verify_required.html:4
 #: templates/judges/verify_required.html:8
 #: templates/teams/verify_required.html:4
-#: templates/teams/verify_required.html:8
+#: templates/teams/verify_required.html:11
 msgid "Verify your email"
 msgstr ""
 
@@ -59,35 +59,33 @@ msgstr ""
 msgid "Email verified"
 msgstr ""
 
-#: apps/appeals/forms.py:35
+#: apps/appeals/forms.py:31
 #, python-format
 msgid "%(stage)s — Round %(number)s"
 msgstr ""
 
-#: apps/appeals/forms.py:46 templates/management/appeals/detail.html:36
+#: apps/appeals/forms.py:42 templates/management/appeals/detail.html:43
 msgid "Description"
 msgstr ""
 
-#: apps/appeals/forms.py:48
+#: apps/appeals/forms.py:44
 msgid "Describe the rule violation or irregularity you are reporting."
 msgstr ""
 
-#: apps/appeals/forms.py:52 templates/management/appeals/detail.html:41
+#: apps/appeals/forms.py:48 templates/management/appeals/detail.html:48
 msgid "Requested action"
 msgstr ""
 
-#: apps/appeals/forms.py:58
+#: apps/appeals/forms.py:54
 msgid "Related round (optional)"
 msgstr ""
 
-#: apps/appeals/management_views.py:56
-#: apps/certificates/management_views.py:68
+#: apps/appeals/management_views.py:56 apps/certificates/management_views.py:68
 #: apps/oral_rounds/management_views.py:72 apps/results/management_views.py:63
 msgid "General"
 msgstr ""
 
-#: apps/appeals/management_views.py:58
-#: apps/certificates/management_views.py:70
+#: apps/appeals/management_views.py:58 apps/certificates/management_views.py:70
 #: apps/oral_rounds/management_views.py:74 apps/results/management_views.py:65
 msgid "Invalid input."
 msgstr ""
@@ -108,12 +106,13 @@ msgstr ""
 #: apps/appeals/models.py:17 apps/cases/models.py:33 apps/judges/models.py:17
 #: apps/memorandums/models.py:23 apps/teams/models.py:16
 #: apps/teams/models.py:139 apps/written_evaluations/views.py:42
-#: templates/management/memorandums/list.html:17
+#: templates/management/memorandums/list.html:20
 msgid "Submitted"
 msgstr ""
 
 #: apps/appeals/models.py:18 apps/cases/models.py:34 apps/judges/models.py:18
 #: apps/results/models.py:14 apps/teams/models.py:17
+#: templates/management/results/dashboard.html:63
 msgid "Under Review"
 msgstr ""
 
@@ -154,9 +153,9 @@ msgstr ""
 msgid "Ethics Violation"
 msgstr ""
 
-#: apps/appeals/models.py:76 apps/content/models.py:17
-#: apps/judges/models.py:66 apps/judges/models.py:91
-#: apps/oral_rounds/models.py:16 apps/teams/models.py:81
+#: apps/appeals/models.py:76 apps/content/models.py:17 apps/judges/models.py:66
+#: apps/judges/models.py:91 apps/oral_rounds/models.py:16
+#: apps/teams/models.py:81
 msgid "Other"
 msgstr ""
 
@@ -236,7 +235,7 @@ msgstr ""
 msgid "Appeal submitted."
 msgstr ""
 
-#: apps/cases/forms.py:21
+#: apps/cases/forms.py:18
 msgid "Your question"
 msgstr ""
 
@@ -289,15 +288,16 @@ msgstr ""
 #: apps/oral_rounds/models.py:66 apps/teams/models.py:15
 #: templates/management/cases/batch_detail.html:17
 #: templates/management/cases/batch_list.html:48
-#: templates/management/cases/case_list.html:79
-#: templates/management/written_evaluations/list.html:129
+#: templates/management/cases/case_list.html:86
+#: templates/management/written_evaluations/list.html:136
 msgid "Draft"
 msgstr ""
 
 #: apps/cases/models.py:64 apps/competitions/models.py:18
 #: apps/content/models.py:42 apps/results/models.py:16
-#: templates/management/cases/batch_list.html:44
-#: templates/management/results/dashboard.html:133
+#: templates/management/cases/batch_list.html:46
+#: templates/management/results/dashboard.html:89
+#: templates/management/results/dashboard.html:205
 msgid "Published"
 msgstr ""
 
@@ -343,8 +343,8 @@ msgstr ""
 #: apps/cases/services.py:134
 #, python-format
 msgid ""
-"Official clarifications \"%(title)s\" have been published. All teams receive"
-" this notification at the same time."
+"Official clarifications \"%(title)s\" have been published. All teams receive "
+"this notification at the same time."
 msgstr ""
 
 #: apps/cases/views.py:129
@@ -387,9 +387,9 @@ msgstr ""
 msgid "Participant"
 msgstr ""
 
-#: apps/certificates/models.py:14 templates/management/teams/detail.html:100
+#: apps/certificates/models.py:14 templates/management/teams/detail.html:144
 #: templates/teams/coach_form.html:4 templates/teams/coach_form.html:8
-#: templates/teams/dashboard.html:71
+#: templates/teams/dashboard.html:92
 msgid "Coach"
 msgstr ""
 
@@ -397,7 +397,7 @@ msgstr ""
 msgid "Expert"
 msgstr ""
 
-#: apps/certificates/models.py:17 templates/public/contact.html:16
+#: apps/certificates/models.py:17 templates/public/contact.html:20
 msgid "Organizer"
 msgstr ""
 
@@ -407,8 +407,8 @@ msgstr ""
 
 #: apps/certificates/models.py:33
 msgid ""
-"Django template: {{ recipient_name }}, {{ role }}, {{ team_name }}, {{ "
-"season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
+"Django template: {{ recipient_name }}, {{ role }}, {{ team_name }}, "
+"{{ season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
 msgstr ""
 
 #: apps/certificates/models.py:52
@@ -466,11 +466,13 @@ msgstr ""
 msgid "Archived"
 msgstr ""
 
-#: apps/competitions/models.py:59 templates/home.html:31
+#: apps/competitions/models.py:59 templates/accounts/login.html:66
+#: templates/home.html:30
 msgid "Team Registration"
 msgstr ""
 
-#: apps/competitions/models.py:60 templates/home.html:36
+#: apps/competitions/models.py:60 templates/accounts/login.html:70
+#: templates/home.html:36
 msgid "Judge Registration"
 msgstr ""
 
@@ -500,19 +502,18 @@ msgid "Written Evaluation"
 msgstr ""
 
 #: apps/competitions/models.py:67
-#: templates/management/includes/sidebar.html:79
 #: templates/management/oral_rounds/rounds.html:4
-#: templates/management/oral_rounds/rounds.html:8
+#: templates/management/oral_rounds/rounds.html:7
 #: templates/management/oral_rounds/stages.html:4
-#: templates/management/oral_rounds/stages.html:8
+#: templates/management/oral_rounds/stages.html:7
 msgid "Oral Rounds"
 msgstr ""
 
 #: apps/competitions/models.py:68 templates/appeals/list.html:4
-#: templates/appeals/list.html:8 templates/management/appeals/detail.html:8
+#: templates/appeals/list.html:8 templates/management/appeals/detail.html:7
 #: templates/management/appeals/list.html:4
-#: templates/management/appeals/list.html:8
-#: templates/management/includes/sidebar.html:83
+#: templates/management/appeals/list.html:7
+#: templates/management/includes/sidebar.html:68
 msgid "Appeals"
 msgstr ""
 
@@ -654,49 +655,49 @@ msgstr ""
 msgid "Cannot merge an institution into itself."
 msgstr ""
 
-#: apps/judges/forms.py:73 apps/teams/forms.py:61
+#: apps/judges/forms.py:64 apps/teams/forms.py:52
 msgid "Confirm password"
 msgstr ""
 
-#: apps/judges/forms.py:76 apps/teams/forms.py:64
+#: apps/judges/forms.py:67 apps/teams/forms.py:55
 msgid "Enter the same password again for confirmation."
 msgstr ""
 
-#: apps/judges/forms.py:91 apps/teams/forms.py:79
+#: apps/judges/forms.py:82 apps/teams/forms.py:70
 msgid "An account with this email already exists."
 msgstr ""
 
-#: apps/judges/forms.py:98 apps/teams/forms.py:86
+#: apps/judges/forms.py:89 apps/teams/forms.py:77
 msgid "Passwords do not match."
 msgstr ""
 
-#: apps/judges/forms.py:165
+#: apps/judges/forms.py:156
 msgid "CV, diploma or certificate. PDF/DOC/DOCX."
 msgstr ""
 
-#: apps/judges/forms.py:194
+#: apps/judges/forms.py:185
 msgid "End time must be after start time."
 msgstr ""
 
-#: apps/judges/forms.py:204
+#: apps/judges/forms.py:195
 msgid "(no code assigned)"
 msgstr ""
 
-#: apps/judges/forms.py:231 templates/management/appeals/list.html:42
-#: templates/management/cases/questions_list.html:45
-#: templates/management/memorandums/list.html:96
-#: templates/management/results/dashboard.html:70
-#: templates/management/results/dashboard.html:131
-#: templates/management/written_evaluations/list.html:97
-#: templates/management/written_evaluations/scores.html:31
-#: templates/oral_rounds/judge_rounds.html:23 templates/results/public.html:20
+#: apps/judges/forms.py:222 templates/management/appeals/list.html:47
+#: templates/management/cases/questions_list.html:55
+#: templates/management/memorandums/list.html:117
+#: templates/management/results/dashboard.html:134
+#: templates/management/results/dashboard.html:203
+#: templates/management/written_evaluations/list.html:107
+#: templates/management/written_evaluations/scores.html:32
+#: templates/oral_rounds/judge_rounds.html:23 templates/results/public.html:21
 msgid "Team"
 msgstr ""
 
-#: apps/judges/forms.py:236 templates/management/memorandums/detail.html:27
-#: templates/management/teams/detail.html:25
-#: templates/management/teams/detail.html:105
-#: templates/management/teams/list.html:51
+#: apps/judges/forms.py:227 templates/management/memorandums/detail.html:26
+#: templates/management/teams/detail.html:36
+#: templates/management/teams/detail.html:156
+#: templates/management/teams/list.html:60
 msgid "Institution"
 msgstr ""
 
@@ -745,7 +746,7 @@ msgid "Document verification status updated."
 msgstr ""
 
 #: apps/judges/models.py:19 apps/results/models.py:15 apps/teams/models.py:19
-#: apps/teams/models.py:140
+#: apps/teams/models.py:140 templates/management/results/dashboard.html:77
 msgid "Approved"
 msgstr ""
 
@@ -902,27 +903,27 @@ msgstr ""
 msgid "Declaration confirmed."
 msgstr ""
 
-#: apps/memorandums/forms.py:50
+#: apps/memorandums/forms.py:40
 msgid "Memorandum (PDF)"
 msgstr ""
 
-#: apps/memorandums/forms.py:54
+#: apps/memorandums/forms.py:44
 msgid "Editable file (DOC/DOCX)"
 msgstr ""
 
-#: apps/memorandums/forms.py:79
+#: apps/memorandums/forms.py:69
 msgid "AI tools used"
 msgstr ""
 
-#: apps/memorandums/forms.py:80
+#: apps/memorandums/forms.py:70
 msgid "Purpose of use"
 msgstr ""
 
-#: apps/memorandums/forms.py:81
+#: apps/memorandums/forms.py:71
 msgid "How was AI used?"
 msgstr ""
 
-#: apps/memorandums/forms.py:83
+#: apps/memorandums/forms.py:73
 msgid "Optional supporting document."
 msgstr ""
 
@@ -1014,7 +1015,8 @@ msgstr ""
 
 #: apps/memorandums/services.py:98
 #, python-format
-msgid "File name must not reveal your team or university (\"%(word)s\"): %(name)s"
+msgid ""
+"File name must not reveal your team or university (\"%(word)s\"): %(name)s"
 msgstr ""
 
 #: apps/memorandums/services.py:111
@@ -1024,8 +1026,8 @@ msgstr ""
 #: apps/memorandums/services.py:133
 #, python-format
 msgid ""
-"Submissions are closed: more than %(max_hours)s hours past the deadline. The"
-" team is disqualified from the written stage."
+"Submissions are closed: more than %(max_hours)s hours past the deadline. The "
+"team is disqualified from the written stage."
 msgstr ""
 
 #: apps/memorandums/services.py:189
@@ -1120,30 +1122,30 @@ msgstr ""
 msgid "All notifications marked as read."
 msgstr ""
 
-#: apps/oral_rounds/forms.py:25
+#: apps/oral_rounds/forms.py:20
 msgid "Legal knowledge & depth of argumentation"
 msgstr ""
 
-#: apps/oral_rounds/forms.py:26
+#: apps/oral_rounds/forms.py:21
 msgid "Answers to questions"
 msgstr ""
 
-#: apps/oral_rounds/forms.py:27
+#: apps/oral_rounds/forms.py:22
 msgid "Advocacy skill & time management"
 msgstr ""
 
-#: apps/oral_rounds/forms.py:28 templates/oral_rounds/judge_evaluate.html:38
+#: apps/oral_rounds/forms.py:23 templates/oral_rounds/judge_evaluate.html:38
 msgid "Rebuttal"
 msgstr ""
 
-#: apps/oral_rounds/forms.py:29
+#: apps/oral_rounds/forms.py:24
 msgid "Courtroom etiquette"
 msgstr ""
 
-#: apps/oral_rounds/forms.py:43 apps/written_evaluations/forms.py:37
-#: templates/management/written_evaluations/assignment.html:58
+#: apps/oral_rounds/forms.py:38 apps/written_evaluations/forms.py:32
+#: templates/management/written_evaluations/assignment.html:93
 #: templates/oral_rounds/judge_evaluate.html:57
-#: templates/written_evaluations/evaluate.html:75
+#: templates/written_evaluations/evaluate.html:76
 msgid "Comments"
 msgstr ""
 
@@ -1214,8 +1216,7 @@ msgstr ""
 
 #: apps/oral_rounds/management_views.py:418
 #, python-format
-msgid ""
-"Operator link issued — copy it now, it will not be shown again: %(url)s"
+msgid "Operator link issued — copy it now, it will not be shown again: %(url)s"
 msgstr ""
 
 #: apps/oral_rounds/management_views.py:443
@@ -1234,10 +1235,10 @@ msgstr ""
 msgid "Semifinal"
 msgstr ""
 
-#: apps/oral_rounds/models.py:15 templates/management/cases/case_list.html:44
-#: templates/management/cases/case_list.html:62
-#: templates/management/results/dashboard.html:74
-#: templates/management/written_evaluations/scores.html:37
+#: apps/oral_rounds/models.py:15 templates/management/cases/case_list.html:55
+#: templates/management/cases/case_list.html:72
+#: templates/management/results/dashboard.html:138
+#: templates/management/written_evaluations/scores.html:38
 msgid "Final"
 msgstr ""
 
@@ -1403,27 +1404,27 @@ msgstr ""
 msgid "Winner must be one of the round's teams."
 msgstr ""
 
-#: apps/oral_rounds/views.py:137 apps/oral_rounds/views.py:148
+#: apps/oral_rounds/views.py:131 apps/oral_rounds/views.py:142
 msgid "Invalid or expired token."
 msgstr ""
 
-#: apps/oral_rounds/views.py:153
+#: apps/oral_rounds/views.py:147
 msgid "Invalid request body."
 msgstr ""
 
-#: apps/oral_rounds/views.py:159
+#: apps/oral_rounds/views.py:153
 msgid "Unknown timer segment."
 msgstr ""
 
-#: apps/oral_rounds/views.py:288
+#: apps/oral_rounds/views.py:281
 msgid "Oral evaluation submitted."
 msgstr ""
 
-#: apps/oral_rounds/views.py:348 templates/oral_rounds/team_schedule.html:62
+#: apps/oral_rounds/views.py:341 templates/oral_rounds/team_schedule.html:60
 msgid "Won"
 msgstr ""
 
-#: apps/oral_rounds/views.py:348 templates/oral_rounds/team_schedule.html:67
+#: apps/oral_rounds/views.py:341 templates/oral_rounds/team_schedule.html:62
 msgid "Lost"
 msgstr ""
 
@@ -1463,7 +1464,7 @@ msgstr ""
 msgid "Award \"%(title)s\" deleted."
 msgstr ""
 
-#: apps/results/models.py:13
+#: apps/results/models.py:13 templates/management/results/dashboard.html:49
 msgid "Calculated"
 msgstr ""
 
@@ -1505,32 +1506,32 @@ msgstr ""
 msgid "The final results have been published. Your team ranked #%(rank)s."
 msgstr ""
 
-#: apps/teams/forms.py:116
+#: apps/teams/forms.py:107
 msgid "Institution name"
 msgstr ""
 
-#: apps/teams/forms.py:117 templates/judges/profile_form.html:25
-#: templates/management/institutions/list.html:25
-#: templates/management/judges/detail.html:29
-#: templates/management/judges/list.html:45
+#: apps/teams/forms.py:108 templates/judges/profile_form.html:35
+#: templates/management/institutions/list.html:39
+#: templates/management/judges/detail.html:52
+#: templates/management/judges/list.html:59
 msgid "Country"
 msgstr ""
 
-#: apps/teams/forms.py:118 templates/management/institutions/list.html:26
+#: apps/teams/forms.py:109 templates/management/institutions/list.html:40
 msgid "City"
 msgstr ""
 
-#: apps/teams/forms.py:121
+#: apps/teams/forms.py:112
 msgid ""
 "I confirm that the team and its members consent to the processing of their "
 "personal data for the purposes of this competition."
 msgstr ""
 
-#: apps/teams/forms.py:187
+#: apps/teams/forms.py:178
 msgid "Proof of student status. PDF/DOC/DOCX."
 msgstr ""
 
-#: apps/teams/forms.py:189
+#: apps/teams/forms.py:180
 msgid "Certified translation, for foreign-language documents."
 msgstr ""
 
@@ -1590,7 +1591,7 @@ msgstr ""
 msgid "Withdrawn"
 msgstr ""
 
-#: apps/teams/models.py:22 templates/management/memorandums/list.html:25
+#: apps/teams/models.py:22 templates/management/memorandums/list.html:28
 msgid "Disqualified"
 msgstr ""
 
@@ -1645,8 +1646,8 @@ msgstr ""
 #: apps/teams/services.py:146
 #, python-format
 msgid ""
-"Your team application \"%(name)s\" has been received and will be reviewed by"
-" the Organizing Committee."
+"Your team application \"%(name)s\" has been received and will be reviewed by "
+"the Organizing Committee."
 msgstr ""
 
 #: apps/teams/services.py:164
@@ -1760,37 +1761,37 @@ msgstr ""
 msgid "Change request submitted."
 msgstr ""
 
-#: apps/written_evaluations/forms.py:22
-#: templates/management/written_evaluations/assignment.html:45
-#: templates/written_evaluations/evaluate.html:42
+#: apps/written_evaluations/forms.py:17
+#: templates/management/written_evaluations/assignment.html:56
+#: templates/written_evaluations/evaluate.html:43
 msgid "Legal analysis"
 msgstr ""
 
-#: apps/written_evaluations/forms.py:23
-#: templates/management/written_evaluations/assignment.html:46
-#: templates/written_evaluations/evaluate.html:48
+#: apps/written_evaluations/forms.py:18
+#: templates/management/written_evaluations/assignment.html:60
+#: templates/written_evaluations/evaluate.html:49
 msgid "Facts"
 msgstr ""
 
-#: apps/written_evaluations/forms.py:24
-#: templates/management/written_evaluations/assignment.html:47
-#: templates/written_evaluations/evaluate.html:52
+#: apps/written_evaluations/forms.py:19
+#: templates/management/written_evaluations/assignment.html:64
+#: templates/written_evaluations/evaluate.html:53
 msgid "Sources"
 msgstr ""
 
-#: apps/written_evaluations/forms.py:25
-#: templates/management/written_evaluations/assignment.html:48
-#: templates/written_evaluations/evaluate.html:56
+#: apps/written_evaluations/forms.py:20
+#: templates/management/written_evaluations/assignment.html:68
+#: templates/written_evaluations/evaluate.html:57
 msgid "Structure"
 msgstr ""
 
-#: apps/written_evaluations/forms.py:26
-#: templates/management/written_evaluations/assignment.html:49
-#: templates/written_evaluations/evaluate.html:62
+#: apps/written_evaluations/forms.py:21
+#: templates/management/written_evaluations/assignment.html:72
+#: templates/written_evaluations/evaluate.html:63
 msgid "Formatting"
 msgstr ""
 
-#: apps/written_evaluations/forms.py:42
+#: apps/written_evaluations/forms.py:37
 msgid "The document reveals the team's identity"
 msgstr ""
 
@@ -1953,23 +1954,32 @@ msgstr ""
 msgid "Draft saved"
 msgstr ""
 
-#: templates/accounts/login.html:4 templates/accounts/login.html:8
-#: templates/accounts/login.html:48
-#: templates/accounts/password_reset_complete.html:13
-#: templates/judges/signup.html:34 templates/teams/signup.html:45
+#: templates/accounts/login.html:4 templates/accounts/login.html:12
+#: templates/accounts/login.html:58
+#: templates/accounts/password_reset_complete.html:16
+#: templates/judges/signup.html:38 templates/teams/signup.html:55
 msgid "Sign in"
 msgstr ""
 
-#: templates/accounts/login.html:55
+#: templates/accounts/login.html:9 templates/base.html:10
+#: templates/base.html:109 templates/management/base.html:20
+msgid "Tashkent State University of Law"
+msgstr ""
+
+#: templates/accounts/login.html:49
 msgid "Forgot your password?"
 msgstr ""
 
+#: templates/accounts/login.html:64
+msgid "Not registered yet?"
+msgstr ""
+
 #: templates/accounts/password_reset_complete.html:4
-#: templates/accounts/password_reset_complete.html:8
+#: templates/accounts/password_reset_complete.html:11
 msgid "Password updated"
 msgstr ""
 
-#: templates/accounts/password_reset_complete.html:9
+#: templates/accounts/password_reset_complete.html:12
 msgid "Your password has been changed successfully."
 msgstr ""
 
@@ -1981,32 +1991,32 @@ msgstr ""
 msgid "Set a new password"
 msgstr ""
 
-#: templates/accounts/password_reset_confirm.html:47
+#: templates/accounts/password_reset_confirm.html:49
 msgid "Change password"
 msgstr ""
 
-#: templates/accounts/password_reset_confirm.html:51
+#: templates/accounts/password_reset_confirm.html:57
 msgid "Link invalid"
 msgstr ""
 
-#: templates/accounts/password_reset_confirm.html:53
+#: templates/accounts/password_reset_confirm.html:60
 msgid ""
-"This password reset link is invalid or has already been used. Please request"
-" a new one."
+"This password reset link is invalid or has already been used. Please request "
+"a new one."
 msgstr ""
 
-#: templates/accounts/password_reset_confirm.html:58
+#: templates/accounts/password_reset_confirm.html:65
 msgid "Request new link"
 msgstr ""
 
 #: templates/accounts/password_reset_done.html:4
-#: templates/accounts/password_reset_done.html:8
+#: templates/accounts/password_reset_done.html:11
 #: templates/judges/signup_done.html:4 templates/judges/signup_done.html:8
-#: templates/teams/signup_done.html:4 templates/teams/signup_done.html:8
+#: templates/teams/signup_done.html:4 templates/teams/signup_done.html:11
 msgid "Check your email"
 msgstr ""
 
-#: templates/accounts/password_reset_done.html:10
+#: templates/accounts/password_reset_done.html:13
 msgid ""
 "If an account exists with the email you entered, we have sent instructions "
 "for resetting your password. The link will expire after a limited time."
@@ -2033,18 +2043,18 @@ msgstr ""
 msgid "Verification failed"
 msgstr ""
 
-#: templates/accounts/verify_failed.html:9
+#: templates/accounts/verify_failed.html:12
 msgid "Verification link invalid"
 msgstr ""
 
-#: templates/accounts/verify_failed.html:12
+#: templates/accounts/verify_failed.html:15
 msgid ""
 "This email verification link is invalid or has expired. Please sign in and "
 "request a new verification email, or contact the organizers if the problem "
 "persists."
 msgstr ""
 
-#: templates/accounts/verify_failed.html:18
+#: templates/accounts/verify_failed.html:21
 msgid "Back to sign in"
 msgstr ""
 
@@ -2056,53 +2066,52 @@ msgstr ""
 msgid "Submit an appeal"
 msgstr ""
 
-#: templates/appeals/form.html:12
+#: templates/appeals/form.html:15
 msgid "Please read before submitting:"
 msgstr ""
 
-#: templates/appeals/form.html:14
+#: templates/appeals/form.html:17
 msgid ""
 "Appeals against a judge's legal position or score are not accepted. Appeals "
-"may only report procedural violations or irregularities — for example a rule"
-" breach, an anonymity breach, or an administrative error."
+"may only report procedural violations or irregularities — for example a rule "
+"breach, an anonymity breach, or an administrative error."
 msgstr ""
 
-#: templates/appeals/form.html:34
+#: templates/appeals/form.html:41
 msgid "Evidence files (optional)"
 msgstr ""
 
-#: templates/appeals/form.html:40
+#: templates/appeals/form.html:47
 msgid "You may attach one or more supporting files."
 msgstr ""
 
-#: templates/appeals/form.html:47
+#: templates/appeals/form.html:55
 msgid "Submit appeal"
 msgstr ""
 
-#: templates/appeals/form.html:50
-#: templates/management/cases/batch_form.html:20
-#: templates/management/cases/case_form.html:29
-#: templates/management/certificates/templates.html:55
-#: templates/management/content/confirm_delete.html:19
-#: templates/management/content/documents_form.html:22
-#: templates/management/content/media_form.html:22
-#: templates/management/content/news_form.html:22
-#: templates/management/content/opportunities_form.html:22
-#: templates/management/content/sponsors_form.html:22
-#: templates/management/institutions/merge.html:53
-#: templates/management/memorandums/deadline_extension.html:30
-#: templates/management/oral_rounds/stages.html:121
-#: templates/management/results/dashboard.html:221
-#: templates/management/seasons/deadline_form.html:49
-#: templates/management/seasons/form.html:49
-#: templates/memorandums/ai_declaration.html:34
-#: templates/memorandums/upload.html:55
-#: templates/teams/change_request_form.html:32
-#: templates/teams/member_form.html:36 templates/teams/team_form.html:36
+#: templates/appeals/form.html:58 templates/management/cases/batch_form.html:25
+#: templates/management/cases/case_form.html:36
+#: templates/management/certificates/templates.html:61
+#: templates/management/content/confirm_delete.html:22
+#: templates/management/content/documents_form.html:27
+#: templates/management/content/media_form.html:27
+#: templates/management/content/news_form.html:27
+#: templates/management/content/opportunities_form.html:27
+#: templates/management/content/sponsors_form.html:27
+#: templates/management/institutions/merge.html:59
+#: templates/management/memorandums/deadline_extension.html:35
+#: templates/management/oral_rounds/stages.html:133
+#: templates/management/results/dashboard.html:300
+#: templates/management/seasons/deadline_form.html:27
+#: templates/management/seasons/form.html:27
+#: templates/memorandums/ai_declaration.html:38
+#: templates/memorandums/upload.html:60
+#: templates/teams/change_request_form.html:36
+#: templates/teams/member_form.html:41 templates/teams/team_form.html:41
 msgid "Cancel"
 msgstr ""
 
-#: templates/appeals/list.html:25 templates/cases/questions.html:67
+#: templates/appeals/list.html:25 templates/cases/questions.html:70
 #, python-format
 msgid "Submitted %(submitted_at)s"
 msgstr ""
@@ -2117,892 +2126,38 @@ msgstr ""
 msgid "Related round: %(stage_name)s — Round %(round_num)s"
 msgstr ""
 
-#: templates/appeals/list.html:42
+#: templates/appeals/list.html:41
 msgid "Decision:"
 msgstr ""
 
-#: templates/appeals/list.html:51
+#: templates/appeals/list.html:52
 msgid "You have not submitted any appeals yet."
 msgstr ""
 
-#: templates/appeals/list.html:57 templates/judges/availability_list.html:84
-#: templates/judges/conflicts_list.html:111
-#: templates/judges/documents_list.html:92
-#: templates/judges/expertise_list.html:80
-#: templates/judges/profile_form.html:64
-#: templates/memorandums/overview.html:110
-#: templates/oral_rounds/judge_rounds.html:88
-#: templates/oral_rounds/team_schedule.html:84
-#: templates/teams/change_requests_list.html:43
-#: templates/teams/coach_form.html:40 templates/teams/members_list.html:88
-#: templates/written_evaluations/assignments_list.html:64
+#: templates/appeals/list.html:59 templates/judges/availability_list.html:89
+#: templates/judges/conflicts_list.html:112
+#: templates/judges/documents_list.html:101
+#: templates/judges/expertise_list.html:90
+#: templates/judges/profile_form.html:82
+#: templates/memorandums/overview.html:118
+#: templates/oral_rounds/judge_rounds.html:97
+#: templates/oral_rounds/team_schedule.html:79
+#: templates/teams/change_requests_list.html:55
+#: templates/teams/coach_form.html:47 templates/teams/members_list.html:97
+#: templates/written_evaluations/assignments_list.html:70
 msgid "Back to dashboard"
 msgstr ""
 
-#: templates/base.html:21 templates/public/about.html:4
-msgid "About"
-msgstr ""
-
-#: templates/base.html:22
-msgid "Case"
-msgstr ""
-
-#: templates/base.html:23 templates/cases/clarifications.html:4
-#: templates/management/cases/batch_list.html:28
-#: templates/management/includes/sidebar.html:49
-msgid "Clarifications"
-msgstr ""
-
-#: templates/base.html:24 templates/content/news_list.html:4
-#: templates/content/news_list.html:8
-#: templates/management/content/news_form.html:8
-#: templates/management/content/news_list.html:4
-#: templates/management/content/news_list.html:8
-#: templates/management/includes/sidebar.html:25
-msgid "News"
-msgstr ""
-
-#: templates/base.html:25 templates/management/includes/sidebar.html:87
-#: templates/management/results/dashboard.html:4
-#: templates/management/results/dashboard.html:8
-#: templates/results/public.html:4 templates/results/public.html:8
-#: templates/results/team.html:4
-msgid "Results"
-msgstr ""
-
-#: templates/base.html:26 templates/public/calendar.html:4
-#: templates/public/calendar.html:8
-msgid "Calendar"
-msgstr ""
-
-#: templates/base.html:27 templates/judges/dashboard.html:40
-#: templates/judges/documents_list.html:4
-#: templates/management/content/documents_form.html:8
-#: templates/management/content/documents_list.html:4
-#: templates/management/content/documents_list.html:8
-#: templates/management/includes/sidebar.html:29
-#: templates/management/judges/detail.html:70
-#: templates/management/judges/list.html:48
-#: templates/management/teams/detail.html:66
-#: templates/teams/members_list.html:38
-msgid "Documents"
-msgstr ""
-
-#: templates/base.html:28 templates/content/opportunities.html:4
-#: templates/content/opportunities.html:8
-#: templates/management/content/opportunities_form.html:8
-#: templates/management/content/opportunities_list.html:4
-#: templates/management/content/opportunities_list.html:8
-#: templates/management/includes/sidebar.html:41
-msgid "Opportunities"
-msgstr ""
-
-#: templates/base.html:29 templates/public/contact.html:4
-#: templates/public/contact.html:8
-msgid "Contact"
-msgstr ""
-
-#: templates/base.html:35 templates/notifications/list.html:4
+#: templates/base.html:20 templates/base.html:40
+#: templates/management/base.html:35 templates/notifications/list.html:4
 #: templates/notifications/list.html:9
 msgid "Notifications"
 msgstr ""
 
-#: templates/base.html:47
-msgid "Log out"
-msgstr ""
-
-#: templates/base.html:53
-msgid "Log in"
-msgstr ""
-
-#: templates/base.html:66
-msgid "Tashkent State University of Law"
-msgstr ""
-
-#: templates/cases/case.html:4 templates/cases/case.html:8
-msgid "Case (Fabula)"
-msgstr ""
-
-#: templates/cases/case.html:11
-#, python-format
-msgid "Published case files for %(season_name)s."
-msgstr ""
-
-#: templates/cases/case.html:13 templates/cases/clarifications.html:13
-#: templates/judges/conflicts_list.html:10
-msgid "No competition season is currently configured."
-msgstr ""
-
-#: templates/cases/case.html:29
-msgid "FINAL VERSION"
-msgstr ""
-
-#: templates/cases/case.html:34
-#, python-format
-msgid "Version %(version)s &middot; %(lang)s &middot; Published %(pub_date)s"
-msgstr ""
-
-#: templates/cases/case.html:43 templates/content/documents.html:38
-#: templates/content/media.html:84 templates/judges/documents_list.html:35
-#: templates/management/appeals/detail.html:65
-#: templates/management/certificates/list.html:109
-#: templates/management/judges/detail.html:88 templates/public/rules.html:40
-#: templates/results/team.html:77
-msgid "Download"
-msgstr ""
-
-#: templates/cases/case.html:51
-msgid "No case file has been published yet. Check back later."
-msgstr ""
-
-#: templates/cases/clarifications.html:8
-msgid "Official Clarifications"
-msgstr ""
-
-#: templates/cases/clarifications.html:11
-#, python-format
-msgid ""
-"Clarifications published for %(season_name)s, in the order they were "
-"released. All teams receive each batch at the same time."
-msgstr ""
-
-#: templates/cases/clarifications.html:25 templates/content/documents.html:29
-#: templates/public/rules.html:31
-#, python-format
-msgid "Published %(pub_date)s"
-msgstr ""
-
-#: templates/cases/clarifications.html:33
-msgid "Download batch file"
-msgstr ""
-
-#: templates/cases/clarifications.html:42
-#, python-format
-msgid "Question %(counter)s"
-msgstr ""
-
-#: templates/cases/clarifications.html:55
-msgid "No clarifications have been published yet."
-msgstr ""
-
-#: templates/cases/questions.html:4 templates/cases/questions.html:7
-#: templates/management/cases/questions_list.html:8
-msgid "Clarification questions"
-msgstr ""
-
-#: templates/cases/questions.html:10
-msgid "Ask a question"
-msgstr ""
-
-#: templates/cases/questions.html:15
-#, python-format
-msgid "The clarification question window closed on %(closed_at)s."
-msgstr ""
-
-#: templates/cases/questions.html:17
-#, python-format
-msgid "Questions are open until %(open_until)s."
-msgstr ""
-
-#: templates/cases/questions.html:45
-msgid "Submit question"
-msgstr ""
-
-#: templates/cases/questions.html:52
-msgid "Your questions"
-msgstr ""
-
-#: templates/cases/questions.html:72
-msgid "Note:"
-msgstr ""
-
-#: templates/cases/questions.html:80
-msgid "You have not submitted any questions yet."
-msgstr ""
-
-#: templates/certificates/verify.html:4 templates/certificates/verify.html:8
-msgid "Certificate Verification"
-msgstr ""
-
-#: templates/certificates/verify.html:10
-msgid "Enter the certificate number or scan the QR code on the certificate."
-msgstr ""
-
-#: templates/certificates/verify.html:14
-msgid "e.g. IDL-2026-C00001"
-msgstr ""
-
-#: templates/certificates/verify.html:18
-#: templates/management/judges/detail.html:100
-msgid "Verify"
-msgstr ""
-
-#: templates/certificates/verify.html:26
-msgid "Valid certificate"
-msgstr ""
-
-#: templates/certificates/verify.html:28
-msgid "Number:"
-msgstr ""
-
-#: templates/certificates/verify.html:29
-msgid "Holder:"
-msgstr ""
-
-#: templates/certificates/verify.html:30
-msgid "Type:"
-msgstr ""
-
-#: templates/certificates/verify.html:32
-msgid "Award:"
-msgstr ""
-
-#: templates/certificates/verify.html:34
-msgid "Season:"
-msgstr ""
-
-#: templates/certificates/verify.html:35
-msgid "Issued:"
-msgstr ""
-
-#: templates/certificates/verify.html:39
-msgid "Download PDF"
-msgstr ""
-
-#: templates/certificates/verify.html:44
-msgid "Certificate revoked"
-msgstr ""
-
-#: templates/certificates/verify.html:46
-#, python-format
-msgid "Certificate %(serial)s was issued but has been revoked."
-msgstr ""
-
-#: templates/certificates/verify.html:51
-msgid "Not found"
-msgstr ""
-
-#: templates/certificates/verify.html:52
-msgid "No certificate matches this number or code."
-msgstr ""
-
-#: templates/content/documents.html:4 templates/content/documents.html:8
-msgid "Official Documents"
-msgstr ""
-
-#: templates/content/documents.html:9
-msgid "Regulations, rules, evaluation criteria and other official files."
-msgstr ""
-
-#: templates/content/documents.html:27 templates/public/rules.html:29
-#, python-format
-msgid "Version %(version)s"
-msgstr ""
-
-#: templates/content/documents.html:31 templates/public/rules.html:33
-msgid "Publication date not set"
-msgstr ""
-
-#: templates/content/documents.html:49
-msgid "No public documents available yet."
-msgstr ""
-
-#: templates/content/media.html:4 templates/content/media.html:8
-#: templates/management/content/media_form.html:8
-#: templates/management/content/media_list.html:4
-#: templates/management/content/media_list.html:8
-#: templates/management/includes/sidebar.html:33
-msgid "Media"
-msgstr ""
-
-#: templates/content/media.html:9
-msgid "Photo gallery, video materials, live stream links and press releases."
-msgstr ""
-
-#: templates/content/media.html:13
-msgid "Photo Gallery"
-msgstr ""
-
-#: templates/content/media.html:29
-msgid "No photos published yet."
-msgstr ""
-
-#: templates/content/media.html:35
-msgid "Video & Live Stream"
-msgstr ""
-
-#: templates/content/media.html:51
-msgid "Watch"
-msgstr ""
-
-#: templates/content/media.html:57
-#: templates/written_evaluations/assignments_list.html:50
-msgid "Open"
-msgstr ""
-
-#: templates/content/media.html:65
-msgid "No video or live stream links yet."
-msgstr ""
-
-#: templates/content/media.html:71
-msgid "Press Releases"
-msgstr ""
-
-#: templates/content/media.html:80
-#: templates/management/oral_rounds/rounds.html:97
-#: templates/management/written_evaluations/list.html:140
-#: templates/notifications/list.html:50
-#: templates/oral_rounds/judge_rounds.html:73
-msgid "View"
-msgstr ""
-
-#: templates/content/media.html:92
-msgid "No press releases yet."
-msgstr ""
-
-#: templates/content/news_detail.html:9
-msgid "Back to news"
-msgstr ""
-
-#: templates/content/news_list.html:9
-msgid "Latest updates from the competition."
-msgstr ""
-
-#: templates/content/news_list.html:33
-msgid "Read more"
-msgstr ""
-
-#: templates/content/news_list.html:41
-msgid "News pagination"
-msgstr ""
-
-#: templates/content/news_list.html:46 templates/management/audit/list.html:93
-#: templates/management/emails/list.html:88
-#: templates/management/includes/pagination.html:11
-#: templates/notifications/list.html:72
-msgid "Previous"
-msgstr ""
-
-#: templates/content/news_list.html:51
-#, python-format
-msgid "Page %(num)s of %(total)s"
-msgstr ""
-
-#: templates/content/news_list.html:57 templates/management/audit/list.html:99
-#: templates/management/emails/list.html:94
-#: templates/management/includes/pagination.html:17
-#: templates/notifications/list.html:81
-msgid "Next"
-msgstr ""
-
-#: templates/content/news_list.html:65
-msgid "No news published yet."
-msgstr ""
-
-#: templates/content/opportunities.html:10
-msgid ""
-"Grants, scholarships, internships and other opportunities that may be "
-"awarded to winning teams or participants. This page is informational — it is"
-" not an application form."
-msgstr ""
-
-#: templates/content/opportunities.html:25
-#, python-format
-msgid "Provided by %(provider)s"
-msgstr ""
-
-#: templates/content/opportunities.html:32
-#, python-format
-msgid "Deadline: %(d)s"
-msgstr ""
-
-#: templates/content/opportunities.html:35
-#, python-format
-msgid "Related award: %(award)s"
-msgstr ""
-
-#: templates/content/opportunities.html:41
-msgid "Learn more"
-msgstr ""
-
-#: templates/content/opportunities.html:45
-msgid "View details"
-msgstr ""
-
-#: templates/content/opportunities.html:53
-msgid "No opportunities published yet."
-msgstr ""
-
-#: templates/content/sponsors.html:4
-#: templates/management/content/sponsors_form.html:8
-#: templates/management/content/sponsors_list.html:4
-#: templates/management/content/sponsors_list.html:8
-#: templates/management/includes/sidebar.html:37
-msgid "Sponsors"
-msgstr ""
-
-#: templates/content/sponsors.html:8 templates/home.html:114
-msgid "Sponsors & Partners"
-msgstr ""
-
-#: templates/content/sponsors.html:9
-msgid "Organizations supporting the International Digital Law Moot."
-msgstr ""
-
-#: templates/content/sponsors.html:28
-msgid "Visit website"
-msgstr ""
-
-#: templates/content/sponsors.html:39
-msgid "No sponsors listed yet."
-msgstr ""
-
-#: templates/emails/password_reset_email.txt:1
-#, python-format
-msgid ""
-"You're receiving this email because you requested a password reset for your "
-"account at %(site)s."
-msgstr ""
-
-#: templates/emails/password_reset_email.txt:4
-msgid "Please go to the following page and choose a new password:"
-msgstr ""
-
-#: templates/emails/password_reset_email.txt:8
-#, python-format
-msgid "Your email, in case you've forgotten: %(username)s"
-msgstr ""
-
-#: templates/emails/password_reset_email.txt:10
-msgid ""
-"If you did not request this, you can safely ignore this email — your "
-"password will not be changed."
-msgstr ""
-
-#: templates/emails/verify_email.txt:1
-#, python-format
-msgid "Hello %(email)s,"
-msgstr ""
-
-#: templates/emails/verify_email.txt:3
-msgid ""
-"Please verify your email address for the International Digital Law Moot by "
-"opening the link below:"
-msgstr ""
-
-#: templates/emails/verify_email.txt:8
-msgid ""
-"This link will expire in 48 hours. If you did not create an account, you can"
-" safely ignore this email."
-msgstr ""
-
-#: templates/home.html:14
-msgid ""
-"Official electronic platform of the international moot competition in "
-"digital law, organized by Tashkent State University of Law."
-msgstr ""
-
-#: templates/home.html:44
-msgid "Key Upcoming Deadlines"
-msgstr ""
-
-#: templates/home.html:55 templates/management/seasons/detail.html:138
-#: templates/public/calendar.html:43
-msgid "Hard deadline"
-msgstr ""
-
-#: templates/home.html:64
-msgid "View full calendar"
-msgstr ""
-
-#: templates/home.html:74
-msgid "Latest News"
-msgstr ""
-
-#: templates/home.html:78
-msgid "All news"
-msgstr ""
-
-#: templates/home.html:118
-msgid "All sponsors"
-msgstr ""
-
-#: templates/home.html:136
-msgid "Questions about the competition?"
-msgstr ""
-
-#: templates/home.html:140
-msgid "Contact page"
-msgstr ""
-
-#: templates/judges/_form_field.html:19 templates/teams/_form_field.html:19
-#, python-format
-msgid "Current file: %(filename)s"
-msgstr ""
-
-#: templates/judges/availability_list.html:4
-#: templates/judges/availability_list.html:7
-#: templates/judges/dashboard.html:44
-#: templates/management/judges/detail.html:119
-msgid "Availability"
-msgstr ""
-
-#: templates/judges/availability_list.html:9
-msgid ""
-"Keep your availability up to date throughout the season — this is used to "
-"assign written evaluations and oral rounds."
-msgstr ""
-
-#: templates/judges/availability_list.html:18
-msgid "From"
-msgstr ""
-
-#: templates/judges/availability_list.html:19
-msgid "To"
-msgstr ""
-
-#: templates/judges/availability_list.html:20
-#: templates/judges/availability_list.html:33
-#: templates/management/judges/detail.html:127
-msgid "Available"
-msgstr ""
-
-#: templates/judges/availability_list.html:21
-#: templates/judges/expertise_list.html:23
-#: templates/management/judges/detail.html:128
-msgid "Note"
-msgstr ""
-
-#: templates/judges/availability_list.html:36
-msgid "Unavailable"
-msgstr ""
-
-#: templates/judges/availability_list.html:45
-#: templates/judges/documents_list.html:50
-#: templates/judges/expertise_list.html:38
-#: templates/management/cases/batch_detail.html:48
-#: templates/management/oral_rounds/round_detail.html:65
-#: templates/teams/members_list.html:72
-msgid "Remove"
-msgstr ""
-
-#: templates/judges/availability_list.html:55
-msgid "No availability windows added yet."
-msgstr ""
-
-#: templates/judges/availability_list.html:60
-msgid "Add availability window"
-msgstr ""
-
-#: templates/judges/availability_list.html:77
-#: templates/judges/expertise_list.html:72
-msgid "Add"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:4 templates/judges/dashboard.html:48
-#: templates/management/judges/conflicts.html:4
-#: templates/management/judges/conflicts.html:12
-#: templates/management/judges/detail.html:149
-#: templates/management/judges/list.html:10
-msgid "Conflict declarations"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:7
-msgid "Conflict of interest declarations"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:20
-#: templates/judges/documents_list.html:22
-#: templates/management/appeals/detail.html:81
-#: templates/management/certificates/list.html:50
-#: templates/management/certificates/list.html:78
-#: templates/management/content/documents_list.html:21
-#: templates/management/content/media_list.html:21
-#: templates/management/judges/conflicts.html:38
-#: templates/management/judges/detail.html:76
-#: templates/management/judges/detail.html:155
-#: templates/management/oral_rounds/venues.html:42
-#: templates/management/results/dashboard.html:129
-#: templates/management/seasons/detail.html:135
-#: templates/public/calendar.html:27
-msgid "Type"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:21
-msgid "Scope"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:22
-msgid "Conflict?"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:23
-#: templates/management/audit/detail.html:39
-msgid "Details"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:24
-#: templates/management/appeals/list.html:24
-#: templates/management/appeals/list.html:44
-#: templates/management/cases/batch_list.html:27
-#: templates/management/cases/questions_list.html:17
-#: templates/management/cases/questions_list.html:47
-#: templates/management/certificates/list.html:80
-#: templates/management/content/news_list.html:22
-#: templates/management/emails/list.html:18
-#: templates/management/emails/list.html:38
-#: templates/management/judges/list.html:22
-#: templates/management/judges/list.html:47
-#: templates/management/memorandums/detail.html:29
-#: templates/management/memorandums/list.html:62
-#: templates/management/memorandums/list.html:98
-#: templates/management/oral_rounds/round_detail.html:90
-#: templates/management/oral_rounds/rounds.html:40
-#: templates/management/oral_rounds/rounds.html:67
-#: templates/management/results/dashboard.html:77
-#: templates/management/seasons/detail.html:48
-#: templates/management/seasons/list.html:21
-#: templates/management/teams/list.html:19
-#: templates/management/teams/list.html:53
-#: templates/management/written_evaluations/list.html:68
-#: templates/management/written_evaluations/list.html:101
-#: templates/oral_rounds/team_schedule.html:25
-#: templates/written_evaluations/assignments_list.html:21
-msgid "Status"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:40
-msgid "Whole season"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:46
-#: templates/management/judges/conflicts.html:40
-#: templates/management/judges/detail.html:157
-msgid "Conflict"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:49
-msgid "No conflict"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:57
-#, python-format
-msgid "Confirmed %(confirmed_date)s"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:61
-msgid "Unconfirmed"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:70
-msgid "Confirm"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:81
-msgid "No declarations yet."
-msgstr ""
-
-#: templates/judges/conflicts_list.html:86
-msgid "New declaration"
-msgstr ""
-
-#: templates/judges/conflicts_list.html:103
-msgid "Submit declaration"
-msgstr ""
-
-#: templates/judges/dashboard.html:4 templates/judges/dashboard.html:7
-msgid "Judge dashboard"
-msgstr ""
-
-#: templates/judges/dashboard.html:24
-#: templates/management/judges/detail.html:45
-#: templates/management/teams/detail.html:47 templates/teams/dashboard.html:53
-msgid "Rejection reason:"
-msgstr ""
-
-#: templates/judges/dashboard.html:32
-#: templates/management/judges/detail.html:22
-msgid "Profile"
-msgstr ""
-
-#: templates/judges/dashboard.html:36 templates/judges/expertise_list.html:4
-#: templates/management/judges/detail.html:52
-#: templates/management/judges/list.html:46
-msgid "Expertise"
-msgstr ""
-
-#: templates/judges/dashboard.html:52
-#, python-format
-msgid "%(counter)s pending"
-msgid_plural "%(counter)s pending"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/judges/dashboard.html:61 templates/teams/dashboard.html:84
-msgid "Application progress"
-msgstr ""
-
-#: templates/judges/dashboard.html:84 templates/teams/dashboard.html:107
-msgid "Submit application"
-msgstr ""
-
-#: templates/judges/documents_list.html:7
-msgid "Supporting documents"
-msgstr ""
-
-#: templates/judges/documents_list.html:12
-#, python-format
-msgid ""
-"Documents cannot be edited while your application is in \"%(status)s\" "
-"status."
-msgstr ""
-
-#: templates/judges/documents_list.html:23
-#: templates/management/judges/detail.html:77
-msgid "File"
-msgstr ""
-
-#: templates/judges/documents_list.html:24
-#: templates/management/judges/detail.html:78
-msgid "Verification"
-msgstr ""
-
-#: templates/judges/documents_list.html:61
-msgid "No documents uploaded yet."
-msgstr ""
-
-#: templates/judges/documents_list.html:67
-msgid "Upload document"
-msgstr ""
-
-#: templates/judges/documents_list.html:84
-#: templates/memorandums/upload.html:52
-msgid "Upload"
-msgstr ""
-
-#: templates/judges/expertise_list.html:7
-msgid "Areas of expertise"
-msgstr ""
-
-#: templates/judges/expertise_list.html:12
-#, python-format
-msgid ""
-"Expertise areas cannot be edited while your application is in \"%(status)s\""
-" status."
-msgstr ""
-
-#: templates/judges/expertise_list.html:22
-msgid "Area"
-msgstr ""
-
-#: templates/judges/expertise_list.html:49
-msgid "No expertise areas added yet."
-msgstr ""
-
-#: templates/judges/expertise_list.html:55
-msgid "Add expertise area"
-msgstr ""
-
-#: templates/judges/profile_form.html:4 templates/judges/profile_form.html:8
-msgid "Judge profile"
-msgstr ""
-
-#: templates/judges/profile_form.html:13
-#, python-format
-msgid ""
-"Your profile can no longer be edited while your application is in\n"
-"      \"%(status)s\" status. Contact the Organizing Committee if you need\n"
-"      to make a change."
-msgstr ""
-
-#: templates/judges/profile_form.html:19
-#: templates/management/judges/detail.html:26
-#: templates/management/teams/detail.html:28
-#: templates/management/teams/detail.html:107
-msgid "Phone"
-msgstr ""
-
-#: templates/judges/profile_form.html:21
-#: templates/management/judges/detail.html:27
-#: templates/management/judges/list.html:44
-#: templates/management/written_evaluations/assignment.html:27
-msgid "Organization"
-msgstr ""
-
-#: templates/judges/profile_form.html:24
-#: templates/management/judges/detail.html:28
-#: templates/management/teams/detail.html:104
-msgid "Position"
-msgstr ""
-
-#: templates/judges/profile_form.html:27
-#: templates/management/judges/detail.html:30
-msgid "Years of experience"
-msgstr ""
-
-#: templates/judges/profile_form.html:31
-#: templates/management/judges/detail.html:31
-msgid "Languages"
-msgstr ""
-
-#: templates/judges/profile_form.html:35
-msgid "Biography"
-msgstr ""
-
-#: templates/judges/profile_form.html:57
-#: templates/management/cases/case_form.html:27
-#: templates/management/content/documents_form.html:20
-#: templates/management/content/media_form.html:20
-#: templates/management/content/news_form.html:20
-#: templates/management/content/opportunities_form.html:20
-#: templates/management/content/sponsors_form.html:20
-#: templates/management/oral_rounds/venue_form.html:26
-#: templates/management/seasons/deadline_form.html:47
-#: templates/management/seasons/form.html:47
-#: templates/teams/coach_form.html:36 templates/teams/member_form.html:33
-#: templates/teams/team_form.html:33
-msgid "Save"
-msgstr ""
-
-#: templates/judges/signup.html:4 templates/judges/signup.html:8
-msgid "Register as a judge"
-msgstr ""
-
-#: templates/judges/signup.html:27 templates/teams/signup.html:38
-msgid "Create account"
-msgstr ""
-
-#: templates/judges/signup.html:32 templates/teams/signup.html:43
-msgid "Already have an account?"
-msgstr ""
-
-#: templates/judges/signup_done.html:10
-#, python-format
-msgid ""
-"We've sent a verification link to <strong>%(email)s</strong>. Open it to activate\n"
-"    your account, then sign in to start your judge application."
-msgstr ""
-
-#: templates/judges/signup_done.html:16 templates/teams/signup_done.html:16
-msgid "Go to sign in"
-msgstr ""
-
-#: templates/judges/verify_required.html:10
-msgid ""
-"Your account email is not verified yet. Check your inbox for the "
-"verification link we sent when you registered, then come back to your judge "
-"dashboard."
-msgstr ""
-
-#: templates/management/appeals/detail.html:4
-#: templates/management/appeals/detail.html:24
-msgid "Appeal"
-msgstr ""
-
-#: templates/management/appeals/detail.html:4
+#: templates/base.html:46 templates/management/appeals/detail.html:4
 #: templates/management/appeals/list.html:4
 #: templates/management/audit/detail.html:4
-#: templates/management/audit/list.html:4
+#: templates/management/audit/list.html:4 templates/management/base.html:22
 #: templates/management/cases/batch_detail.html:4
 #: templates/management/cases/batch_form.html:4
 #: templates/management/cases/batch_list.html:4
@@ -3053,207 +2208,1083 @@ msgstr ""
 msgid "Management"
 msgstr ""
 
-#: templates/management/appeals/detail.html:11
+#: templates/base.html:55 templates/management/base.html:56
+msgid "Log out"
+msgstr ""
+
+#: templates/base.html:64
+msgid "Log in"
+msgstr ""
+
+#: templates/base.html:71
+msgid "Open main menu"
+msgstr ""
+
+#: templates/base.html:78 templates/public/about.html:4
+msgid "About"
+msgstr ""
+
+#: templates/base.html:79
+msgid "Case"
+msgstr ""
+
+#: templates/base.html:80 templates/cases/clarifications.html:4
+#: templates/management/cases/batch_list.html:31
+#: templates/management/includes/sidebar.html:50
+msgid "Clarifications"
+msgstr ""
+
+#: templates/base.html:81 templates/content/news_list.html:4
+#: templates/content/news_list.html:8
+#: templates/management/content/news_form.html:7
+#: templates/management/content/news_list.html:4
+#: templates/management/content/news_list.html:7
+#: templates/management/includes/sidebar.html:97
+msgid "News"
+msgstr ""
+
+#: templates/base.html:82 templates/management/includes/sidebar.html:82
+#: templates/management/results/dashboard.html:4
+#: templates/management/results/dashboard.html:7
+#: templates/results/public.html:4 templates/results/public.html:8
+#: templates/results/team.html:4
+msgid "Results"
+msgstr ""
+
+#: templates/base.html:83 templates/public/calendar.html:4
+#: templates/public/calendar.html:8
+msgid "Calendar"
+msgstr ""
+
+#: templates/base.html:84 templates/judges/dashboard.html:47
+#: templates/judges/documents_list.html:4
+#: templates/management/content/documents_form.html:7
+#: templates/management/content/documents_list.html:4
+#: templates/management/content/documents_list.html:7
+#: templates/management/includes/sidebar.html:98
+#: templates/management/judges/detail.html:110
+#: templates/management/judges/list.html:62
+#: templates/management/teams/detail.html:103
+#: templates/teams/members_list.html:40
+msgid "Documents"
+msgstr ""
+
+#: templates/base.html:85 templates/content/opportunities.html:4
+#: templates/content/opportunities.html:8
+#: templates/management/content/opportunities_form.html:7
+#: templates/management/content/opportunities_list.html:4
+#: templates/management/content/opportunities_list.html:7
+#: templates/management/includes/sidebar.html:101
+msgid "Opportunities"
+msgstr ""
+
+#: templates/base.html:86 templates/base.html:112
+#: templates/public/contact.html:4 templates/public/contact.html:8
+msgid "Contact"
+msgstr ""
+
+#: templates/base.html:111
+msgid "Rules"
+msgstr ""
+
+#: templates/base.html:113
+msgid "Verify a certificate"
+msgstr ""
+
+#: templates/cases/case.html:4 templates/cases/case.html:8
+msgid "Case (Fabula)"
+msgstr ""
+
+#: templates/cases/case.html:11
+#, python-format
+msgid "Published case files for %(season_name)s."
+msgstr ""
+
+#: templates/cases/case.html:13 templates/cases/clarifications.html:13
+#: templates/judges/conflicts_list.html:10
+msgid "No competition season is currently configured."
+msgstr ""
+
+#: templates/cases/case.html:27
+msgid "FINAL VERSION"
+msgstr ""
+
+#: templates/cases/case.html:31
+#, python-format
+msgid "Version %(version)s &middot; %(lang)s &middot; Published %(pub_date)s"
+msgstr ""
+
+#: templates/cases/case.html:41 templates/content/documents.html:39
+#: templates/content/media.html:91 templates/judges/documents_list.html:38
+#: templates/management/appeals/detail.html:72
+#: templates/management/certificates/list.html:121
+#: templates/management/judges/detail.html:128 templates/public/rules.html:38
+#: templates/results/team.html:89
+msgid "Download"
+msgstr ""
+
+#: templates/cases/case.html:51
+msgid "No case file has been published yet. Check back later."
+msgstr ""
+
+#: templates/cases/clarifications.html:8
+msgid "Official Clarifications"
+msgstr ""
+
+#: templates/cases/clarifications.html:11
+#, python-format
+msgid ""
+"Clarifications published for %(season_name)s, in the order they were "
+"released. All teams receive each batch at the same time."
+msgstr ""
+
+#: templates/cases/clarifications.html:25 templates/content/documents.html:29
+#: templates/public/rules.html:28
+#, python-format
+msgid "Published %(pub_date)s"
+msgstr ""
+
+#: templates/cases/clarifications.html:34
+msgid "Download batch file"
+msgstr ""
+
+#: templates/cases/clarifications.html:43
+#, python-format
+msgid "Question %(counter)s"
+msgstr ""
+
+#: templates/cases/clarifications.html:58
+msgid "No clarifications have been published yet."
+msgstr ""
+
+#: templates/cases/questions.html:4 templates/cases/questions.html:7
+#: templates/management/cases/questions_list.html:7
+msgid "Clarification questions"
+msgstr ""
+
+#: templates/cases/questions.html:10
+msgid "Ask a question"
+msgstr ""
+
+#: templates/cases/questions.html:15
+#, python-format
+msgid "The clarification question window closed on %(closed_at)s."
+msgstr ""
+
+#: templates/cases/questions.html:17
+#, python-format
+msgid "Questions are open until %(open_until)s."
+msgstr ""
+
+#: templates/cases/questions.html:48
+msgid "Submit question"
+msgstr ""
+
+#: templates/cases/questions.html:55
+msgid "Your questions"
+msgstr ""
+
+#: templates/cases/questions.html:77
+msgid "Note:"
+msgstr ""
+
+#: templates/cases/questions.html:88
+msgid "You have not submitted any questions yet."
+msgstr ""
+
+#: templates/certificates/verify.html:4 templates/certificates/verify.html:8
+msgid "Certificate Verification"
+msgstr ""
+
+#: templates/certificates/verify.html:10
+msgid "Enter the certificate number or scan the QR code on the certificate."
+msgstr ""
+
+#: templates/certificates/verify.html:14
+msgid "e.g. IDL-2026-C00001"
+msgstr ""
+
+#: templates/certificates/verify.html:20
+#: templates/management/judges/detail.html:146
+msgid "Verify"
+msgstr ""
+
+#: templates/certificates/verify.html:29
+msgid "Valid certificate"
+msgstr ""
+
+#: templates/certificates/verify.html:32
+msgid "Number:"
+msgstr ""
+
+#: templates/certificates/verify.html:33
+msgid "Holder:"
+msgstr ""
+
+#: templates/certificates/verify.html:34
+msgid "Type:"
+msgstr ""
+
+#: templates/certificates/verify.html:36
+msgid "Award:"
+msgstr ""
+
+#: templates/certificates/verify.html:38
+msgid "Season:"
+msgstr ""
+
+#: templates/certificates/verify.html:39
+msgid "Issued:"
+msgstr ""
+
+#: templates/certificates/verify.html:44
+msgid "Download PDF"
+msgstr ""
+
+#: templates/certificates/verify.html:50
+msgid "Certificate revoked"
+msgstr ""
+
+#: templates/certificates/verify.html:53
+#, python-format
+msgid "Certificate %(serial)s was issued but has been revoked."
+msgstr ""
+
+#: templates/certificates/verify.html:59
+msgid "Not found"
+msgstr ""
+
+#: templates/certificates/verify.html:61
+msgid "No certificate matches this number or code."
+msgstr ""
+
+#: templates/content/documents.html:4 templates/content/documents.html:8
+msgid "Official Documents"
+msgstr ""
+
+#: templates/content/documents.html:9
+msgid "Regulations, rules, evaluation criteria and other official files."
+msgstr ""
+
+#: templates/content/documents.html:27 templates/public/rules.html:26
+#, python-format
+msgid "Version %(version)s"
+msgstr ""
+
+#: templates/content/documents.html:31 templates/public/rules.html:30
+msgid "Publication date not set"
+msgstr ""
+
+#: templates/content/documents.html:52
+msgid "No public documents available yet."
+msgstr ""
+
+#: templates/content/media.html:4 templates/content/media.html:8
+#: templates/management/content/media_form.html:7
+#: templates/management/content/media_list.html:4
+#: templates/management/content/media_list.html:7
+#: templates/management/includes/sidebar.html:99
+msgid "Media"
+msgstr ""
+
+#: templates/content/media.html:9
+msgid "Photo gallery, video materials, live stream links and press releases."
+msgstr ""
+
+#: templates/content/media.html:13
+msgid "Photo Gallery"
+msgstr ""
+
+#: templates/content/media.html:31
+msgid "No photos published yet."
+msgstr ""
+
+#: templates/content/media.html:37
+msgid "Video & Live Stream"
+msgstr ""
+
+#: templates/content/media.html:52
+msgid "Watch"
+msgstr ""
+
+#: templates/content/media.html:59
+#: templates/written_evaluations/assignments_list.html:50
+msgid "Open"
+msgstr ""
+
+#: templates/content/media.html:70
+msgid "No video or live stream links yet."
+msgstr ""
+
+#: templates/content/media.html:76
+msgid "Press Releases"
+msgstr ""
+
+#: templates/content/media.html:86
+#: templates/management/oral_rounds/rounds.html:106
+#: templates/management/written_evaluations/list.html:144
+#: templates/notifications/list.html:52
+#: templates/oral_rounds/judge_rounds.html:76
+msgid "View"
+msgstr ""
+
+#: templates/content/media.html:102
+msgid "No press releases yet."
+msgstr ""
+
+#: templates/content/news_detail.html:10
+msgid "Back to news"
+msgstr ""
+
+#: templates/content/news_list.html:9
+msgid "Latest updates from the competition."
+msgstr ""
+
+#: templates/content/news_list.html:34
+msgid "Read more"
+msgstr ""
+
+#: templates/content/news_list.html:42
+msgid "News pagination"
+msgstr ""
+
+#: templates/content/news_list.html:48 templates/management/audit/list.html:111
+#: templates/management/emails/list.html:107
+#: templates/management/includes/pagination.html:12
+#: templates/notifications/list.html:75
+msgid "Previous"
+msgstr ""
+
+#: templates/content/news_list.html:53
+#, python-format
+msgid "Page %(num)s of %(total)s"
+msgstr ""
+
+#: templates/content/news_list.html:60 templates/management/audit/list.html:118
+#: templates/management/emails/list.html:114
+#: templates/management/includes/pagination.html:19
+#: templates/notifications/list.html:85
+msgid "Next"
+msgstr ""
+
+#: templates/content/news_list.html:70
+msgid "No news published yet."
+msgstr ""
+
+#: templates/content/opportunities.html:10
+msgid ""
+"Grants, scholarships, internships and other opportunities that may be "
+"awarded to winning teams or participants. This page is informational — it is "
+"not an application form."
+msgstr ""
+
+#: templates/content/opportunities.html:22
+#, python-format
+msgid "Provided by %(provider)s"
+msgstr ""
+
+#: templates/content/opportunities.html:29
+#, python-format
+msgid "Deadline: %(d)s"
+msgstr ""
+
+#: templates/content/opportunities.html:32
+#, python-format
+msgid "Related award: %(award)s"
+msgstr ""
+
+#: templates/content/opportunities.html:38
+msgid "Learn more"
+msgstr ""
+
+#: templates/content/opportunities.html:43
+msgid "View details"
+msgstr ""
+
+#: templates/content/opportunities.html:53
+msgid "No opportunities published yet."
+msgstr ""
+
+#: templates/content/sponsors.html:4
+#: templates/management/content/sponsors_form.html:7
+#: templates/management/content/sponsors_list.html:4
+#: templates/management/content/sponsors_list.html:7
+#: templates/management/includes/sidebar.html:100
+msgid "Sponsors"
+msgstr ""
+
+#: templates/content/sponsors.html:8 templates/home.html:123
+msgid "Sponsors & Partners"
+msgstr ""
+
+#: templates/content/sponsors.html:9
+msgid "Organizations supporting the International Digital Law Moot."
+msgstr ""
+
+#: templates/content/sponsors.html:28
+msgid "Visit website"
+msgstr ""
+
+#: templates/content/sponsors.html:41
+msgid "No sponsors listed yet."
+msgstr ""
+
+#: templates/emails/password_reset_email.txt:1
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"account at %(site)s."
+msgstr ""
+
+#: templates/emails/password_reset_email.txt:4
+msgid "Please go to the following page and choose a new password:"
+msgstr ""
+
+#: templates/emails/password_reset_email.txt:8
+#, python-format
+msgid "Your email, in case you've forgotten: %(username)s"
+msgstr ""
+
+#: templates/emails/password_reset_email.txt:10
+msgid ""
+"If you did not request this, you can safely ignore this email — your "
+"password will not be changed."
+msgstr ""
+
+#: templates/emails/verify_email.txt:1
+#, python-format
+msgid "Hello %(email)s,"
+msgstr ""
+
+#: templates/emails/verify_email.txt:3
+msgid ""
+"Please verify your email address for the International Digital Law Moot by "
+"opening the link below:"
+msgstr ""
+
+#: templates/emails/verify_email.txt:8
+msgid ""
+"This link will expire in 48 hours. If you did not create an account, you can "
+"safely ignore this email."
+msgstr ""
+
+#: templates/home.html:22
+msgid ""
+"Official electronic platform of the international moot competition in "
+"digital law, organized by Tashkent State University of Law."
+msgstr ""
+
+#: templates/home.html:41
+msgid "Anonymous evaluation"
+msgstr ""
+
+#: templates/home.html:42
+msgid "Server-side round timer"
+msgstr ""
+
+#: templates/home.html:43
+msgid "Verifiable certificates"
+msgstr ""
+
+#: templates/home.html:50
+msgid "Key Upcoming Deadlines"
+msgstr ""
+
+#: templates/home.html:70 templates/public/calendar.html:42
+msgid "Hard deadline"
+msgstr ""
+
+#: templates/home.html:77
+msgid "View full calendar"
+msgstr ""
+
+#: templates/home.html:80
+msgid "No upcoming deadlines have been published yet."
+msgstr ""
+
+#: templates/home.html:89
+msgid "Latest News"
+msgstr ""
+
+#: templates/home.html:92
+msgid "All news"
+msgstr ""
+
+#: templates/home.html:126
+msgid "All sponsors"
+msgstr ""
+
+#: templates/home.html:145
+msgid "Questions about the competition?"
+msgstr ""
+
+#: templates/home.html:149
+msgid "Contact page"
+msgstr ""
+
+#: templates/judges/_form_field.html:20 templates/teams/_form_field.html:20
+#, python-format
+msgid "Current file: %(filename)s"
+msgstr ""
+
+#: templates/judges/availability_list.html:4
+#: templates/judges/availability_list.html:7 templates/judges/dashboard.html:52
+#: templates/management/judges/detail.html:174
+msgid "Availability"
+msgstr ""
+
+#: templates/judges/availability_list.html:9
+msgid ""
+"Keep your availability up to date throughout the season — this is used to "
+"assign written evaluations and oral rounds."
+msgstr ""
+
+#: templates/judges/availability_list.html:18
+msgid "From"
+msgstr ""
+
+#: templates/judges/availability_list.html:19
+msgid "To"
+msgstr ""
+
+#: templates/judges/availability_list.html:20
+#: templates/judges/availability_list.html:32
+#: templates/management/judges/detail.html:182
+msgid "Available"
+msgstr ""
+
+#: templates/judges/availability_list.html:21
+#: templates/judges/expertise_list.html:26
+#: templates/management/judges/detail.html:183
+msgid "Note"
+msgstr ""
+
+#: templates/judges/availability_list.html:34
+msgid "Unavailable"
+msgstr ""
+
+#: templates/judges/availability_list.html:44
+#: templates/judges/documents_list.html:53
+#: templates/judges/expertise_list.html:42
+#: templates/management/cases/batch_detail.html:47
+#: templates/management/oral_rounds/round_detail.html:66
+#: templates/teams/members_list.html:75
+msgid "Remove"
+msgstr ""
+
+#: templates/judges/availability_list.html:56
+msgid "No availability windows added yet."
+msgstr ""
+
+#: templates/judges/availability_list.html:61
+msgid "Add availability window"
+msgstr ""
+
+#: templates/judges/availability_list.html:81
+#: templates/judges/expertise_list.html:81
+msgid "Add"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:4 templates/judges/dashboard.html:57
+#: templates/management/judges/conflicts.html:4
+#: templates/management/judges/conflicts.html:9
+#: templates/management/judges/detail.html:211
+#: templates/management/judges/list.html:14
+msgid "Conflict declarations"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:7
+msgid "Conflict of interest declarations"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:20
+#: templates/judges/documents_list.html:25
+#: templates/management/appeals/detail.html:88
+#: templates/management/certificates/list.html:58
+#: templates/management/certificates/list.html:92
+#: templates/management/content/documents_list.html:21
+#: templates/management/content/media_list.html:21
+#: templates/management/judges/conflicts.html:38
+#: templates/management/judges/detail.html:116
+#: templates/management/judges/detail.html:217
+#: templates/management/oral_rounds/venues.html:46
+#: templates/management/results/dashboard.html:201
+#: templates/public/calendar.html:28
+msgid "Type"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:21
+msgid "Scope"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:22
+msgid "Conflict?"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:23
+#: templates/management/audit/detail.html:38
+msgid "Details"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:24
+#: templates/management/appeals/list.html:25
+#: templates/management/appeals/list.html:49
+#: templates/management/cases/batch_list.html:30
+#: templates/management/cases/questions_list.html:20
+#: templates/management/cases/questions_list.html:57
+#: templates/management/certificates/list.html:94
+#: templates/management/content/news_list.html:22
+#: templates/management/emails/list.html:23
+#: templates/management/emails/list.html:47
+#: templates/management/judges/list.html:32
+#: templates/management/judges/list.html:61
+#: templates/management/memorandums/detail.html:34
+#: templates/management/memorandums/list.html:75
+#: templates/management/memorandums/list.html:119
+#: templates/management/oral_rounds/round_detail.html:94
+#: templates/management/oral_rounds/rounds.html:44
+#: templates/management/oral_rounds/rounds.html:78
+#: templates/management/results/dashboard.html:141
+#: templates/management/seasons/detail.html:50
+#: templates/management/seasons/list.html:21
+#: templates/management/teams/list.html:24
+#: templates/management/teams/list.html:62
+#: templates/management/written_evaluations/list.html:72
+#: templates/management/written_evaluations/list.html:111
+#: templates/oral_rounds/team_schedule.html:25
+#: templates/written_evaluations/assignments_list.html:21
+msgid "Status"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:40
+msgid "Whole season"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:45
+#: templates/management/judges/conflicts.html:40
+#: templates/management/judges/detail.html:219
+msgid "Conflict"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:47
+msgid "No conflict"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:54
+#, python-format
+msgid "Confirmed %(confirmed_date)s"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:57
+msgid "Unconfirmed"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:66
+msgid "Confirm"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:78
+msgid "No declarations yet."
+msgstr ""
+
+#: templates/judges/conflicts_list.html:83
+msgid "New declaration"
+msgstr ""
+
+#: templates/judges/conflicts_list.html:103
+msgid "Submit declaration"
+msgstr ""
+
+#: templates/judges/dashboard.html:4 templates/judges/dashboard.html:7
+msgid "Judge dashboard"
+msgstr ""
+
+#: templates/judges/dashboard.html:27
+#: templates/management/judges/detail.html:85
+#: templates/management/teams/detail.html:84 templates/teams/dashboard.html:67
+msgid "Rejection reason:"
+msgstr ""
+
+#: templates/judges/dashboard.html:37
+#: templates/management/judges/detail.html:29
+msgid "Profile"
+msgstr ""
+
+#: templates/judges/dashboard.html:42 templates/judges/expertise_list.html:4
+#: templates/management/judges/detail.html:92
+#: templates/management/judges/list.html:60
+msgid "Expertise"
+msgstr ""
+
+#: templates/judges/dashboard.html:60
+#, python-format
+msgid "%(counter)s pending"
+msgid_plural "%(counter)s pending"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/judges/dashboard.html:69 templates/teams/dashboard.html:107
+msgid "Application progress"
+msgstr ""
+
+#: templates/judges/dashboard.html:93 templates/teams/dashboard.html:133
+msgid "Submit application"
+msgstr ""
+
+#: templates/judges/documents_list.html:7
+msgid "Supporting documents"
+msgstr ""
+
+#: templates/judges/documents_list.html:14
+#, python-format
+msgid ""
+"Documents cannot be edited while your application is in \"%(status)s\" "
+"status."
+msgstr ""
+
+#: templates/judges/documents_list.html:26
+#: templates/management/judges/detail.html:117
+msgid "File"
+msgstr ""
+
+#: templates/judges/documents_list.html:27
+#: templates/management/judges/detail.html:118
+msgid "Verification"
+msgstr ""
+
+#: templates/judges/documents_list.html:66
+msgid "No documents uploaded yet."
+msgstr ""
+
+#: templates/judges/documents_list.html:72
+msgid "Upload document"
+msgstr ""
+
+#: templates/judges/documents_list.html:92 templates/memorandums/upload.html:57
+msgid "Upload"
+msgstr ""
+
+#: templates/judges/expertise_list.html:7
+msgid "Areas of expertise"
+msgstr ""
+
+#: templates/judges/expertise_list.html:14
+#, python-format
+msgid ""
+"Expertise areas cannot be edited while your application is in \"%(status)s\" "
+"status."
+msgstr ""
+
+#: templates/judges/expertise_list.html:25
+msgid "Area"
+msgstr ""
+
+#: templates/judges/expertise_list.html:55
+msgid "No expertise areas added yet."
+msgstr ""
+
+#: templates/judges/expertise_list.html:61
+msgid "Add expertise area"
+msgstr ""
+
+#: templates/judges/profile_form.html:4 templates/judges/profile_form.html:8
+msgid "Judge profile"
+msgstr ""
+
+#: templates/judges/profile_form.html:15
+#, python-format
+msgid ""
+"Your profile can no longer be edited while your application is in\n"
+"        \"%(status)s\" status. Contact the Organizing Committee if you need\n"
+"        to make a change."
+msgstr ""
+
+#: templates/judges/profile_form.html:23
+#: templates/management/judges/detail.html:40
+#: templates/management/teams/detail.html:48
+#: templates/management/teams/detail.html:164
+msgid "Phone"
+msgstr ""
+
+#: templates/judges/profile_form.html:27
+#: templates/management/judges/detail.html:44
+#: templates/management/judges/list.html:58
+#: templates/management/written_evaluations/assignment.html:26
+msgid "Organization"
+msgstr ""
+
+#: templates/judges/profile_form.html:31
+#: templates/management/judges/detail.html:48
+#: templates/management/teams/detail.html:152
+msgid "Position"
+msgstr ""
+
+#: templates/judges/profile_form.html:39
+#: templates/management/judges/detail.html:56
+msgid "Years of experience"
+msgstr ""
+
+#: templates/judges/profile_form.html:43
+#: templates/management/judges/detail.html:60
+msgid "Languages"
+msgstr ""
+
+#: templates/judges/profile_form.html:47
+msgid "Biography"
+msgstr ""
+
+#: templates/judges/profile_form.html:73
+#: templates/management/cases/case_form.html:31
+#: templates/management/content/documents_form.html:24
+#: templates/management/content/media_form.html:24
+#: templates/management/content/news_form.html:24
+#: templates/management/content/opportunities_form.html:24
+#: templates/management/content/sponsors_form.html:24
+#: templates/management/oral_rounds/venue_form.html:26
+#: templates/management/seasons/deadline_form.html:24
+#: templates/management/seasons/form.html:24 templates/teams/coach_form.html:43
+#: templates/teams/member_form.html:38 templates/teams/team_form.html:38
+msgid "Save"
+msgstr ""
+
+#: templates/judges/signup.html:4 templates/judges/signup.html:9
+msgid "Register as a judge"
+msgstr ""
+
+#: templates/judges/signup.html:30 templates/teams/signup.html:47
+msgid "Create account"
+msgstr ""
+
+#: templates/judges/signup.html:36 templates/teams/signup.html:53
+msgid "Already have an account?"
+msgstr ""
+
+#: templates/judges/signup_done.html:10
+#, python-format
+msgid ""
+"We've sent a verification link to <strong>%(email)s</strong>. Open it to "
+"activate\n"
+"    your account, then sign in to start your judge application."
+msgstr ""
+
+#: templates/judges/signup_done.html:17 templates/teams/signup_done.html:19
+msgid "Go to sign in"
+msgstr ""
+
+#: templates/judges/verify_required.html:10
+msgid ""
+"Your account email is not verified yet. Check your inbox for the "
+"verification link we sent when you registered, then come back to your judge "
+"dashboard."
+msgstr ""
+
+#: templates/management/appeals/detail.html:4
+#: templates/management/appeals/detail.html:19
+msgid "Appeal"
+msgstr ""
+
+#: templates/management/appeals/detail.html:8
 #, python-format
 msgid "Appeal — %(code)s"
 msgstr ""
 
-#: templates/management/appeals/detail.html:26
-#: templates/management/appeals/list.html:13
-#: templates/management/cases/batch_list.html:26
-#: templates/management/cases/case_list.html:18
-#: templates/management/cases/case_list.html:42
-#: templates/management/cases/questions_list.html:26
-#: templates/management/certificates/list.html:39
+#: templates/management/appeals/detail.html:22
+#: templates/management/appeals/list.html:12
+#: templates/management/cases/batch_list.html:29
+#: templates/management/cases/case_list.html:23
+#: templates/management/cases/case_list.html:53
+#: templates/management/cases/questions_list.html:31
+#: templates/management/certificates/list.html:45
 #: templates/management/content/documents_list.html:22
 #: templates/management/content/media_list.html:22
 #: templates/management/content/news_list.html:21
-#: templates/management/memorandums/detail.html:26
-#: templates/management/memorandums/list.html:42
-#: templates/management/oral_rounds/rounds.html:17
-#: templates/management/oral_rounds/stages.html:23
-#: templates/management/oral_rounds/venues.html:23
-#: templates/management/reports/hub.html:16
-#: templates/management/reports/statistics.html:17
-#: templates/management/results/dashboard.html:21
-#: templates/management/teams/detail.html:24
-#: templates/management/teams/list.html:30
-#: templates/management/teams/list.html:52
-#: templates/management/written_evaluations/list.html:17
-#: templates/management/written_evaluations/scores.html:14
+#: templates/management/memorandums/detail.html:22
+#: templates/management/memorandums/list.html:51
+#: templates/management/oral_rounds/rounds.html:18
+#: templates/management/oral_rounds/stages.html:14
+#: templates/management/oral_rounds/venues.html:19
+#: templates/management/reports/hub.html:20
+#: templates/management/results/dashboard.html:24
+#: templates/management/teams/detail.html:32
+#: templates/management/teams/list.html:35
+#: templates/management/teams/list.html:61
+#: templates/management/written_evaluations/list.html:19
+#: templates/management/written_evaluations/scores.html:13
 msgid "Season"
 msgstr ""
 
-#: templates/management/appeals/detail.html:27
-#: templates/management/appeals/list.html:45
-#: templates/management/cases/questions_list.html:48
-#: templates/management/judges/detail.html:32
-#: templates/management/memorandums/detail.html:31
-#: templates/management/memorandums/list.html:99
-#: templates/management/teams/detail.html:30
-#: templates/management/teams/list.html:55
-#: templates/management/written_evaluations/assignment.html:52
+#: templates/management/appeals/detail.html:26
+#: templates/management/appeals/list.html:50
+#: templates/management/cases/questions_list.html:58
+#: templates/management/judges/detail.html:64
+#: templates/management/memorandums/detail.html:42
+#: templates/management/memorandums/list.html:120
+#: templates/management/teams/detail.html:56
+#: templates/management/teams/list.html:64
+#: templates/management/written_evaluations/assignment.html:84
 msgid "Submitted at"
 msgstr ""
 
-#: templates/management/appeals/detail.html:29
+#: templates/management/appeals/detail.html:31
 msgid "Related team"
 msgstr ""
 
-#: templates/management/appeals/detail.html:32
+#: templates/management/appeals/detail.html:37
 msgid "Related round"
 msgstr ""
 
-#: templates/management/appeals/detail.html:47
+#: templates/management/appeals/detail.html:54
 msgid "Decision"
 msgstr ""
 
-#: templates/management/appeals/detail.html:58
+#: templates/management/appeals/detail.html:65
 #, python-format
 msgid "Evidence (%(count)s)"
 msgstr ""
 
-#: templates/management/appeals/detail.html:68
+#: templates/management/appeals/detail.html:75
 msgid "No evidence files attached."
 msgstr ""
 
-#: templates/management/appeals/detail.html:75
+#: templates/management/appeals/detail.html:82
 #, python-format
 msgid "Penalties (%(count)s)"
 msgstr ""
 
-#: templates/management/appeals/detail.html:82
+#: templates/management/appeals/detail.html:89
 msgid "Points"
 msgstr ""
 
-#: templates/management/appeals/detail.html:83
-#: templates/management/appeals/detail.html:100
-#: templates/management/audit/detail.html:31
-#: templates/management/audit/list.html:51
-#: templates/management/certificates/list.html:115
-#: templates/management/teams/detail.html:242
+#: templates/management/appeals/detail.html:90
+#: templates/management/appeals/detail.html:107
+#: templates/management/audit/detail.html:30
+#: templates/management/audit/list.html:63
+#: templates/management/certificates/list.html:130
+#: templates/management/teams/detail.html:321
 msgid "Reason"
 msgstr ""
 
-#: templates/management/appeals/detail.html:84
+#: templates/management/appeals/detail.html:91
 #: templates/management/content/opportunities_list.html:23
 #: templates/management/content/opportunities_list.html:39
 #: templates/management/content/sponsors_list.html:23
 #: templates/management/content/sponsors_list.html:39
-#: templates/management/memorandums/detail.html:73
-#: templates/management/teams/detail.html:65
-#: templates/memorandums/versions.html:25
+#: templates/management/memorandums/detail.html:87
+#: templates/management/teams/detail.html:102
+#: templates/memorandums/versions.html:27
 #: templates/memorandums/versions.html:60
 msgid "Active"
 msgstr ""
 
-#: templates/management/appeals/detail.html:85
-#: templates/management/certificates/list.html:81
-#: templates/management/judges/detail.html:79
-#: templates/management/judges/detail.html:188
-#: templates/management/oral_rounds/rounds.html:69
-#: templates/management/oral_rounds/venues.html:44
-#: templates/management/results/dashboard.html:134
-#: templates/management/teams/detail.html:158
-#: templates/management/written_evaluations/list.html:103
+#: templates/management/appeals/detail.html:92
+#: templates/management/certificates/list.html:95
+#: templates/management/emails/list.html:51
+#: templates/management/judges/detail.html:119
+#: templates/management/judges/detail.html:263
+#: templates/management/oral_rounds/rounds.html:80
+#: templates/management/oral_rounds/venues.html:48
+#: templates/management/results/dashboard.html:206
+#: templates/management/teams/detail.html:224
+#: templates/management/written_evaluations/list.html:113
+#: templates/teams/members_list.html:42
 msgid "Actions"
 msgstr ""
 
-#: templates/management/appeals/detail.html:94
-#: templates/management/memorandums/detail.html:50
-#: templates/management/memorandums/detail.html:85
-#: templates/management/memorandums/detail.html:114
+#: templates/management/appeals/detail.html:101
+#: templates/management/memorandums/detail.html:64
+#: templates/management/memorandums/detail.html:99
+#: templates/management/memorandums/detail.html:130
 #: templates/management/seasons/detail.html:59
-#: templates/management/written_evaluations/assignment.html:55
+#: templates/management/written_evaluations/assignment.html:89
 #: templates/oral_rounds/judge_evaluate.html:85
 msgid "Yes"
 msgstr ""
 
-#: templates/management/appeals/detail.html:94
-#: templates/management/memorandums/detail.html:50
-#: templates/management/memorandums/detail.html:85
-#: templates/management/memorandums/detail.html:114
+#: templates/management/appeals/detail.html:101
+#: templates/management/memorandums/detail.html:64
+#: templates/management/memorandums/detail.html:99
+#: templates/management/memorandums/detail.html:130
 #: templates/management/seasons/detail.html:61
-#: templates/management/written_evaluations/assignment.html:55
+#: templates/management/written_evaluations/assignment.html:89
 #: templates/oral_rounds/judge_evaluate.html:85
 msgid "No"
 msgstr ""
 
-#: templates/management/appeals/detail.html:102
+#: templates/management/appeals/detail.html:113
 msgid "Deactivate"
 msgstr ""
 
-#: templates/management/appeals/detail.html:108
+#: templates/management/appeals/detail.html:120
 msgid "No penalties on this appeal."
 msgstr ""
 
-#: templates/management/appeals/detail.html:118
+#: templates/management/appeals/detail.html:130
 msgid "Decision (FR-APL-003,004)"
 msgstr ""
 
-#: templates/management/appeals/detail.html:124
+#: templates/management/appeals/detail.html:136
 msgid "Decision (required for Satisfied / Rejected)"
 msgstr ""
 
-#: templates/management/appeals/detail.html:139
+#: templates/management/appeals/detail.html:153
 msgid "No transitions available from this status."
 msgstr ""
 
-#: templates/management/appeals/detail.html:144
+#: templates/management/appeals/detail.html:158
 msgid "Apply penalty (FR-APL-004)"
 msgstr ""
 
-#: templates/management/appeals/detail.html:150
+#: templates/management/appeals/detail.html:166
 msgid "Apply penalty"
 msgstr ""
 
-#: templates/management/appeals/list.html:15
-#: templates/management/appeals/list.html:26
-#: templates/management/audit/list.html:20
-#: templates/management/audit/list.html:29
-#: templates/management/cases/case_list.html:20
-#: templates/management/cases/questions_list.html:19
-#: templates/management/cases/questions_list.html:28
-#: templates/management/certificates/list.html:41
-#: templates/management/certificates/list.html:52
-#: templates/management/certificates/list.html:61
-#: templates/management/emails/list.html:20
-#: templates/management/judges/list.html:24
-#: templates/management/memorandums/list.html:44
+#: templates/management/appeals/list.html:16
+#: templates/management/appeals/list.html:29
+#: templates/management/audit/list.html:28
+#: templates/management/audit/list.html:39
+#: templates/management/cases/case_list.html:27
+#: templates/management/cases/questions_list.html:24
+#: templates/management/cases/questions_list.html:35
+#: templates/management/certificates/list.html:49
+#: templates/management/certificates/list.html:62
+#: templates/management/certificates/list.html:73
+#: templates/management/emails/list.html:27
+#: templates/management/judges/list.html:36
 #: templates/management/memorandums/list.html:55
-#: templates/management/memorandums/list.html:64
-#: templates/management/memorandums/list.html:73
-#: templates/management/memorandums/list.html:80
-#: templates/management/oral_rounds/rounds.html:31
-#: templates/management/oral_rounds/rounds.html:42
-#: templates/management/teams/list.html:21
-#: templates/management/teams/list.html:32
-#: templates/management/written_evaluations/list.html:70
-#: templates/management/written_evaluations/list.html:79
+#: templates/management/memorandums/list.html:68
+#: templates/management/memorandums/list.html:79
+#: templates/management/memorandums/list.html:90
+#: templates/management/memorandums/list.html:99
+#: templates/management/oral_rounds/rounds.html:35
+#: templates/management/oral_rounds/rounds.html:48
+#: templates/management/teams/list.html:28
+#: templates/management/teams/list.html:39
+#: templates/management/written_evaluations/list.html:76
+#: templates/management/written_evaluations/list.html:87
 msgid "All"
 msgstr ""
 
-#: templates/management/appeals/list.html:34
-#: templates/management/audit/list.html:39
-#: templates/management/cases/case_list.html:29
-#: templates/management/cases/questions_list.html:37
-#: templates/management/certificates/list.html:68
-#: templates/management/emails/list.html:28
-#: templates/management/judges/conflicts.html:19
-#: templates/management/judges/conflicts.html:29
-#: templates/management/judges/list.html:34
-#: templates/management/memorandums/list.html:88
-#: templates/management/oral_rounds/rounds.html:49
-#: templates/management/teams/list.html:42
-#: templates/management/written_evaluations/list.html:89
+#: templates/management/appeals/list.html:38
+#: templates/management/audit/list.html:50
+#: templates/management/cases/case_list.html:38
+#: templates/management/cases/questions_list.html:46
+#: templates/management/certificates/list.html:81
+#: templates/management/emails/list.html:36
+#: templates/management/judges/conflicts.html:15
+#: templates/management/judges/conflicts.html:28
+#: templates/management/judges/list.html:47
+#: templates/management/memorandums/list.html:108
+#: templates/management/oral_rounds/rounds.html:57
+#: templates/management/teams/list.html:50
+#: templates/management/written_evaluations/list.html:98
 msgid "Filter"
 msgstr ""
 
-#: templates/management/appeals/list.html:43
+#: templates/management/appeals/list.html:48
 msgid "Excerpt"
 msgstr ""
 
-#: templates/management/appeals/list.html:67
+#: templates/management/appeals/list.html:73
 msgid "No appeals found."
 msgstr ""
 
@@ -3261,137 +3292,151 @@ msgstr ""
 msgid "Audit entry"
 msgstr ""
 
-#: templates/management/audit/detail.html:8
+#: templates/management/audit/detail.html:7
 #: templates/management/audit/list.html:4
-#: templates/management/audit/list.html:8
+#: templates/management/audit/list.html:7
+#: templates/management/includes/sidebar.html:118
 msgid "Audit log"
 msgstr ""
 
-#: templates/management/audit/detail.html:20
+#: templates/management/audit/detail.html:19
 msgid "Before"
 msgstr ""
 
-#: templates/management/audit/detail.html:25
+#: templates/management/audit/detail.html:24
 msgid "After"
 msgstr ""
 
-#: templates/management/audit/detail.html:40
-#: templates/management/audit/list.html:55
+#: templates/management/audit/detail.html:39
+#: templates/management/audit/list.html:67
 msgid "System"
 msgstr ""
 
 #: templates/management/audit/detail.html:42
-#: templates/management/audit/list.html:47
+#: templates/management/audit/list.html:59
 msgid "Created at"
 msgstr ""
 
-#: templates/management/audit/detail.html:43
-#: templates/management/audit/list.html:48
+#: templates/management/audit/detail.html:46
+#: templates/management/audit/list.html:60
 msgid "Actor"
 msgstr ""
 
-#: templates/management/audit/detail.html:44
-#: templates/management/audit/list.html:18
-#: templates/management/audit/list.html:49
+#: templates/management/audit/detail.html:50
+#: templates/management/audit/list.html:24
+#: templates/management/audit/list.html:61
 msgid "Action"
 msgstr ""
 
-#: templates/management/audit/detail.html:45
+#: templates/management/audit/detail.html:54
 msgid "IP address"
 msgstr ""
 
-#: templates/management/audit/detail.html:47
+#: templates/management/audit/detail.html:58
 msgid "User agent"
 msgstr ""
 
-#: templates/management/audit/list.html:13
-#: templates/management/cases/case_list.html:13
-#: templates/management/emails/list.html:13
-#: templates/management/judges/list.html:16
-#: templates/management/memorandums/list.html:36
-#: templates/management/teams/list.html:13
+#: templates/management/audit/list.html:12
+#: templates/management/cases/case_list.html:12
+#: templates/management/emails/list.html:12
+#: templates/management/includes/list_toolbar.html:5
+#: templates/management/institutions/list.html:20
+#: templates/management/judges/list.html:20
+#: templates/management/memorandums/list.html:39
+#: templates/management/teams/list.html:12
 msgid "Search"
 msgstr ""
 
-#: templates/management/audit/list.html:14
+#: templates/management/audit/list.html:18
 msgid "Actor email, object id, action…"
 msgstr ""
 
-#: templates/management/audit/list.html:27
+#: templates/management/audit/list.html:35
 msgid "Object type"
 msgstr ""
 
-#: templates/management/audit/list.html:50
+#: templates/management/audit/list.html:62
 msgid "Object"
 msgstr ""
 
-#: templates/management/audit/list.html:77
+#: templates/management/audit/list.html:91
 msgid "No audit log entries found."
 msgstr ""
 
-#: templates/management/audit/list.html:87
-#: templates/management/emails/list.html:82
+#: templates/management/audit/list.html:104
+#: templates/management/emails/list.html:100
 #, python-format
 msgid "Page %(number)s of %(pages)s (%(total)s total)"
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:8
-#: templates/management/cases/batch_form.html:8
-msgid "Batches"
+#: templates/management/base.html:15
+msgid "Open sidebar"
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:13
-#, python-format
-msgid "Published %(date)s"
+#: templates/management/base.html:30
+msgid "Open public site"
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:21
+#: templates/management/cases/batch_detail.html:7
+#: templates/management/cases/batch_form.html:7
+#: templates/management/cases/batch_list.html:7
+#: templates/management/cases/questions_list.html:14
+msgid "Clarification batches"
+msgstr ""
+
+#: templates/management/cases/batch_detail.html:11
 #, python-format
 msgid "Season: %(season)s"
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:28
+#: templates/management/cases/batch_detail.html:14
+#, python-format
+msgid "Published %(date)s"
+msgstr ""
+
+#: templates/management/cases/batch_detail.html:25
 #, python-format
 msgid "Clarifications (%(count)s)"
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:39
+#: templates/management/cases/batch_detail.html:36
 #, python-format
 msgid ""
 "Linked to question from\n"
 "                  %(team_code)s"
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:55
+#: templates/management/cases/batch_detail.html:54
 msgid "No clarifications added yet."
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:61
-#: templates/management/cases/batch_detail.html:66
+#: templates/management/cases/batch_detail.html:60
+#: templates/management/cases/batch_detail.html:67
 msgid "Add clarification"
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:75
-#: templates/management/cases/case_list.html:87
+#: templates/management/cases/batch_detail.html:76
+#: templates/management/cases/case_list.html:96
 msgid "Publish"
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:77
+#: templates/management/cases/batch_detail.html:78
 msgid "This batch has already been published."
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:80
+#: templates/management/cases/batch_detail.html:81
 msgid ""
-"Publishing sends an email to ALL approved teams for this season, simultaneously.\n"
+"Publishing sends an email to ALL approved teams for this season, "
+"simultaneously.\n"
 "          This cannot be undone."
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:83
+#: templates/management/cases/batch_detail.html:84
 msgid ""
 "Publish this batch now? All approved teams will be emailed simultaneously."
 msgstr ""
 
-#: templates/management/cases/batch_detail.html:88
+#: templates/management/cases/batch_detail.html:92
 msgid "Publish batch"
 msgstr ""
 
@@ -3399,12 +3444,12 @@ msgstr ""
 msgid "New Clarification Batch"
 msgstr ""
 
-#: templates/management/cases/batch_form.html:9
+#: templates/management/cases/batch_form.html:8
 msgid "New clarification batch"
 msgstr ""
 
-#: templates/management/cases/batch_form.html:18
-#: templates/teams/team_form.html:33
+#: templates/management/cases/batch_form.html:20
+#: templates/teams/team_form.html:38
 msgid "Create"
 msgstr ""
 
@@ -3412,38 +3457,33 @@ msgstr ""
 msgid "Clarification Batches"
 msgstr ""
 
-#: templates/management/cases/batch_list.html:8
-#: templates/management/cases/questions_list.html:11
-msgid "Clarification batches"
-msgstr ""
-
-#: templates/management/cases/batch_list.html:12
+#: templates/management/cases/batch_list.html:14
 msgid "Review questions"
 msgstr ""
 
-#: templates/management/cases/batch_list.html:16
+#: templates/management/cases/batch_list.html:19
 msgid "New batch"
 msgstr ""
 
-#: templates/management/cases/batch_list.html:25
-#: templates/management/cases/case_list.html:41
+#: templates/management/cases/batch_list.html:28
+#: templates/management/cases/case_list.html:52
 #: templates/management/content/documents_list.html:20
 #: templates/management/content/media_list.html:20
 #: templates/management/content/news_list.html:20
 #: templates/management/content/opportunities_list.html:20
-#: templates/management/results/dashboard.html:130
+#: templates/management/results/dashboard.html:202
 msgid "Title"
 msgstr ""
 
-#: templates/management/cases/batch_list.html:29
-#: templates/management/cases/case_list.html:45
+#: templates/management/cases/batch_list.html:32
+#: templates/management/cases/case_list.html:56
 #: templates/management/content/documents_list.html:24
 #: templates/management/content/media_list.html:23
 #: templates/management/content/news_list.html:23
 msgid "Published at"
 msgstr ""
 
-#: templates/management/cases/batch_list.html:57
+#: templates/management/cases/batch_list.html:59
 msgid "No batches yet."
 msgstr ""
 
@@ -3455,91 +3495,93 @@ msgstr ""
 msgid "New Case File"
 msgstr ""
 
-#: templates/management/cases/case_form.html:8
+#: templates/management/cases/case_form.html:7
 msgid "Case files"
 msgstr ""
 
-#: templates/management/cases/case_form.html:10
-#: templates/management/content/documents_form.html:10
-#: templates/management/content/media_form.html:10
-#: templates/management/content/news_form.html:10
-#: templates/management/content/opportunities_form.html:10
+#: templates/management/cases/case_form.html:8
+#: templates/management/content/documents_form.html:9
+#: templates/management/content/media_form.html:9
+#: templates/management/content/news_form.html:9
+#: templates/management/content/opportunities_form.html:9
 #, python-format
 msgid "Edit %(title)s"
 msgstr ""
 
-#: templates/management/cases/case_form.html:10
-#: templates/management/cases/case_list.html:33
+#: templates/management/cases/case_form.html:8
+#: templates/management/cases/case_list.html:43
 msgid "New case file"
 msgstr ""
 
 #: templates/management/cases/case_form.html:16
 msgid ""
-"A final version has already been published for at least one season. Publishing another\n"
-"    \"final\" version does not automatically withdraw the previous one — check the season carefully."
+"A final version has already been published for at least one season. "
+"Publishing another\n"
+"      \"final\" version does not automatically withdraw the previous one — "
+"check the season carefully."
 msgstr ""
 
 #: templates/management/cases/case_list.html:4
 msgid "Case Files"
 msgstr ""
 
-#: templates/management/cases/case_list.html:8
+#: templates/management/cases/case_list.html:7
 msgid "Case / Fabula files"
 msgstr ""
 
-#: templates/management/cases/case_list.html:14
+#: templates/management/cases/case_list.html:17
 msgid "Title…"
 msgstr ""
 
-#: templates/management/cases/case_list.html:43
+#: templates/management/cases/case_list.html:54
 msgid "Version"
 msgstr ""
 
-#: templates/management/cases/case_list.html:69
+#: templates/management/cases/case_list.html:78
 msgid "Final already published for this season"
 msgstr ""
 
-#: templates/management/cases/case_list.html:83
-#: templates/management/certificates/templates.html:25
-#: templates/management/content/documents_list.html:47
-#: templates/management/content/media_list.html:39
-#: templates/management/content/news_list.html:43
-#: templates/management/content/opportunities_list.html:45
-#: templates/management/content/sponsors_list.html:45
-#: templates/management/oral_rounds/stages.html:53
-#: templates/management/oral_rounds/venues.html:63
-#: templates/management/results/dashboard.html:148
-#: templates/management/seasons/detail.html:156
-#: templates/management/seasons/list.html:53
-#: templates/teams/members_list.html:66
+#: templates/management/cases/case_list.html:91
+#: templates/management/certificates/templates.html:26
+#: templates/management/content/documents_list.html:50
+#: templates/management/content/media_list.html:42
+#: templates/management/content/news_list.html:42
+#: templates/management/content/opportunities_list.html:48
+#: templates/management/content/sponsors_list.html:48
+#: templates/management/oral_rounds/stages.html:56
+#: templates/management/oral_rounds/venues.html:67
+#: templates/management/results/dashboard.html:221
+#: templates/management/seasons/detail.html:151
+#: templates/management/seasons/list.html:49
+#: templates/teams/members_list.html:70
 msgid "Edit"
 msgstr ""
 
-#: templates/management/cases/case_list.html:94
+#: templates/management/cases/case_list.html:106
 msgid "No case files yet."
 msgstr ""
 
-#: templates/management/cases/questions_list.html:46
+#: templates/management/cases/questions_list.html:56
 msgid "Question"
 msgstr ""
 
-#: templates/management/cases/questions_list.html:49
+#: templates/management/cases/questions_list.html:59
 msgid "Admin note"
 msgstr ""
 
-#: templates/management/cases/questions_list.html:50
+#: templates/management/cases/questions_list.html:60
 msgid "Update status"
 msgstr ""
 
-#: templates/management/cases/questions_list.html:77
+#: templates/management/cases/questions_list.html:87
 msgid "Admin note (optional)"
 msgstr ""
 
-#: templates/management/cases/questions_list.html:80
+#: templates/management/cases/questions_list.html:94
 msgid "Apply"
 msgstr ""
 
-#: templates/management/cases/questions_list.html:87
+#: templates/management/cases/questions_list.html:104
 msgid "No questions found."
 msgstr ""
 
@@ -3547,79 +3589,80 @@ msgstr ""
 msgid "Generate Certificate"
 msgstr ""
 
-#: templates/management/certificates/form.html:8
+#: templates/management/certificates/form.html:7
 #: templates/management/certificates/list.html:4
-#: templates/management/certificates/list.html:8
-#: templates/management/certificates/templates.html:9
-#: templates/management/includes/sidebar.html:91
-#: templates/results/team.html:60
+#: templates/management/certificates/list.html:7
+#: templates/management/certificates/templates.html:7
+#: templates/management/includes/sidebar.html:83 templates/results/team.html:70
 msgid "Certificates"
 msgstr ""
 
-#: templates/management/certificates/form.html:9
-#: templates/management/certificates/form.html:18
-#: templates/management/certificates/list.html:13
+#: templates/management/certificates/form.html:8
+#: templates/management/certificates/form.html:19
+#: templates/management/certificates/list.html:19
 msgid "Generate certificate"
 msgstr ""
 
-#: templates/management/certificates/list.html:10
+#: templates/management/certificates/list.html:14
 msgid "Templates"
 msgstr ""
 
-#: templates/management/certificates/list.html:20
+#: templates/management/certificates/list.html:25
 msgid "Bulk generate (FR-CER-002, &sect;22)"
 msgstr ""
 
-#: templates/management/certificates/list.html:23
+#: templates/management/certificates/list.html:28
 msgid ""
-"Issues certificates in the background for all active members and coaches of approved teams,\n"
-"    plus approved judges. People who already hold a non-revoked certificate of the same type are\n"
+"Issues certificates in the background for all active members and coaches of "
+"approved teams,\n"
+"    plus approved judges. People who already hold a non-revoked certificate "
+"of the same type are\n"
 "    skipped."
 msgstr ""
 
-#: templates/management/certificates/list.html:32
+#: templates/management/certificates/list.html:38
 msgid "Start bulk generation"
 msgstr ""
 
-#: templates/management/certificates/list.html:59
-#: templates/management/certificates/list.html:103
+#: templates/management/certificates/list.html:69
+#: templates/management/certificates/list.html:114
 msgid "Revoked"
 msgstr ""
 
-#: templates/management/certificates/list.html:62
+#: templates/management/certificates/list.html:74
 msgid "Valid only"
 msgstr ""
 
-#: templates/management/certificates/list.html:63
+#: templates/management/certificates/list.html:75
 msgid "Revoked only"
 msgstr ""
 
-#: templates/management/certificates/list.html:76
+#: templates/management/certificates/list.html:90
 msgid "Serial"
 msgstr ""
 
-#: templates/management/certificates/list.html:77
-#: templates/management/emails/list.html:36
+#: templates/management/certificates/list.html:91
+#: templates/management/emails/list.html:45
 msgid "Recipient"
 msgstr ""
 
-#: templates/management/certificates/list.html:79
+#: templates/management/certificates/list.html:93
 msgid "Issued"
 msgstr ""
 
-#: templates/management/certificates/list.html:99
+#: templates/management/certificates/list.html:112
 msgid "Valid"
 msgstr ""
 
-#: templates/management/certificates/list.html:112
+#: templates/management/certificates/list.html:126
 msgid "Revoke"
 msgstr ""
 
-#: templates/management/certificates/list.html:119
+#: templates/management/certificates/list.html:135
 msgid "Confirm revoke"
 msgstr ""
 
-#: templates/management/certificates/list.html:128
+#: templates/management/certificates/list.html:148
 msgid "No certificates found."
 msgstr ""
 
@@ -3628,39 +3671,39 @@ msgstr ""
 msgid "Certificate Templates"
 msgstr ""
 
-#: templates/management/certificates/templates.html:22
+#: templates/management/certificates/templates.html:21
 msgid "inactive"
 msgstr ""
 
-#: templates/management/certificates/templates.html:29
+#: templates/management/certificates/templates.html:31
 msgid ""
 "No templates yet — the default built-in template is used until one is "
 "created."
 msgstr ""
 
-#: templates/management/certificates/templates.html:36
+#: templates/management/certificates/templates.html:38
 msgid "Edit template"
 msgstr ""
 
-#: templates/management/certificates/templates.html:36
+#: templates/management/certificates/templates.html:38
 msgid "New template"
 msgstr ""
 
-#: templates/management/certificates/templates.html:47
-#: templates/management/oral_rounds/stages.html:117
-#: templates/management/results/dashboard.html:217
+#: templates/management/certificates/templates.html:50
+#: templates/management/oral_rounds/stages.html:129
+#: templates/management/results/dashboard.html:295
 msgid "Save changes"
 msgstr ""
 
-#: templates/management/certificates/templates.html:47
+#: templates/management/certificates/templates.html:50
 msgid "Create template"
 msgstr ""
 
-#: templates/management/certificates/templates.html:51
+#: templates/management/certificates/templates.html:56
 msgid "Preview PDF"
 msgstr ""
 
-#: templates/management/certificates/templates.html:61
+#: templates/management/certificates/templates.html:68
 msgid "Show default built-in template source"
 msgstr ""
 
@@ -3669,25 +3712,25 @@ msgstr ""
 msgid "Delete %(type)s"
 msgstr ""
 
-#: templates/management/content/confirm_delete.html:8
+#: templates/management/content/confirm_delete.html:7
 #, python-format
 msgid "Delete %(type)s?"
 msgstr ""
 
-#: templates/management/content/confirm_delete.html:10
+#: templates/management/content/confirm_delete.html:12
 #, python-format
 msgid ""
 "Are you sure you want to delete <strong>%(object)s</strong>? This action "
 "cannot be undone."
 msgstr ""
 
-#: templates/management/content/confirm_delete.html:17
-#: templates/management/content/documents_list.html:48
-#: templates/management/content/media_list.html:40
-#: templates/management/content/news_list.html:44
-#: templates/management/content/opportunities_list.html:46
-#: templates/management/content/sponsors_list.html:46
-#: templates/management/results/dashboard.html:151
+#: templates/management/content/confirm_delete.html:20
+#: templates/management/content/documents_list.html:53
+#: templates/management/content/media_list.html:45
+#: templates/management/content/news_list.html:45
+#: templates/management/content/opportunities_list.html:51
+#: templates/management/content/sponsors_list.html:51
+#: templates/management/results/dashboard.html:226
 msgid "Delete"
 msgstr ""
 
@@ -3699,16 +3742,16 @@ msgstr ""
 msgid "New Document"
 msgstr ""
 
-#: templates/management/content/documents_form.html:10
-#: templates/management/content/documents_list.html:12
-#: templates/management/dashboard.html:51
+#: templates/management/content/documents_form.html:11
+#: templates/management/content/documents_list.html:11
+#: templates/management/dashboard.html:72
 msgid "New document"
 msgstr ""
 
-#: templates/management/content/documents_list.html:13
-#: templates/management/content/media_list.html:13
-#: templates/management/content/news_list.html:13
-#: templates/management/content/opportunities_list.html:13
+#: templates/management/content/documents_list.html:12
+#: templates/management/content/media_list.html:12
+#: templates/management/content/news_list.html:12
+#: templates/management/content/opportunities_list.html:12
 msgid "Search by title…"
 msgstr ""
 
@@ -3721,7 +3764,7 @@ msgstr ""
 msgid "Private"
 msgstr ""
 
-#: templates/management/content/documents_list.html:53
+#: templates/management/content/documents_list.html:62
 msgid "No documents yet."
 msgstr ""
 
@@ -3733,13 +3776,13 @@ msgstr ""
 msgid "New Media Item"
 msgstr ""
 
-#: templates/management/content/media_form.html:10
-#: templates/management/content/media_list.html:12
-#: templates/management/dashboard.html:55
+#: templates/management/content/media_form.html:11
+#: templates/management/content/media_list.html:11
+#: templates/management/dashboard.html:73
 msgid "New media item"
 msgstr ""
 
-#: templates/management/content/media_list.html:45
+#: templates/management/content/media_list.html:54
 msgid "No media items yet."
 msgstr ""
 
@@ -3751,13 +3794,13 @@ msgstr ""
 msgid "New News Post"
 msgstr ""
 
-#: templates/management/content/news_form.html:10
-#: templates/management/content/news_list.html:12
-#: templates/management/dashboard.html:47
+#: templates/management/content/news_form.html:11
+#: templates/management/content/news_list.html:11
+#: templates/management/dashboard.html:71
 msgid "New news post"
 msgstr ""
 
-#: templates/management/content/news_list.html:49
+#: templates/management/content/news_list.html:54
 msgid "No news posts yet."
 msgstr ""
 
@@ -3769,9 +3812,9 @@ msgstr ""
 msgid "New Opportunity"
 msgstr ""
 
-#: templates/management/content/opportunities_form.html:10
-#: templates/management/content/opportunities_list.html:12
-#: templates/management/dashboard.html:63
+#: templates/management/content/opportunities_form.html:11
+#: templates/management/content/opportunities_list.html:11
+#: templates/management/dashboard.html:75
 msgid "New opportunity"
 msgstr ""
 
@@ -3780,15 +3823,15 @@ msgid "Category"
 msgstr ""
 
 #: templates/management/content/opportunities_list.html:22
-#: templates/management/memorandums/detail.html:30
-#: templates/management/written_evaluations/assignment.html:28
-#: templates/management/written_evaluations/list.html:100
-#: templates/public/calendar.html:26
+#: templates/management/memorandums/detail.html:38
+#: templates/management/written_evaluations/assignment.html:30
+#: templates/management/written_evaluations/list.html:110
+#: templates/public/calendar.html:27
 #: templates/written_evaluations/assignments_list.html:20
 msgid "Deadline"
 msgstr ""
 
-#: templates/management/content/opportunities_list.html:51
+#: templates/management/content/opportunities_list.html:60
 msgid "No opportunities yet."
 msgstr ""
 
@@ -3800,34 +3843,34 @@ msgstr ""
 msgid "New Sponsor"
 msgstr ""
 
-#: templates/management/content/sponsors_form.html:10
-#: templates/management/seasons/form.html:10
+#: templates/management/content/sponsors_form.html:9
+#: templates/management/seasons/form.html:9
 #, python-format
 msgid "Edit %(name)s"
 msgstr ""
 
-#: templates/management/content/sponsors_form.html:10
-#: templates/management/content/sponsors_list.html:12
-#: templates/management/dashboard.html:59
+#: templates/management/content/sponsors_form.html:11
+#: templates/management/content/sponsors_list.html:11
+#: templates/management/dashboard.html:74
 msgid "New sponsor"
 msgstr ""
 
-#: templates/management/content/sponsors_list.html:13
+#: templates/management/content/sponsors_list.html:12
 msgid "Search by name…"
 msgstr ""
 
 #: templates/management/content/sponsors_list.html:20
-#: templates/management/institutions/list.html:24
-#: templates/management/judges/detail.html:24
-#: templates/management/judges/list.html:43
-#: templates/management/oral_rounds/venues.html:40
+#: templates/management/institutions/list.html:38
+#: templates/management/judges/detail.html:32
+#: templates/management/judges/list.html:57
+#: templates/management/oral_rounds/venues.html:44
 #: templates/management/seasons/list.html:20
-#: templates/management/teams/detail.html:61
-#: templates/management/teams/detail.html:103
-#: templates/management/teams/list.html:50
+#: templates/management/teams/detail.html:98
+#: templates/management/teams/detail.html:148
+#: templates/management/teams/list.html:59
 #: templates/oral_rounds/judge_evaluate.html:70
-#: templates/oral_rounds/judge_evaluate.html:155
-#: templates/teams/members_list.html:35
+#: templates/oral_rounds/judge_evaluate.html:158
+#: templates/teams/members_list.html:37
 msgid "Name"
 msgstr ""
 
@@ -3839,12 +3882,13 @@ msgstr ""
 msgid "Order"
 msgstr ""
 
-#: templates/management/content/sponsors_list.html:51
+#: templates/management/content/sponsors_list.html:60
 msgid "No sponsors yet."
 msgstr ""
 
 #: templates/management/dashboard.html:4 templates/management/dashboard.html:8
-#: templates/management/includes/sidebar.html:6
+#: templates/management/includes/page_header.html:13
+#: templates/management/includes/sidebar.html:17
 msgid "Dashboard"
 msgstr ""
 
@@ -3852,71 +3896,72 @@ msgstr ""
 msgid "Current season:"
 msgstr ""
 
-#: templates/management/dashboard.html:15
+#: templates/management/dashboard.html:16
 msgid "No season is marked as current yet."
 msgstr ""
 
-#: templates/management/dashboard.html:21
-#: templates/management/includes/sidebar.html:15
-#: templates/management/seasons/detail.html:8
-#: templates/management/seasons/form.html:8
+#: templates/management/dashboard.html:24
+#: templates/management/includes/sidebar.html:48
+#: templates/management/seasons/detail.html:7
+#: templates/management/seasons/form.html:7
 #: templates/management/seasons/list.html:4
-#: templates/management/seasons/list.html:8
+#: templates/management/seasons/list.html:7
 msgid "Seasons"
 msgstr ""
 
-#: templates/management/dashboard.html:25
+#: templates/management/dashboard.html:35
 msgid "Published news"
 msgstr ""
 
-#: templates/management/dashboard.html:29
+#: templates/management/dashboard.html:46
 msgid "Active sponsors"
 msgstr ""
 
-#: templates/management/dashboard.html:33
+#: templates/management/dashboard.html:57
 msgid "Public documents"
 msgstr ""
 
-#: templates/management/dashboard.html:39
+#: templates/management/dashboard.html:68
 msgid "Quick links"
 msgstr ""
 
-#: templates/management/dashboard.html:43
-#: templates/management/seasons/form.html:10
+#: templates/management/dashboard.html:70
+#: templates/management/seasons/form.html:11
 #: templates/management/seasons/list.html:11
 msgid "New season"
 msgstr ""
 
 #: templates/management/emails/list.html:4
-#: templates/management/emails/list.html:8
+#: templates/management/emails/list.html:7
+#: templates/management/includes/sidebar.html:117
 msgid "Email log"
 msgstr ""
 
-#: templates/management/emails/list.html:14
+#: templates/management/emails/list.html:17
 msgid "Recipient or subject…"
 msgstr ""
 
-#: templates/management/emails/list.html:37
+#: templates/management/emails/list.html:46
 msgid "Subject"
 msgstr ""
 
-#: templates/management/emails/list.html:39
+#: templates/management/emails/list.html:48
 msgid "Attempts"
 msgstr ""
 
-#: templates/management/emails/list.html:40
+#: templates/management/emails/list.html:49
 msgid "Sent at"
 msgstr ""
 
-#: templates/management/emails/list.html:41
+#: templates/management/emails/list.html:50
 msgid "Error"
 msgstr ""
 
-#: templates/management/emails/list.html:65
+#: templates/management/emails/list.html:76
 msgid "Retry"
 msgstr ""
 
-#: templates/management/emails/list.html:72
+#: templates/management/emails/list.html:87
 msgid "No email log entries found."
 msgstr ""
 
@@ -3924,103 +3969,128 @@ msgstr ""
 msgid "Search…"
 msgstr ""
 
+#: templates/management/includes/page_header.html:8
+msgid "Breadcrumb"
+msgstr ""
+
 #: templates/management/includes/pagination.html:5
 #, python-format
 msgid "Page %(number)s of %(total_pages)s (%(total)s total)"
 msgstr ""
 
-#: templates/management/includes/sidebar.html:11
-msgid "Competition"
+#: templates/management/includes/sidebar.html:7
+msgid "Sidebar"
 msgstr ""
 
-#: templates/management/includes/sidebar.html:21
-msgid "Content"
+#: templates/management/includes/sidebar.html:26
+msgid "Participants"
 msgstr ""
 
-#: templates/management/includes/sidebar.html:45
-msgid "Case / Fabula"
-msgstr ""
-
-#: templates/management/includes/sidebar.html:55
-msgid "Coming soon"
-msgstr ""
-
-#: templates/management/includes/sidebar.html:59
-#: templates/management/institutions/list.html:27
-#: templates/management/oral_rounds/rounds.html:63
-#: templates/management/reports/statistics.html:18
-#: templates/management/teams/detail.html:9
+#: templates/management/includes/sidebar.html:31
+#: templates/management/institutions/list.html:41
+#: templates/management/oral_rounds/rounds.html:74
+#: templates/management/reports/statistics.html:23
+#: templates/management/teams/detail.html:8
 #: templates/management/teams/list.html:4
-#: templates/management/teams/list.html:8
+#: templates/management/teams/list.html:7
 msgid "Teams"
 msgstr ""
 
-#: templates/management/includes/sidebar.html:63
-#: templates/management/institutions/list.html:4
-#: templates/management/institutions/list.html:8
-#: templates/management/institutions/merge.html:8
-#: templates/management/reports/statistics.html:20
-msgid "Institutions"
-msgstr ""
-
-#: templates/management/includes/sidebar.html:67
+#: templates/management/includes/sidebar.html:32
 #: templates/management/judges/conflicts.html:10
-#: templates/management/judges/detail.html:9
+#: templates/management/judges/detail.html:8
 #: templates/management/judges/list.html:4
-#: templates/management/judges/list.html:8
-#: templates/management/oral_rounds/round_detail.html:43
-#: templates/management/oral_rounds/rounds.html:66
+#: templates/management/judges/list.html:7
+#: templates/management/oral_rounds/round_detail.html:44
+#: templates/management/oral_rounds/rounds.html:77
 msgid "Judges"
 msgstr ""
 
-#: templates/management/includes/sidebar.html:71
-#: templates/management/memorandums/deadline_extension.html:8
-#: templates/management/memorandums/detail.html:8
+#: templates/management/includes/sidebar.html:33
+msgid "Conflicts of interest"
+msgstr ""
+
+#: templates/management/includes/sidebar.html:34
+#: templates/management/institutions/list.html:4
+#: templates/management/institutions/list.html:7
+#: templates/management/institutions/merge.html:8
+#: templates/management/reports/statistics.html:45
+msgid "Institutions"
+msgstr ""
+
+#: templates/management/includes/sidebar.html:43
+msgid "Competition"
+msgstr ""
+
+#: templates/management/includes/sidebar.html:49
+msgid "Case / Fabula"
+msgstr ""
+
+#: templates/management/includes/sidebar.html:51
+msgid "Questions"
+msgstr ""
+
+#: templates/management/includes/sidebar.html:60
+#: templates/management/written_evaluations/assignment.html:51
+#: templates/management/written_evaluations/list.html:112
+#: templates/oral_rounds/judge_rounds.html:24
+msgid "Evaluation"
+msgstr ""
+
+#: templates/management/includes/sidebar.html:65
+#: templates/management/memorandums/deadline_extension.html:7
+#: templates/management/memorandums/detail.html:7
 #: templates/management/memorandums/list.html:4
-#: templates/management/memorandums/list.html:8
+#: templates/management/memorandums/list.html:7
 #: templates/memorandums/not_approved.html:4
 #: templates/memorandums/not_approved.html:8
 #: templates/memorandums/overview.html:4 templates/memorandums/overview.html:7
 msgid "Memorandums"
 msgstr ""
 
-#: templates/management/includes/sidebar.html:75
-#: templates/management/written_evaluations/assignment.html:8
-#: templates/management/written_evaluations/list.html:4
-#: templates/management/written_evaluations/list.html:8
-#: templates/management/written_evaluations/scores.html:9
-msgid "Written Evaluations"
+#: templates/management/includes/sidebar.html:66
+msgid "Written evaluations"
 msgstr ""
 
-#: templates/management/includes/sidebar.html:93
+#: templates/management/includes/sidebar.html:67
+#: templates/oral_rounds/judge_rounds.html:4
+#: templates/oral_rounds/judge_rounds.html:7
+msgid "Oral rounds"
+msgstr ""
+
+#: templates/management/includes/sidebar.html:77
+msgid "Outcome"
+msgstr ""
+
+#: templates/management/includes/sidebar.html:92
+msgid "Content"
+msgstr ""
+
+#: templates/management/includes/sidebar.html:110
+msgid "Oversight"
+msgstr ""
+
+#: templates/management/includes/sidebar.html:115
 #: templates/management/reports/hub.html:4
-#: templates/management/reports/hub.html:8
-#: templates/management/reports/statistics.html:8
+#: templates/management/reports/hub.html:7
+#: templates/management/reports/statistics.html:7
 msgid "Reports"
 msgstr ""
 
-#: templates/management/includes/sidebar.html:94
+#: templates/management/includes/sidebar.html:116
 #: templates/management/reports/statistics.html:4
 msgid "Statistics"
 msgstr ""
 
-#: templates/management/includes/sidebar.html:95
-msgid "Email Log"
-msgstr ""
-
-#: templates/management/includes/sidebar.html:96
-msgid "Audit"
-msgstr ""
-
-#: templates/management/institutions/list.html:11
+#: templates/management/institutions/list.html:14
 msgid "Merge duplicates"
 msgstr ""
 
-#: templates/management/institutions/list.html:16
+#: templates/management/institutions/list.html:26
 msgid "Search by name, city, country…"
 msgstr ""
 
-#: templates/management/institutions/list.html:40
+#: templates/management/institutions/list.html:57
 msgid "No institutions yet."
 msgstr ""
 
@@ -4028,44 +4098,45 @@ msgstr ""
 msgid "Merge Institutions"
 msgstr ""
 
-#: templates/management/institutions/merge.html:9
+#: templates/management/institutions/merge.html:7
 msgid "Merge duplicate institutions"
 msgstr ""
 
-#: templates/management/institutions/merge.html:11
+#: templates/management/institutions/merge.html:14
 msgid ""
-"All teams belonging to the duplicate are repointed to the primary institution, then the\n"
+"All teams belonging to the duplicate are repointed to the primary "
+"institution, then the\n"
 "    duplicate is deleted. This cannot be undone."
 msgstr ""
 
-#: templates/management/institutions/merge.html:20
+#: templates/management/institutions/merge.html:23
 msgid "Duplicate (will be deleted)"
 msgstr ""
 
-#: templates/management/institutions/merge.html:24
-#: templates/management/institutions/merge.html:39
+#: templates/management/institutions/merge.html:28
+#: templates/management/institutions/merge.html:44
 msgid "Select institution…"
 msgstr ""
 
-#: templates/management/institutions/merge.html:27
-#: templates/management/institutions/merge.html:42
+#: templates/management/institutions/merge.html:31
+#: templates/management/institutions/merge.html:47
 #, python-format
 msgid "%(name)s (%(counter)s team)"
 msgid_plural "%(name)s (%(counter)s teams)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/management/institutions/merge.html:35
+#: templates/management/institutions/merge.html:39
 msgid "Primary (kept)"
 msgstr ""
 
-#: templates/management/institutions/merge.html:51
+#: templates/management/institutions/merge.html:57
 msgid "Merge"
 msgstr ""
 
 #: templates/management/judges/conflicts.html:7
 #: templates/management/judges/detail.html:7
-#: templates/management/results/dashboard.html:138
+#: templates/management/results/dashboard.html:210
 #: templates/management/teams/detail.html:7
 msgid "Yes,No"
 msgstr ""
@@ -4074,147 +4145,147 @@ msgstr ""
 msgid "No current season"
 msgstr ""
 
-#: templates/management/judges/conflicts.html:21
+#: templates/management/judges/conflicts.html:19
 msgid "All declarations"
 msgstr ""
 
-#: templates/management/judges/conflicts.html:23
+#: templates/management/judges/conflicts.html:21
 msgid "Has conflict only"
 msgstr ""
 
 #: templates/management/judges/conflicts.html:39
-#: templates/management/judges/detail.html:156
+#: templates/management/judges/detail.html:218
 msgid "Target"
 msgstr ""
 
 #: templates/management/judges/conflicts.html:41
-#: templates/management/judges/detail.html:158
-#: templates/management/memorandums/detail.html:118
+#: templates/management/judges/detail.html:220
+#: templates/management/memorandums/detail.html:145
 msgid "Confirmed at"
 msgstr ""
 
 #: templates/management/judges/conflicts.html:59
-#: templates/management/judges/detail.html:171
+#: templates/management/judges/detail.html:233
 msgid "All (season-wide)"
 msgstr ""
 
-#: templates/management/judges/conflicts.html:72
+#: templates/management/judges/conflicts.html:76
 msgid "No declarations found."
 msgstr ""
 
-#: templates/management/judges/detail.html:33
-#: templates/management/teams/detail.html:31
+#: templates/management/judges/detail.html:68
+#: templates/management/teams/detail.html:60
 msgid "Approved at"
 msgstr ""
 
-#: templates/management/judges/detail.html:34
-#: templates/management/teams/detail.html:32
+#: templates/management/judges/detail.html:72
+#: templates/management/teams/detail.html:64
 msgid "Approved by"
 msgstr ""
 
-#: templates/management/judges/detail.html:37
+#: templates/management/judges/detail.html:77
 msgid "Biography:"
 msgstr ""
 
-#: templates/management/judges/detail.html:43
-#: templates/management/teams/detail.html:39
+#: templates/management/judges/detail.html:83
+#: templates/management/teams/detail.html:76
 msgid "Status notes"
 msgstr ""
 
-#: templates/management/judges/detail.html:64
+#: templates/management/judges/detail.html:104
 msgid "No expertise areas declared."
 msgstr ""
 
-#: templates/management/judges/detail.html:104
-#: templates/management/judges/detail.html:216
-#: templates/management/teams/detail.html:197
+#: templates/management/judges/detail.html:152
+#: templates/management/judges/detail.html:295
+#: templates/management/teams/detail.html:270
 msgid "Reject"
 msgstr ""
 
-#: templates/management/judges/detail.html:110
+#: templates/management/judges/detail.html:162
 msgid "No documents."
 msgstr ""
 
-#: templates/management/judges/detail.html:125
+#: templates/management/judges/detail.html:180
 #: templates/oral_rounds/operator.html:63
 msgid "Start"
 msgstr ""
 
-#: templates/management/judges/detail.html:126
+#: templates/management/judges/detail.html:181
 msgid "End"
 msgstr ""
 
-#: templates/management/judges/detail.html:140
+#: templates/management/judges/detail.html:199
 msgid "No availability declared."
 msgstr ""
 
-#: templates/management/judges/detail.html:178
+#: templates/management/judges/detail.html:250
 msgid "No conflict declarations."
 msgstr ""
 
-#: templates/management/judges/detail.html:195
-#: templates/management/teams/detail.html:165
+#: templates/management/judges/detail.html:271
+#: templates/management/teams/detail.html:232
 msgid "Start review"
 msgstr ""
 
-#: templates/management/judges/detail.html:205
-#: templates/management/teams/detail.html:175
+#: templates/management/judges/detail.html:282
+#: templates/management/teams/detail.html:243
 msgid "Approve"
 msgstr ""
 
-#: templates/management/judges/detail.html:211
-#: templates/management/teams/detail.html:192
+#: templates/management/judges/detail.html:288
+#: templates/management/teams/detail.html:263
 msgid "Rejection reason"
 msgstr ""
 
-#: templates/management/judges/detail.html:224
+#: templates/management/judges/detail.html:303
 msgid "Suspension reason"
 msgstr ""
 
-#: templates/management/judges/detail.html:229
+#: templates/management/judges/detail.html:311
 msgid "Suspend"
 msgstr ""
 
-#: templates/management/judges/detail.html:239
+#: templates/management/judges/detail.html:322
 msgid "Reinstate"
 msgstr ""
 
-#: templates/management/judges/detail.html:246
-#: templates/management/teams/detail.html:228
+#: templates/management/judges/detail.html:329
+#: templates/management/teams/detail.html:306
 #, python-format
 msgid "No actions available for status \"%(status)s\"."
 msgstr ""
 
-#: templates/management/judges/detail.html:253
+#: templates/management/judges/detail.html:336
 msgid "Workload limits"
 msgstr ""
 
-#: templates/management/judges/detail.html:257
+#: templates/management/judges/detail.html:340
 msgid "Max written assignments"
 msgstr ""
 
-#: templates/management/judges/detail.html:261
+#: templates/management/judges/detail.html:345
 msgid "Max oral rounds"
 msgstr ""
 
-#: templates/management/judges/detail.html:267
+#: templates/management/judges/detail.html:353
 msgid "Update workload"
 msgstr ""
 
-#: templates/management/judges/list.html:18
+#: templates/management/judges/list.html:26
 msgid "Email, organization, country…"
 msgstr ""
 
-#: templates/management/judges/list.html:49
+#: templates/management/judges/list.html:63
 msgid "Workload"
 msgstr ""
 
-#: templates/management/judges/list.html:77
+#: templates/management/judges/list.html:99
 #, python-format
 msgid "%(written)s written / %(oral)s oral"
 msgstr ""
 
-#: templates/management/judges/list.html:82
+#: templates/management/judges/list.html:107
 msgid "No judges found."
 msgstr ""
 
@@ -4222,315 +4293,318 @@ msgstr ""
 msgid "Extend deadline for all"
 msgstr ""
 
-#: templates/management/memorandums/deadline_extension.html:9
+#: templates/management/memorandums/deadline_extension.html:8
 msgid "Outage mode: extend deadline for all"
 msgstr ""
 
-#: templates/management/memorandums/deadline_extension.html:11
+#: templates/management/memorandums/deadline_extension.html:9
 msgid ""
-"FR-MEM-009 — use only for a confirmed technical outage. This immediately moves the\n"
-"    selected deadline for every team in the season, not just one."
+"FR-MEM-009 — use only for a confirmed technical outage. This immediately "
+"moves the\n"
+"selected deadline for every team in the season, not just one."
 msgstr ""
 
 #: templates/management/memorandums/deadline_extension.html:17
 msgid ""
-"Warning: submitting this form emails <strong>every approved team</strong> in the selected\n"
-"  season simultaneously to notify them of the new deadline. This action is logged and cannot\n"
-"  be undone automatically."
+"Warning: submitting this form emails <strong>every approved team</strong> in "
+"the selected\n"
+"    season simultaneously to notify them of the new deadline. This action is "
+"logged and cannot\n"
+"    be undone automatically."
 msgstr ""
 
-#: templates/management/memorandums/deadline_extension.html:28
+#: templates/management/memorandums/deadline_extension.html:30
 msgid "Extend deadline for all approved teams"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:24
+#: templates/management/memorandums/detail.html:19
 msgid "Memorandum"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:28
-#: templates/management/memorandums/list.html:53
-#: templates/management/memorandums/list.html:97
-#: templates/management/written_evaluations/list.html:98
-#: templates/management/written_evaluations/scores.html:32
+#: templates/management/memorandums/detail.html:30
+#: templates/management/memorandums/list.html:64
+#: templates/management/memorandums/list.html:118
+#: templates/management/written_evaluations/list.html:108
+#: templates/management/written_evaluations/scores.html:33
 #: templates/written_evaluations/assignments_list.html:19
 msgid "Side"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:32
+#: templates/management/memorandums/detail.html:46
 msgid "Late minutes"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:34
+#: templates/management/memorandums/detail.html:50
 msgid "Penalty points"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:39
-#: templates/management/memorandums/list.html:128
+#: templates/management/memorandums/detail.html:54
+#: templates/management/memorandums/list.html:146
 msgid "overridden"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:45
+#: templates/management/memorandums/detail.html:59
 msgid "Anonymity status"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:49
+#: templates/management/memorandums/detail.html:63
 msgid "Late exception granted"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:54
+#: templates/management/memorandums/detail.html:68
 msgid "Late exception reason"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:63
+#: templates/management/memorandums/detail.html:77
 #, python-format
 msgid "Versions (%(count)s)"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:70
+#: templates/management/memorandums/detail.html:84
 msgid "Uploaded at"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:71
+#: templates/management/memorandums/detail.html:85
 msgid "Uploaded by"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:72
+#: templates/management/memorandums/detail.html:86
 msgid "Scan status"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:74
+#: templates/management/memorandums/detail.html:88
 msgid "Metadata issues"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:75
+#: templates/management/memorandums/detail.html:89
 msgid "Files"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:89
+#: templates/management/memorandums/detail.html:103
 #, python-format
 msgid "%(counter)s issue"
 msgid_plural "%(counter)s issues"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/management/memorandums/detail.html:99
-#: templates/memorandums/versions.html:23
+#: templates/management/memorandums/detail.html:113
+#: templates/memorandums/versions.html:25
 msgid "Editable"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:103
+#: templates/management/memorandums/detail.html:117
 #: templates/memorandums/versions.html:70
 msgid "No versions uploaded yet."
 msgstr ""
 
-#: templates/management/memorandums/detail.html:111
-#: templates/memorandums/overview.html:100
+#: templates/management/memorandums/detail.html:125
+#: templates/memorandums/overview.html:108
 msgid "AI declaration"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:114
+#: templates/management/memorandums/detail.html:129
 msgid "Used AI"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:115
+#: templates/management/memorandums/detail.html:133
 msgid "Tools"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:116
+#: templates/management/memorandums/detail.html:137
 msgid "Purpose"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:117
+#: templates/management/memorandums/detail.html:141
 msgid "Confirmed by"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:120
+#: templates/management/memorandums/detail.html:149
 msgid "Usage description"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:125
+#: templates/management/memorandums/detail.html:154
 msgid "No AI declaration submitted yet."
 msgstr ""
 
-#: templates/management/memorandums/detail.html:133
+#: templates/management/memorandums/detail.html:162
 msgid "Penalty override (BR-PEN-002)"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:140
+#: templates/management/memorandums/detail.html:171
 msgid "Override penalty"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:147
+#: templates/management/memorandums/detail.html:178
 msgid "Late-submission exception (FR-MEM-008)"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:154
+#: templates/management/memorandums/detail.html:187
 msgid "Grant exception"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:161
+#: templates/management/memorandums/detail.html:194
 msgid "Anonymity status (FR-MEM-005)"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:168
+#: templates/management/memorandums/detail.html:203
 msgid "Update anonymity status"
 msgstr ""
 
-#: templates/management/memorandums/list.html:11
+#: templates/management/memorandums/list.html:14
 msgid "Outage: extend deadline for all"
 msgstr ""
 
-#: templates/management/memorandums/list.html:21
+#: templates/management/memorandums/list.html:24
 msgid "Not submitted"
 msgstr ""
 
-#: templates/management/memorandums/list.html:29
+#: templates/management/memorandums/list.html:32
 msgid "Flagged (anonymity)"
 msgstr ""
 
-#: templates/management/memorandums/list.html:38
+#: templates/management/memorandums/list.html:45
 msgid "Anonymous code, team name…"
 msgstr ""
 
-#: templates/management/memorandums/list.html:71
-#: templates/management/memorandums/list.html:103
+#: templates/management/memorandums/list.html:86
+#: templates/management/memorandums/list.html:124
 msgid "Anonymity"
 msgstr ""
 
-#: templates/management/memorandums/list.html:74
+#: templates/management/memorandums/list.html:91
 msgid "Flagged only"
 msgstr ""
 
-#: templates/management/memorandums/list.html:78
-#: templates/management/memorandums/list.html:102
-#: templates/memorandums/versions.html:24
+#: templates/management/memorandums/list.html:95
+#: templates/management/memorandums/list.html:123
+#: templates/memorandums/versions.html:26
 msgid "Scan"
 msgstr ""
 
-#: templates/management/memorandums/list.html:100
+#: templates/management/memorandums/list.html:121
 msgid "Late"
 msgstr ""
 
-#: templates/management/memorandums/list.html:101
-#: templates/management/written_evaluations/scores.html:36
+#: templates/management/memorandums/list.html:122
+#: templates/management/written_evaluations/scores.html:37
 msgid "Penalty"
 msgstr ""
 
-#: templates/management/memorandums/list.html:104
+#: templates/management/memorandums/list.html:125
 msgid "Versions"
 msgstr ""
 
-#: templates/management/memorandums/list.html:123
+#: templates/management/memorandums/list.html:142
 #, python-format
 msgid "%(minutes)s min"
 msgstr ""
 
-#: templates/management/memorandums/list.html:158
+#: templates/management/memorandums/list.html:172
 msgid "No memorandums found."
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:9
-#: templates/management/oral_rounds/round_form.html:10
-msgid "Rounds"
-msgstr ""
-
-#: templates/management/oral_rounds/round_detail.html:12
+#: templates/management/oral_rounds/round_detail.html:7
 #: templates/oral_rounds/judge_evaluate.html:11
 #: templates/oral_rounds/operator.html:32
 #, python-format
 msgid "Round %(n)s"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:19
-#: templates/management/oral_rounds/rounds.html:80
+#: templates/management/oral_rounds/round_detail.html:8
+#: templates/management/oral_rounds/round_form.html:8
+msgid "Rounds"
+msgstr ""
+
+#: templates/management/oral_rounds/round_detail.html:18
+#: templates/management/oral_rounds/rounds.html:91
 #: templates/oral_rounds/operator.html:36
 msgid "vs"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:28
+#: templates/management/oral_rounds/round_detail.html:27
 msgid "Schedule"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:35
+#: templates/management/oral_rounds/round_detail.html:36
 msgid "Save schedule"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:48
-#: templates/management/written_evaluations/list.html:58
+#: templates/management/oral_rounds/round_detail.html:51
+#: templates/management/written_evaluations/list.html:62
 msgid "Assign judges"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:59
+#: templates/management/oral_rounds/round_detail.html:61
 msgid "Presiding"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:69
+#: templates/management/oral_rounds/round_detail.html:70
 msgid "No judges assigned yet."
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:76
+#: templates/management/oral_rounds/round_detail.html:77
 msgid "Timers"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:81
+#: templates/management/oral_rounds/round_detail.html:84
 msgid "Create timers"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:88
+#: templates/management/oral_rounds/round_detail.html:92
 msgid "Segment"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:89
+#: templates/management/oral_rounds/round_detail.html:93
 #: templates/oral_rounds/operator.html:57
 msgid "Allocated"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:91
+#: templates/management/oral_rounds/round_detail.html:95
 msgid "Elapsed"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:104
+#: templates/management/oral_rounds/round_detail.html:108
 msgid "Timers not created yet."
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:112
+#: templates/management/oral_rounds/round_detail.html:117
 msgid "Operator link"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:114
+#: templates/management/oral_rounds/round_detail.html:119
 msgid ""
 "Issues a one-time, time-limited link to the timer operator page. The raw "
 "link is shown once in the confirmation banner above — copy it immediately, "
 "it cannot be retrieved again."
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:120
+#: templates/management/oral_rounds/round_detail.html:127
 msgid "Issue operator link"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:129
+#: templates/management/oral_rounds/round_detail.html:136
 msgid "Scores"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:132
-#: templates/management/oral_rounds/round_detail.html:136
+#: templates/management/oral_rounds/round_detail.html:139
+#: templates/management/oral_rounds/round_detail.html:143
 #, python-format
 msgid "%(code)s average"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:140
+#: templates/management/oral_rounds/round_detail.html:147
 msgid "Suggested winner"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:142
+#: templates/management/oral_rounds/round_detail.html:149
 msgid "— tie / pending —"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:147
+#: templates/management/oral_rounds/round_detail.html:154
 msgid "Finalized winner"
 msgstr ""
 
-#: templates/management/oral_rounds/round_detail.html:159
+#: templates/management/oral_rounds/round_detail.html:167
 msgid "Finalize round"
 msgstr ""
 
@@ -4538,323 +4612,322 @@ msgstr ""
 msgid "Add round"
 msgstr ""
 
-#: templates/management/oral_rounds/round_form.html:12
-#: templates/management/oral_rounds/rounds.html:53
-#: templates/management/oral_rounds/stages.html:94
+#: templates/management/oral_rounds/round_form.html:7
+#: templates/management/oral_rounds/rounds.html:63
+#: templates/management/oral_rounds/stages.html:105
 msgid "Add round manually"
 msgstr ""
 
-#: templates/management/oral_rounds/round_form.html:14
+#: templates/management/oral_rounds/round_form.html:16
 msgid "manual pairing method: pick the stage and the two teams directly."
 msgstr ""
 
-#: templates/management/oral_rounds/round_form.html:25
+#: templates/management/oral_rounds/round_form.html:27
 msgid "Create round"
 msgstr ""
 
-#: templates/management/oral_rounds/rounds.html:11
+#: templates/management/oral_rounds/rounds.html:8
 #: templates/management/oral_rounds/stages.html:4
 #: templates/management/oral_rounds/stages.html:8
-#: templates/management/oral_rounds/venues.html:12
+#: templates/management/oral_rounds/venues.html:8
 msgid "Stages"
 msgstr ""
 
-#: templates/management/oral_rounds/rounds.html:20
-#: templates/management/oral_rounds/stages.html:26
-#: templates/management/oral_rounds/venues.html:26
-#: templates/management/results/dashboard.html:24
+#: templates/management/oral_rounds/rounds.html:22
+#: templates/management/oral_rounds/stages.html:18
+#: templates/management/oral_rounds/venues.html:23
+#: templates/management/results/dashboard.html:28
 #: templates/management/seasons/list.html:22
-#: templates/management/seasons/list.html:44
-#: templates/management/written_evaluations/list.html:20
+#: templates/management/seasons/list.html:39
+#: templates/management/written_evaluations/list.html:23
 #: templates/management/written_evaluations/scores.html:17
 msgid "Current"
 msgstr ""
 
-#: templates/management/oral_rounds/rounds.html:29
-#: templates/management/oral_rounds/rounds.html:61
+#: templates/management/oral_rounds/rounds.html:31
+#: templates/management/oral_rounds/rounds.html:72
 #: templates/oral_rounds/judge_rounds.html:18
 #: templates/oral_rounds/team_schedule.html:20
-#: templates/public/calendar.html:24
+#: templates/public/calendar.html:25
 msgid "Stage"
 msgstr ""
 
-#: templates/management/oral_rounds/rounds.html:64
+#: templates/management/oral_rounds/rounds.html:75
 #: templates/management/seasons/detail.html:74
-#: templates/management/seasons/detail.html:136
 #: templates/oral_rounds/judge_rounds.html:20
 #: templates/oral_rounds/team_schedule.html:22
 msgid "Starts at"
 msgstr ""
 
-#: templates/management/oral_rounds/rounds.html:65
+#: templates/management/oral_rounds/rounds.html:76
 msgid "Venue"
 msgstr ""
 
-#: templates/management/oral_rounds/rounds.html:68
+#: templates/management/oral_rounds/rounds.html:79
 msgid "Winner"
 msgstr ""
 
-#: templates/management/oral_rounds/rounds.html:84
+#: templates/management/oral_rounds/rounds.html:95
 #, python-format
 msgid "%(claimant)s vs %(respondent)s"
 msgstr ""
 
-#: templates/management/oral_rounds/rounds.html:102
+#: templates/management/oral_rounds/rounds.html:114
 msgid "No rounds found."
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:12
+#: templates/management/oral_rounds/stages.html:30
 msgid "All rounds"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:16
-#: templates/management/oral_rounds/venue_form.html:10
+#: templates/management/oral_rounds/stages.html:34
+#: templates/management/oral_rounds/venue_form.html:8
 #: templates/management/oral_rounds/venues.html:4
-#: templates/management/oral_rounds/venues.html:8
+#: templates/management/oral_rounds/venues.html:7
 msgid "Venues"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:45
+#: templates/management/oral_rounds/stages.html:48
 #, python-format
 msgid "%(counter)s judge/round"
 msgid_plural "%(counter)s judges/round"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/management/oral_rounds/stages.html:46
+#: templates/management/oral_rounds/stages.html:49
 #, python-format
 msgid "top %(n)s advance"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:51
+#: templates/management/oral_rounds/stages.html:54
 #, python-format
 msgid "%(counter)s round"
 msgid_plural "%(counter)s rounds"
 msgstr[0] ""
 msgstr[1] ""
 
-#: templates/management/oral_rounds/stages.html:56
+#: templates/management/oral_rounds/stages.html:59
 msgid "View rounds"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:63
+#: templates/management/oral_rounds/stages.html:66
 msgid "Pairings already generated for this stage."
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:69
+#: templates/management/oral_rounds/stages.html:74
 msgid "Generate pairings (random draw)"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:75
+#: templates/management/oral_rounds/stages.html:80
 msgid "Generate pairings (seeded)"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:80
+#: templates/management/oral_rounds/stages.html:85
 msgid "Ranked team codes (one per line, best seed first)"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:87
+#: templates/management/oral_rounds/stages.html:96
 msgid "Generate pairings"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:100
+#: templates/management/oral_rounds/stages.html:111
 msgid "No stages yet for this season."
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:107
+#: templates/management/oral_rounds/stages.html:118
 msgid "Edit stage"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:107
+#: templates/management/oral_rounds/stages.html:118
 msgid "New stage"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:117
+#: templates/management/oral_rounds/stages.html:129
 msgid "Create stage"
 msgstr ""
 
 #: templates/management/oral_rounds/venue_form.html:4
-#: templates/management/oral_rounds/venue_form.html:13
+#: templates/management/oral_rounds/venue_form.html:7
 msgid "Edit venue"
 msgstr ""
 
 #: templates/management/oral_rounds/venue_form.html:4
-#: templates/management/oral_rounds/venue_form.html:13
-#: templates/management/oral_rounds/venues.html:16
+#: templates/management/oral_rounds/venue_form.html:7
+#: templates/management/oral_rounds/venues.html:35
 msgid "Add venue"
 msgstr ""
 
-#: templates/management/oral_rounds/venues.html:41
+#: templates/management/oral_rounds/venues.html:45
 msgid "Room"
 msgstr ""
 
-#: templates/management/oral_rounds/venues.html:43
+#: templates/management/oral_rounds/venues.html:47
 msgid "Meeting link"
 msgstr ""
 
-#: templates/management/oral_rounds/venues.html:56
+#: templates/management/oral_rounds/venues.html:60
 msgid "Link"
 msgstr ""
 
-#: templates/management/oral_rounds/venues.html:68
+#: templates/management/oral_rounds/venues.html:75
 msgid "No venues yet."
 msgstr ""
 
-#: templates/management/reports/hub.html:10
-#: templates/management/reports/statistics.html:9
+#: templates/management/reports/hub.html:14
+#: templates/management/reports/statistics.html:8
 msgid "Cross-season statistics"
 msgstr ""
 
-#: templates/management/reports/hub.html:34
+#: templates/management/reports/hub.html:44
 msgid "Scoped to the selected season."
 msgstr ""
 
-#: templates/management/reports/hub.html:36
+#: templates/management/reports/hub.html:46
 msgid "Covers all seasons (judges are not season-specific)."
 msgstr ""
 
-#: templates/management/reports/hub.html:40
+#: templates/management/reports/hub.html:52
 msgid "Select a season to download."
 msgstr ""
 
-#: templates/management/reports/hub.html:44
+#: templates/management/reports/hub.html:58
 msgid "Download .xlsx"
 msgstr ""
 
-#: templates/management/reports/hub.html:49
+#: templates/management/reports/hub.html:63
 msgid "No reports registered."
 msgstr ""
 
-#: templates/management/reports/statistics.html:10
+#: templates/management/reports/statistics.html:9
 msgid "Read-only overview — one row per season (TZ §23)."
 msgstr ""
 
-#: templates/management/reports/statistics.html:19
+#: templates/management/reports/statistics.html:34
 msgid "Countries"
 msgstr ""
 
-#: templates/management/reports/statistics.html:21
+#: templates/management/reports/statistics.html:56
 msgid "Memoranda submitted"
 msgstr ""
 
-#: templates/management/reports/statistics.html:22
+#: templates/management/reports/statistics.html:67
 msgid "Judges approved"
 msgstr ""
 
-#: templates/management/reports/statistics.html:23
+#: templates/management/reports/statistics.html:78
 msgid "Rounds finalized"
 msgstr ""
 
-#: templates/management/reports/statistics.html:24
+#: templates/management/reports/statistics.html:89
 msgid "Certificates issued"
 msgstr ""
 
-#: templates/management/reports/statistics.html:44
-#: templates/management/seasons/list.html:59
+#: templates/management/reports/statistics.html:102
+#: templates/management/seasons/list.html:58
 msgid "No seasons yet."
 msgstr ""
 
-#: templates/management/results/dashboard.html:14
+#: templates/management/results/dashboard.html:17
 msgid "Calculate results"
 msgstr ""
 
-#: templates/management/results/dashboard.html:37
+#: templates/management/results/dashboard.html:97
 msgid "Workflow status:"
 msgstr ""
 
-#: templates/management/results/dashboard.html:40
+#: templates/management/results/dashboard.html:100
 msgid "Mixed states — recalculate before advancing."
 msgstr ""
 
-#: templates/management/results/dashboard.html:51
+#: templates/management/results/dashboard.html:112
 msgid "I understand this becomes public + teams emailed"
 msgstr ""
 
-#: templates/management/results/dashboard.html:56
+#: templates/management/results/dashboard.html:118
 #, python-format
 msgid "Advance to %(target)s"
 msgstr ""
 
-#: templates/management/results/dashboard.html:60
+#: templates/management/results/dashboard.html:122
 msgid "Final stage reached."
 msgstr ""
 
-#: templates/management/results/dashboard.html:69
-#: templates/results/public.html:19 templates/results/team.html:24
+#: templates/management/results/dashboard.html:133
+#: templates/results/public.html:20 templates/results/team.html:31
 msgid "Rank"
 msgstr ""
 
-#: templates/management/results/dashboard.html:71
-#: templates/results/public.html:21 templates/results/team.html:29
+#: templates/management/results/dashboard.html:135
+#: templates/results/public.html:22 templates/results/team.html:36
 #, python-format
 msgid "Written %%"
 msgstr ""
 
-#: templates/management/results/dashboard.html:72
-#: templates/results/public.html:22 templates/results/team.html:35
+#: templates/management/results/dashboard.html:136
+#: templates/results/public.html:23 templates/results/team.html:42
 #, python-format
 msgid "Oral %%"
 msgstr ""
 
-#: templates/management/results/dashboard.html:73
+#: templates/management/results/dashboard.html:137
 msgid "Penalties"
 msgstr ""
 
-#: templates/management/results/dashboard.html:75
-#: templates/results/public.html:24 templates/results/team.html:47
+#: templates/management/results/dashboard.html:139
+#: templates/results/public.html:25 templates/results/team.html:54
 msgid "Wins"
 msgstr ""
 
-#: templates/management/results/dashboard.html:76
+#: templates/management/results/dashboard.html:140
 msgid "Tie-break"
 msgstr ""
 
-#: templates/management/results/dashboard.html:111
+#: templates/management/results/dashboard.html:181
 msgid "No results calculated for this season yet."
 msgstr ""
 
-#: templates/management/results/dashboard.html:123
+#: templates/management/results/dashboard.html:195
 msgid "Awards (FR-RES-007)"
 msgstr ""
 
-#: templates/management/results/dashboard.html:132
+#: templates/management/results/dashboard.html:204
 msgid "Member"
 msgstr ""
 
-#: templates/management/results/dashboard.html:156
+#: templates/management/results/dashboard.html:232
 msgid "No awards yet."
 msgstr ""
 
-#: templates/management/results/dashboard.html:165
+#: templates/management/results/dashboard.html:241
 msgid "Best memorandum — hint (highest written raw score)"
 msgstr ""
 
-#: templates/management/results/dashboard.html:167
-#: templates/management/results/dashboard.html:187
+#: templates/management/results/dashboard.html:243
+#: templates/management/results/dashboard.html:263
 msgid "Suggestion only — the award above still requires a manual pick."
 msgstr ""
 
-#: templates/management/results/dashboard.html:177
+#: templates/management/results/dashboard.html:253
 msgid "No written scores yet."
 msgstr ""
 
-#: templates/management/results/dashboard.html:185
+#: templates/management/results/dashboard.html:261
 msgid "Best speaker — hint (highest average SpeakerEvaluation score)"
 msgstr ""
 
-#: templates/management/results/dashboard.html:197
+#: templates/management/results/dashboard.html:273
 msgid "No eligible speaker evaluations yet."
 msgstr ""
 
-#: templates/management/results/dashboard.html:207
+#: templates/management/results/dashboard.html:283
 msgid "Edit award"
 msgstr ""
 
-#: templates/management/results/dashboard.html:207
+#: templates/management/results/dashboard.html:283
 msgid "New award"
 msgstr ""
 
-#: templates/management/results/dashboard.html:217
+#: templates/management/results/dashboard.html:295
 msgid "Create award"
 msgstr ""
 
@@ -4866,42 +4939,42 @@ msgstr ""
 msgid "New Deadline"
 msgstr ""
 
-#: templates/management/seasons/deadline_form.html:10
+#: templates/management/seasons/deadline_form.html:9
 msgid "Edit deadline"
 msgstr ""
 
-#: templates/management/seasons/deadline_form.html:10
+#: templates/management/seasons/deadline_form.html:11
 msgid "New deadline"
 msgstr ""
 
-#: templates/management/seasons/detail.html:14
+#: templates/management/seasons/detail.html:15
 msgid "Edit season"
 msgstr ""
 
-#: templates/management/seasons/detail.html:18
+#: templates/management/seasons/detail.html:20
 msgid "Archived (read-only)"
 msgstr ""
 
-#: templates/management/seasons/detail.html:21
+#: templates/management/seasons/detail.html:23
 msgid ""
 "Archive this season? The season becomes read-only — no further edits, "
 "submissions, or scoring will be possible. This cannot be undone from here."
 msgstr ""
 
-#: templates/management/seasons/detail.html:27
+#: templates/management/seasons/detail.html:31
 msgid "Archive season"
 msgstr ""
 
-#: templates/management/seasons/detail.html:37
+#: templates/management/seasons/detail.html:39
 msgid "Overview"
 msgstr ""
 
-#: templates/management/seasons/detail.html:40
+#: templates/management/seasons/detail.html:42
 #: templates/management/seasons/list.html:19
 msgid "Year"
 msgstr ""
 
-#: templates/management/seasons/detail.html:44
+#: templates/management/seasons/detail.html:46
 msgid "Slug"
 msgstr ""
 
@@ -4918,7 +4991,6 @@ msgid "Language"
 msgstr ""
 
 #: templates/management/seasons/detail.html:78
-#: templates/management/seasons/detail.html:137
 msgid "Ends at"
 msgstr ""
 
@@ -4959,19 +5031,19 @@ msgstr ""
 msgid "Deadlines"
 msgstr ""
 
-#: templates/management/seasons/detail.html:127
+#: templates/management/seasons/detail.html:128
 msgid "Add deadline"
 msgstr ""
 
-#: templates/management/seasons/detail.html:150
+#: templates/management/seasons/detail.html:141
 msgid "Hard"
 msgstr ""
 
-#: templates/management/seasons/detail.html:152
+#: templates/management/seasons/detail.html:143
 msgid "Soft"
 msgstr ""
 
-#: templates/management/seasons/detail.html:161
+#: templates/management/seasons/detail.html:158
 msgid "No deadlines yet."
 msgstr ""
 
@@ -4983,250 +5055,251 @@ msgstr ""
 msgid "New Season"
 msgstr ""
 
-#: templates/management/teams/detail.html:22
+#: templates/management/teams/detail.html:29
 msgid "Application"
 msgstr ""
 
-#: templates/management/teams/detail.html:26
+#: templates/management/teams/detail.html:40
 msgid "Representative"
 msgstr ""
 
-#: templates/management/teams/detail.html:27
+#: templates/management/teams/detail.html:44
 msgid "Contact email"
 msgstr ""
 
-#: templates/management/teams/detail.html:29
+#: templates/management/teams/detail.html:52
 msgid "Consent confirmed"
 msgstr ""
 
-#: templates/management/teams/detail.html:33
+#: templates/management/teams/detail.html:68
 msgid "Anonymous code"
 msgstr ""
 
-#: templates/management/teams/detail.html:42
+#: templates/management/teams/detail.html:79
 msgid "Admin comment:"
 msgstr ""
 
-#: templates/management/teams/detail.html:55
-#: templates/management/teams/list.html:54 templates/teams/dashboard.html:67
+#: templates/management/teams/detail.html:92
+#: templates/management/teams/list.html:63 templates/teams/dashboard.html:86
 #: templates/teams/members_list.html:4
 msgid "Members"
 msgstr ""
 
-#: templates/management/teams/detail.html:63
-#: templates/teams/members_list.html:37
+#: templates/management/teams/detail.html:100
+#: templates/teams/members_list.html:39
 msgid "Study level"
 msgstr ""
 
-#: templates/management/teams/detail.html:64
+#: templates/management/teams/detail.html:101
 msgid "Course"
 msgstr ""
 
-#: templates/management/teams/detail.html:80
-#: templates/teams/members_list.html:52
+#: templates/management/teams/detail.html:117
+#: templates/teams/members_list.html:56
 msgid "Student doc"
 msgstr ""
 
-#: templates/management/teams/detail.html:84
+#: templates/management/teams/detail.html:121
 msgid "Translated doc"
 msgstr ""
 
-#: templates/management/teams/detail.html:92
+#: templates/management/teams/detail.html:133
 msgid "No members."
 msgstr ""
 
-#: templates/management/teams/detail.html:110
+#: templates/management/teams/detail.html:169
 msgid "No coach registered."
 msgstr ""
 
-#: templates/management/teams/detail.html:115
+#: templates/management/teams/detail.html:174
 #: templates/teams/change_requests_list.html:4
 #: templates/teams/change_requests_list.html:8
-#: templates/teams/dashboard.html:76
+#: templates/teams/dashboard.html:99
 msgid "Change requests"
 msgstr ""
 
-#: templates/management/teams/detail.html:127
-#: templates/teams/change_requests_list.html:28
+#: templates/management/teams/detail.html:190
+#: templates/teams/change_requests_list.html:34
 msgid "Attached document"
 msgstr ""
 
-#: templates/management/teams/detail.html:130
-#: templates/teams/change_requests_list.html:32
+#: templates/management/teams/detail.html:193
+#: templates/teams/change_requests_list.html:38
 #, python-format
 msgid "Admin comment: %(comment)s"
 msgstr ""
 
-#: templates/management/teams/detail.html:135
+#: templates/management/teams/detail.html:198
 msgid "Comment (optional)"
 msgstr ""
 
-#: templates/management/teams/detail.html:140
+#: templates/management/teams/detail.html:205
 msgid "Approve request"
 msgstr ""
 
-#: templates/management/teams/detail.html:144
+#: templates/management/teams/detail.html:210
 msgid "Reject request"
 msgstr ""
 
-#: templates/management/teams/detail.html:151
+#: templates/management/teams/detail.html:217
 msgid "No change requests."
 msgstr ""
 
-#: templates/management/teams/detail.html:181
+#: templates/management/teams/detail.html:249
 msgid "Comment for the team"
 msgstr ""
 
-#: templates/management/teams/detail.html:186
+#: templates/management/teams/detail.html:257
 msgid "Needs correction"
 msgstr ""
 
-#: templates/management/teams/detail.html:205
+#: templates/management/teams/detail.html:278
 msgid "Disqualification reason"
 msgstr ""
 
-#: templates/management/teams/detail.html:210
+#: templates/management/teams/detail.html:285
 msgid "Disqualify"
 msgstr ""
 
-#: templates/management/teams/detail.html:216
+#: templates/management/teams/detail.html:291
 msgid "Withdrawal reason (optional)"
 msgstr ""
 
-#: templates/management/teams/detail.html:221
+#: templates/management/teams/detail.html:299
 msgid "Withdraw"
 msgstr ""
 
-#: templates/management/teams/detail.html:235
+#: templates/management/teams/detail.html:313
 msgid "Anonymous code override"
 msgstr ""
 
-#: templates/management/teams/detail.html:239
+#: templates/management/teams/detail.html:317
 msgid "New code"
 msgstr ""
 
-#: templates/management/teams/detail.html:247
+#: templates/management/teams/detail.html:328
 msgid "Override code"
 msgstr ""
 
-#: templates/management/teams/list.html:15
+#: templates/management/teams/list.html:18
 msgid "Name, institution, representative email…"
 msgstr ""
 
-#: templates/management/teams/list.html:56
+#: templates/management/teams/list.html:65
 msgid "Code"
 msgstr ""
 
-#: templates/management/teams/list.html:80
+#: templates/management/teams/list.html:88
 msgid "No teams found."
 msgstr ""
 
 #: templates/management/written_evaluations/assignment.html:4
-#: templates/management/written_evaluations/assignment.html:24
+#: templates/management/written_evaluations/assignment.html:19
 msgid "Assignment"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:29
+#: templates/management/written_evaluations/assignment.html:7
+#: templates/management/written_evaluations/list.html:4
+#: templates/management/written_evaluations/list.html:7
+#: templates/management/written_evaluations/scores.html:7
+msgid "Written Evaluations"
+msgstr ""
+
+#: templates/management/written_evaluations/assignment.html:34
 msgid "Assigned by"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:30
+#: templates/management/written_evaluations/assignment.html:38
 msgid "Assigned at"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:33
+#: templates/management/written_evaluations/assignment.html:43
 msgid "Reassigned from"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:41
-#: templates/management/written_evaluations/list.html:102
-#: templates/oral_rounds/judge_rounds.html:24
-msgid "Evaluation"
-msgstr ""
-
-#: templates/management/written_evaluations/assignment.html:50
+#: templates/management/written_evaluations/assignment.html:76
 #: templates/oral_rounds/judge_evaluate.html:50
-#: templates/written_evaluations/evaluate.html:68
+#: templates/written_evaluations/evaluate.html:69
 msgid "Total"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:51
+#: templates/management/written_evaluations/assignment.html:80
 msgid "Draft saved at"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:54
+#: templates/management/written_evaluations/assignment.html:88
 msgid "Anonymity violation flagged"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:62
+#: templates/management/written_evaluations/assignment.html:99
 msgid "Last reopened"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:63
+#: templates/management/written_evaluations/assignment.html:100
 #, python-format
 msgid "%(reopened_at)s by %(reopened_by)s — %(reopen_reason)s"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:73
+#: templates/management/written_evaluations/assignment.html:112
 msgid "Reopen evaluation (FR-WEV-004)"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:78
+#: templates/management/written_evaluations/assignment.html:117
 msgid "No evaluation started yet."
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:87
+#: templates/management/written_evaluations/assignment.html:126
 msgid "Reassign (FR-ASG-003)"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:94
+#: templates/management/written_evaluations/assignment.html:135
 msgid "Reassign"
 msgstr ""
 
-#: templates/management/written_evaluations/assignment.html:100
+#: templates/management/written_evaluations/assignment.html:141
 msgid "Assignment history"
 msgstr ""
 
-#: templates/management/written_evaluations/list.html:11
+#: templates/management/written_evaluations/list.html:13
 msgid "Scores overview"
 msgstr ""
 
-#: templates/management/written_evaluations/list.html:32
+#: templates/management/written_evaluations/list.html:35
 msgid "Memoranda needing judges"
 msgstr ""
 
-#: templates/management/written_evaluations/list.html:36
+#: templates/management/written_evaluations/list.html:39
 msgid "Active assignments"
 msgstr ""
 
-#: templates/management/written_evaluations/list.html:40
+#: templates/management/written_evaluations/list.html:43
 msgid "Evaluations submitted"
 msgstr ""
 
-#: templates/management/written_evaluations/list.html:44
+#: templates/management/written_evaluations/list.html:47
 msgid "Evaluations pending"
 msgstr ""
 
-#: templates/management/written_evaluations/list.html:48
+#: templates/management/written_evaluations/list.html:51
 msgid "Overdue"
 msgstr ""
 
-#: templates/management/written_evaluations/list.html:61
+#: templates/management/written_evaluations/list.html:65
 msgid ""
 "Auto-assigns 2 approved judges to every submitted memorandum still short of "
 "judges (FR-ASG-002)."
 msgstr ""
 
-#: templates/management/written_evaluations/list.html:125
+#: templates/management/written_evaluations/list.html:133
 #, python-format
 msgid "Submitted — %(score)s"
 msgstr ""
 
-#: templates/management/written_evaluations/list.html:133
+#: templates/management/written_evaluations/list.html:138
 msgid "None"
 msgstr ""
 
-#: templates/management/written_evaluations/list.html:146
+#: templates/management/written_evaluations/list.html:153
 msgid "No assignments found."
 msgstr ""
 
@@ -5235,19 +5308,19 @@ msgstr ""
 msgid "Written evaluation scores"
 msgstr ""
 
-#: templates/management/written_evaluations/scores.html:33
+#: templates/management/written_evaluations/scores.html:34
 msgid "Judge 1"
 msgstr ""
 
-#: templates/management/written_evaluations/scores.html:34
+#: templates/management/written_evaluations/scores.html:35
 msgid "Judge 2"
 msgstr ""
 
-#: templates/management/written_evaluations/scores.html:35
+#: templates/management/written_evaluations/scores.html:36
 msgid "Average"
 msgstr ""
 
-#: templates/management/written_evaluations/scores.html:38
+#: templates/management/written_evaluations/scores.html:39
 msgid "Completeness"
 msgstr ""
 
@@ -5255,12 +5328,12 @@ msgstr ""
 msgid "Complete"
 msgstr ""
 
-#: templates/management/written_evaluations/scores.html:61
+#: templates/management/written_evaluations/scores.html:60
 #, python-format
 msgid "%(count)s of 2"
 msgstr ""
 
-#: templates/management/written_evaluations/scores.html:68
+#: templates/management/written_evaluations/scores.html:70
 msgid "No submitted memorandums yet."
 msgstr ""
 
@@ -5280,7 +5353,7 @@ msgid ""
 "Saving this form records who confirmed it and when."
 msgstr ""
 
-#: templates/memorandums/ai_declaration.html:31
+#: templates/memorandums/ai_declaration.html:35
 msgid "Save declaration"
 msgstr ""
 
@@ -5289,8 +5362,8 @@ msgstr ""
 msgid ""
 "Memorandum submission opens once your team application is approved. Your "
 "team is currently in \"%(status)s\" status — check your <a "
-"href=\"%(v_url)s\" class=\"underline hover:text-slate-900\">dashboard</a> "
-"for details."
+"href=\"%(v_url)s\" class=\"underline hover:text-gray-900\">dashboard</a> for "
+"details."
 msgstr ""
 
 #: templates/memorandums/overview.html:22
@@ -5337,25 +5410,25 @@ msgstr ""
 msgid "No version uploaded yet."
 msgstr ""
 
-#: templates/memorandums/overview.html:74
+#: templates/memorandums/overview.html:76
 #, python-format
 msgid "Submitted %(minutes)s minutes late — penalty %(points)s points."
 msgstr ""
 
-#: templates/memorandums/overview.html:80
+#: templates/memorandums/overview.html:83
 msgid "Anonymity check:"
 msgstr ""
 
-#: templates/memorandums/overview.html:90
-#: templates/memorandums/versions.html:11
+#: templates/memorandums/overview.html:94
+#: templates/memorandums/versions.html:12
 msgid "Upload new version"
 msgstr ""
 
-#: templates/memorandums/overview.html:95
+#: templates/memorandums/overview.html:101
 msgid "Version history"
 msgstr ""
 
-#: templates/memorandums/overview.html:101
+#: templates/memorandums/overview.html:109
 msgid "(not filed)"
 msgstr ""
 
@@ -5364,11 +5437,11 @@ msgstr ""
 msgid "Upload %(side)s memorandum"
 msgstr ""
 
-#: templates/memorandums/upload.html:17 templates/memorandums/versions.html:75
+#: templates/memorandums/upload.html:19 templates/memorandums/versions.html:75
 msgid "Back to memorandums"
 msgstr ""
 
-#: templates/memorandums/upload.html:22
+#: templates/memorandums/upload.html:24
 msgid ""
 "Both the PDF and the editable file must include your team's anonymous code "
 "in the filename, and must not reveal your team or institution name."
@@ -5384,11 +5457,11 @@ msgstr ""
 msgid "%(side)s — version history"
 msgstr ""
 
-#: templates/memorandums/versions.html:21
+#: templates/memorandums/versions.html:23
 msgid "Uploaded"
 msgstr ""
 
-#: templates/memorandums/versions.html:22
+#: templates/memorandums/versions.html:24
 msgid "PDF"
 msgstr ""
 
@@ -5403,33 +5476,33 @@ msgstr[1] ""
 msgid "You're all caught up."
 msgstr ""
 
-#: templates/notifications/list.html:23
+#: templates/notifications/list.html:25
 msgid "Mark all read"
 msgstr ""
 
-#: templates/notifications/list.html:36
+#: templates/notifications/list.html:38
 msgid "Unread"
 msgstr ""
 
-#: templates/notifications/list.html:58
+#: templates/notifications/list.html:60
 msgid "Mark read"
 msgstr ""
 
-#: templates/notifications/list.html:67
+#: templates/notifications/list.html:69
 msgid "Notifications pagination"
 msgstr ""
 
-#: templates/notifications/list.html:76
+#: templates/notifications/list.html:79
 #, python-format
 msgid "Page %(current)s of %(total)s"
 msgstr ""
 
-#: templates/notifications/list.html:89
+#: templates/notifications/list.html:95
 msgid "No notifications yet."
 msgstr ""
 
 #: templates/oral_rounds/judge_evaluate.html:4
-#: templates/oral_rounds/judge_rounds.html:73
+#: templates/oral_rounds/judge_rounds.html:76
 msgid "Evaluate"
 msgstr ""
 
@@ -5438,7 +5511,7 @@ msgid "Oral evaluation"
 msgstr ""
 
 #: templates/oral_rounds/judge_evaluate.html:18
-#: templates/written_evaluations/evaluate.html:38
+#: templates/written_evaluations/evaluate.html:39
 msgid "Submitted evaluation"
 msgstr ""
 
@@ -5463,18 +5536,18 @@ msgid "Speaker scores"
 msgstr ""
 
 #: templates/oral_rounds/judge_evaluate.html:71
-#: templates/oral_rounds/judge_evaluate.html:156
+#: templates/oral_rounds/judge_evaluate.html:159
 msgid "Score"
 msgstr ""
 
 #: templates/oral_rounds/judge_evaluate.html:72
-#: templates/oral_rounds/judge_evaluate.html:157
+#: templates/oral_rounds/judge_evaluate.html:160
 msgid "Best-speaker eligible"
 msgstr ""
 
 #: templates/oral_rounds/judge_evaluate.html:73
-#: templates/oral_rounds/judge_evaluate.html:158
-#: templates/public/calendar.html:28
+#: templates/oral_rounds/judge_evaluate.html:161
+#: templates/public/calendar.html:29
 msgid "Notes"
 msgstr ""
 
@@ -5489,41 +5562,36 @@ msgid ""
 "      contact the organizers if this needs to be reopened."
 msgstr ""
 
-#: templates/oral_rounds/judge_evaluate.html:128
-#: templates/written_evaluations/evaluate.html:113
+#: templates/oral_rounds/judge_evaluate.html:130
+#: templates/written_evaluations/evaluate.html:122
 msgid "Running total:"
 msgstr ""
 
-#: templates/oral_rounds/judge_evaluate.html:135
+#: templates/oral_rounds/judge_evaluate.html:137
 msgid "Speaker scores — best-speaker nomination"
 msgstr ""
 
-#: templates/oral_rounds/judge_evaluate.html:138
+#: templates/oral_rounds/judge_evaluate.html:140
 msgid ""
 "Fill in a score only for members who spoke; rows left blank are not counted "
 "for best-speaker eligibility."
 msgstr ""
 
-#: templates/oral_rounds/judge_evaluate.html:182
+#: templates/oral_rounds/judge_evaluate.html:185
 msgid "No active team members to score."
 msgstr ""
 
-#: templates/oral_rounds/judge_evaluate.html:187
+#: templates/oral_rounds/judge_evaluate.html:190
 msgid ""
 "Once submitted, this evaluation is locked and cannot be changed. Continue?"
 msgstr ""
 
-#: templates/oral_rounds/judge_evaluate.html:192
+#: templates/oral_rounds/judge_evaluate.html:196
 msgid "Submit evaluation"
 msgstr ""
 
-#: templates/oral_rounds/judge_evaluate.html:200
+#: templates/oral_rounds/judge_evaluate.html:204
 msgid "Back to oral rounds"
-msgstr ""
-
-#: templates/oral_rounds/judge_rounds.html:4
-#: templates/oral_rounds/judge_rounds.html:7
-msgid "Oral rounds"
 msgstr ""
 
 #: templates/oral_rounds/judge_rounds.html:9
@@ -5551,12 +5619,11 @@ msgstr ""
 msgid "Join link"
 msgstr ""
 
-#: templates/oral_rounds/judge_rounds.html:83
+#: templates/oral_rounds/judge_rounds.html:90
 msgid "No oral rounds assigned yet."
 msgstr ""
 
-#: templates/oral_rounds/operator.html:9
-#: templates/oral_rounds/operator.html:10
+#: templates/oral_rounds/operator.html:9 templates/oral_rounds/operator.html:10
 msgid "Timer"
 msgstr ""
 
@@ -5570,8 +5637,7 @@ msgstr ""
 
 #: templates/oral_rounds/operator.html:22
 msgid ""
-"This timer link is invalid or has expired. Ask the organizers for a new "
-"link."
+"This timer link is invalid or has expired. Ask the organizers for a new link."
 msgstr ""
 
 #: templates/oral_rounds/operator.html:56
@@ -5619,7 +5685,7 @@ msgstr ""
 msgid "Opponents are shown by anonymous code only."
 msgstr ""
 
-#: templates/oral_rounds/team_schedule.html:13 templates/results/team.html:11
+#: templates/oral_rounds/team_schedule.html:13 templates/results/team.html:13
 msgid "No team application found for the current season."
 msgstr ""
 
@@ -5631,7 +5697,7 @@ msgstr ""
 msgid "Result"
 msgstr ""
 
-#: templates/oral_rounds/team_schedule.html:79
+#: templates/oral_rounds/team_schedule.html:74
 msgid "No oral rounds scheduled yet."
 msgstr ""
 
@@ -5668,9 +5734,9 @@ msgstr ""
 #, python-format
 msgid ""
 "For the full set of rules, see the <a href=\"%(rules_url)s\" class=\"font-"
-"medium text-slate-900 hover:underline\">Rules and Regulations</a> page. For "
-"key dates, see the <a href=\"%(calendar_url)s\" class=\"font-medium text-"
-"slate-900 hover:underline\">Calendar</a>."
+"medium text-primary-700 hover:underline\">Rules and Regulations</a> page. "
+"For key dates, see the <a href=\"%(calendar_url)s\" class=\"font-medium text-"
+"primary-700 hover:underline\">Calendar</a>."
 msgstr ""
 
 #: templates/public/calendar.html:11
@@ -5682,29 +5748,29 @@ msgstr ""
 msgid "No active season is currently configured."
 msgstr ""
 
-#: templates/public/calendar.html:25
+#: templates/public/calendar.html:26
 msgid "Opens"
 msgstr ""
 
-#: templates/public/calendar.html:48
+#: templates/public/calendar.html:44
 msgid "Indicative date"
 msgstr ""
 
-#: templates/public/calendar.html:60
+#: templates/public/calendar.html:58
 msgid "No deadlines published for the current season yet."
 msgstr ""
 
 #: templates/public/contact.html:10
 msgid ""
-"Questions about the competition, registration or rules? Reach the organizing"
-" committee using the details below."
+"Questions about the competition, registration or rules? Reach the organizing "
+"committee using the details below."
 msgstr ""
 
-#: templates/public/contact.html:26
+#: templates/public/contact.html:40
 msgid "Address"
 msgstr ""
 
-#: templates/public/contact.html:27
+#: templates/public/contact.html:41
 msgid "Tashkent State University of Law, Tashkent, Uzbekistan"
 msgstr ""
 
@@ -5722,15 +5788,15 @@ msgstr ""
 msgid "No rules documents published yet."
 msgstr ""
 
-#: templates/results/public.html:23 templates/results/team.html:41
+#: templates/results/public.html:24 templates/results/team.html:48
 msgid "Final score"
 msgstr ""
 
-#: templates/results/public.html:55
+#: templates/results/public.html:57
 msgid "Awards"
 msgstr ""
 
-#: templates/results/public.html:76
+#: templates/results/public.html:80
 msgid "Results have not been published yet."
 msgstr ""
 
@@ -5738,22 +5804,22 @@ msgstr ""
 msgid "Your results"
 msgstr ""
 
-#: templates/results/team.html:16
+#: templates/results/team.html:22
 msgid ""
 "Your results have been approved and are pending publication. Your rank will "
 "be shown once results are published."
 msgstr ""
 
-#: templates/results/team.html:54
+#: templates/results/team.html:63
 msgid "Results are not available yet."
 msgstr ""
 
-#: templates/results/team.html:72
+#: templates/results/team.html:82
 #, python-format
 msgid "%(serial)s · issued %(issued_date)s"
 msgstr ""
 
-#: templates/results/team.html:84
+#: templates/results/team.html:98
 msgid "No certificates issued yet."
 msgstr ""
 
@@ -5765,7 +5831,7 @@ msgstr ""
 msgid "Request a change"
 msgstr ""
 
-#: templates/teams/change_request_form.html:28
+#: templates/teams/change_request_form.html:33
 msgid "Submit request"
 msgstr ""
 
@@ -5773,15 +5839,14 @@ msgstr ""
 msgid "New request"
 msgstr ""
 
-#: templates/teams/change_requests_list.html:38
+#: templates/teams/change_requests_list.html:47
 msgid "No change requests yet."
 msgstr ""
 
-#: templates/teams/coach_form.html:13
+#: templates/teams/coach_form.html:14
 #, python-format
 msgid ""
-"The coach cannot be edited while the application is in \"%(status)s\" "
-"status."
+"The coach cannot be edited while the application is in \"%(status)s\" status."
 msgstr ""
 
 #: templates/teams/dashboard.html:4 templates/teams/dashboard.html:7
@@ -5803,19 +5868,19 @@ msgstr ""
 msgid "Create application"
 msgstr ""
 
-#: templates/teams/dashboard.html:38
+#: templates/teams/dashboard.html:46
 msgid "Anonymous code:"
 msgstr ""
 
-#: templates/teams/dashboard.html:46
+#: templates/teams/dashboard.html:56
 msgid "Correction requested:"
 msgstr ""
 
-#: templates/teams/dashboard.html:62
+#: templates/teams/dashboard.html:79
 msgid "Edit profile"
 msgstr ""
 
-#: templates/teams/member_form.html:5 templates/teams/member_form.html:33
+#: templates/teams/member_form.html:5 templates/teams/member_form.html:38
 #: templates/teams/members_list.html:13
 msgid "Add member"
 msgstr ""
@@ -5843,18 +5908,18 @@ msgid ""
 "%(count_now)s."
 msgstr ""
 
-#: templates/teams/members_list.html:25
+#: templates/teams/members_list.html:26
 #, python-format
 msgid ""
 "The member list cannot be edited while the application is in \"%(status)s\" "
 "status."
 msgstr ""
 
-#: templates/teams/members_list.html:58
+#: templates/teams/members_list.html:62
 msgid "Translation"
 msgstr ""
 
-#: templates/teams/members_list.html:83
+#: templates/teams/members_list.html:89
 msgid "No members added yet."
 msgstr ""
 
@@ -5862,23 +5927,26 @@ msgstr ""
 msgid "Register your team"
 msgstr ""
 
-#: templates/teams/signup.html:13
-#, python-format
-msgid ""
-"Registration for the %(season_name)s season is not currently open. You can still\n"
-"        create an account now — submission will be enforced against the season deadline."
-msgstr ""
-
 #: templates/teams/signup.html:16
-msgid ""
-"No competition season is configured yet. You can still create an account now"
-" and start a draft application once registration opens."
-msgstr ""
-
-#: templates/teams/signup_done.html:10
 #, python-format
 msgid ""
-"We've sent a verification link to <strong>%(email)s</strong>. Open it to activate\n"
+"Registration for the %(season_name)s season is not currently open. You can "
+"still\n"
+"        create an account now — submission will be enforced against the "
+"season deadline."
+msgstr ""
+
+#: templates/teams/signup.html:19
+msgid ""
+"No competition season is configured yet. You can still create an account now "
+"and start a draft application once registration opens."
+msgstr ""
+
+#: templates/teams/signup_done.html:13
+#, python-format
+msgid ""
+"We've sent a verification link to <strong>%(email)s</strong>. Open it to "
+"activate\n"
 "    your account, then sign in to start your team application."
 msgstr ""
 
@@ -5894,7 +5962,7 @@ msgstr ""
 msgid "Edit team application"
 msgstr ""
 
-#: templates/teams/verify_required.html:10
+#: templates/teams/verify_required.html:13
 msgid ""
 "Your account email is not verified yet. Check your inbox for the "
 "verification link we sent when you registered, then come back to your team "
@@ -5916,7 +5984,7 @@ msgstr ""
 msgid "Team code"
 msgstr ""
 
-#: templates/written_evaluations/assignments_list.html:59
+#: templates/written_evaluations/assignments_list.html:63
 msgid "No written evaluation assignments yet."
 msgstr ""
 
@@ -5933,35 +6001,35 @@ msgstr ""
 msgid "Side:"
 msgstr ""
 
-#: templates/written_evaluations/evaluate.html:29
+#: templates/written_evaluations/evaluate.html:30
 msgid "Download memorandum (PDF)"
 msgstr ""
 
-#: templates/written_evaluations/evaluate.html:82
+#: templates/written_evaluations/evaluate.html:86
 msgid "You flagged this document as revealing the team's identity."
 msgstr ""
 
-#: templates/written_evaluations/evaluate.html:87
+#: templates/written_evaluations/evaluate.html:92
 #, python-format
 msgid ""
 "Submitted %(submitted_at)s. Submitted evaluations are locked — contact the "
 "organizers if this needs to be reopened."
 msgstr ""
 
-#: templates/written_evaluations/evaluate.html:123
+#: templates/written_evaluations/evaluate.html:133
 msgid "Save draft"
 msgstr ""
 
-#: templates/written_evaluations/evaluate.html:125
+#: templates/written_evaluations/evaluate.html:135
 msgid ""
 "Once submitted, this evaluation is locked and cannot be changed by you. "
 "Continue?"
 msgstr ""
 
-#: templates/written_evaluations/evaluate.html:130
+#: templates/written_evaluations/evaluate.html:141
 msgid "Submit final evaluation"
 msgstr ""
 
-#: templates/written_evaluations/evaluate.html:139
+#: templates/written_evaluations/evaluate.html:150
 msgid "Back to assignments"
 msgstr ""

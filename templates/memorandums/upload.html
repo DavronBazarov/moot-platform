@@ -1,32 +1,36 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% blocktranslate with side=side_label %}Upload {{ side }} memorandum{% endblocktranslate %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-2xl">
-  <h1 class="mb-6 text-2xl font-semibold tracking-tight">{% blocktranslate with side=side_label %}Upload {{ side }} memorandum{% endblocktranslate %}</h1>
+  <h1 class="mb-6 text-2xl font-semibold tracking-tight text-gray-900">{% blocktranslate with side=side_label %}Upload {{ side }} memorandum{% endblocktranslate %}</h1>
 
   {% if closed_message %}
     {# SubmissionClosed (FR-MEM-008): more than the grace period past deadline — no form. #}
-    <div class="rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-      {{ closed_message }}
+    <div class="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+         role="alert">
+      <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+      <div class="flex-1 font-medium">{{ closed_message }}</div>
     </div>
     <p class="mt-6">
-      <a href="{% url 'memorandums:overview' %}" class="text-sm text-slate-500 hover:text-slate-700">
+      <a href="{% url 'memorandums:overview' %}" class="text-sm text-gray-500 hover:text-gray-700">
         {% translate "Back to memorandums" %}
       </a>
     </p>
   {% else %}
-    <p class="mb-4 text-sm text-slate-500">
+    <p class="mb-4 text-sm text-gray-500">
       {% translate "Both the PDF and the editable file must include your team's anonymous code in the filename, and must not reveal your team or institution name." %}
     </p>
 
     {% if form.non_field_errors %}
-      <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-        {% for error in form.non_field_errors %}
-          <p>{{ error }}</p>
-        {% endfor %}
+      <div class="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm
+                  text-red-800" role="alert">
+        <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+        <div class="flex-1 font-medium">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
       </div>
     {% endif %}
 
@@ -39,19 +43,20 @@
 
       {# TZ §16.7: client-side upload progress bar; hidden until a JS upload starts. #}
       <div id="upload-progress" class="hidden">
-        <div class="h-2 w-full overflow-hidden rounded bg-slate-200">
-          <div id="upload-progress-bar" class="h-2 w-0 bg-slate-900 transition-all"></div>
+        <div class="h-2.5 w-full overflow-hidden rounded-full bg-gray-200">
+          <div id="upload-progress-bar" class="h-2.5 w-0 rounded-full bg-primary-700 transition-all"></div>
         </div>
-        <p id="upload-progress-text" class="mt-1 text-xs text-slate-500">0%</p>
+        <p id="upload-progress-text" class="mt-1 text-xs text-gray-500">0%</p>
       </div>
 
       <div class="flex items-center gap-4">
         <button type="submit" id="upload-submit"
-                class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
-                       hover:bg-slate-800">
+                class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
+                       font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
+                       focus:ring-primary-300">
           {% translate "Upload" %}
         </button>
-        <a href="{% url 'memorandums:overview' %}" class="text-sm text-slate-500 hover:text-slate-700">
+        <a href="{% url 'memorandums:overview' %}" class="text-sm text-gray-500 hover:text-gray-700">
           {% translate "Cancel" %}
         </a>
       </div>

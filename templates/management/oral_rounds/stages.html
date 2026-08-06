@@ -1,109 +1,120 @@
 {% extends "management/base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Oral Rounds" %} — {% translate "Stages" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
-<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-  <h1 class="text-2xl font-bold tracking-tight">{% translate "Oral Rounds" %} — {% translate "Stages" %}</h1>
+{% translate "Oral Rounds" as t1 %}
+{% translate "Stages" as t2 %}
+{% include "management/includes/page_header.html" with title=t1|add:" — "|add:t2 %}
+
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+  <form method="get" class="flex flex-wrap items-end gap-3">
+    <div>
+      <label for="stages-season" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Season" %}</label>
+      <select name="season" id="stages-season" onchange="this.form.submit()"
+              class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
+                     focus:border-primary-500 focus:ring-primary-500">
+        <option value="">{% translate "Current" %}</option>
+        {% for season in seasons %}
+          <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
+            {{ season }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+  </form>
   <div class="flex items-center gap-4 text-sm">
     <a href="{% url 'rounds_mgmt:rounds' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
-       class="text-slate-500 hover:underline">
-      {% translate "All rounds" %} &rarr;
+       class="inline-flex items-center gap-1 font-medium text-primary-700 hover:underline">
+      {% translate "All rounds" %}{% icon "arrow-right" "h-4 w-4" %}
     </a>
     <a href="{% url 'rounds_mgmt:venues' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
-       class="text-slate-500 hover:underline">
-      {% translate "Venues" %} &rarr;
+       class="inline-flex items-center gap-1 font-medium text-primary-700 hover:underline">
+      {% translate "Venues" %}{% icon "arrow-right" "h-4 w-4" %}
     </a>
   </div>
 </div>
 
-<form method="get" class="mb-6 flex flex-wrap items-end gap-3">
-  <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Season" %}</label>
-    <select name="season" onchange="this.form.submit()"
-            class="rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">{% translate "Current" %}</option>
-      {% for season in seasons %}
-        <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
-          {{ season }}
-        </option>
-      {% endfor %}
-    </select>
-  </div>
-</form>
-
 <div class="grid gap-6 lg:grid-cols-3">
   <div class="space-y-4 lg:col-span-2">
     {% for stage in stages %}
-      <section class="rounded-md border border-slate-200 bg-white p-5">
+      <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h2 class="text-lg font-semibold">{{ stage.order }}. {{ stage.name }}</h2>
-            <p class="text-xs text-slate-500">
+            <h2 class="text-lg font-semibold text-gray-900">{{ stage.order }}. {{ stage.name }}</h2>
+            <p class="text-xs text-gray-500">
               {{ stage.get_type_display }} &middot; {{ stage.get_pairing_method_display }}
               &middot; {% blocktranslate count counter=stage.judge_count %}{{ counter }} judge/round{% plural %}{{ counter }} judges/round{% endblocktranslate %}
               {% if stage.advances_count %}&middot; {% blocktranslate with n=stage.advances_count %}top {{ n }} advance{% endblocktranslate %}{% endif %}
             </p>
           </div>
           <div class="flex items-center gap-3 text-sm">
-            <span class="rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+            <span class="{% badge_class 'gray' %}">
               {% blocktranslate count counter=stage.rounds_count %}{{ counter }} round{% plural %}{{ counter }} rounds{% endblocktranslate %}
             </span>
-            <a href="?season={{ selected_season }}&edit={{ stage.pk }}" class="text-slate-600 hover:underline">{% translate "Edit" %}</a>
+            <a href="?season={{ selected_season }}&edit={{ stage.pk }}" class="font-medium text-primary-700 hover:underline">{% translate "Edit" %}</a>
             <a href="{% url 'rounds_mgmt:rounds' %}?season={{ selected_season }}&stage={{ stage.pk }}"
-               class="text-slate-600 hover:underline">
+               class="font-medium text-primary-700 hover:underline">
               {% translate "View rounds" %}
             </a>
           </div>
         </div>
 
-        <div class="mt-4 border-t border-slate-100 pt-4">
+        <div class="mt-4 border-t border-gray-100 pt-4">
           {% if stage.rounds_count %}
-            <p class="text-xs text-slate-400">{% translate "Pairings already generated for this stage." %}</p>
+            <p class="text-xs text-gray-400">{% translate "Pairings already generated for this stage." %}</p>
           {% elif stage.pairing_method == "random" %}
             <form method="post" action="{% url 'rounds_mgmt:stage-generate-random' stage.pk %}">
               {% csrf_token %}
               <button type="submit"
-                      class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+                      class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
+                             font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
+                             focus:ring-primary-300">
                 {% translate "Generate pairings (random draw)" %}
               </button>
             </form>
           {% elif stage.pairing_method == "seed" %}
             <details>
-              <summary class="cursor-pointer text-sm font-medium text-slate-700">
+              <summary class="cursor-pointer text-sm font-medium text-gray-900">
                 {% translate "Generate pairings (seeded)" %}
               </summary>
               <form method="post" action="{% url 'rounds_mgmt:stage-generate-seed' stage.pk %}" class="mt-3 space-y-3">
                 {% csrf_token %}
-                <label class="mb-1 block text-xs font-medium text-slate-500">
+                <label class="mb-2 block text-sm font-medium text-gray-900">
                   {% translate "Ranked team codes (one per line, best seed first)" %}
                 </label>
                 <textarea name="ranked_codes" rows="6" required
                           placeholder="IDL-2026-A0001&#10;IDL-2026-A0002"
-                          class="w-full rounded-md border border-slate-300 px-3 py-2 font-mono text-sm"></textarea>
+                          class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5
+                                 font-mono text-sm text-gray-900 focus:border-primary-500
+                                 focus:ring-primary-500"></textarea>
                 <button type="submit"
-                        class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+                        class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
+                               font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
+                               focus:ring-primary-300">
                   {% translate "Generate pairings" %}
                 </button>
               </form>
             </details>
           {% elif stage.pairing_method == "manual" %}
             <a href="{% url 'rounds_mgmt:round-add' %}?season={{ selected_season }}&stage={{ stage.pk }}"
-               class="inline-block rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+               class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
+                      text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
+                      focus:ring-gray-200">
               {% translate "Add round manually" %}
             </a>
           {% endif %}
         </div>
       </section>
     {% empty %}
-      <p class="text-slate-400">{% translate "No stages yet for this season." %}</p>
+      <p class="text-sm text-gray-400">{% translate "No stages yet for this season." %}</p>
     {% endfor %}
   </div>
 
   <div>
-    <section class="rounded-md border border-slate-200 bg-white p-5">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
         {% if editing_stage %}{% translate "Edit stage" %}{% else %}{% translate "New stage" %}{% endif %}
       </h2>
       <form method="post"
@@ -113,11 +124,12 @@
         <input type="hidden" name="season" value="{{ selected_season }}">
         {% include "management/includes/form_fields.html" with form=stage_form %}
         <button type="submit"
-                class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+                class="w-full rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium text-white
+                       hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
           {% if editing_stage %}{% translate "Save changes" %}{% else %}{% translate "Create stage" %}{% endif %}
         </button>
         {% if editing_stage %}
-          <a href="?season={{ selected_season }}" class="block text-center text-xs text-slate-500 hover:underline">
+          <a href="?season={{ selected_season }}" class="block text-center text-xs font-medium text-gray-500 hover:text-primary-700">
             {% translate "Cancel" %}
           </a>
         {% endif %}

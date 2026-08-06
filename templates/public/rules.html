@@ -1,31 +1,28 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Rules and Regulations" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">{% translate "Rules and Regulations" %}</h1>
-  <p class="mt-2 text-slate-600">
+  <h1 class="text-3xl font-bold tracking-tight text-gray-900">{% translate "Rules and Regulations" %}</h1>
+  <p class="mt-2 text-gray-500">
     {% translate "The regulation, competition rules and evaluation criteria governing the competition." %}
   </p>
 </div>
 
 {% if documents %}
-  <div class="overflow-hidden rounded-md border border-slate-200 bg-white">
-    <ul class="divide-y divide-slate-200">
+  <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+    <ul class="divide-y divide-gray-100">
       {% for document in documents %}
-        <li class="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
+        <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <div>
-            <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100
-                         px-2.5 py-0.5 text-xs font-medium text-slate-700">
-              {{ document.get_type_display }}
-            </span>
-            <p class="mt-1 font-medium text-slate-900">{{ document.title }}</p>
+            <span class="{% badge_class 'primary' %}">{{ document.get_type_display }}</span>
+            <p class="mt-1 font-medium text-gray-900">{{ document.title }}</p>
             {% if document.description %}
-              <p class="mt-1 text-sm text-slate-500">{{ document.description }}</p>
+              <p class="mt-1 text-sm text-gray-500">{{ document.description }}</p>
             {% endif %}
-            <p class="mt-1 text-xs text-slate-400">
+            <p class="mt-1 text-xs text-gray-400">
               {% if document.version %}{% blocktranslate with version=document.version %}Version {{ version }}{% endblocktranslate %} &middot; {% endif %}
               {% if document.published_at %}
                 {% blocktranslate with pub_date=document.published_at|date:"d M Y" %}Published {{ pub_date }}{% endblocktranslate %}
@@ -35,17 +32,20 @@
             </p>
           </div>
           <a href="{{ document.file.url }}"
-             class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium
-                    text-slate-700 hover:bg-slate-100">
-            {% translate "Download" %}
+             class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
+                    text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4
+                    focus:ring-gray-200">
+            {% icon "download" "h-4 w-4" %}{% translate "Download" %}
           </a>
         </li>
       {% endfor %}
     </ul>
   </div>
 {% else %}
-  <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    {% translate "No rules documents published yet." %}
-  </p>
+  <div class="flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-10 text-center
+              text-gray-400 shadow-sm">
+    {% icon "document-text" "h-8 w-8" %}
+    <span class="text-sm">{% translate "No rules documents published yet." %}</span>
+  </div>
 {% endif %}
 {% endblock %}
