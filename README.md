@@ -1,22 +1,65 @@
 # International Digital Law Moot Platform
 
-Official electronic platform for the "International Digital Law Moot" competition (Tashkent State University of Law).
+Official electronic platform for the "International Digital Law Moot" international moot court
+competition (Tashkent State University of Law). It runs the full season lifecycle: public portal,
+team and judge registration, case/clarifications publication, memorandum submission with antivirus
+scanning and late penalties, judge assignment and written evaluation, oral rounds with a server-side
+timer, appeals, 30/70 results with tie-breaks, QR-verifiable certificates, notifications, XLSX
+reports, a full audit log, and season archiving.
 
-Stack: Python 3.13 · Django 5.2 LTS · PostgreSQL 17 · Redis/Celery · HTMX 2 · Tailwind CSS 4 · Docker Compose.
+## Stack
 
-## Local development
+| Layer | Technology |
+|---|---|
+| Language / framework | Python 3.13 · Django 5.2 LTS |
+| Database | PostgreSQL 17 (psycopg3) |
+| Frontend | Django Templates + HTMX 2 + Tailwind CSS 4 (CLI) + vanilla JS — **no SPA, no REST API** |
+| Background jobs | Celery + Redis (worker + beat) |
+| File security | ClamAV (antivirus scan), private (non-web-served) storage for all submitted documents |
+| PDF / reports | WeasyPrint (certificates), openpyxl (XLSX exports), qrcode |
+| Auth hardening | django-axes (login rate limiting / lockout) |
+| Dev/prod runtime | Docker Compose, Gunicorn, Nginx, Whitenoise |
+
+Architecture is a modular Django monolith (16 apps under `apps/`) with a strict
+views → services → selectors → models layering; all scoring/penalty/ranking math runs server-side
+using `Decimal`. See `CLAUDE.md` for the enforced project rules and `PLAN.md` for the implementation
+roadmap (100 tasks, 12 phases).
+
+## Quickstart (local development)
 
 ```bash
-cp .env.example .env   # set DJANGO_SECRET_KEY
-make up                # web on :8350, mailpit UI on :8351
-make migrate
+cp .env.example .env          # set DJANGO_SECRET_KEY at minimum
+make up                       # builds & starts db, redis, web, worker, beat, mailpit, tailwind
+make migrate                  # apply database migrations
+docker compose run --rm web python manage.py createsuperuser
 ```
 
-## Quality checks
+The app is then available at **http://localhost:8350** (or `http://192.168.100.250:8350` on the
+LAN) and outgoing dev email can be inspected at the Mailpit UI on **http://localhost:8351**.
 
-```bash
-make check   # ruff + migration check + pytest
-```
+Useful `make` targets (see `Makefile`):
 
-Project rules: see `CLAUDE.md`. Implementation roadmap: see `PLAN.md`.
-Requirements source: technical specification (TZ) — see project documentation.
+| Target | Purpose |
+|---|---|
+| `make up` | Build and start the dev stack (web, db, redis, worker, beat, mailpit, tailwind watcher) |
+| `make down` | Stop the dev stack |
+| `make migrate` / `make makemigrations` | Run/create Django migrations inside the web container |
+| `make sh` | Open a shell in the web container |
+| `make test` | Run the pytest suite |
+| `make check` | `ruff check` + `ruff format --check` + `makemigrations --check --dry-run` + `pytest` (the same gate CI runs) |
+
+## Documentation
+
+Detailed guides live under [`docs/`](docs/):
+
+- [`docs/deploy.md`](docs/deploy.md) — production deployment, environment variables, Nginx/TLS, CI
+- [`docs/backup-restore.md`](docs/backup-restore.md) — backup script, cron setup, restore procedure
+- [`docs/admin-guide.md`](docs/admin-guide.md) — full season lifecycle walkthrough for organizers
+- [`docs/judge-guide.md`](docs/judge-guide.md) — judge registration, written and oral evaluation
+- [`docs/team-guide.md`](docs/team-guide.md) — team registration, memoranda, schedule, results
+- [`docs/url-map.md`](docs/url-map.md) — URL prefixes, purpose, and required role, by app
+- [`docs/business-formulas.md`](docs/business-formulas.md) — penalty, scoring, 30/70, tie-break formulas with worked examples
+- [`docs/acceptance-checklist.md`](docs/acceptance-checklist.md) — the 25 TZ §25 acceptance criteria and how to verify each
+
+Project rules: see `CLAUDE.md`. Implementation roadmap: see `PLAN.md`. Requirements source: the
+technical specification (TZ), `international_digital_law_moot_texnik_topshiriq (1).md`.
