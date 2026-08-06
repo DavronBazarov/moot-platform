@@ -25,13 +25,13 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 
 ### F0 — Poydevor (1–8) [ketma-ket, keyin 5–8 parallel]
 - [ ] **1.** GitHub private repo `moot-platform` + lokal klon `/home/dev1/moot-platform`
-- [ ] **2.** Django 5.2 skeleti: `config/settings/{base,local,test,production}.py`, `.env.example`, psycopg3
-- [ ] **3.** Dev Docker Compose: web, postgres:17, redis, celery worker/beat, clamav, mailpit (dev SMTP)
-- [ ] **4.** Custom `User` (UUID PK, email login, role) + birinchi migratsiya
-- [ ] **5.** 16 app skeleti: accounts, competitions, institutions, teams, judges, content, cases, memorandums, written_evaluations, oral_rounds, appeals, results, certificates, notifications, audit, common
-- [ ] **6.** Tailwind 4 CLI + HTMX 2 + `base.html` layout (nav, flash, forma xato uslubi — English UI)
-- [ ] **7.** Ruff + pre-commit + pytest-django + GitHub Actions CI (lint, test, migration check, tailwind build, collectstatic)
-- [ ] **8.** `role_required` permission mixinlari + `AuditLog` modeli va yozish servisi (FR-AUD-001)
+- [x] **2.** Django 5.2 skeleti: `config/settings/{base,local,test,production}.py`, `.env.example`, psycopg3
+- [x] **3.** Dev Docker Compose: web, postgres:17, redis, celery worker/beat, clamav, mailpit (dev SMTP)
+- [x] **4.** Custom `User` (UUID PK, email login, role) + birinchi migratsiya
+- [x] **5.** 16 app skeleti: accounts, competitions, institutions, teams, judges, content, cases, memorandums, written_evaluations, oral_rounds, appeals, results, certificates, notifications, audit, common
+- [x] **6.** Tailwind 4 CLI + HTMX 2 + `base.html` layout (nav, flash, forma xato uslubi — English UI)
+- [x] **7.** Ruff + pre-commit + pytest-django + GitHub Actions CI (lint, test, migration check, tailwind build, collectstatic)
+- [x] **8.** `role_required` permission mixinlari + `AuditLog` modeli va yozish servisi (FR-AUD-001)
 
 ### F1 — Auth va mavsumlar (9–16) [9–13 ∥ 14–16]
 - [ ] **9.** Email+parol login/logout, xavfsiz session cookie (FR-AUTH-001,004)
