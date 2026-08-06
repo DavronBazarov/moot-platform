@@ -7,6 +7,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Count, Q
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.audit.services import log_action
 from apps.competitions.models import DeadlineType
@@ -44,7 +45,7 @@ def assign_judges(season, actor, request=None) -> dict:
     """
     judges = list(JudgeProfile.objects.filter(status=JudgeStatus.APPROVED).select_related("user"))
     if len(judges) < JUDGES_PER_MEMORANDUM:
-        raise ValidationError("Not enough approved judges to assign.")
+        raise ValidationError(_("Not enough approved judges to assign."))
 
     counts = _active_assignment_counts(season)
     deadline = get_season_deadline(season, DeadlineType.WRITTEN_EVALUATION)
@@ -76,7 +77,8 @@ def assign_judges(season, actor, request=None) -> dict:
 
     assigned = 0
     skipped = [
-        f"{code}/{side}: anonymity check not passed ({status}) — review before assigning"
+        _("%(code)s/%(side)s: anonymity check not passed (%(status)s) — review before assigning")
+        % {"code": code, "side": side, "status": status}
         for code, side, status in blocked
     ]
     for memorandum in memoranda:
@@ -104,8 +106,12 @@ def assign_judges(season, actor, request=None) -> dict:
 
         if len(picked) < needed:
             skipped.append(
-                f"{memorandum.team.anonymous_code}/{memorandum.side}: "
-                f"only {len(picked)} eligible judges"
+                _("%(code)s/%(side)s: only %(count)s eligible judges")
+                % {
+                    "code": memorandum.team.anonymous_code,
+                    "side": memorandum.side,
+                    "count": len(picked),
+                }
             )
             continue
 
@@ -131,10 +137,17 @@ def assign_judges(season, actor, request=None) -> dict:
                 )
                 notify_user(
                     judge.user,
-                    "New written evaluation assigned — International Digital Law Moot",
-                    "You have been assigned a memorandum for written evaluation. "
-                    "Log in to your judge cabinet to begin."
-                    + (f" Deadline: {deadline_at:%Y-%m-%d %H:%M %Z}." if deadline_at else ""),
+                    _("New written evaluation assigned — International Digital Law Moot"),
+                    _(
+                        "You have been assigned a memorandum for written evaluation. "
+                        "Log in to your judge cabinet to begin."
+                    )
+                    + (
+                        _(" Deadline: %(deadline)s.")
+                        % {"deadline": f"{deadline_at:%Y-%m-%d %H:%M %Z}"}
+                        if deadline_at
+                        else ""
+                    ),
                 )
     return {"assigned": assigned, "skipped": skipped}
 
@@ -144,19 +157,19 @@ def reassign(
 ) -> WrittenAssignment:
     """TZ FR-ASG-003: qo'lda qayta biriktirish — eski yozuv saqlanadi, audit bilan."""
     if not reason.strip():
-        raise ValidationError("Reason is required for reassignment.")
+        raise ValidationError(_("Reason is required for reassignment."))
     if new_judge.status != JudgeStatus.APPROVED:
-        raise ValidationError("New judge must be approved.")
+        raise ValidationError(_("New judge must be approved."))
     if new_judge.pk == assignment.judge_id:
-        raise ValidationError("Assignment already belongs to this judge.")
+        raise ValidationError(_("Assignment already belongs to this judge."))
     if has_conflict_with_team(new_judge, assignment.memorandum.team):
-        raise ValidationError("New judge has a declared conflict with this team.")
+        raise ValidationError(_("New judge has a declared conflict with this team."))
     if WrittenAssignment.objects.filter(
         memorandum=assignment.memorandum,
         judge=new_judge,
         status=AssignmentStatus.ASSIGNED,
     ).exists():
-        raise ValidationError("This judge is already assigned to this memorandum.")
+        raise ValidationError(_("This judge is already assigned to this memorandum."))
 
     with transaction.atomic():
         assignment.status = AssignmentStatus.REASSIGNED
@@ -179,8 +192,8 @@ def reassign(
         )
     notify_user(
         new_judge.user,
-        "New written evaluation assigned — International Digital Law Moot",
-        "You have been assigned a memorandum for written evaluation (reassignment).",
+        _("New written evaluation assigned — International Digital Law Moot"),
+        _("You have been assigned a memorandum for written evaluation (reassignment)."),
     )
     return new_assignment
 
@@ -194,12 +207,16 @@ def _validate_scores(scores: dict, season) -> Decimal:
     for field, max_value in CRITERIA_MAX.items():
         value = scores.get(field)
         if value is None:
-            raise ValidationError(f"Score required: {field}")
+            raise ValidationError(_("Score required: %(field)s") % {"field": field})
         value = Decimal(str(value))
         if value < 0 or value > max_value:
-            raise ValidationError(f"{field} must be between 0 and {max_value}.")
+            raise ValidationError(
+                _("%(field)s must be between 0 and %(max)s.") % {"field": field, "max": max_value}
+            )
         if step and (value % step) != 0:
-            raise ValidationError(f"{field} must be in steps of {step}.")
+            raise ValidationError(
+                _("%(field)s must be in steps of %(step)s.") % {"field": field, "step": step}
+            )
         total += value
     return total
 
@@ -215,10 +232,10 @@ def save_evaluation(
 ) -> WrittenEvaluation:
     """FR-WEV-003,004: draft saqlash yoki yakuniy topshirish."""
     if assignment.status == AssignmentStatus.REASSIGNED:
-        raise ValidationError("This assignment is not active.")
-    evaluation, _ = WrittenEvaluation.objects.get_or_create(assignment=assignment)
+        raise ValidationError(_("This assignment is not active."))
+    evaluation, __ = WrittenEvaluation.objects.get_or_create(assignment=assignment)
     if evaluation.is_submitted:
-        raise ValidationError("Submitted evaluation cannot be changed (FR-WEV-004).")
+        raise ValidationError(_("Submitted evaluation cannot be changed (FR-WEV-004)."))
 
     season = assignment.memorandum.season
     now = timezone.now()
@@ -234,7 +251,10 @@ def save_evaluation(
         for field, value in partial.items():
             value = Decimal(str(value))
             if value < 0 or value > CRITERIA_MAX[field]:
-                raise ValidationError(f"{field} must be between 0 and {CRITERIA_MAX[field]}.")
+                raise ValidationError(
+                    _("%(field)s must be between 0 and %(max)s.")
+                    % {"field": field, "max": CRITERIA_MAX[field]}
+                )
         evaluation.draft_saved_at = now
 
     for field in CRITERIA_MAX:
@@ -266,9 +286,9 @@ def reopen_evaluation(
 ) -> WrittenEvaluation:
     """FR-WEV-004: faqat admin sabab bilan qayta ochadi."""
     if not reason.strip():
-        raise ValidationError("Reason is required to reopen an evaluation.")
+        raise ValidationError(_("Reason is required to reopen an evaluation."))
     if not evaluation.is_submitted:
-        raise ValidationError("Evaluation is not submitted.")
+        raise ValidationError(_("Evaluation is not submitted."))
     evaluation.reopened_at = timezone.now()
     evaluation.reopened_by = actor
     evaluation.reopen_reason = reason
@@ -288,8 +308,9 @@ def reopen_evaluation(
     )
     notify_user(
         assignment.judge.user,
-        "Evaluation reopened — International Digital Law Moot",
-        f"Your written evaluation has been reopened by the Organizing Committee: {reason}",
+        _("Evaluation reopened — International Digital Law Moot"),
+        _("Your written evaluation has been reopened by the Organizing Committee: %(reason)s")
+        % {"reason": reason},
     )
     return evaluation
 

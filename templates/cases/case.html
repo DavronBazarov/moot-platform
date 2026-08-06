@@ -1,15 +1,16 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Case (Fabula) — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Case (Fabula)" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">Case (Fabula)</h1>
+  <h1 class="text-3xl font-bold tracking-tight">{% translate "Case (Fabula)" %}</h1>
   <p class="mt-2 text-slate-600">
     {% if season %}
-      Published case files for {{ season.name }}.
+      {% blocktranslate with season_name=season.name %}Published case files for {{ season_name }}.{% endblocktranslate %}
     {% else %}
-      No competition season is currently configured.
+      {% translate "No competition season is currently configured." %}
     {% endif %}
   </p>
 </div>
@@ -25,13 +26,12 @@
               {% if case_file.is_final %}
                 <span class="rounded-full border border-green-300 bg-green-50 px-2.5 py-0.5
                              text-xs font-medium text-green-800">
-                  FINAL VERSION
+                  {% translate "FINAL VERSION" %}
                 </span>
               {% endif %}
             </div>
             <p class="mt-1 text-xs text-slate-400">
-              Version {{ case_file.version }} &middot; {{ case_file.language|upper }} &middot;
-              Published {{ case_file.published_at|date:"d M Y" }}
+              {% blocktranslate with version=case_file.version lang=case_file.language|upper pub_date=case_file.published_at|date:"d M Y" %}Version {{ version }} &middot; {{ lang }} &middot; Published {{ pub_date }}{% endblocktranslate %}
             </p>
             {% if case_file.description %}
               <p class="mt-1 text-sm text-slate-500">{{ case_file.description }}</p>
@@ -40,7 +40,7 @@
           <a href="{{ case_file.file.url }}"
              class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium
                     text-slate-700 hover:bg-slate-100">
-            Download
+            {% translate "Download" %}
           </a>
         </li>
       {% endfor %}
@@ -48,7 +48,7 @@
   </div>
 {% else %}
   <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    No case file has been published yet. Check back later.
+    {% translate "No case file has been published yet. Check back later." %}
   </p>
 {% endif %}
 {% endblock %}

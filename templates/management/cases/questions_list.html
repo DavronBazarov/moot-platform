@@ -1,30 +1,31 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}Clarification Questions — Management{% endblock %}
+{% block title %}{% translate "Clarification Questions" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6 flex items-center justify-between">
-  <h1 class="text-2xl font-bold tracking-tight">Clarification questions</h1>
+  <h1 class="text-2xl font-bold tracking-tight">{% translate "Clarification questions" %}</h1>
   <a href="{% url 'cases_mgmt:batches' %}"
      class="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-    Clarification batches
+    {% translate "Clarification batches" %}
   </a>
 </div>
 
 <form method="get" class="mb-6 flex flex-wrap items-end gap-3">
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">Status</label>
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Status" %}</label>
     <select name="status" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">All</option>
+      <option value="">{% translate "All" %}</option>
       {% for value, label in status_choices %}
         <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
   </div>
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">Season</label>
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Season" %}</label>
     <select name="season" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">All</option>
+      <option value="">{% translate "All" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
           {{ season }}
@@ -33,7 +34,7 @@
     </select>
   </div>
   <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-    Filter
+    {% translate "Filter" %}
   </button>
 </form>
 
@@ -41,12 +42,12 @@
   <table class="w-full text-sm">
     <thead>
       <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
-        <th class="px-4 py-3 font-medium">Team</th>
-        <th class="px-4 py-3 font-medium">Question</th>
-        <th class="px-4 py-3 font-medium">Status</th>
-        <th class="px-4 py-3 font-medium">Submitted at</th>
-        <th class="px-4 py-3 font-medium">Admin note</th>
-        <th class="px-4 py-3 font-medium">Update status</th>
+        <th class="px-4 py-3 font-medium">{% translate "Team" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Question" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Status" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Submitted at" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Admin note" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Update status" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -73,17 +74,17 @@
                   <option value="{{ value }}">{{ label }}</option>
                 {% endfor %}
               </select>
-              <textarea name="note" rows="2" placeholder="Admin note (optional)"
+              <textarea name="note" rows="2" placeholder="{% translate 'Admin note (optional)' %}"
                         class="rounded-md border border-slate-300 px-2 py-1 text-xs"></textarea>
               <button type="submit" class="self-start rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700">
-                Apply
+                {% translate "Apply" %}
               </button>
             </form>
           </td>
         </tr>
       {% empty %}
         <tr>
-          <td colspan="6" class="px-4 py-6 text-center text-slate-400">No questions found.</td>
+          <td colspan="6" class="px-4 py-6 text-center text-slate-400">{% translate "No questions found." %}</td>
         </tr>
       {% endfor %}
     </tbody>

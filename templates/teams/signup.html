@@ -1,19 +1,19 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Register your team — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Register your team" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-md">
-  <h1 class="mb-6 text-2xl font-semibold tracking-tight">Register your team</h1>
+  <h1 class="mb-6 text-2xl font-semibold tracking-tight">{% translate "Register your team" %}</h1>
 
   {% if registration_closed_notice %}
     <div class="mb-4 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
       {% if season %}
-        Registration for the {{ season.name }} season is not currently open. You can still
-        create an account now — submission will be enforced against the season deadline.
+        {% blocktranslate with season_name=season.name %}Registration for the {{ season_name }} season is not currently open. You can still
+        create an account now — submission will be enforced against the season deadline.{% endblocktranslate %}
       {% else %}
-        No competition season is configured yet. You can still create an account now and start
-        a draft application once registration opens.
+        {% translate "No competition season is configured yet. You can still create an account now and start a draft application once registration opens." %}
       {% endif %}
     </div>
   {% endif %}
@@ -35,14 +35,14 @@
     <button type="submit"
             class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
                    hover:bg-slate-800">
-      Create account
+      {% translate "Create account" %}
     </button>
   </form>
 
   <p class="mt-4 text-sm text-slate-500">
-    Already have an account?
+    {% translate "Already have an account?" %}
     <a href="{% url 'accounts:login' %}" class="text-slate-700 underline hover:text-slate-900">
-      Sign in
+      {% translate "Sign in" %}
     </a>
   </p>
 </div>

@@ -1,15 +1,14 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Memorandums — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Memorandums" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-md text-center">
-  <h1 class="mb-4 text-2xl font-semibold tracking-tight">Memorandums</h1>
+  <h1 class="mb-4 text-2xl font-semibold tracking-tight">{% translate "Memorandums" %}</h1>
+  {% url 'teams:dashboard' as dashboard_url %}
   <p class="text-slate-600">
-    Memorandum submission opens once your team application is approved. Your team is
-    currently in "{{ team.get_status_display }}" status — check your
-    <a href="{% url 'teams:dashboard' %}" class="underline hover:text-slate-900">dashboard</a>
-    for details.
+    {% blocktranslate with status=team.get_status_display v_url=dashboard_url %}Memorandum submission opens once your team application is approved. Your team is currently in "{{ status }}" status — check your <a href="{{ v_url }}" class="underline hover:text-slate-900">dashboard</a> for details.{% endblocktranslate %}
   </p>
 </div>
 {% endblock %}

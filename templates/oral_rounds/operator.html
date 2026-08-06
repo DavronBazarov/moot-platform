@@ -1,13 +1,13 @@
-{% load static %}<!doctype html>
-<html lang="en">
+{% load i18n static %}{% get_current_language as LANGUAGE_CODE %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {# TZ §6.6: the operator sees ONLY the timer. This page intentionally does #}
   {# NOT extend base.html — no site nav, no links to any other page. #}
   <title>
-    {% if denied %}Timer — access denied{% else %}
-      Timer — {{ oral_round.stage.name }} R{{ oral_round.round_number }}
+    {% if denied %}{% translate "Timer" %} — {% translate "access denied" %}{% else %}
+      {% translate "Timer" %} — {{ oral_round.stage.name }} R{{ oral_round.round_number }}
     {% endif %}
   </title>
   <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
@@ -17,9 +17,9 @@
 {% if denied %}
   <main class="flex min-h-screen items-center justify-center p-6">
     <div class="max-w-sm rounded-lg border border-red-800 bg-red-950/40 px-6 py-5 text-center">
-      <p class="text-lg font-semibold text-red-300">Access denied</p>
+      <p class="text-lg font-semibold text-red-300">{% translate "Access denied" %}</p>
       <p class="mt-2 text-sm text-red-200">
-        This timer link is invalid or has expired. Ask the organizers for a new link.
+        {% translate "This timer link is invalid or has expired. Ask the organizers for a new link." %}
       </p>
     </div>
   </main>
@@ -29,11 +29,11 @@
         data-action-url="{% url 'oral_rounds:operator-action' oral_round.pk token %}">
     <header class="mb-8 text-center">
       <p class="text-xs font-medium uppercase tracking-widest text-slate-400">
-        {{ oral_round.stage.name }} &middot; Round {{ oral_round.round_number }}
+        {{ oral_round.stage.name }} &middot; {% blocktranslate with n=oral_round.round_number %}Round {{ n }}{% endblocktranslate %}
       </p>
       <h1 class="mt-2 font-mono text-3xl font-semibold tracking-tight">
         {{ oral_round.claimant_team.anonymous_code }}
-        <span class="mx-2 text-slate-500">vs</span>
+        <span class="mx-2 text-slate-500">{% translate "vs" %}</span>
         {{ oral_round.respondent_team.anonymous_code }}
       </h1>
     </header>
@@ -53,34 +53,34 @@
             {{ row.remaining_display }}
           </p>
           <p class="mt-2 text-xs text-slate-500">
-            Status: <span class="segment-status font-medium text-slate-300">{{ row.status }}</span>
-            &middot; Allocated {{ row.allocated_display }}
+            {% translate "Status:" %} <span class="segment-status font-medium text-slate-300">{{ row.status_label }}</span>
+            &middot; {% translate "Allocated" %} {{ row.allocated_display }}
           </p>
           <div class="mt-5 flex flex-wrap gap-2">
             <button type="button" data-action="start"
                     class="timer-action-btn rounded-md bg-emerald-700 px-3 py-1.5 text-sm
                            font-medium text-white hover:bg-emerald-600">
-              Start
+              {% translate "Start" %}
             </button>
             <button type="button" data-action="pause"
                     class="timer-action-btn rounded-md bg-amber-700 px-3 py-1.5 text-sm
                            font-medium text-white hover:bg-amber-600">
-              Pause
+              {% translate "Pause" %}
             </button>
             <button type="button" data-action="resume"
                     class="timer-action-btn rounded-md bg-sky-700 px-3 py-1.5 text-sm
                            font-medium text-white hover:bg-sky-600">
-              Resume
+              {% translate "Resume" %}
             </button>
             <button type="button" data-action="finish"
                     class="timer-action-btn rounded-md bg-slate-700 px-3 py-1.5 text-sm
                            font-medium text-white hover:bg-slate-600">
-              Finish
+              {% translate "Finish" %}
             </button>
             <button type="button" data-action="reset"
                     class="timer-action-btn reset-btn rounded-md border border-red-800 px-3 py-1.5
                            text-sm font-medium text-red-300 hover:bg-red-950">
-              Reset
+              {% translate "Reset" %}
             </button>
           </div>
         </div>
@@ -97,6 +97,30 @@
       }
       var stateUrl = root.dataset.stateUrl;
       var actionUrl = root.dataset.actionUrl;
+      // Serverda tarjima qilinib JS ga uzatiladi. `escapejs` shart: tarjimada
+      // apostrof yoki qo'shtirnoq bo'lsa ham satr buzilmaydi.
+      // Holat KODLARI ("running" va h.k.) xom qoladi — mantiq ularga bog'liq.
+      {% translate "Connection lost — retrying…" as t_conn_retrying %}
+      {% translate "Connection lost — try again." as t_conn_retry %}
+      {% translate "Reset this segment's timer? All progress will be lost." as t_reset_confirm %}
+      {% translate "Action failed." as t_action_failed %}
+      {% translate "Idle" as t_idle %}
+      {% translate "Running" as t_running %}
+      {% translate "Paused" as t_paused %}
+      {% translate "Finished" as t_finished %}
+      var I18N = {
+        connectionRetrying: "{{ t_conn_retrying|escapejs }}",
+        connectionRetry: "{{ t_conn_retry|escapejs }}",
+        resetConfirm: "{{ t_reset_confirm|escapejs }}",
+        actionFailed: "{{ t_action_failed|escapejs }}",
+        status: {
+          idle: "{{ t_idle|escapejs }}",
+          running: "{{ t_running|escapejs }}",
+          paused: "{{ t_paused|escapejs }}",
+          finished: "{{ t_finished|escapejs }}"
+        }
+      };
+
       var errorBox = document.getElementById("operator-error");
       var cards = {};
       document.querySelectorAll(".segment-card").forEach(function (card) {
@@ -136,7 +160,7 @@
           var remainingEl = card.querySelector(".segment-remaining");
           var statusEl = card.querySelector(".segment-status");
           if (remainingEl) remainingEl.textContent = formatTime(seg.remaining);
-          if (statusEl) statusEl.textContent = seg.status;
+          if (statusEl) statusEl.textContent = I18N.status[seg.status] || seg.status;
         });
         hideError();
       }
@@ -160,12 +184,12 @@
         fetch(stateUrl, { credentials: "same-origin" })
           .then(function (r) { return r.json(); })
           .then(applyState)
-          .catch(function () { showError("Connection lost — retrying…"); });
+          .catch(function () { showError(I18N.connectionRetrying); });
       }
 
       function sendAction(segment, action) {
         if (action === "reset" &&
-            !window.confirm("Reset this segment's timer? All progress will be lost.")) {
+            !window.confirm(I18N.resetConfirm)) {
           return;
         }
         fetch(actionUrl, {
@@ -178,12 +202,12 @@
           })
           .then(function (result) {
             if (!result.ok) {
-              showError((result.data && result.data.error) || "Action failed.");
+              showError((result.data && result.data.error) || I18N.actionFailed);
               return;
             }
             applyState(result.data);
           })
-          .catch(function () { showError("Connection lost — try again."); });
+          .catch(function () { showError(I18N.connectionRetry); });
       }
 
       document.querySelectorAll(".timer-action-btn").forEach(function (btn) {

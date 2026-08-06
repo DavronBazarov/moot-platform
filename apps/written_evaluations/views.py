@@ -15,6 +15,8 @@ from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _gettext
+from django.utils.translation import gettext_lazy as _
 from django.views import View
 from django.views.generic import TemplateView
 
@@ -24,9 +26,21 @@ from apps.written_evaluations.forms import EvaluationForm
 from apps.written_evaluations.models import CRITERIA_MAX, AssignmentStatus, WrittenAssignment
 from apps.written_evaluations.selectors import judge_assignments
 
-STATUS_IN_PROGRESS = "In progress"
-STATUS_DRAFT_SAVED = "Draft saved"
-STATUS_SUBMITTED = "Submitted"
+# Stable internal codes — NOT translated. These are used as dict keys, so they
+# must not be `gettext_lazy` proxies: Django's lazy proxy recomputes __hash__
+# from the currently-active language on every access (it's not memoized), so a
+# dict built at module-import time with lazy-translated keys would raise
+# KeyError for any request whose active language differs from the one that
+# was active at import time. The user-facing label lives in STATUS_LABELS.
+STATUS_IN_PROGRESS = "in_progress"
+STATUS_DRAFT_SAVED = "draft_saved"
+STATUS_SUBMITTED = "submitted"
+
+STATUS_LABELS = {
+    STATUS_IN_PROGRESS: _("In progress"),
+    STATUS_DRAFT_SAVED: _("Draft saved"),
+    STATUS_SUBMITTED: _("Submitted"),
+}
 
 STATUS_BADGE_CLASSES = {
     STATUS_IN_PROGRESS: "border-slate-300 bg-slate-50 text-slate-700",
@@ -53,12 +67,12 @@ class AssignmentsListView(JudgeRequiredMixin, TemplateView):
         context = super().get_context_data(**kwargs)
         rows = []
         for assignment in judge_assignments(self.profile):
-            status_label = _evaluation_status_label(assignment)
+            status_code = _evaluation_status_label(assignment)
             rows.append(
                 {
                     "assignment": assignment,
-                    "status_label": status_label,
-                    "status_badge_class": STATUS_BADGE_CLASSES[status_label],
+                    "status_label": STATUS_LABELS[status_code],
+                    "status_badge_class": STATUS_BADGE_CLASSES[status_code],
                 }
             )
         context["rows"] = rows
@@ -134,7 +148,10 @@ class EvaluationView(JudgeRequiredMixin, View):
                 messages.error(request, message)
             return self._render_form(form)
 
-        messages.success(request, "Evaluation submitted." if action == "submit" else "Draft saved.")
+        messages.success(
+            request,
+            _gettext("Evaluation submitted.") if action == "submit" else _gettext("Draft saved."),
+        )
         return redirect("written_evaluations:evaluate", pk=self.assignment.pk)
 
     def _render_form(self, form: EvaluationForm) -> HttpResponse:

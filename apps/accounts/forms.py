@@ -2,6 +2,7 @@
 
 from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm, SetPasswordForm
 from django.forms import CharField, EmailField, EmailInput, PasswordInput
+from django.utils.translation import gettext_lazy as _
 
 INPUT_CLASSES = (
     "w-full rounded-md border border-slate-300 px-3 py-2 text-sm "
@@ -13,13 +14,13 @@ class EmailAuthenticationForm(AuthenticationForm):
     """Login form for the custom `User` model, whose `USERNAME_FIELD` is `email`."""
 
     username = EmailField(
-        label="Email",
+        label=_("Email"),
         widget=EmailInput(
             attrs={"autofocus": True, "autocomplete": "email", "class": INPUT_CLASSES}
         ),
     )
     password = CharField(
-        label="Password",
+        label=_("Password"),
         strip=False,
         widget=PasswordInput(attrs={"autocomplete": "current-password", "class": INPUT_CLASSES}),
     )

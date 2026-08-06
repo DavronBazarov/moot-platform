@@ -14,6 +14,7 @@ from django.forms import (
     PasswordInput,
     Textarea,
 )
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
 from apps.institutions.models import Institution
@@ -52,15 +53,15 @@ class RepresentativeSignupForm(ModelForm):
     """
 
     password1 = CharField(
-        label="Password",
+        label=_("Password"),
         strip=False,
         widget=PasswordInput(attrs={"autocomplete": "new-password"}),
     )
     password2 = CharField(
-        label="Confirm password",
+        label=_("Confirm password"),
         strip=False,
         widget=PasswordInput(attrs={"autocomplete": "new-password"}),
-        help_text="Enter the same password again for confirmation.",
+        help_text=_("Enter the same password again for confirmation."),
     )
 
     class Meta:
@@ -75,14 +76,14 @@ class RepresentativeSignupForm(ModelForm):
     def clean_email(self) -> str:
         email = self.cleaned_data["email"].strip().lower()
         if User.objects.filter(email=email).exists():
-            raise ValidationError("An account with this email already exists.")
+            raise ValidationError(_("An account with this email already exists."))
         return email
 
     def clean_password2(self) -> str:
         password1 = self.cleaned_data.get("password1")
         password2 = self.cleaned_data.get("password2")
         if password1 and password2 and password1 != password2:
-            raise ValidationError("Passwords do not match.")
+            raise ValidationError(_("Passwords do not match."))
         return password2
 
     def _post_clean(self) -> None:
@@ -112,11 +113,11 @@ class TeamForm(ModelForm):
     `Institution.get_or_create_by_name` in `save()`.
     """
 
-    institution = CharField(label="Institution name", max_length=255)
-    country = CharField(label="Country", max_length=100, required=False)
-    city = CharField(label="City", max_length=100, required=False)
+    institution = CharField(label=_("Institution name"), max_length=255)
+    country = CharField(label=_("Country"), max_length=100, required=False)
+    city = CharField(label=_("City"), max_length=100, required=False)
     consent_confirmed = BooleanField(
-        label=(
+        label=_(
             "I confirm that the team and its members consent to the processing of "
             "their personal data for the purposes of this competition."
         ),
@@ -183,9 +184,9 @@ class MemberForm(ModelForm):
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         student_field = self.fields["student_document"]
-        student_field.help_text = "Proof of student status. PDF/DOC/DOCX."
+        student_field.help_text = _("Proof of student status. PDF/DOC/DOCX.")
         translated_field = self.fields["translated_document"]
-        translated_field.help_text = "Certified translation, for foreign-language documents."
+        translated_field.help_text = _("Certified translation, for foreign-language documents.")
         _style(self.fields)
 
 

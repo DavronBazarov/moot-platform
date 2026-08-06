@@ -1,12 +1,12 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Written evaluation assignments — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Written evaluation assignments" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-2 text-2xl font-semibold tracking-tight">Written evaluation assignments</h1>
+<h1 class="mb-2 text-2xl font-semibold tracking-tight">{% translate "Written evaluation assignments" %}</h1>
 <p class="mb-6 text-sm text-slate-500">
-  Memoranda are shown by anonymous code only. Team names and institutions are never
-  disclosed to judges.
+  {% translate "Memoranda are shown by anonymous code only. Team names and institutions are never disclosed to judges." %}
 </p>
 
 {% if rows %}
@@ -15,10 +15,10 @@
       <thead class="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide
                      text-slate-500">
         <tr>
-          <th class="px-4 py-2">Team code</th>
-          <th class="px-4 py-2">Side</th>
-          <th class="px-4 py-2">Deadline</th>
-          <th class="px-4 py-2">Status</th>
+          <th class="px-4 py-2">{% translate "Team code" %}</th>
+          <th class="px-4 py-2">{% translate "Side" %}</th>
+          <th class="px-4 py-2">{% translate "Deadline" %}</th>
+          <th class="px-4 py-2">{% translate "Status" %}</th>
           <th class="px-4 py-2"></th>
         </tr>
       </thead>
@@ -47,7 +47,7 @@
             <td class="whitespace-nowrap px-4 py-2 text-right">
               <a href="{% url 'written_evaluations:evaluate' row.assignment.pk %}"
                  class="text-slate-700 underline hover:text-slate-900">
-                Open
+                {% translate "Open" %}
               </a>
             </td>
           </tr>
@@ -56,12 +56,12 @@
     </table>
   </div>
 {% else %}
-  <p class="text-slate-500">No written evaluation assignments yet.</p>
+  <p class="text-slate-500">{% translate "No written evaluation assignments yet." %}</p>
 {% endif %}
 
 <p class="mt-6">
   <a href="{% url 'judges:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
-    Back to dashboard
+    {% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

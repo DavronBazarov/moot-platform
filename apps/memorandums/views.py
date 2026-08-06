@@ -18,6 +18,8 @@ from django.core.exceptions import ValidationError
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _lazy
 from django.views import View
 from django.views.generic import TemplateView
 
@@ -51,7 +53,7 @@ ANONYMITY_BADGE_CLASSES = {
 # FR-MEM-005: representatives never see the word "flagged" verbatim — organizers
 # review flagged files, so the copy reflects that instead of sounding punitive.
 ANONYMITY_LABELS = {
-    AnonymityStatus.FLAGGED: "Under review by organizers",
+    AnonymityStatus.FLAGGED: _lazy("Under review by organizers"),
 }
 SCAN_BADGE_CLASSES = {
     ScanStatus.PENDING: "border-slate-300 bg-slate-50 text-slate-700",
@@ -85,7 +87,7 @@ class MemorandumOverview(RepresentativeRequiredMixin, TemplateView):
             return guard
         self.team = _resolve_team(request)
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         if self.team.status != TeamStatus.APPROVED:
             return _not_approved_response(request, self.team)
@@ -153,11 +155,11 @@ class UploadView(RepresentativeRequiredMixin, View):
             return guard
         side = kwargs.get("side")
         if side not in Side.values:
-            raise Http404("Unknown memorandum side.")
+            raise Http404(_("Unknown memorandum side."))
         self.side: str = side
         self.team = _resolve_team(request)
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         if self.team.status != TeamStatus.APPROVED:
             return _not_approved_response(request, self.team)
@@ -197,7 +199,8 @@ class UploadView(RepresentativeRequiredMixin, View):
             return self._render(form)
         messages.success(
             request,
-            f"{Side(self.side).label} memorandum uploaded — version {version.version_number}.",
+            _("%(side)s memorandum uploaded — version %(version)s.")
+            % {"side": Side(self.side).label, "version": version.version_number},
         )
         return redirect("memorandums:overview")
 
@@ -228,11 +231,11 @@ class VersionsListView(RepresentativeRequiredMixin, TemplateView):
             return guard
         side = kwargs.get("side")
         if side not in Side.values:
-            raise Http404("Unknown memorandum side.")
+            raise Http404(_("Unknown memorandum side."))
         self.side: str = side
         self.team = _resolve_team(request)
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         if self.team.status != TeamStatus.APPROVED:
             return _not_approved_response(request, self.team)
@@ -263,11 +266,11 @@ class AIDeclarationView(RepresentativeRequiredMixin, View):
             return guard
         side = kwargs.get("side")
         if side not in Side.values:
-            raise Http404("Unknown memorandum side.")
+            raise Http404(_("Unknown memorandum side."))
         self.side: str = side
         self.team = _resolve_team(request)
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         if self.team.status != TeamStatus.APPROVED:
             return _not_approved_response(request, self.team)
@@ -289,7 +292,9 @@ class AIDeclarationView(RepresentativeRequiredMixin, View):
         declaration.confirmed_by = request.user
         declaration.confirmed_at = timezone.now()
         declaration.save()
-        messages.success(request, f"{Side(self.side).label} AI declaration saved.")
+        messages.success(
+            request, _("%(side)s AI declaration saved.") % {"side": Side(self.side).label}
+        )
         return redirect("memorandums:overview")
 
     def _render(self, form: AIDeclarationForm) -> HttpResponse:

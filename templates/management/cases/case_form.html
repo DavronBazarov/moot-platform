@@ -1,19 +1,20 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}{% if case_file %}Edit Case File{% else %}New Case File{% endif %} — Management{% endblock %}
+{% block title %}{% if case_file %}{% translate "Edit Case File" %}{% else %}{% translate "New Case File" %}{% endif %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
-  <a href="{% url 'cases_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; Case files</a>
+  <a href="{% url 'cases_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "Case files" %}</a>
   <h1 class="mt-2 text-2xl font-bold tracking-tight">
-    {% if case_file %}Edit {{ case_file.title }}{% else %}New case file{% endif %}
+    {% if case_file %}{% blocktranslate with title=case_file.title %}Edit {{ title }}{% endblocktranslate %}{% else %}{% translate "New case file" %}{% endif %}
   </h1>
 </div>
 
 {% if final_published_season_ids %}
   <div class="mb-4 max-w-2xl rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800">
-    A final version has already been published for at least one season. Publishing another
-    "final" version does not automatically withdraw the previous one — check the season carefully.
+    {% blocktranslate %}A final version has already been published for at least one season. Publishing another
+    "final" version does not automatically withdraw the previous one — check the season carefully.{% endblocktranslate %}
   </div>
 {% endif %}
 
@@ -23,9 +24,9 @@
 
   <div class="flex items-center gap-3 pt-2">
     <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      Save
+      {% translate "Save" %}
     </button>
-    <a href="{% url 'cases_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">Cancel</a>
+    <a href="{% url 'cases_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">{% translate "Cancel" %}</a>
   </div>
 </form>
 {% endblock %}

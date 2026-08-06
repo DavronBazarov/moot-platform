@@ -176,7 +176,7 @@ def test_6_submitted_evaluation_locked(client, season, monkeypatch):
 
 # 7. Raund operatori faqat taymerga kira oladi
 def test_7_operator_token_grants_only_timer(client, season):
-    team_a, team_b = make_team(season, 1), make_team(season, 2)
+    make_team(season, 1), make_team(season, 2)
     admin = User.objects.create_user(email="a@e.com", password="x", role=Roles.ADMIN)
     stage = RoundStage.objects.create(season=season, name="Q", order=1, judge_count=3)
     round_services.generate_qualifying_pairings(stage, actor=admin)

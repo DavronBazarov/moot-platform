@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.utils.translation import gettext as _
 
 from apps.audit.services import log_action
 from apps.institutions.models import Institution
@@ -19,7 +20,7 @@ def merge_institutions(
     genuine misspellings — this is the manual admin fallback).
     """
     if primary.pk == duplicate.pk:
-        raise ValidationError("Cannot merge an institution into itself.")
+        raise ValidationError(_("Cannot merge an institution into itself."))
 
     before = {"duplicate": str(duplicate.pk), "name": duplicate.name}
     with transaction.atomic():

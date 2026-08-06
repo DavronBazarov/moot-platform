@@ -1,6 +1,7 @@
 from decimal import Decimal
 
 from django.db import models, transaction
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 
@@ -8,14 +9,14 @@ from apps.common.models import BaseModel
 class SeasonStatus(models.TextChoices):
     """TZ FR-SEA-002: mavsum holat mashinasi (8 holat)."""
 
-    DRAFT = "draft", "Draft"
-    REGISTRATION_OPEN = "registration_open", "Registration Open"
-    REGISTRATION_CLOSED = "registration_closed", "Registration Closed"
-    WRITTEN_STAGE = "written_stage", "Written Stage"
-    ORAL_STAGE = "oral_stage", "Oral Stage"
-    RESULTS_PENDING = "results_pending", "Results Pending"
-    PUBLISHED = "published", "Published"
-    ARCHIVED = "archived", "Archived"
+    DRAFT = "draft", _("Draft")
+    REGISTRATION_OPEN = "registration_open", _("Registration Open")
+    REGISTRATION_CLOSED = "registration_closed", _("Registration Closed")
+    WRITTEN_STAGE = "written_stage", _("Written Stage")
+    ORAL_STAGE = "oral_stage", _("Oral Stage")
+    RESULTS_PENDING = "results_pending", _("Results Pending")
+    PUBLISHED = "published", _("Published")
+    ARCHIVED = "archived", _("Archived")
 
 
 class Season(BaseModel):
@@ -55,17 +56,17 @@ class Season(BaseModel):
 class DeadlineType(models.TextChoices):
     """TZ FR-SEA-003: mavsum muddatlari turlari."""
 
-    TEAM_REGISTRATION = "team_registration", "Team Registration"
-    JUDGE_REGISTRATION = "judge_registration", "Judge Registration"
-    CASE_RELEASE = "case_release", "Case Release"
-    CLARIFICATION_QUESTIONS = "clarification_questions", "Clarification Questions"
-    CLARIFICATIONS_RELEASE = "clarifications_release", "Clarifications Release"
-    CLAIMANT_MEMORANDUM = "claimant_memorandum", "Claimant Memorandum"
-    RESPONDENT_MEMORANDUM = "respondent_memorandum", "Respondent Memorandum"
-    WRITTEN_EVALUATION = "written_evaluation", "Written Evaluation"
-    ORAL_ROUNDS = "oral_rounds", "Oral Rounds"
-    APPEALS = "appeals", "Appeals"
-    RESULTS_PUBLICATION = "results_publication", "Results Publication"
+    TEAM_REGISTRATION = "team_registration", _("Team Registration")
+    JUDGE_REGISTRATION = "judge_registration", _("Judge Registration")
+    CASE_RELEASE = "case_release", _("Case Release")
+    CLARIFICATION_QUESTIONS = "clarification_questions", _("Clarification Questions")
+    CLARIFICATIONS_RELEASE = "clarifications_release", _("Clarifications Release")
+    CLAIMANT_MEMORANDUM = "claimant_memorandum", _("Claimant Memorandum")
+    RESPONDENT_MEMORANDUM = "respondent_memorandum", _("Respondent Memorandum")
+    WRITTEN_EVALUATION = "written_evaluation", _("Written Evaluation")
+    ORAL_ROUNDS = "oral_rounds", _("Oral Rounds")
+    APPEALS = "appeals", _("Appeals")
+    RESULTS_PUBLICATION = "results_publication", _("Results Publication")
 
 
 class SeasonDeadline(BaseModel):

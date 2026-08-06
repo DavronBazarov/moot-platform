@@ -1,18 +1,19 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}Reports — Management{% endblock %}
+{% block title %}{% translate "Reports" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-  <h1 class="text-2xl font-bold tracking-tight">Reports</h1>
+  <h1 class="text-2xl font-bold tracking-tight">{% translate "Reports" %}</h1>
   <a href="{% url 'reports:statistics' %}" class="text-sm text-slate-500 hover:underline">
-    Cross-season statistics &rarr;
+    {% translate "Cross-season statistics" %} &rarr;
   </a>
 </div>
 
 <form method="get" class="mb-6 flex flex-wrap items-end gap-3">
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">Season</label>
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Season" %}</label>
     <select name="season" onchange="this.form.submit()"
             class="rounded-md border border-slate-300 px-3 py-2 text-sm">
       {% for season in seasons %}
@@ -30,22 +31,22 @@
       <h2 class="text-sm font-semibold text-slate-900">{{ report.label }}</h2>
       <p class="mt-1 text-xs text-slate-500">
         {% if report.requires_season %}
-          Scoped to the selected season.
+          {% translate "Scoped to the selected season." %}
         {% else %}
-          Covers all seasons (judges are not season-specific).
+          {% translate "Covers all seasons (judges are not season-specific)." %}
         {% endif %}
       </p>
       {% if report.requires_season and not selected_season %}
-        <p class="mt-3 text-xs font-medium text-amber-600">Select a season to download.</p>
+        <p class="mt-3 text-xs font-medium text-amber-600">{% translate "Select a season to download." %}</p>
       {% else %}
         <a href="{% url 'reports:download' report.slug %}?season={{ selected_season.pk }}"
            class="mt-3 inline-block rounded-md bg-slate-900 px-4 py-2 text-xs font-medium text-white hover:bg-slate-700">
-          Download .xlsx
+          {% translate "Download .xlsx" %}
         </a>
       {% endif %}
     </div>
   {% empty %}
-    <p class="text-sm text-slate-400">No reports registered.</p>
+    <p class="text-sm text-slate-400">{% translate "No reports registered." %}</p>
   {% endfor %}
 </div>
 {% endblock %}

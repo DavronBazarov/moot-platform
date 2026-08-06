@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}News — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "News" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">News</h1>
-  <p class="mt-2 text-slate-600">Latest updates from the competition.</p>
+  <h1 class="text-3xl font-bold tracking-tight">{% translate "News" %}</h1>
+  <p class="mt-2 text-slate-600">{% translate "Latest updates from the competition." %}</p>
 </div>
 
 {% if news_list %}
@@ -29,7 +30,7 @@
           {% endif %}
           <a href="{% url 'content:news_detail' news.slug %}"
              class="mt-4 text-sm font-medium text-slate-900 hover:underline">
-            Read more &rarr;
+            {% translate "Read more" %} &rarr;
           </a>
         </div>
       </article>
@@ -37,23 +38,23 @@
   </div>
 
   {% if is_paginated %}
-    <nav class="mt-10 flex items-center justify-between text-sm" aria-label="News pagination">
+    <nav class="mt-10 flex items-center justify-between text-sm" aria-label="{% translate 'News pagination' %}">
       <div>
         {% if page_obj.has_previous %}
           <a href="?page={{ page_obj.previous_page_number }}"
              class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-            &larr; Previous
+            &larr; {% translate "Previous" %}
           </a>
         {% endif %}
       </div>
       <p class="text-slate-500">
-        Page {{ page_obj.number }} of {{ paginator.num_pages }}
+        {% blocktranslate with num=page_obj.number total=paginator.num_pages %}Page {{ num }} of {{ total }}{% endblocktranslate %}
       </p>
       <div>
         {% if page_obj.has_next %}
           <a href="?page={{ page_obj.next_page_number }}"
              class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-            Next &rarr;
+            {% translate "Next" %} &rarr;
           </a>
         {% endif %}
       </div>
@@ -61,7 +62,7 @@
   {% endif %}
 {% else %}
   <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    No news published yet.
+    {% translate "No news published yet." %}
   </p>
 {% endif %}
 {% endblock %}

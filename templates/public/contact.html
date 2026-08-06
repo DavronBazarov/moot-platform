@@ -1,29 +1,30 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Contact — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Contact" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-2xl">
-  <h1 class="text-3xl font-bold tracking-tight">Contact</h1>
+  <h1 class="text-3xl font-bold tracking-tight">{% translate "Contact" %}</h1>
   <p class="mt-2 text-slate-600">
-    Questions about the competition, registration or rules? Reach the organizing committee
-    using the details below.
+    {% blocktranslate trimmed %}Questions about the competition, registration or rules? Reach the organizing committee
+    using the details below.{% endblocktranslate %}
   </p>
 
   <dl class="mt-8 space-y-6 rounded-md border border-slate-200 bg-white p-6 text-sm">
     <div>
-      <dt class="font-medium text-slate-900">Organizer</dt>
+      <dt class="font-medium text-slate-900">{% translate "Organizer" %}</dt>
       <dd class="mt-1 text-slate-600">Tashkent State University of Law (TSUL)</dd>
     </div>
     <div>
-      <dt class="font-medium text-slate-900">Email</dt>
+      <dt class="font-medium text-slate-900">{% translate "Email" %}</dt>
       <dd class="mt-1">
         <a href="mailto:moot@tsul.uz" class="text-slate-700 hover:underline">moot@tsul.uz</a>
       </dd>
     </div>
     <div>
-      <dt class="font-medium text-slate-900">Address</dt>
-      <dd class="mt-1 text-slate-600">Tashkent State University of Law, Tashkent, Uzbekistan</dd>
+      <dt class="font-medium text-slate-900">{% translate "Address" %}</dt>
+      <dd class="mt-1 text-slate-600">{% translate "Tashkent State University of Law, Tashkent, Uzbekistan" %}</dd>
     </div>
   </dl>
 </div>

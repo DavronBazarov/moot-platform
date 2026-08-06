@@ -1,6 +1,7 @@
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.managers import UserManager
 from apps.common.models import UUIDModel
@@ -12,10 +13,10 @@ class Roles(models.TextChoices):
     Ochiq foydalanuvchi bazada rol sifatida saqlanmaydi (TZ §6.1).
     """
 
-    TEAM = "team", "Team Representative"
-    JUDGE = "judge", "Judge"
-    ADMIN = "admin", "Administrator"
-    SUPERADMIN = "superadmin", "Superadministrator"
+    TEAM = "team", _("Team Representative")
+    JUDGE = "judge", _("Judge")
+    ADMIN = "admin", _("Administrator")
+    SUPERADMIN = "superadmin", _("Superadministrator")
 
 
 class User(UUIDModel, AbstractBaseUser, PermissionsMixin):

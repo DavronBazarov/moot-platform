@@ -24,6 +24,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import QuerySet
 from django.http import FileResponse, Http404, HttpRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import DetailView, ListView
 
@@ -52,9 +53,9 @@ def _error_text(exc: Exception) -> str:
 def _form_error_text(form) -> str:
     parts = []
     for field, errors in form.errors.items():
-        label = "General" if field == "__all__" else field
+        label = _("General") if field == "__all__" else field
         parts.append(f"{label}: {' '.join(errors)}")
-    return " ".join(parts) or "Invalid input."
+    return " ".join(parts) or _("Invalid input.")
 
 
 # -- List / detail ---------------------------------------------------------------
@@ -133,7 +134,10 @@ class AppealStatusChangeView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, f"Appeal moved to {appeal.get_status_display()}.")
+            messages.success(
+                request,
+                _("Appeal moved to %(status)s.") % {"status": appeal.get_status_display()},
+            )
         return redirect("appeals_mgmt:detail", pk=pk)
 
 
@@ -160,7 +164,7 @@ class AppealPenaltyCreateView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Penalty applied.")
+            messages.success(request, _("Penalty applied."))
         return redirect("appeals_mgmt:detail", pk=pk)
 
 
@@ -174,7 +178,7 @@ class PenaltyDeactivateView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Penalty deactivated.")
+            messages.success(request, _("Penalty deactivated."))
         if appeal_pk:
             return redirect("appeals_mgmt:detail", pk=appeal_pk)
         return redirect("appeals_mgmt:list")

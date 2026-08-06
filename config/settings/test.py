@@ -13,5 +13,8 @@ CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"
 
 AXES_ENABLED = False
 
+# Testlar manba matnlar (ingliz tili) bo'yicha assert qiladi — tarjima aralashmasin
+LANGUAGE_CODE = "en"
+
 # Lokal/test: ClamAV konteynerисиz ishlash uchun skan o'tkazib yuboriladi
 CLAMAV_FAIL_OPEN = True

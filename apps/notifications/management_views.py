@@ -24,6 +24,7 @@ from django.contrib import messages
 from django.db.models import QuerySet
 from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect
+from django.utils.translation import gettext as _
 from django.views import View
 
 from apps.accounts.models import Roles
@@ -72,8 +73,8 @@ class EmailLogRetryView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest, pk) -> HttpResponseRedirect:
         email_log = get_object_or_404(EmailLog, pk=pk)
         if email_log.status != EmailStatus.FAILED:
-            messages.error(request, "Only failed emails can be retried.")
+            messages.error(request, _("Only failed emails can be retried."))
             return redirect("notifications_mgmt:emails_list")
         send_email_task.delay(str(email_log.pk))
-        messages.success(request, "Email re-queued.")
+        messages.success(request, _("Email re-queued."))
         return redirect("notifications_mgmt:emails_list")

@@ -3,6 +3,7 @@ from django.db.models import Count
 from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
@@ -66,7 +67,10 @@ class ArchiveSeasonView(RoleRequiredMixin, View):
     def post(self, request: HttpRequest, pk) -> HttpResponseRedirect:
         season = get_object_or_404(Season, pk=pk)
         archive_season(season, actor=request.user, request=request)
-        messages.success(request, f'Season "{season.name}" has been archived and is now read-only.')
+        messages.success(
+            request,
+            _('Season "%(name)s" has been archived and is now read-only.') % {"name": season.name},
+        )
         return redirect(reverse("competitions:season_detail", kwargs={"pk": season.pk}))
 
 

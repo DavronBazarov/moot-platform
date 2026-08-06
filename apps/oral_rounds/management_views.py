@@ -25,6 +25,7 @@ from django.db.models import Count, QuerySet
 from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
@@ -68,9 +69,9 @@ def _error_text(exc: Exception) -> str:
 def _form_error_text(form) -> str:
     parts = []
     for field, errors in form.errors.items():
-        label = "General" if field == "__all__" else field
+        label = _("General") if field == "__all__" else field
         parts.append(f"{label}: {' '.join(errors)}")
-    return " ".join(parts) or "Invalid input."
+    return " ".join(parts) or _("Invalid input.")
 
 
 def _resolve_season(request: HttpRequest) -> Season | None:
@@ -140,7 +141,7 @@ class StageCreateView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest) -> HttpResponseRedirect:
         season = _resolve_season(request)
         if season is None:
-            messages.error(request, "Select a season first.")
+            messages.error(request, _("Select a season first."))
             return redirect("rounds_mgmt:stages")
         form = StageForm(request.POST)
         if not form.is_valid():
@@ -149,7 +150,7 @@ class StageCreateView(ManagementRoleMixin, View):
         stage = form.save(commit=False)
         stage.season = season
         stage.save()
-        messages.success(request, f'Stage "{stage.name}" created.')
+        messages.success(request, _('Stage "%(name)s" created.') % {"name": stage.name})
         return redirect(_stages_url(season))
 
 
@@ -161,7 +162,7 @@ class StageUpdateView(ManagementRoleMixin, View):
             messages.error(request, _form_error_text(form))
             return redirect(f"{_stages_url(stage.season)}&edit={pk}")
         form.save()
-        messages.success(request, f'Stage "{stage.name}" updated.')
+        messages.success(request, _('Stage "%(name)s" updated.') % {"name": stage.name})
         return redirect(_stages_url(stage.season))
 
 
@@ -172,7 +173,7 @@ class StageGenerateRandomView(ManagementRoleMixin, View):
         stage = get_object_or_404(RoundStage, pk=pk)
         redirect_url = _stages_url(stage.season)
         if stage.pairing_method != PairingMethod.RANDOM:
-            messages.error(request, "This stage is not configured for random pairing.")
+            messages.error(request, _("This stage is not configured for random pairing."))
             return redirect(redirect_url)
         try:
             report = services.generate_qualifying_pairings(
@@ -181,10 +182,14 @@ class StageGenerateRandomView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, f"Generated {report['created']} round(s).")
+            messages.success(
+                request, _("Generated %(count)s round(s).") % {"count": report["created"]}
+            )
             if report["unpaired"]:
                 messages.warning(
-                    request, f"Unpaired (odd team out): {', '.join(report['unpaired'])}"
+                    request,
+                    _("Unpaired (odd team out): %(teams)s")
+                    % {"teams": ", ".join(report["unpaired"])},
                 )
         return redirect(redirect_url)
 
@@ -196,7 +201,7 @@ class StageGenerateSeedView(ManagementRoleMixin, View):
         stage = get_object_or_404(RoundStage, pk=pk)
         redirect_url = _stages_url(stage.season)
         if stage.pairing_method != PairingMethod.SEED:
-            messages.error(request, "This stage is not configured for seeded pairing.")
+            messages.error(request, _("This stage is not configured for seeded pairing."))
             return redirect(redirect_url)
         form = SeedPairingForm(request.POST)
         if not form.is_valid():
@@ -210,7 +215,9 @@ class StageGenerateSeedView(ManagementRoleMixin, View):
         }
         missing = [code for code in codes if code not in teams_by_code]
         if missing:
-            messages.error(request, f"Unknown team code(s): {', '.join(missing)}")
+            messages.error(
+                request, _("Unknown team code(s): %(codes)s") % {"codes": ", ".join(missing)}
+            )
             return redirect(redirect_url)
 
         ranked_ids = [teams_by_code[code].pk for code in codes]
@@ -221,7 +228,9 @@ class StageGenerateSeedView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, f"Generated {report['created']} round(s).")
+            messages.success(
+                request, _("Generated %(count)s round(s).") % {"count": report["created"]}
+            )
         return redirect(redirect_url)
 
 
@@ -338,7 +347,7 @@ class RoundScheduleView(ManagementRoleMixin, View):
             messages.error(request, _form_error_text(form))
         else:
             form.save()
-            messages.success(request, "Round schedule updated.")
+            messages.success(request, _("Round schedule updated."))
         return redirect("rounds_mgmt:round", pk=pk)
 
 
@@ -353,9 +362,11 @@ class RoundAssignJudgesView(ManagementRoleMixin, View):
             messages.error(request, _error_text(exc))
         else:
             if created:
-                messages.success(request, f"Assigned {len(created)} judge(s).")
+                messages.success(
+                    request, _("Assigned %(count)s judge(s).") % {"count": len(created)}
+                )
             else:
-                messages.info(request, "This round already has its full judge panel.")
+                messages.info(request, _("This round already has its full judge panel."))
         return redirect("rounds_mgmt:round", pk=pk)
 
 
@@ -376,7 +387,10 @@ class RoundJudgeRemoveView(ManagementRoleMixin, View):
             request=request,
         )
         round_judge.delete()
-        messages.success(request, f"Removed judge {judge_email} from the round.")
+        messages.success(
+            request,
+            _("Removed judge %(email)s from the round.") % {"email": judge_email},
+        )
         return redirect("rounds_mgmt:round", pk=round_pk)
 
 
@@ -384,7 +398,7 @@ class RoundCreateTimersView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest, pk) -> HttpResponseRedirect:
         oral_round = get_object_or_404(OralRound, pk=pk)
         timers = services.create_timers(oral_round)
-        messages.success(request, f"Timers ready ({len(timers)} segments).")
+        messages.success(request, _("Timers ready (%(count)s segments).") % {"count": len(timers)})
         return redirect("rounds_mgmt:round", pk=pk)
 
 
@@ -401,7 +415,8 @@ class RoundOperatorLinkView(ManagementRoleMixin, View):
         operator_url = request.build_absolute_uri(f"/timer/{oral_round.pk}/{raw}/")
         messages.success(
             request,
-            "Operator link issued — copy it now, it will not be shown again: " + operator_url,
+            _("Operator link issued — copy it now, it will not be shown again: %(url)s")
+            % {"url": operator_url},
         )
         return redirect("rounds_mgmt:round", pk=pk)
 
@@ -425,7 +440,7 @@ class RoundFinalizeView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Round finalized.")
+            messages.success(request, _("Round finalized."))
         return redirect("rounds_mgmt:round", pk=pk)
 
 
@@ -466,7 +481,7 @@ class VenueCreateView(ManagementRoleMixin, CreateView):
     def form_valid(self, form):
         season = _resolve_season(self.request)
         if season is None:
-            messages.error(self.request, "Select a season first.")
+            messages.error(self.request, _("Select a season first."))
             return redirect(_venues_url())
         form.instance.season = season
         return super().form_valid(form)

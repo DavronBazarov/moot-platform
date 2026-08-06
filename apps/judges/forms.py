@@ -17,6 +17,7 @@ from django.forms import (
     PasswordInput,
     Textarea,
 )
+from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
 from apps.institutions.models import Institution
@@ -64,15 +65,15 @@ class JudgeSignupForm(ModelForm):
     """
 
     password1 = CharField(
-        label="Password",
+        label=_("Password"),
         strip=False,
         widget=PasswordInput(attrs={"autocomplete": "new-password"}),
     )
     password2 = CharField(
-        label="Confirm password",
+        label=_("Confirm password"),
         strip=False,
         widget=PasswordInput(attrs={"autocomplete": "new-password"}),
-        help_text="Enter the same password again for confirmation.",
+        help_text=_("Enter the same password again for confirmation."),
     )
 
     class Meta:
@@ -87,14 +88,14 @@ class JudgeSignupForm(ModelForm):
     def clean_email(self) -> str:
         email = self.cleaned_data["email"].strip().lower()
         if User.objects.filter(email=email).exists():
-            raise ValidationError("An account with this email already exists.")
+            raise ValidationError(_("An account with this email already exists."))
         return email
 
     def clean_password2(self) -> str:
         password1 = self.cleaned_data.get("password1")
         password2 = self.cleaned_data.get("password2")
         if password1 and password2 and password1 != password2:
-            raise ValidationError("Passwords do not match.")
+            raise ValidationError(_("Passwords do not match."))
         return password2
 
     def _post_clean(self) -> None:
@@ -161,7 +162,7 @@ class JudgeDocumentForm(ModelForm):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
-        self.fields["file"].help_text = "CV, diploma or certificate. PDF/DOC/DOCX."
+        self.fields["file"].help_text = _("CV, diploma or certificate. PDF/DOC/DOCX.")
         _style(self.fields)
 
 
@@ -190,7 +191,7 @@ class JudgeAvailabilityForm(ModelForm):
         start_at = cleaned_data.get("start_at")
         end_at = cleaned_data.get("end_at")
         if start_at and end_at and end_at <= start_at:
-            raise ValidationError("End time must be after start time.")
+            raise ValidationError(_("End time must be after start time."))
         return cleaned_data
 
 
@@ -200,7 +201,7 @@ class TeamChoiceField(ModelChoiceField):
     """
 
     def label_from_instance(self, obj: Team) -> str:
-        return obj.anonymous_code or "(no code assigned)"
+        return obj.anonymous_code or _("(no code assigned)")
 
 
 class ConflictDeclarationForm(ModelForm):
@@ -227,12 +228,12 @@ class ConflictDeclarationForm(ModelForm):
         self.fields["team"] = TeamChoiceField(
             queryset=team_queryset,
             required=False,
-            label="Team",
+            label=_("Team"),
         )
         self.fields["institution"] = ModelChoiceField(
             queryset=Institution.objects.all(),
             required=False,
-            label="Institution",
+            label=_("Institution"),
         )
         self.order_fields(["declaration_type", "team", "institution", "has_conflict", "details"])
         _style(self.fields)

@@ -1,22 +1,23 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}Oral Rounds — Management{% endblock %}
+{% block title %}{% translate "Oral Rounds" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-  <h1 class="text-2xl font-bold tracking-tight">Oral Rounds</h1>
+  <h1 class="text-2xl font-bold tracking-tight">{% translate "Oral Rounds" %}</h1>
   <a href="{% url 'rounds_mgmt:stages' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
      class="text-sm text-slate-500 hover:underline">
-    &larr; Stages
+    &larr; {% translate "Stages" %}
   </a>
 </div>
 
 <form method="get" class="mb-6 flex flex-wrap items-end gap-3">
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">Season</label>
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Season" %}</label>
     <select name="season" onchange="this.form.submit()"
             class="rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">Current</option>
+      <option value="">{% translate "Current" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
           {{ season }}
@@ -25,9 +26,9 @@
     </select>
   </div>
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">Stage</label>
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Stage" %}</label>
     <select name="stage" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">All</option>
+      <option value="">{% translate "All" %}</option>
       {% for stage in stages %}
         <option value="{{ stage.pk }}" {% if stage.pk|stringformat:"s" == selected_stage %}selected{% endif %}>
           {{ stage.name }}
@@ -36,20 +37,20 @@
     </select>
   </div>
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">Status</label>
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Status" %}</label>
     <select name="status" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">All</option>
+      <option value="">{% translate "All" %}</option>
       {% for value, label in status_choices %}
         <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
   </div>
   <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-    Filter
+    {% translate "Filter" %}
   </button>
   <a href="{% url 'rounds_mgmt:round-add' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
      class="ml-auto rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-    Add round manually
+    {% translate "Add round manually" %}
   </a>
 </form>
 
@@ -57,15 +58,15 @@
   <table class="w-full text-sm">
     <thead>
       <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
-        <th class="px-4 py-3 font-medium">Stage</th>
+        <th class="px-4 py-3 font-medium">{% translate "Stage" %}</th>
         <th class="px-4 py-3 font-medium">#</th>
-        <th class="px-4 py-3 font-medium">Teams</th>
-        <th class="px-4 py-3 font-medium">Starts at</th>
-        <th class="px-4 py-3 font-medium">Venue</th>
-        <th class="px-4 py-3 font-medium">Judges</th>
-        <th class="px-4 py-3 font-medium">Status</th>
-        <th class="px-4 py-3 font-medium">Winner</th>
-        <th class="px-4 py-3 font-medium">Actions</th>
+        <th class="px-4 py-3 font-medium">{% translate "Teams" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Starts at" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Venue" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Judges" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Status" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Winner" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Actions" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -76,11 +77,11 @@
           <td class="px-4 py-3">
             <div>
               <span class="font-mono text-xs">{{ round.claimant_team.anonymous_code|default:"—" }}</span>
-              <span class="text-slate-400">vs</span>
+              <span class="text-slate-400">{% translate "vs" %}</span>
               <span class="font-mono text-xs">{{ round.respondent_team.anonymous_code|default:"—" }}</span>
             </div>
             <div class="text-xs text-slate-400">
-              {{ round.claimant_team.name }} vs {{ round.respondent_team.name }}
+              {% blocktranslate with claimant=round.claimant_team.name respondent=round.respondent_team.name %}{{ claimant }} vs {{ respondent }}{% endblocktranslate %}
             </div>
           </td>
           <td class="px-4 py-3">{{ round.starts_at|default:"—" }}</td>
@@ -93,12 +94,12 @@
           </td>
           <td class="px-4 py-3">{{ round.winner_team.anonymous_code|default:"—" }}</td>
           <td class="px-4 py-3">
-            <a href="{% url 'rounds_mgmt:round' round.pk %}" class="text-slate-600 hover:underline">View</a>
+            <a href="{% url 'rounds_mgmt:round' round.pk %}" class="text-slate-600 hover:underline">{% translate "View" %}</a>
           </td>
         </tr>
       {% empty %}
         <tr>
-          <td colspan="9" class="px-4 py-6 text-center text-slate-400">No rounds found.</td>
+          <td colspan="9" class="px-4 py-6 text-center text-slate-400">{% translate "No rounds found." %}</td>
         </tr>
       {% endfor %}
     </tbody>

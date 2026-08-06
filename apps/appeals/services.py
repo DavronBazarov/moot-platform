@@ -4,6 +4,7 @@ from decimal import Decimal
 
 from django.core.exceptions import ValidationError
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.appeals.models import Appeal, AppealStatus, Penalty, PenaltyType
 from apps.audit.services import log_action
@@ -36,9 +37,9 @@ def submit_appeal(
 
     ensure_not_archived(team.season)
     if team.status != TeamStatus.APPROVED:
-        raise ValidationError("Only approved teams may submit appeals.")
+        raise ValidationError(_("Only approved teams may submit appeals."))
     if not description.strip():
-        raise ValidationError("Description is required.")
+        raise ValidationError(_("Description is required."))
     appeal = Appeal.objects.create(
         season=team.season,
         team=team,
@@ -62,12 +63,15 @@ def set_appeal_status(
     """FR-APL-003,004: holat mashinasi; qaror matni bilan."""
     allowed = APPEAL_TRANSITIONS.get(appeal.status, set())
     if new_status not in allowed:
-        raise ValidationError(f"{appeal.status} → {new_status} is not allowed")
+        raise ValidationError(
+            _("%(from_status)s → %(to_status)s is not allowed")
+            % {"from_status": appeal.status, "to_status": new_status}
+        )
     before = appeal.status
     appeal.status = new_status
     if new_status in (AppealStatus.SATISFIED, AppealStatus.REJECTED):
         if not decision.strip():
-            raise ValidationError("Decision text is required.")
+            raise ValidationError(_("Decision text is required."))
         appeal.decision = decision
         appeal.decided_by = actor
         appeal.decided_at = timezone.now()
@@ -83,14 +87,14 @@ def set_appeal_status(
     )
     if new_status in (AppealStatus.SATISFIED, AppealStatus.REJECTED, AppealStatus.INFO_REQUESTED):
         subject = {
-            AppealStatus.SATISFIED: "Appeal decision: satisfied",
-            AppealStatus.REJECTED: "Appeal decision: rejected",
-            AppealStatus.INFO_REQUESTED: "Appeal: additional information requested",
+            AppealStatus.SATISFIED: _("Appeal decision: satisfied"),
+            AppealStatus.REJECTED: _("Appeal decision: rejected"),
+            AppealStatus.INFO_REQUESTED: _("Appeal: additional information requested"),
         }[new_status]
         notify_user(
             appeal.team.representative_user,
             f"{subject} — International Digital Law Moot",
-            decision or "Please check your team cabinet for details.",
+            decision or _("Please check your team cabinet for details."),
         )
     return appeal
 
@@ -109,10 +113,10 @@ def apply_penalty(
 ) -> Penalty:
     """FR-APL-004: qaror bilan jarima qo'llash — audit majburiy."""
     if not reason.strip():
-        raise ValidationError("Reason is required for a penalty.")
+        raise ValidationError(_("Reason is required for a penalty."))
     points = Decimal(str(points))
     if points <= 0:
-        raise ValidationError("Penalty points must be positive.")
+        raise ValidationError(_("Penalty points must be positive."))
     penalty = Penalty.objects.create(
         season=team.season,
         team=team,
@@ -134,15 +138,16 @@ def apply_penalty(
     )
     notify_user(
         team.representative_user,
-        "Penalty applied — International Digital Law Moot",
-        f"A penalty of {points} points has been applied to your team: {reason}",
+        _("Penalty applied — International Digital Law Moot"),
+        _("A penalty of %(points)s points has been applied to your team: %(reason)s")
+        % {"points": points, "reason": reason},
     )
     return penalty
 
 
 def deactivate_penalty(penalty: Penalty, actor, reason: str, request=None) -> Penalty:
     if not reason.strip():
-        raise ValidationError("Reason is required.")
+        raise ValidationError(_("Reason is required."))
     penalty.is_active = False
     penalty.save(update_fields=["is_active", "updated_at"])
     log_action(

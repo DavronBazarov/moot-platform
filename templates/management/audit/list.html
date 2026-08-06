@@ -1,31 +1,32 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}Audit log — Management{% endblock %}
+{% block title %}{% translate "Audit log" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-  <h1 class="text-2xl font-bold tracking-tight">Audit log</h1>
+  <h1 class="text-2xl font-bold tracking-tight">{% translate "Audit log" %}</h1>
 </div>
 
 <form method="get" class="mb-6 flex flex-wrap items-end gap-3">
   <div class="flex-1 min-w-[16rem] max-w-sm">
-    <label class="mb-1 block text-xs font-medium text-slate-500">Search</label>
-    <input type="search" name="q" value="{{ q }}" placeholder="Actor email, object id, action…"
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Search" %}</label>
+    <input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Actor email, object id, action…' %}"
            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
   </div>
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">Action</label>
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Action" %}</label>
     <select name="action" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">All</option>
+      <option value="">{% translate "All" %}</option>
       {% for action in actions %}
         <option value="{{ action }}" {% if action == selected_action %}selected{% endif %}>{{ action }}</option>
       {% endfor %}
     </select>
   </div>
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">Object type</label>
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Object type" %}</label>
     <select name="object_type" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">All</option>
+      <option value="">{% translate "All" %}</option>
       {% for object_type in object_types %}
         <option value="{{ object_type }}" {% if object_type == selected_object_type %}selected{% endif %}>
           {{ object_type }}
@@ -35,7 +36,7 @@
   </div>
   <button type="submit"
           class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-    Filter
+    {% translate "Filter" %}
   </button>
 </form>
 
@@ -43,20 +44,21 @@
   <table class="w-full text-sm">
     <thead>
       <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
-        <th class="px-4 py-3 font-medium">Created at</th>
-        <th class="px-4 py-3 font-medium">Actor</th>
-        <th class="px-4 py-3 font-medium">Action</th>
-        <th class="px-4 py-3 font-medium">Object</th>
-        <th class="px-4 py-3 font-medium">Reason</th>
+        <th class="px-4 py-3 font-medium">{% translate "Created at" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Actor" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Action" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Object" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Reason" %}</th>
       </tr>
     </thead>
     <tbody>
+      {% translate "System" as system_label %}
       {% for audit_log in audit_logs %}
         <tr class="border-b border-slate-200 last:border-0">
           <td class="px-4 py-3 whitespace-nowrap">{{ audit_log.created_at|date:"Y-m-d H:i" }}</td>
           <td class="px-4 py-3">
             <a href="{% url 'audit_mgmt:detail' audit_log.pk %}" class="text-slate-900 hover:underline">
-              {{ audit_log.actor.email|default:"System" }}
+              {{ audit_log.actor.email|default:system_label }}
             </a>
           </td>
           <td class="px-4 py-3">
@@ -72,7 +74,7 @@
         </tr>
       {% empty %}
         <tr>
-          <td colspan="5" class="px-4 py-6 text-center text-slate-400">No audit log entries found.</td>
+          <td colspan="5" class="px-4 py-6 text-center text-slate-400">{% translate "No audit log entries found." %}</td>
         </tr>
       {% endfor %}
     </tbody>
@@ -82,20 +84,19 @@
 {% if is_paginated %}
   <div class="mt-4 flex items-center justify-between text-sm text-slate-500">
     <div>
-      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-      ({{ page_obj.paginator.count }} total)
+      {% blocktranslate with number=page_obj.number pages=page_obj.paginator.num_pages total=page_obj.paginator.count %}Page {{ number }} of {{ pages }} ({{ total }} total){% endblocktranslate %}
     </div>
     <div class="flex items-center gap-2">
       {% if page_obj.has_previous %}
         <a href="?page={{ page_obj.previous_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_action %}&amp;action={{ selected_action|urlencode }}{% endif %}{% if selected_object_type %}&amp;object_type={{ selected_object_type|urlencode }}{% endif %}"
            class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50">
-          Previous
+          {% translate "Previous" %}
         </a>
       {% endif %}
       {% if page_obj.has_next %}
         <a href="?page={{ page_obj.next_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_action %}&amp;action={{ selected_action|urlencode }}{% endif %}{% if selected_object_type %}&amp;object_type={{ selected_object_type|urlencode }}{% endif %}"
            class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50">
-          Next
+          {% translate "Next" %}
         </a>
       {% endif %}
     </div>

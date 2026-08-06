@@ -164,11 +164,7 @@ def test_full_season_scenario(client, monkeypatch):
 
     # 12. Og'zaki baholar kiritiladi (A yuqori, B past)
     for round_judge in oral_round.judges.select_related("judge"):
-        for team, scores in (
-            (oral_round.claimant_team, ORAL_HIGH),
-            (oral_round.respondent_team, ORAL_LOW),
-        ):
-            high_for_a = scores if team == team_a else (ORAL_LOW if scores == ORAL_HIGH else scores)
+        for team in (oral_round.claimant_team, oral_round.respondent_team):
             round_services.submit_oral_evaluation(
                 oral_round,
                 round_judge.judge,

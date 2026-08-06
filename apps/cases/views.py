@@ -12,6 +12,7 @@ from django.core.exceptions import ValidationError
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import TemplateView
 
@@ -109,7 +110,7 @@ class QuestionsView(RepresentativeRequiredMixin, View):
         self.season = get_current_season()
         self.team = get_team_for(request.user, self.season) if self.season else None
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         return super().dispatch(request, *args, **kwargs)
 
@@ -125,7 +126,7 @@ class QuestionsView(RepresentativeRequiredMixin, View):
                 for message in exc.messages:
                     form.add_error(None, message)
             else:
-                messages.success(request, "Question submitted.")
+                messages.success(request, _("Question submitted."))
                 return redirect("cases:questions")
         return self._render(form)
 

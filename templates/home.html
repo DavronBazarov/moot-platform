@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% load static %}
+{% load i18n static %}
 
 {% block content %}
 
@@ -11,8 +11,8 @@
     International Digital Law Moot
   </h1>
   <p class="mx-auto mt-4 max-w-2xl text-slate-600">
-    Official electronic platform of the international moot competition in digital law,
-    organized by Tashkent State University of Law.
+    {% blocktranslate trimmed %}Official electronic platform of the international moot competition in digital law,
+    organized by Tashkent State University of Law.{% endblocktranslate %}
   </p>
 
   {% if current_season %}
@@ -28,12 +28,12 @@
     <a href="{% url 'teams:signup' %}"
        class="rounded-md bg-slate-900 px-5 py-2.5 text-sm font-medium text-white
               hover:bg-slate-700">
-      Team Registration
+      {% translate "Team Registration" %}
     </a>
     <a href="{% url 'judges:signup' %}"
        class="rounded-md border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700
               hover:bg-slate-100">
-      Judge Registration
+      {% translate "Judge Registration" %}
     </a>
   </div>
 </section>
@@ -41,7 +41,7 @@
 {# -- Upcoming deadlines ------------------------------------------------- #}
 {% if upcoming_deadlines %}
   <section class="border-t border-slate-200 py-12">
-    <h2 class="text-xl font-semibold tracking-tight">Key Upcoming Deadlines</h2>
+    <h2 class="text-xl font-semibold tracking-tight">{% translate "Key Upcoming Deadlines" %}</h2>
     <div class="mt-6 grid gap-4 sm:grid-cols-3">
       {% for deadline in upcoming_deadlines|slice:":3" %}
         <div class="rounded-md border border-slate-200 bg-white p-5">
@@ -52,7 +52,7 @@
           </p>
           {% if deadline.is_hard_deadline %}
             <p class="mt-2 text-xs font-medium uppercase tracking-wide text-slate-400">
-              Hard deadline
+              {% translate "Hard deadline" %}
             </p>
           {% endif %}
         </div>
@@ -61,7 +61,7 @@
     {% url 'content:calendar' as calendar_url %}
     {% if calendar_url %}
       <a href="{{ calendar_url }}" class="mt-6 inline-block text-sm font-medium text-slate-900 hover:underline">
-        View full calendar &rarr;
+        {% translate "View full calendar" %} &rarr;
       </a>
     {% endif %}
   </section>
@@ -71,11 +71,11 @@
 {% if latest_news %}
   <section class="border-t border-slate-200 py-12">
     <div class="flex items-center justify-between">
-      <h2 class="text-xl font-semibold tracking-tight">Latest News</h2>
+      <h2 class="text-xl font-semibold tracking-tight">{% translate "Latest News" %}</h2>
       {% url 'content:news_list' as news_list_url %}
       {% if news_list_url %}
         <a href="{{ news_list_url }}" class="text-sm font-medium text-slate-900 hover:underline">
-          All news &rarr;
+          {% translate "All news" %} &rarr;
         </a>
       {% endif %}
     </div>
@@ -111,11 +111,11 @@
 {% if sponsors %}
   <section class="border-t border-slate-200 py-12">
     <div class="flex items-center justify-between">
-      <h2 class="text-xl font-semibold tracking-tight">Sponsors &amp; Partners</h2>
+      <h2 class="text-xl font-semibold tracking-tight">{% translate "Sponsors & Partners" %}</h2>
       {% url 'content:sponsors' as sponsors_url %}
       {% if sponsors_url %}
         <a href="{{ sponsors_url }}" class="text-sm font-medium text-slate-900 hover:underline">
-          All sponsors &rarr;
+          {% translate "All sponsors" %} &rarr;
         </a>
       {% endif %}
     </div>
@@ -133,11 +133,11 @@
 {# -- Contact ------------------------------------------------------------ #}
 <section class="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
   <p>
-    Questions about the competition?
+    {% translate "Questions about the competition?" %}
     <a href="mailto:moot@tsul.uz" class="font-medium text-slate-700 hover:underline">moot@tsul.uz</a>
     {% url 'content:contact' as contact_url %}
     {% if contact_url %}
-      &middot; <a href="{{ contact_url }}" class="font-medium text-slate-700 hover:underline">Contact page</a>
+      &middot; <a href="{{ contact_url }}" class="font-medium text-slate-700 hover:underline">{% translate "Contact page" %}</a>
     {% endif %}
   </p>
 </section>

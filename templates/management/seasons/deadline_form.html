@@ -1,12 +1,13 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}{% if deadline %}Edit Deadline{% else %}New Deadline{% endif %} — {{ season.name }}{% endblock %}
+{% block title %}{% if deadline %}{% translate "Edit Deadline" %}{% else %}{% translate "New Deadline" %}{% endif %} — {{ season.name }}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
   <a href="{% url 'competitions:season_detail' season.pk %}" class="text-sm text-slate-500 hover:underline">&larr; {{ season.name }}</a>
   <h1 class="mt-2 text-2xl font-bold tracking-tight">
-    {% if deadline %}Edit deadline{% else %}New deadline{% endif %}
+    {% if deadline %}{% translate "Edit deadline" %}{% else %}{% translate "New deadline" %}{% endif %}
   </h1>
 </div>
 
@@ -43,9 +44,9 @@
 
   <div class="flex items-center gap-3 pt-2">
     <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      Save
+      {% translate "Save" %}
     </button>
-    <a href="{% url 'competitions:season_detail' season.pk %}" class="text-sm text-slate-500 hover:underline">Cancel</a>
+    <a href="{% url 'competitions:season_detail' season.pk %}" class="text-sm text-slate-500 hover:underline">{% translate "Cancel" %}</a>
   </div>
 </form>
 {% endblock %}

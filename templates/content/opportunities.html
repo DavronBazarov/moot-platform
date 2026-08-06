@@ -1,13 +1,14 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Opportunities — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Opportunities" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">Opportunities</h1>
+  <h1 class="text-3xl font-bold tracking-tight">{% translate "Opportunities" %}</h1>
   <p class="mt-2 text-slate-600">
-    Grants, scholarships, internships and other opportunities that may be awarded to
-    winning teams or participants. This page is informational — it is not an application form.
+    {% blocktranslate trimmed %}Grants, scholarships, internships and other opportunities that may be awarded to
+    winning teams or participants. This page is informational — it is not an application form.{% endblocktranslate %}
   </p>
 </div>
 
@@ -21,27 +22,27 @@
         </span>
         <h2 class="mt-3 text-lg font-semibold">{{ opportunity.title }}</h2>
         {% if opportunity.provider %}
-          <p class="mt-1 text-sm text-slate-500">Provided by {{ opportunity.provider }}</p>
+          <p class="mt-1 text-sm text-slate-500">{% blocktranslate with provider=opportunity.provider %}Provided by {{ provider }}{% endblocktranslate %}</p>
         {% endif %}
         {% if opportunity.description %}
           <p class="mt-2 flex-1 text-sm text-slate-600">{{ opportunity.description }}</p>
         {% endif %}
         <div class="mt-4 space-y-1 text-xs text-slate-500">
           {% if opportunity.deadline %}
-            <p>Deadline: {{ opportunity.deadline|date:"d M Y" }}</p>
+            <p>{% blocktranslate with d=opportunity.deadline|date:"d M Y" %}Deadline: {{ d }}{% endblocktranslate %}</p>
           {% endif %}
           {% if opportunity.related_award %}
-            <p>Related award: {{ opportunity.related_award }}</p>
+            <p>{% blocktranslate with award=opportunity.related_award %}Related award: {{ award }}{% endblocktranslate %}</p>
           {% endif %}
         </div>
         {% if opportunity.external_url %}
           <a href="{{ opportunity.external_url }}" target="_blank" rel="noopener noreferrer"
              class="mt-4 text-sm font-medium text-slate-900 hover:underline">
-            Learn more &rarr;
+            {% translate "Learn more" %} &rarr;
           </a>
         {% elif opportunity.file %}
           <a href="{{ opportunity.file.url }}" class="mt-4 text-sm font-medium text-slate-900 hover:underline">
-            View details &rarr;
+            {% translate "View details" %} &rarr;
           </a>
         {% endif %}
       </div>
@@ -49,7 +50,7 @@
   </div>
 {% else %}
   <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    No opportunities published yet.
+    {% translate "No opportunities published yet." %}
   </p>
 {% endif %}
 {% endblock %}

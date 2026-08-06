@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Upload {{ side_label }} memorandum — International Digital Law Moot{% endblock %}
+{% block title %}{% blocktranslate with side=side_label %}Upload {{ side }} memorandum{% endblocktranslate %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-2xl">
-  <h1 class="mb-6 text-2xl font-semibold tracking-tight">Upload {{ side_label }} memorandum</h1>
+  <h1 class="mb-6 text-2xl font-semibold tracking-tight">{% blocktranslate with side=side_label %}Upload {{ side }} memorandum{% endblocktranslate %}</h1>
 
   {% if closed_message %}
     {# SubmissionClosed (FR-MEM-008): more than the grace period past deadline — no form. #}
@@ -13,13 +14,12 @@
     </div>
     <p class="mt-6">
       <a href="{% url 'memorandums:overview' %}" class="text-sm text-slate-500 hover:text-slate-700">
-        Back to memorandums
+        {% translate "Back to memorandums" %}
       </a>
     </p>
   {% else %}
     <p class="mb-4 text-sm text-slate-500">
-      Both the PDF and the editable file must include your team's anonymous code
-      in the filename, and must not reveal your team or institution name.
+      {% translate "Both the PDF and the editable file must include your team's anonymous code in the filename, and must not reveal your team or institution name." %}
     </p>
 
     {% if form.non_field_errors %}
@@ -49,10 +49,10 @@
         <button type="submit" id="upload-submit"
                 class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
                        hover:bg-slate-800">
-          Upload
+          {% translate "Upload" %}
         </button>
         <a href="{% url 'memorandums:overview' %}" class="text-sm text-slate-500 hover:text-slate-700">
-          Cancel
+          {% translate "Cancel" %}
         </a>
       </div>
     </form>

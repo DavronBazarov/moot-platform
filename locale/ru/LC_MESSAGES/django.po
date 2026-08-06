@@ -1,0 +1,6166 @@
+# International Digital Law Moot — Russian (Русский) tarjima katalogi.
+# Tashkent State University of Law.
+# Manba matnlar ingliz tilida (msgid). Tahrirdan keyin: make messages-compile
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: International Digital Law Moot\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-06 15:47+0500\n"
+"PO-Revision-Date: 2026-08-06 16:00+0500\n"
+"Last-Translator: IDL Moot Platform\n"
+"Language-Team: Russian\n"
+"Language: ru\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
+
+#: apps/accounts/forms.py:17 templates/management/judges/detail.html:25
+#: templates/management/judges/list.html:42
+#: templates/management/teams/detail.html:62
+#: templates/management/teams/detail.html:106 templates/public/contact.html:20
+#: templates/teams/members_list.html:36
+msgid "Email"
+msgstr "Электронная почта"
+
+#: apps/accounts/forms.py:23 apps/judges/forms.py:68 apps/teams/forms.py:56
+msgid "Password"
+msgstr "Пароль"
+
+#: apps/accounts/models.py:16
+msgid "Team Representative"
+msgstr "Представитель команды"
+
+#: apps/accounts/models.py:17 apps/certificates/models.py:15
+#: templates/management/judges/conflicts.html:37
+#: templates/management/written_evaluations/assignment.html:26
+#: templates/management/written_evaluations/list.html:77
+#: templates/management/written_evaluations/list.html:99
+msgid "Judge"
+msgstr "Судья"
+
+#: apps/accounts/models.py:18
+msgid "Administrator"
+msgstr "Администратор"
+
+#: apps/accounts/models.py:19
+msgid "Superadministrator"
+msgstr "Суперадминистратор"
+
+#: apps/accounts/services.py:31 templates/judges/verify_required.html:4
+#: templates/judges/verify_required.html:8
+#: templates/teams/verify_required.html:4
+#: templates/teams/verify_required.html:8
+msgid "Verify your email"
+msgstr "Подтвердите электронную почту"
+
+#: apps/accounts/views.py:39
+msgid "Email verified"
+msgstr "Электронная почта подтверждена"
+
+#: apps/appeals/forms.py:35
+#, python-format
+msgid "%(stage)s — Round %(number)s"
+msgstr "%(stage)s — Раунд %(number)s"
+
+#: apps/appeals/forms.py:46 templates/management/appeals/detail.html:36
+msgid "Description"
+msgstr "Описание"
+
+#: apps/appeals/forms.py:48
+msgid "Describe the rule violation or irregularity you are reporting."
+msgstr ""
+"Опишите нарушение правил или иное несоответствие, о котором вы сообщаете."
+
+#: apps/appeals/forms.py:52 templates/management/appeals/detail.html:41
+msgid "Requested action"
+msgstr "Запрашиваемое действие"
+
+#: apps/appeals/forms.py:58
+msgid "Related round (optional)"
+msgstr "Связанный раунд (необязательно)"
+
+#: apps/appeals/management_views.py:56
+#: apps/certificates/management_views.py:68
+#: apps/oral_rounds/management_views.py:72 apps/results/management_views.py:63
+msgid "General"
+msgstr "Общее"
+
+#: apps/appeals/management_views.py:58
+#: apps/certificates/management_views.py:70
+#: apps/oral_rounds/management_views.py:74 apps/results/management_views.py:65
+msgid "Invalid input."
+msgstr "Некорректные данные."
+
+#: apps/appeals/management_views.py:139
+#, python-format
+msgid "Appeal moved to %(status)s."
+msgstr "Апелляция переведена в статус %(status)s."
+
+#: apps/appeals/management_views.py:167
+msgid "Penalty applied."
+msgstr "Штраф применён."
+
+#: apps/appeals/management_views.py:181
+msgid "Penalty deactivated."
+msgstr "Штраф деактивирован."
+
+#: apps/appeals/models.py:17 apps/cases/models.py:33 apps/judges/models.py:17
+#: apps/memorandums/models.py:23 apps/teams/models.py:16
+#: apps/teams/models.py:139 apps/written_evaluations/views.py:42
+#: templates/management/memorandums/list.html:17
+msgid "Submitted"
+msgstr "Отправлено"
+
+#: apps/appeals/models.py:18 apps/cases/models.py:34 apps/judges/models.py:18
+#: apps/results/models.py:14 apps/teams/models.py:17
+msgid "Under Review"
+msgstr "На проверке"
+
+#: apps/appeals/models.py:19
+msgid "Additional Information Requested"
+msgstr "Запрошена дополнительная информация"
+
+#: apps/appeals/models.py:20
+msgid "Satisfied"
+msgstr "Удовлетворена"
+
+#: apps/appeals/models.py:21 apps/cases/models.py:36 apps/judges/models.py:20
+#: apps/judges/models.py:96 apps/teams/models.py:20 apps/teams/models.py:141
+msgid "Rejected"
+msgstr "Отклонена"
+
+#: apps/appeals/models.py:22
+msgid "Closed"
+msgstr "Закрыта"
+
+#: apps/appeals/models.py:65
+msgid "appeal evidence"
+msgstr "доказательства апелляции"
+
+#: apps/appeals/models.py:72
+msgid "Late Submission"
+msgstr "Просрочка подачи"
+
+#: apps/appeals/models.py:73
+msgid "Rule Violation"
+msgstr "Нарушение правил"
+
+#: apps/appeals/models.py:74
+msgid "Anonymity Breach"
+msgstr "Нарушение анонимности"
+
+#: apps/appeals/models.py:75
+msgid "Ethics Violation"
+msgstr "Нарушение этики"
+
+#: apps/appeals/models.py:76 apps/content/models.py:17
+#: apps/judges/models.py:66 apps/judges/models.py:91
+#: apps/oral_rounds/models.py:16 apps/teams/models.py:81
+msgid "Other"
+msgstr "Другое"
+
+#: apps/appeals/models.py:103
+msgid "penalties"
+msgstr "штрафы"
+
+#: apps/appeals/services.py:40
+msgid "Only approved teams may submit appeals."
+msgstr "Подавать апелляции могут только утверждённые команды."
+
+#: apps/appeals/services.py:42
+msgid "Description is required."
+msgstr "Описание обязательно."
+
+#: apps/appeals/services.py:67 apps/cases/services.py:84
+#: apps/judges/services.py:55
+#, python-format
+msgid "%(from_status)s → %(to_status)s is not allowed"
+msgstr "Переход %(from_status)s → %(to_status)s не разрешён"
+
+#: apps/appeals/services.py:74
+msgid "Decision text is required."
+msgstr "Текст решения обязателен."
+
+#: apps/appeals/services.py:90
+msgid "Appeal decision: satisfied"
+msgstr "Решение по апелляции: удовлетворена"
+
+#: apps/appeals/services.py:91
+msgid "Appeal decision: rejected"
+msgstr "Решение по апелляции: отклонена"
+
+#: apps/appeals/services.py:92
+msgid "Appeal: additional information requested"
+msgstr "Апелляция: запрошена дополнительная информация"
+
+#: apps/appeals/services.py:97
+msgid "Please check your team cabinet for details."
+msgstr "Подробности смотрите в кабинете вашей команды."
+
+#: apps/appeals/services.py:116
+msgid "Reason is required for a penalty."
+msgstr "Для штрафа необходимо указать причину."
+
+#: apps/appeals/services.py:119
+msgid "Penalty points must be positive."
+msgstr "Штрафные баллы должны быть положительными."
+
+#: apps/appeals/services.py:141
+msgid "Penalty applied — International Digital Law Moot"
+msgstr "Применён штраф — International Digital Law Moot"
+
+#: apps/appeals/services.py:142
+#, python-format
+msgid ""
+"A penalty of %(points)s points has been applied to your team: %(reason)s"
+msgstr ""
+"К вашей команде применён штраф в размере %(points)s баллов: %(reason)s"
+
+#: apps/appeals/services.py:150
+msgid "Reason is required."
+msgstr "Причина обязательна."
+
+#: apps/appeals/views.py:64 apps/appeals/views.py:95 apps/cases/views.py:113
+#: apps/memorandums/views.py:90 apps/memorandums/views.py:162
+#: apps/memorandums/views.py:238 apps/memorandums/views.py:273
+#: apps/teams/views.py:207 apps/teams/views.py:242 apps/teams/views.py:270
+#: apps/teams/views.py:362
+msgid "Create your team application first."
+msgstr "Сначала создайте заявку команды."
+
+#: apps/appeals/views.py:67 apps/appeals/views.py:98
+msgid "Appeals are only available for approved teams."
+msgstr "Апелляции доступны только утверждённым командам."
+
+#: apps/appeals/views.py:122
+msgid "Appeal submitted."
+msgstr "Апелляция отправлена."
+
+#: apps/cases/forms.py:21
+msgid "Your question"
+msgstr "Ваш вопрос"
+
+#: apps/cases/management_views.py:129
+msgid "This case file version has already been published."
+msgstr "Эта версия файла фабулы уже опубликована."
+
+#: apps/cases/management_views.py:132
+msgid "Case file published; approved teams notified."
+msgstr "Файл фабулы опубликован; утверждённые команды уведомлены."
+
+#: apps/cases/management_views.py:185
+msgid "Select a valid target status."
+msgstr "Выберите допустимый целевой статус."
+
+#: apps/cases/management_views.py:198
+msgid "Question status updated."
+msgstr "Статус вопроса обновлён."
+
+#: apps/cases/management_views.py:251 apps/cases/management_views.py:272
+msgid "This batch is already published and can no longer be edited."
+msgstr "Этот пакет уже опубликован и больше не может быть отредактирован."
+
+#: apps/cases/management_views.py:256
+msgid "Could not add clarification — please check the form."
+msgstr "Не удалось добавить разъяснение — проверьте форму."
+
+#: apps/cases/management_views.py:262
+msgid "Clarification added to the batch."
+msgstr "Разъяснение добавлено в пакет."
+
+#: apps/cases/management_views.py:276
+msgid "Clarification removed."
+msgstr "Разъяснение удалено."
+
+#: apps/cases/management_views.py:294
+msgid "Batch published; approved teams notified simultaneously."
+msgstr "Пакет опубликован; утверждённые команды уведомлены одновременно."
+
+#: apps/cases/models.py:35
+msgid "Accepted"
+msgstr "Принят"
+
+#: apps/cases/models.py:37
+msgid "Included in Clarifications"
+msgstr "Включён в разъяснения"
+
+#: apps/cases/models.py:63 apps/competitions/models.py:12
+#: apps/content/models.py:40 apps/judges/models.py:16
+#: apps/oral_rounds/models.py:66 apps/teams/models.py:15
+#: templates/management/cases/batch_detail.html:17
+#: templates/management/cases/batch_list.html:48
+#: templates/management/cases/case_list.html:79
+#: templates/management/written_evaluations/list.html:129
+msgid "Draft"
+msgstr "Черновик"
+
+#: apps/cases/models.py:64 apps/competitions/models.py:18
+#: apps/content/models.py:42 apps/results/models.py:16
+#: templates/management/cases/batch_list.html:44
+#: templates/management/results/dashboard.html:133
+msgid "Published"
+msgstr "Опубликовано"
+
+#: apps/cases/models.py:84
+msgid "clarification batches"
+msgstr "пакеты разъяснений"
+
+#: apps/cases/services.py:34
+msgid "Case published"
+msgstr "Фабула опубликована"
+
+#: apps/cases/services.py:36
+#, python-format
+msgid ""
+"The case file \"%(title)s\" (v%(version)s) has been published. Log in to "
+"your team cabinet to download it."
+msgstr ""
+"Файл фабулы «%(title)s» (v%(version)s) опубликован. Войдите в кабинет "
+"команды, чтобы скачать его."
+
+#: apps/cases/services.py:50
+msgid "Only approved teams may submit clarification questions."
+msgstr "Подавать вопросы на разъяснение могут только утверждённые команды."
+
+#: apps/cases/services.py:53
+msgid "The clarification question deadline has passed."
+msgstr "Срок подачи вопросов на разъяснение истёк."
+
+#: apps/cases/services.py:55
+msgid "Question text is required."
+msgstr "Текст вопроса обязателен."
+
+#: apps/cases/services.py:107
+msgid "This batch is already published."
+msgstr "Этот пакет уже опубликован."
+
+#: apps/cases/services.py:109
+msgid "Cannot publish an empty batch (no clarifications, no file)."
+msgstr "Нельзя опубликовать пустой пакет (нет ни разъяснений, ни файла)."
+
+#: apps/cases/services.py:132
+msgid "Official clarifications published"
+msgstr "Опубликованы официальные разъяснения"
+
+#: apps/cases/services.py:134
+#, python-format
+msgid ""
+"Official clarifications \"%(title)s\" have been published. All teams receive"
+" this notification at the same time."
+msgstr ""
+"Официальные разъяснения «%(title)s» опубликованы. Все команды получают это "
+"уведомление одновременно."
+
+#: apps/cases/views.py:129
+msgid "Question submitted."
+msgstr "Вопрос отправлен."
+
+#: apps/certificates/management_views.py:153
+#, python-format
+msgid "Certificate %(serial)s generated."
+msgstr "Сертификат %(serial)s сформирован."
+
+#: apps/certificates/management_views.py:163
+msgid "A reason is required to revoke a certificate."
+msgstr "Для аннулирования сертификата необходимо указать причину."
+
+#: apps/certificates/management_views.py:174
+#, python-format
+msgid "Certificate %(serial)s revoked."
+msgstr "Сертификат %(serial)s аннулирован."
+
+#: apps/certificates/management_views.py:185
+msgid "Select a season."
+msgstr "Выберите сезон."
+
+#: apps/certificates/management_views.py:193
+msgid "Bulk certificate generation started in background."
+msgstr "Массовое формирование сертификатов запущено в фоновом режиме."
+
+#: apps/certificates/management_views.py:227
+#, python-format
+msgid "Template \"%(name)s\" created."
+msgstr "Шаблон «%(name)s» создан."
+
+#: apps/certificates/management_views.py:239
+#, python-format
+msgid "Template \"%(name)s\" updated."
+msgstr "Шаблон «%(name)s» обновлён."
+
+#: apps/certificates/models.py:13
+msgid "Participant"
+msgstr "Участник"
+
+#: apps/certificates/models.py:14 templates/management/teams/detail.html:100
+#: templates/teams/coach_form.html:4 templates/teams/coach_form.html:8
+#: templates/teams/dashboard.html:71
+msgid "Coach"
+msgstr "Тренер"
+
+#: apps/certificates/models.py:16
+msgid "Expert"
+msgstr "Эксперт"
+
+#: apps/certificates/models.py:17 templates/public/contact.html:16
+msgid "Organizer"
+msgstr "Организатор"
+
+#: apps/certificates/models.py:18
+msgid "Winner / Award"
+msgstr "Победитель / Награда"
+
+#: apps/certificates/models.py:33
+msgid ""
+"Django template: {{ recipient_name }}, {{ role }}, {{ team_name }}, {{ "
+"season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
+msgstr ""
+"Шаблон Django: {{ recipient_name }}, {{ role }}, {{ team_name }}, {{ "
+"season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
+
+#: apps/certificates/models.py:52
+msgid "TeamMember/Judge/Coach ID (optional)"
+msgstr "TeamMember/Judge/Coach ID (необязательно)"
+
+#: apps/certificates/services.py:115
+msgid "Recipient name is required."
+msgstr "Имя получателя обязательно."
+
+#: apps/certificates/services.py:159
+msgid "Reason is required to revoke a certificate."
+msgstr "Для аннулирования сертификата требуется указать причину."
+
+#: apps/common/middleware.py:46
+msgid "Too many requests. Please try again later."
+msgstr "Слишком много запросов. Пожалуйста, повторите попытку позже."
+
+#: apps/common/validators.py:61
+#, python-format
+msgid "Executable and script files are not allowed: %(name)s"
+msgstr "Исполняемые файлы и скрипты не допускаются: %(name)s"
+
+#: apps/common/validators.py:66
+#, python-format
+msgid "File type '%(suffix)s' is not allowed. Permitted: %(allowed)s"
+msgstr "Тип файла '%(suffix)s' не допускается. Допустимые: %(allowed)s"
+
+#: apps/common/validators.py:72 apps/memorandums/services.py:117
+#, python-format
+msgid "File exceeds the %(max_mb)s MB limit: %(name)s"
+msgstr "Файл превышает лимит в %(max_mb)s МБ: %(name)s"
+
+#: apps/competitions/models.py:13
+msgid "Registration Open"
+msgstr "Регистрация открыта"
+
+#: apps/competitions/models.py:14
+msgid "Registration Closed"
+msgstr "Регистрация закрыта"
+
+#: apps/competitions/models.py:15
+msgid "Written Stage"
+msgstr "Письменный этап"
+
+#: apps/competitions/models.py:16
+msgid "Oral Stage"
+msgstr "Устный этап"
+
+#: apps/competitions/models.py:17
+msgid "Results Pending"
+msgstr "Ожидание результатов"
+
+#: apps/competitions/models.py:19 apps/content/models.py:43
+msgid "Archived"
+msgstr "В архиве"
+
+#: apps/competitions/models.py:59 templates/home.html:31
+msgid "Team Registration"
+msgstr "Регистрация команд"
+
+#: apps/competitions/models.py:60 templates/home.html:36
+msgid "Judge Registration"
+msgstr "Регистрация судей"
+
+#: apps/competitions/models.py:61
+msgid "Case Release"
+msgstr "Публикация фабулы"
+
+#: apps/competitions/models.py:62
+#: templates/management/cases/questions_list.html:4
+msgid "Clarification Questions"
+msgstr "Вопросы на разъяснение"
+
+#: apps/competitions/models.py:63
+msgid "Clarifications Release"
+msgstr "Публикация разъяснений"
+
+#: apps/competitions/models.py:64
+msgid "Claimant Memorandum"
+msgstr "Меморандум истца"
+
+#: apps/competitions/models.py:65
+msgid "Respondent Memorandum"
+msgstr "Меморандум ответчика"
+
+#: apps/competitions/models.py:66
+msgid "Written Evaluation"
+msgstr "Письменная оценка"
+
+#: apps/competitions/models.py:67
+#: templates/management/includes/sidebar.html:79
+#: templates/management/oral_rounds/rounds.html:4
+#: templates/management/oral_rounds/rounds.html:8
+#: templates/management/oral_rounds/stages.html:4
+#: templates/management/oral_rounds/stages.html:8
+msgid "Oral Rounds"
+msgstr "Устные раунды"
+
+#: apps/competitions/models.py:68 templates/appeals/list.html:4
+#: templates/appeals/list.html:8 templates/management/appeals/detail.html:8
+#: templates/management/appeals/list.html:4
+#: templates/management/appeals/list.html:8
+#: templates/management/includes/sidebar.html:83
+msgid "Appeals"
+msgstr "Апелляции"
+
+#: apps/competitions/models.py:69
+msgid "Results Publication"
+msgstr "Публикация результатов"
+
+#: apps/competitions/services.py:21
+msgid "This season is archived and read-only."
+msgstr "Этот сезон находится в архиве и доступен только для чтения."
+
+#: apps/competitions/views.py:72
+#, python-format
+msgid "Season \"%(name)s\" has been archived and is now read-only."
+msgstr ""
+"Сезон «%(name)s» перемещён в архив и теперь доступен только для чтения."
+
+#: apps/content/management_views.py:65
+msgid "item"
+msgstr "элемент"
+
+#: apps/content/management_views.py:110
+msgid "news post"
+msgstr "новость"
+
+#: apps/content/management_views.py:142
+msgid "document"
+msgstr "документ"
+
+#: apps/content/management_views.py:174
+msgid "media item"
+msgstr "медиаматериал"
+
+#: apps/content/management_views.py:206
+msgid "sponsor"
+msgstr "спонсор"
+
+#: apps/content/management_views.py:238
+msgid "opportunity"
+msgstr "возможность"
+
+#: apps/content/models.py:13
+msgid "Regulation"
+msgstr "Положение"
+
+#: apps/content/models.py:14
+msgid "Competition Rules"
+msgstr "Правила конкурса"
+
+#: apps/content/models.py:15
+msgid "Evaluation Criteria"
+msgstr "Критерии оценки"
+
+#: apps/content/models.py:16
+msgid "Calendar Plan"
+msgstr "Календарный план"
+
+#: apps/content/models.py:41 apps/oral_rounds/models.py:67
+msgid "Scheduled"
+msgstr "Запланировано"
+
+#: apps/content/models.py:71
+msgid "Photo"
+msgstr "Фото"
+
+#: apps/content/models.py:72
+msgid "Video"
+msgstr "Видео"
+
+#: apps/content/models.py:73
+msgid "Live Stream"
+msgstr "Прямая трансляция"
+
+#: apps/content/models.py:74
+msgid "Press Release"
+msgstr "Пресс-релиз"
+
+#: apps/content/models.py:103
+msgid "General Partner"
+msgstr "Генеральный партнёр"
+
+#: apps/content/models.py:104
+msgid "Gold"
+msgstr "Золото"
+
+#: apps/content/models.py:105
+msgid "Silver"
+msgstr "Серебро"
+
+#: apps/content/models.py:106
+msgid "Partner"
+msgstr "Партнёр"
+
+#: apps/content/models.py:133
+msgid "Grant"
+msgstr "Грант"
+
+#: apps/content/models.py:134
+msgid "Scholarship"
+msgstr "Стипендия"
+
+#: apps/content/models.py:135
+msgid "Internship"
+msgstr "Стажировка"
+
+#: apps/content/models.py:136
+msgid "Practice Program"
+msgstr "Программа практики"
+
+#: apps/content/models.py:137
+msgid "Exchange Program"
+msgstr "Программа обмена"
+
+#: apps/content/models.py:138
+msgid "Special Education"
+msgstr "Специальное обучение"
+
+#: apps/content/models.py:139
+msgid "Partner Offer"
+msgstr "Предложение партнёра"
+
+#: apps/content/models.py:169
+msgid "opportunities"
+msgstr "возможности"
+
+#: apps/institutions/management_views.py:61
+msgid "Select both a primary and a duplicate institution."
+msgstr "Выберите и основной, и дублирующий вуз."
+
+#: apps/institutions/management_views.py:64
+msgid "Primary and duplicate institutions must be different."
+msgstr "Основной и дублирующий вузы должны различаться."
+
+#: apps/institutions/management_views.py:77
+#, python-format
+msgid "Merged \"%(duplicate)s\" into \"%(primary)s\"."
+msgstr "«%(duplicate)s» объединён с «%(primary)s»."
+
+#: apps/institutions/services.py:23
+msgid "Cannot merge an institution into itself."
+msgstr "Нельзя объединить вуз с самим собой."
+
+#: apps/judges/forms.py:73 apps/teams/forms.py:61
+msgid "Confirm password"
+msgstr "Подтвердите пароль"
+
+#: apps/judges/forms.py:76 apps/teams/forms.py:64
+msgid "Enter the same password again for confirmation."
+msgstr "Введите тот же пароль ещё раз для подтверждения."
+
+#: apps/judges/forms.py:91 apps/teams/forms.py:79
+msgid "An account with this email already exists."
+msgstr "Учётная запись с этой электронной почтой уже существует."
+
+#: apps/judges/forms.py:98 apps/teams/forms.py:86
+msgid "Passwords do not match."
+msgstr "Пароли не совпадают."
+
+#: apps/judges/forms.py:165
+msgid "CV, diploma or certificate. PDF/DOC/DOCX."
+msgstr "Резюме, диплом или сертификат. PDF/DOC/DOCX."
+
+#: apps/judges/forms.py:194
+msgid "End time must be after start time."
+msgstr "Время окончания должно быть позже времени начала."
+
+#: apps/judges/forms.py:204
+msgid "(no code assigned)"
+msgstr "(шифр не присвоен)"
+
+#: apps/judges/forms.py:231 templates/management/appeals/list.html:42
+#: templates/management/cases/questions_list.html:45
+#: templates/management/memorandums/list.html:96
+#: templates/management/results/dashboard.html:70
+#: templates/management/results/dashboard.html:131
+#: templates/management/written_evaluations/list.html:97
+#: templates/management/written_evaluations/scores.html:31
+#: templates/oral_rounds/judge_rounds.html:23 templates/results/public.html:20
+msgid "Team"
+msgstr "Команда"
+
+#: apps/judges/forms.py:236 templates/management/memorandums/detail.html:27
+#: templates/management/teams/detail.html:25
+#: templates/management/teams/detail.html:105
+#: templates/management/teams/list.html:51
+msgid "Institution"
+msgstr "Вуз"
+
+#: apps/judges/management_views.py:137
+msgid "Judge application moved to Under Review."
+msgstr "Заявка судьи переведена в статус «На проверке»."
+
+#: apps/judges/management_views.py:149
+msgid "Judge approved."
+msgstr "Судья утверждён."
+
+#: apps/judges/management_views.py:158 apps/teams/management_views.py:173
+msgid "A rejection reason is required."
+msgstr "Необходимо указать причину отклонения."
+
+#: apps/judges/management_views.py:167
+msgid "Judge application rejected."
+msgstr "Заявка судьи отклонена."
+
+#: apps/judges/management_views.py:176
+msgid "A suspension reason is required."
+msgstr "Необходимо указать причину приостановки."
+
+#: apps/judges/management_views.py:185
+msgid "Judge suspended."
+msgstr "Судья отстранён."
+
+#: apps/judges/management_views.py:199
+msgid "Judge reinstated."
+msgstr "Судья восстановлен."
+
+#: apps/judges/management_views.py:208
+msgid "Enter valid workload limits (0-50)."
+msgstr "Введите корректные лимиты нагрузки (0-50)."
+
+#: apps/judges/management_views.py:217
+msgid "Workload limits updated."
+msgstr "Лимиты нагрузки обновлены."
+
+#: apps/judges/management_views.py:233
+msgid "Select verify or reject."
+msgstr "Выберите: проверить или отклонить."
+
+#: apps/judges/management_views.py:247
+msgid "Document verification status updated."
+msgstr "Статус проверки документа обновлён."
+
+#: apps/judges/models.py:19 apps/results/models.py:15 apps/teams/models.py:19
+#: apps/teams/models.py:140
+msgid "Approved"
+msgstr "Утверждён"
+
+#: apps/judges/models.py:21
+msgid "Suspended"
+msgstr "Отстранён"
+
+#: apps/judges/models.py:60
+msgid "Digital / IT Law"
+msgstr "Цифровое / IT-право"
+
+#: apps/judges/models.py:61
+msgid "International Law"
+msgstr "Международное право"
+
+#: apps/judges/models.py:62
+msgid "Arbitration"
+msgstr "Арбитраж"
+
+#: apps/judges/models.py:63
+msgid "Data Protection & Privacy"
+msgstr "Защита данных и приватность"
+
+#: apps/judges/models.py:64
+msgid "Intellectual Property"
+msgstr "Интеллектуальная собственность"
+
+#: apps/judges/models.py:65
+msgid "Commercial Law"
+msgstr "Коммерческое право"
+
+#: apps/judges/models.py:78
+msgid "judge expertises"
+msgstr "специализации судей"
+
+#: apps/judges/models.py:88
+msgid "CV / Resume"
+msgstr "CV / Резюме"
+
+#: apps/judges/models.py:89
+msgid "Diploma"
+msgstr "Диплом"
+
+#: apps/judges/models.py:90
+msgid "Certificate"
+msgstr "Сертификат"
+
+#: apps/judges/models.py:94 apps/memorandums/models.py:73
+msgid "Pending"
+msgstr "На рассмотрении"
+
+#: apps/judges/models.py:95
+msgid "Verified"
+msgstr "Проверено"
+
+#: apps/judges/models.py:129
+msgid "judge availability"
+msgstr "график доступности судьи"
+
+#: apps/judges/models.py:136
+msgid "Season-wide"
+msgstr "На весь сезон"
+
+#: apps/judges/models.py:137
+msgid "Specific Team"
+msgstr "Конкретная команда"
+
+#: apps/judges/models.py:138
+msgid "Specific Institution"
+msgstr "Конкретный вуз"
+
+#: apps/judges/services.py:79 apps/teams/services.py:124
+#, python-format
+msgid "Cannot submit from status %(status)s"
+msgstr "Невозможно отправить из статуса %(status)s"
+
+#: apps/judges/services.py:82
+msgid "At least one supporting document is required."
+msgstr "Требуется как минимум один подтверждающий документ."
+
+#: apps/judges/views.py:110
+msgid "Profile completed"
+msgstr "Профиль заполнен"
+
+#: apps/judges/views.py:111
+msgid "At least one expertise area"
+msgstr "Как минимум одна область специализации"
+
+#: apps/judges/views.py:112
+msgid "At least one document uploaded"
+msgstr "Загружен как минимум один документ"
+
+#: apps/judges/views.py:113 apps/teams/views.py:125 apps/teams/views.py:417
+msgid "Application submitted"
+msgstr "Заявка отправлена"
+
+#: apps/judges/views.py:165
+msgid "Your profile can no longer be edited."
+msgstr "Ваш профиль больше нельзя редактировать."
+
+#: apps/judges/views.py:170
+msgid "Profile saved."
+msgstr "Профиль сохранён."
+
+#: apps/judges/views.py:203 apps/judges/views.py:237
+msgid "Expertise areas cannot be edited right now."
+msgstr "Сейчас области специализации редактировать нельзя."
+
+#: apps/judges/views.py:213
+msgid "This expertise area has already been added."
+msgstr "Эта область специализации уже добавлена."
+
+#: apps/judges/views.py:215
+msgid "Expertise added."
+msgstr "Специализация добавлена."
+
+#: apps/judges/views.py:241
+msgid "Expertise removed."
+msgstr "Специализация удалена."
+
+#: apps/judges/views.py:266 apps/judges/views.py:295
+msgid "Documents cannot be edited right now."
+msgstr "Сейчас документы редактировать нельзя."
+
+#: apps/judges/views.py:273
+msgid "Document uploaded."
+msgstr "Документ загружен."
+
+#: apps/judges/views.py:299
+msgid "Document removed."
+msgstr "Документ удалён."
+
+#: apps/judges/views.py:323
+msgid "Availability added."
+msgstr "График доступности добавлен."
+
+#: apps/judges/views.py:345
+msgid "Availability removed."
+msgstr "График доступности удалён."
+
+#: apps/judges/views.py:370
+msgid "Application submitted."
+msgstr "Заявка отправлена."
+
+#: apps/judges/views.py:397
+msgid "No active season is configured right now."
+msgstr "Активный сезон сейчас не настроен."
+
+#: apps/judges/views.py:405
+msgid "Declaration created."
+msgstr "Декларация создана."
+
+#: apps/judges/views.py:435
+msgid "Declaration confirmed."
+msgstr "Декларация подтверждена."
+
+#: apps/memorandums/forms.py:50
+msgid "Memorandum (PDF)"
+msgstr "Меморандум (PDF)"
+
+#: apps/memorandums/forms.py:54
+msgid "Editable file (DOC/DOCX)"
+msgstr "Редактируемый файл (DOC/DOCX)"
+
+#: apps/memorandums/forms.py:79
+msgid "AI tools used"
+msgstr "Использованные ИИ-инструменты"
+
+#: apps/memorandums/forms.py:80
+msgid "Purpose of use"
+msgstr "Цель использования"
+
+#: apps/memorandums/forms.py:81
+msgid "How was AI used?"
+msgstr "Как использовался ИИ?"
+
+#: apps/memorandums/forms.py:83
+msgid "Optional supporting document."
+msgstr "Необязательный подтверждающий документ."
+
+#: apps/memorandums/management_views.py:159
+msgid "Enter valid penalty points and a reason."
+msgstr "Введите корректные штрафные баллы и причину."
+
+#: apps/memorandums/management_views.py:172
+msgid "Penalty overridden."
+msgstr "Штраф изменён."
+
+#: apps/memorandums/management_views.py:181
+msgid "A reason is required for a late-submission exception."
+msgstr "Для исключения по поздней отправке необходимо указать причину."
+
+#: apps/memorandums/management_views.py:193
+msgid "Late-submission exception granted."
+msgstr "Исключение по поздней отправке предоставлено."
+
+#: apps/memorandums/management_views.py:202
+msgid "Select a valid anonymity status."
+msgstr "Выберите корректный статус анонимности."
+
+#: apps/memorandums/management_views.py:215
+msgid "Anonymity status updated."
+msgstr "Статус анонимности обновлён."
+
+#: apps/memorandums/management_views.py:247
+msgid "Deadline extended for all approved teams; notifications sent."
+msgstr "Срок продлён для всех утверждённых команд; уведомления отправлены."
+
+#: apps/memorandums/models.py:15
+msgid "Claimant"
+msgstr "Истец"
+
+#: apps/memorandums/models.py:16
+msgid "Respondent"
+msgstr "Ответчик"
+
+#: apps/memorandums/models.py:22
+msgid "Not Submitted"
+msgstr "Не отправлено"
+
+#: apps/memorandums/models.py:24
+msgid "Written Stage Disqualified"
+msgstr "Дисквалифицирован на письменном этапе"
+
+#: apps/memorandums/models.py:28
+msgid "Pending Check"
+msgstr "Ожидает проверки"
+
+#: apps/memorandums/models.py:29
+msgid "Passed"
+msgstr "Пройдено"
+
+#: apps/memorandums/models.py:30
+msgid "Flagged for Review"
+msgstr "Отмечено для проверки"
+
+#: apps/memorandums/models.py:74
+msgid "Clean"
+msgstr "Чисто"
+
+#: apps/memorandums/models.py:75
+msgid "Infected"
+msgstr "Заражён"
+
+#: apps/memorandums/models.py:76
+msgid "Scan Error"
+msgstr "Ошибка сканирования"
+
+#: apps/memorandums/services.py:41
+msgid "Only approved teams may submit memoranda."
+msgstr "Только утверждённые команды могут отправлять меморандумы."
+
+#: apps/memorandums/services.py:80
+msgid "Team has no anonymous code assigned yet."
+msgstr "Команде ещё не присвоен шифр."
+
+#: apps/memorandums/services.py:89
+#, python-format
+msgid "File type not allowed: %(name)s"
+msgstr "Недопустимый тип файла: %(name)s"
+
+#: apps/memorandums/services.py:92
+#, python-format
+msgid "File name must contain your anonymous code %(code)s: %(name)s"
+msgstr "Имя файла должно содержать ваш шифр %(code)s: %(name)s"
+
+#: apps/memorandums/services.py:98
+#, python-format
+msgid "File name must not reveal your team or university (\"%(word)s\"): %(name)s"
+msgstr ""
+"Имя файла не должно раскрывать вашу команду или вуз (\"%(word)s\"): %(name)s"
+
+#: apps/memorandums/services.py:111
+msgid "This memorandum is disqualified from the written stage."
+msgstr "Этот меморандум дисквалифицирован на письменном этапе."
+
+#: apps/memorandums/services.py:133
+#, python-format
+msgid ""
+"Submissions are closed: more than %(max_hours)s hours past the deadline. The"
+" team is disqualified from the written stage."
+msgstr ""
+"Приём закрыт: с момента истечения срока прошло более %(max_hours)s часов. "
+"Команда дисквалифицирована на письменном этапе."
+
+#: apps/memorandums/services.py:189
+#, python-format
+msgid ""
+"Your %(side)s memorandum (version %(version)s, submission no. "
+"%(submission_no)s) was received at %(received_at)s."
+msgstr ""
+"Ваш меморандум (%(side)s, версия %(version)s, отправка № %(submission_no)s) "
+"получен %(received_at)s."
+
+#: apps/memorandums/services.py:198
+#, python-format
+msgid " Late by %(late_minutes)s minutes — penalty %(penalty)s points."
+msgstr " Опоздание на %(late_minutes)s минут — штраф %(penalty)s баллов."
+
+#: apps/memorandums/services.py:204
+msgid "Memorandum received"
+msgstr "Меморандум получен"
+
+#: apps/memorandums/services.py:227
+msgid "Written stage disqualification"
+msgstr "Дисквалификация на письменном этапе"
+
+#: apps/memorandums/services.py:229
+msgid ""
+"Your team has been disqualified from the written stage: the memorandum was "
+"more than 24 hours late. You may contact the Organizing Committee."
+msgstr ""
+"Ваша команда дисквалифицирована на письменном этапе: меморандум был "
+"отправлен с опозданием более чем на 24 часа. Вы можете обратиться в "
+"Организационный комитет."
+
+#: apps/memorandums/services.py:238
+msgid "Reason is required for a late-submission exception."
+msgstr "Для исключения по поздней отправке требуется указать причину."
+
+#: apps/memorandums/services.py:267
+msgid "Reason is required to override a penalty."
+msgstr "Для изменения штрафа требуется указать причину."
+
+#: apps/memorandums/services.py:289
+msgid "Reason is required to extend a deadline."
+msgstr "Для продления срока требуется указать причину."
+
+#: apps/memorandums/services.py:292
+msgid "No such deadline configured for this season."
+msgstr "Для этого сезона такой срок не настроен."
+
+#: apps/memorandums/services.py:311
+msgid "Deadline extended"
+msgstr "Срок продлён"
+
+#: apps/memorandums/services.py:313
+#, python-format
+msgid ""
+"Due to a confirmed technical issue, the deadline (%(deadline_type)s) has "
+"been extended to %(new_ends_at)s for all teams."
+msgstr ""
+"В связи с подтверждённой технической неполадкой срок (%(deadline_type)s) "
+"продлён до %(new_ends_at)s для всех команд."
+
+#: apps/memorandums/views.py:158 apps/memorandums/views.py:234
+#: apps/memorandums/views.py:269
+msgid "Unknown memorandum side."
+msgstr "Неизвестная сторона меморандума."
+
+#: apps/memorandums/views.py:202
+#, python-format
+msgid "%(side)s memorandum uploaded — version %(version)s."
+msgstr "Меморандум (%(side)s) загружен — версия %(version)s."
+
+#: apps/memorandums/views.py:296
+#, python-format
+msgid "%(side)s AI declaration saved."
+msgstr "ИИ-декларация (%(side)s) сохранена."
+
+#: apps/notifications/management_views.py:76
+msgid "Only failed emails can be retried."
+msgstr "Повторить отправку можно только для неудачных писем."
+
+#: apps/notifications/management_views.py:79
+msgid "Email re-queued."
+msgstr "Письмо повторно поставлено в очередь."
+
+#: apps/notifications/models.py:33
+msgid "Queued"
+msgstr "В очереди"
+
+#: apps/notifications/models.py:34
+msgid "Sent"
+msgstr "Отправлено"
+
+#: apps/notifications/models.py:35
+msgid "Failed"
+msgstr "Не удалось"
+
+#: apps/notifications/views.py:72
+msgid "All notifications marked as read."
+msgstr "Все уведомления отмечены как прочитанные."
+
+#: apps/oral_rounds/forms.py:25
+msgid "Legal knowledge & depth of argumentation"
+msgstr "Правовые знания и глубина аргументации"
+
+#: apps/oral_rounds/forms.py:26
+msgid "Answers to questions"
+msgstr "Ответы на вопросы"
+
+#: apps/oral_rounds/forms.py:27
+msgid "Advocacy skill & time management"
+msgstr "Ораторское мастерство и управление временем"
+
+#: apps/oral_rounds/forms.py:28 templates/oral_rounds/judge_evaluate.html:38
+msgid "Rebuttal"
+msgstr "Реплика"
+
+#: apps/oral_rounds/forms.py:29
+msgid "Courtroom etiquette"
+msgstr "Судебный этикет"
+
+#: apps/oral_rounds/forms.py:43 apps/written_evaluations/forms.py:37
+#: templates/management/written_evaluations/assignment.html:58
+#: templates/oral_rounds/judge_evaluate.html:57
+#: templates/written_evaluations/evaluate.html:75
+msgid "Comments"
+msgstr "Комментарии"
+
+#: apps/oral_rounds/management_views.py:144
+#: apps/oral_rounds/management_views.py:484
+#: apps/results/management_views.py:166 apps/results/management_views.py:189
+#: apps/results/management_views.py:223
+#: apps/written_evaluations/management_views.py:154
+msgid "Select a season first."
+msgstr "Сначала выберите сезон."
+
+#: apps/oral_rounds/management_views.py:153
+#, python-format
+msgid "Stage \"%(name)s\" created."
+msgstr "Этап «%(name)s» создан."
+
+#: apps/oral_rounds/management_views.py:165
+#, python-format
+msgid "Stage \"%(name)s\" updated."
+msgstr "Этап «%(name)s» обновлён."
+
+#: apps/oral_rounds/management_views.py:176
+msgid "This stage is not configured for random pairing."
+msgstr "Этот этап не настроен для случайной жеребьёвки."
+
+#: apps/oral_rounds/management_views.py:186
+#: apps/oral_rounds/management_views.py:232
+#, python-format
+msgid "Generated %(count)s round(s)."
+msgstr "Создано раундов: %(count)s."
+
+#: apps/oral_rounds/management_views.py:191
+#, python-format
+msgid "Unpaired (odd team out): %(teams)s"
+msgstr "Без пары (лишняя команда): %(teams)s"
+
+#: apps/oral_rounds/management_views.py:204
+msgid "This stage is not configured for seeded pairing."
+msgstr "Этот этап не настроен для жеребьёвки по рейтингу."
+
+#: apps/oral_rounds/management_views.py:219
+#, python-format
+msgid "Unknown team code(s): %(codes)s"
+msgstr "Неизвестные коды команд: %(codes)s"
+
+#: apps/oral_rounds/management_views.py:350
+msgid "Round schedule updated."
+msgstr "Расписание раунда обновлено."
+
+#: apps/oral_rounds/management_views.py:366
+#, python-format
+msgid "Assigned %(count)s judge(s)."
+msgstr "Назначено судей: %(count)s."
+
+#: apps/oral_rounds/management_views.py:369
+msgid "This round already has its full judge panel."
+msgstr "У этого раунда уже полный состав судейской коллегии."
+
+#: apps/oral_rounds/management_views.py:392
+#, python-format
+msgid "Removed judge %(email)s from the round."
+msgstr "Судья %(email)s удалён из раунда."
+
+#: apps/oral_rounds/management_views.py:401
+#, python-format
+msgid "Timers ready (%(count)s segments)."
+msgstr "Таймеры готовы (%(count)s сегментов)."
+
+#: apps/oral_rounds/management_views.py:418
+#, python-format
+msgid ""
+"Operator link issued — copy it now, it will not be shown again: %(url)s"
+msgstr ""
+"Ссылка оператора выдана — скопируйте её сейчас, повторно она показана не "
+"будет: %(url)s"
+
+#: apps/oral_rounds/management_views.py:443
+msgid "Round finalized."
+msgstr "Раунд финализирован."
+
+#: apps/oral_rounds/models.py:12
+msgid "Qualifying"
+msgstr "Отборочный"
+
+#: apps/oral_rounds/models.py:13
+msgid "Quarterfinal"
+msgstr "Четвертьфинал"
+
+#: apps/oral_rounds/models.py:14
+msgid "Semifinal"
+msgstr "Полуфинал"
+
+#: apps/oral_rounds/models.py:15 templates/management/cases/case_list.html:44
+#: templates/management/cases/case_list.html:62
+#: templates/management/results/dashboard.html:74
+#: templates/management/written_evaluations/scores.html:37
+msgid "Final"
+msgstr "Финал"
+
+#: apps/oral_rounds/models.py:20
+msgid "Random Draw"
+msgstr "Случайная жеребьёвка"
+
+#: apps/oral_rounds/models.py:21
+msgid "Seeded by Ranking"
+msgstr "Посев по рейтингу"
+
+#: apps/oral_rounds/models.py:22
+msgid "Manual / Admin Draw"
+msgstr "Ручная / административная жеребьёвка"
+
+#: apps/oral_rounds/models.py:48
+msgid "Offline"
+msgstr "Офлайн"
+
+#: apps/oral_rounds/models.py:49
+msgid "Online"
+msgstr "Онлайн"
+
+#: apps/oral_rounds/models.py:50
+msgid "Hybrid"
+msgstr "Гибридный"
+
+#: apps/oral_rounds/models.py:68
+msgid "Ready"
+msgstr "Готов"
+
+#: apps/oral_rounds/models.py:69
+msgid "In Progress"
+msgstr "В процессе"
+
+#: apps/oral_rounds/models.py:70 apps/written_evaluations/models.py:12
+msgid "Completed"
+msgstr "Завершён"
+
+#: apps/oral_rounds/models.py:71
+msgid "Scores Pending"
+msgstr "Ожидаются баллы"
+
+#: apps/oral_rounds/models.py:72
+msgid "Finalized"
+msgstr "Финализирован"
+
+#: apps/oral_rounds/models.py:125
+msgid "Claimant — Main (15 min)"
+msgstr "Истец — основное выступление (15 мин)"
+
+#: apps/oral_rounds/models.py:126
+msgid "Claimant — Rebuttal (3 min)"
+msgstr "Истец — реплика (3 мин)"
+
+#: apps/oral_rounds/models.py:127
+msgid "Respondent — Main (15 min)"
+msgstr "Ответчик — основное выступление (15 мин)"
+
+#: apps/oral_rounds/models.py:128
+msgid "Respondent — Final Reply (3 min)"
+msgstr "Ответчик — заключительный ответ (3 мин)"
+
+#: apps/oral_rounds/models.py:132 templates/oral_rounds/operator.html:107
+msgid "Idle"
+msgstr "Ожидание"
+
+#: apps/oral_rounds/models.py:133 templates/oral_rounds/operator.html:108
+msgid "Running"
+msgstr "Идёт"
+
+#: apps/oral_rounds/models.py:134 templates/oral_rounds/operator.html:109
+msgid "Paused"
+msgstr "Приостановлен"
+
+#: apps/oral_rounds/models.py:135 templates/oral_rounds/operator.html:110
+msgid "Finished"
+msgstr "Завершён"
+
+#: apps/oral_rounds/services.py:55 apps/oral_rounds/services.py:133
+msgid "This stage already has rounds. Delete them first."
+msgstr "У этого этапа уже есть раунды. Сначала удалите их."
+
+#: apps/oral_rounds/services.py:63
+msgid "At least two eligible teams are required."
+msgstr "Требуется как минимум две допущенные команды."
+
+#: apps/oral_rounds/services.py:137
+msgid "Seeded pairing requires an even number of teams."
+msgstr "Для жеребьёвки по рейтингу требуется чётное число команд."
+
+#: apps/oral_rounds/services.py:171
+msgid "Judge count per round must be odd (FR-RND-006)."
+msgstr "Число судей в раунде должно быть нечётным (FR-RND-006)."
+
+#: apps/oral_rounds/services.py:201
+#, python-format
+msgid "Only %(picked)s eligible judges found, %(needed)s required."
+msgstr "Найдено только %(picked)s подходящих судей, требуется %(needed)s."
+
+#: apps/oral_rounds/services.py:287
+msgid "Timer already started."
+msgstr "Таймер уже запущен."
+
+#: apps/oral_rounds/services.py:292
+msgid "Timer is not running."
+msgstr "Таймер не запущен."
+
+#: apps/oral_rounds/services.py:297
+msgid "Timer is not paused."
+msgstr "Таймер не приостановлен."
+
+#: apps/oral_rounds/services.py:303
+msgid "Timer is not active."
+msgstr "Таймер не активен."
+
+#: apps/oral_rounds/services.py:316
+#, python-format
+msgid "Unknown timer action: %(action)s"
+msgstr "Неизвестное действие таймера: %(action)s"
+
+#: apps/oral_rounds/services.py:335 apps/written_evaluations/services.py:210
+#, python-format
+msgid "Score required: %(field)s"
+msgstr "Требуется балл: %(field)s"
+
+#: apps/oral_rounds/services.py:339
+#, python-format
+msgid "%(field)s must be between 0 and %(max_value)s."
+msgstr "%(field)s должен быть от 0 до %(max_value)s."
+
+#: apps/oral_rounds/services.py:344 apps/written_evaluations/services.py:218
+#, python-format
+msgid "%(field)s must be in steps of %(step)s."
+msgstr "%(field)s должен изменяться с шагом %(step)s."
+
+#: apps/oral_rounds/services.py:362
+msgid "Judge is not assigned to this round."
+msgstr "Судья не назначен на этот раунд."
+
+#: apps/oral_rounds/services.py:364
+msgid "Team is not part of this round."
+msgstr "Команда не участвует в этом раунде."
+
+#: apps/oral_rounds/services.py:370
+msgid "Submitted oral evaluation cannot be changed."
+msgstr "Отправленную устную оценку изменить нельзя."
+
+#: apps/oral_rounds/services.py:383
+msgid "Speaker does not belong to this team."
+msgstr "Спикер не принадлежит этой команде."
+
+#: apps/oral_rounds/services.py:440
+#, python-format
+msgid "Not all evaluations are submitted (%(submitted)s/%(expected)s)."
+msgstr "Не все оценки отправлены (%(submitted)s/%(expected)s)."
+
+#: apps/oral_rounds/services.py:445
+msgid "Tie or missing scores — admin must choose the winner explicitly."
+msgstr ""
+"Ничья или отсутствуют баллы — администратор должен выбрать победителя явно."
+
+#: apps/oral_rounds/services.py:447
+msgid "Winner must be one of the round's teams."
+msgstr "Победитель должен быть одной из команд раунда."
+
+#: apps/oral_rounds/views.py:137 apps/oral_rounds/views.py:148
+msgid "Invalid or expired token."
+msgstr "Токен недействителен или истёк."
+
+#: apps/oral_rounds/views.py:153
+msgid "Invalid request body."
+msgstr "Некорректное тело запроса."
+
+#: apps/oral_rounds/views.py:159
+msgid "Unknown timer segment."
+msgstr "Неизвестный сегмент таймера."
+
+#: apps/oral_rounds/views.py:288
+msgid "Oral evaluation submitted."
+msgstr "Устная оценка отправлена."
+
+#: apps/oral_rounds/views.py:348 templates/oral_rounds/team_schedule.html:62
+msgid "Won"
+msgstr "Победа"
+
+#: apps/oral_rounds/views.py:348 templates/oral_rounds/team_schedule.html:67
+msgid "Lost"
+msgstr "Поражение"
+
+#: apps/results/management_views.py:174
+#, python-format
+msgid "Calculated results for %(count)s team(s)."
+msgstr "Результаты рассчитаны для %(count)s команд(ы)."
+
+#: apps/results/management_views.py:176
+#, python-format
+msgid " %(count)s team(s) have incomplete scores (final score pending)."
+msgstr " У %(count)s команд(ы) неполные баллы (итоговый балл ожидается)."
+
+#: apps/results/management_views.py:196
+msgid ""
+"Confirm that publishing becomes public and teams are emailed before "
+"continuing."
+msgstr ""
+"Прежде чем продолжить, подтвердите, что публикация станет общедоступной и "
+"командам будут отправлены письма."
+
+#: apps/results/management_views.py:210
+#, python-format
+msgid "%(count)s result(s) moved to %(status)s."
+msgstr "%(count)s результат(ов) переведено в статус %(status)s."
+
+#: apps/results/management_views.py:233
+#, python-format
+msgid "Award \"%(title)s\" created."
+msgstr "Награда «%(title)s» создана."
+
+#: apps/results/management_views.py:245
+#, python-format
+msgid "Award \"%(title)s\" updated."
+msgstr "Награда «%(title)s» обновлена."
+
+#: apps/results/management_views.py:254
+#, python-format
+msgid "Award \"%(title)s\" deleted."
+msgstr "Награда «%(title)s» удалена."
+
+#: apps/results/models.py:13
+msgid "Calculated"
+msgstr "Рассчитано"
+
+#: apps/results/models.py:53
+msgid "Competition Champion"
+msgstr "Чемпион конкурса"
+
+#: apps/results/models.py:54
+msgid "Best Memorandum"
+msgstr "Лучший меморандум"
+
+#: apps/results/models.py:55
+msgid "Best Oralist"
+msgstr "Лучший оратор"
+
+#: apps/results/models.py:56
+msgid "Custom Award"
+msgstr "Специальная награда"
+
+#: apps/results/services.py:185
+msgid "No calculated results for this season."
+msgstr "Для этого сезона нет рассчитанных результатов."
+
+#: apps/results/services.py:188
+msgid "Results are in mixed states — recalculate first."
+msgstr "Результаты находятся в разных статусах — сначала пересчитайте."
+
+#: apps/results/services.py:192
+#, python-format
+msgid "Cannot move results from %(current)s to %(new)s."
+msgstr "Невозможно перевести результаты из %(current)s в %(new)s."
+
+#: apps/results/services.py:216
+msgid "Results published — International Digital Law Moot"
+msgstr "Результаты опубликованы — International Digital Law Moot"
+
+#: apps/results/services.py:217
+#, python-format
+msgid "The final results have been published. Your team ranked #%(rank)s."
+msgstr ""
+"Итоговые результаты опубликованы. Ваша команда заняла #%(rank)s место."
+
+#: apps/teams/forms.py:116
+msgid "Institution name"
+msgstr "Название вуза"
+
+#: apps/teams/forms.py:117 templates/judges/profile_form.html:25
+#: templates/management/institutions/list.html:25
+#: templates/management/judges/detail.html:29
+#: templates/management/judges/list.html:45
+msgid "Country"
+msgstr "Страна"
+
+#: apps/teams/forms.py:118 templates/management/institutions/list.html:26
+msgid "City"
+msgstr "Город"
+
+#: apps/teams/forms.py:121
+msgid ""
+"I confirm that the team and its members consent to the processing of their "
+"personal data for the purposes of this competition."
+msgstr ""
+"Подтверждаю, что команда и её участники дают согласие на обработку своих "
+"персональных данных в целях настоящего конкурса."
+
+#: apps/teams/forms.py:187
+msgid "Proof of student status. PDF/DOC/DOCX."
+msgstr "Документ, подтверждающий статус студента. PDF/DOC/DOCX."
+
+#: apps/teams/forms.py:189
+msgid "Certified translation, for foreign-language documents."
+msgstr "Заверенный перевод — для документов на иностранном языке."
+
+#: apps/teams/management_views.py:134
+msgid "Team moved to Under Review."
+msgstr "Команда переведена в статус «На проверке»."
+
+#: apps/teams/management_views.py:146
+msgid "Team approved; anonymous code assigned."
+msgstr "Команда утверждена; шифр присвоен."
+
+#: apps/teams/management_views.py:155
+msgid "A comment is required to request corrections."
+msgstr "Для запроса исправлений необходим комментарий."
+
+#: apps/teams/management_views.py:164
+msgid "Team returned for correction."
+msgstr "Команда возвращена на исправление."
+
+#: apps/teams/management_views.py:182
+msgid "Team rejected."
+msgstr "Команда отклонена."
+
+#: apps/teams/management_views.py:191
+msgid "A disqualification reason is required."
+msgstr "Необходима причина дисквалификации."
+
+#: apps/teams/management_views.py:200
+msgid "Team disqualified."
+msgstr "Команда дисквалифицирована."
+
+#: apps/teams/management_views.py:214
+msgid "Team withdrawn."
+msgstr "Команда снялась с конкурса."
+
+#: apps/teams/management_views.py:223
+msgid "A new code is required."
+msgstr "Необходим новый шифр."
+
+#: apps/teams/management_views.py:236
+msgid "Anonymous code updated."
+msgstr "Шифр обновлён."
+
+#: apps/teams/management_views.py:247
+msgid "Select a decision (approve or reject)."
+msgstr "Выберите решение (утвердить или отклонить)."
+
+#: apps/teams/management_views.py:267
+msgid "Change request decision recorded."
+msgstr "Решение по запросу на изменение зафиксировано."
+
+#: apps/teams/models.py:18
+msgid "Needs Correction"
+msgstr "Требует исправления"
+
+#: apps/teams/models.py:21
+msgid "Withdrawn"
+msgstr "Снялась с конкурса"
+
+#: apps/teams/models.py:22 templates/management/memorandums/list.html:25
+msgid "Disqualified"
+msgstr "Дисквалифицирован"
+
+#: apps/teams/models.py:79
+msgid "Bachelor"
+msgstr "Бакалавр"
+
+#: apps/teams/models.py:80
+msgid "Master"
+msgstr "Магистр"
+
+#: apps/teams/models.py:132
+msgid "coaches"
+msgstr "тренеры"
+
+#: apps/teams/services.py:43
+#, python-format
+msgid "%(before)s → %(after)s is not allowed"
+msgstr "Переход %(before)s → %(after)s не разрешён"
+
+#: apps/teams/services.py:66
+#, python-format
+msgid "Team must have at least %(min)s members (has %(count)s)."
+msgstr "В команде должно быть не менее %(min)s участников (сейчас %(count)s)."
+
+#: apps/teams/services.py:71
+#, python-format
+msgid "Team must have at most %(max)s members (has %(count)s)."
+msgstr "В команде должно быть не более %(max)s участников (сейчас %(count)s)."
+
+#: apps/teams/services.py:81
+msgid "Duplicate member emails inside the team."
+msgstr "Внутри команды есть повторяющиеся email участников."
+
+#: apps/teams/services.py:96
+#, python-format
+msgid "Student %(email)s is already registered in another team this season."
+msgstr "Студент %(email)s уже зарегистрирован в другой команде в этом сезоне."
+
+#: apps/teams/services.py:114
+msgid "This university has already reached its team limit for the season."
+msgstr "Этот вуз уже исчерпал лимит команд на сезон."
+
+#: apps/teams/services.py:129
+msgid "Consent must be confirmed before submission."
+msgstr "Перед отправкой необходимо подтвердить согласие."
+
+#: apps/teams/services.py:144
+msgid "Application received — International Digital Law Moot"
+msgstr "Заявка получена — International Digital Law Moot"
+
+#: apps/teams/services.py:146
+#, python-format
+msgid ""
+"Your team application \"%(name)s\" has been received and will be reviewed by"
+" the Organizing Committee."
+msgstr ""
+"Заявка вашей команды «%(name)s» получена и будет рассмотрена Организационным"
+" комитетом."
+
+#: apps/teams/services.py:164
+msgid "Application needs correction — International Digital Law Moot"
+msgstr "Заявка требует исправления — International Digital Law Moot"
+
+#: apps/teams/services.py:165
+#, python-format
+msgid ""
+"Your team application \"%(name)s\" was returned for correction:\n"
+"\n"
+"%(comment)s"
+msgstr ""
+"Заявка вашей команды «%(name)s» возвращена на исправление:\n"
+"\n"
+"%(comment)s"
+
+#: apps/teams/services.py:177
+msgid "Application decision — International Digital Law Moot"
+msgstr "Решение по заявке — International Digital Law Moot"
+
+#: apps/teams/services.py:178
+#, python-format
+msgid ""
+"We are sorry to inform you that your team application \"%(name)s\" was not "
+"approved."
+msgstr ""
+"С сожалением сообщаем, что заявка вашей команды «%(name)s» не была "
+"утверждена."
+
+#: apps/teams/services.py:203
+msgid "Application approved — International Digital Law Moot"
+msgstr "Заявка утверждена — International Digital Law Moot"
+
+#: apps/teams/services.py:205
+#, python-format
+msgid ""
+"Congratulations! Your team \"%(name)s\" has been approved. Your anonymous "
+"code is %(code)s. Use it on all submitted documents."
+msgstr ""
+"Поздравляем! Ваша команда «%(name)s» утверждена. Ваш шифр — %(code)s. "
+"Указывайте его во всех отправляемых документах."
+
+#: apps/teams/services.py:244
+msgid "Reason is required to change an anonymous code."
+msgstr "Для изменения шифра необходима причина."
+
+#: apps/teams/views.py:116
+msgid "Team info completed"
+msgstr "Данные команды заполнены"
+
+#: apps/teams/views.py:120
+#, python-format
+msgid "Members (%(min)s–%(max)s)"
+msgstr "Участники (%(min)s–%(max)s)"
+
+#: apps/teams/views.py:123
+msgid "Coach added"
+msgstr "Тренер добавлен"
+
+#: apps/teams/views.py:124
+msgid "Member documents uploaded"
+msgstr "Документы участников загружены"
+
+#: apps/teams/views.py:167 apps/teams/views.py:187
+msgid "You already have a team application for this season."
+msgstr "У вас уже есть заявка команды на этот сезон."
+
+#: apps/teams/views.py:179
+msgid "No active season is open for registration right now."
+msgstr "Сейчас нет активного сезона, открытого для регистрации."
+
+#: apps/teams/views.py:189
+msgid "Application created. Add your team members next."
+msgstr "Заявка создана. Далее добавьте участников команды."
+
+#: apps/teams/views.py:210
+msgid "This application can no longer be edited."
+msgstr "Эту заявку больше нельзя редактировать."
+
+#: apps/teams/views.py:223
+msgid "Application updated."
+msgstr "Заявка обновлена."
+
+#: apps/teams/views.py:273 apps/teams/views.py:309 apps/teams/views.py:338
+msgid "Members cannot be edited right now."
+msgstr "Сейчас участников редактировать нельзя."
+
+#: apps/teams/views.py:286
+msgid "Member added."
+msgstr "Участник добавлен."
+
+#: apps/teams/views.py:307 apps/teams/views.py:336 apps/teams/views.py:410
+msgid "No team application found."
+msgstr "Заявка команды не найдена."
+
+#: apps/teams/views.py:325
+msgid "Member updated."
+msgstr "Данные участника обновлены."
+
+#: apps/teams/views.py:343
+msgid "Member removed."
+msgstr "Участник удалён."
+
+#: apps/teams/views.py:374
+msgid "The coach cannot be edited right now."
+msgstr "Сейчас данные тренера редактировать нельзя."
+
+#: apps/teams/views.py:382
+msgid "Coach saved."
+msgstr "Тренер сохранён."
+
+#: apps/teams/views.py:436 apps/teams/views.py:461
+msgid "Change requests are only available for approved teams."
+msgstr "Запросы на изменение доступны только утверждённым командам."
+
+#: apps/teams/views.py:474
+msgid "Change request submitted."
+msgstr "Запрос на изменение отправлен."
+
+#: apps/written_evaluations/forms.py:22
+#: templates/management/written_evaluations/assignment.html:45
+#: templates/written_evaluations/evaluate.html:42
+msgid "Legal analysis"
+msgstr "Юридический анализ"
+
+#: apps/written_evaluations/forms.py:23
+#: templates/management/written_evaluations/assignment.html:46
+#: templates/written_evaluations/evaluate.html:48
+msgid "Facts"
+msgstr "Факты"
+
+#: apps/written_evaluations/forms.py:24
+#: templates/management/written_evaluations/assignment.html:47
+#: templates/written_evaluations/evaluate.html:52
+msgid "Sources"
+msgstr "Источники"
+
+#: apps/written_evaluations/forms.py:25
+#: templates/management/written_evaluations/assignment.html:48
+#: templates/written_evaluations/evaluate.html:56
+msgid "Structure"
+msgstr "Структура"
+
+#: apps/written_evaluations/forms.py:26
+#: templates/management/written_evaluations/assignment.html:49
+#: templates/written_evaluations/evaluate.html:62
+msgid "Formatting"
+msgstr "Оформление"
+
+#: apps/written_evaluations/forms.py:42
+msgid "The document reveals the team's identity"
+msgstr "Документ раскрывает личность команды"
+
+#: apps/written_evaluations/management_views.py:163
+#, python-format
+msgid "Assigned %(count)s judge assignment(s)."
+msgstr "Создано %(count)s судейских назначений."
+
+#: apps/written_evaluations/management_views.py:166
+#, python-format
+msgid "Skipped — %(line)s"
+msgstr "Пропущено — %(line)s"
+
+#: apps/written_evaluations/management_views.py:205
+msgid "Select a judge and provide a reason."
+msgstr "Выберите судью и укажите причину."
+
+#: apps/written_evaluations/management_views.py:218
+msgid "Assignment reassigned."
+msgstr "Назначение переназначено."
+
+#: apps/written_evaluations/management_views.py:229
+msgid "A reason is required to reopen an evaluation."
+msgstr "Для повторного открытия оценки необходима причина."
+
+#: apps/written_evaluations/management_views.py:238
+msgid "Evaluation reopened."
+msgstr "Оценка открыта повторно."
+
+#: apps/written_evaluations/models.py:11
+msgid "Assigned"
+msgstr "Назначено"
+
+#: apps/written_evaluations/models.py:13
+msgid "Reassigned"
+msgstr "Переназначено"
+
+#: apps/written_evaluations/services.py:48
+msgid "Not enough approved judges to assign."
+msgstr "Недостаточно утверждённых судей для назначения."
+
+#: apps/written_evaluations/services.py:80
+#, python-format
+msgid ""
+"%(code)s/%(side)s: anonymity check not passed (%(status)s) — review before "
+"assigning"
+msgstr ""
+"%(code)s/%(side)s: проверка анонимности не пройдена (%(status)s) — проверьте"
+" перед назначением"
+
+#: apps/written_evaluations/services.py:109
+#, python-format
+msgid "%(code)s/%(side)s: only %(count)s eligible judges"
+msgstr "%(code)s/%(side)s: подходящих судей всего %(count)s"
+
+#: apps/written_evaluations/services.py:140
+#: apps/written_evaluations/services.py:195
+msgid "New written evaluation assigned — International Digital Law Moot"
+msgstr "Назначена новая письменная оценка — International Digital Law Moot"
+
+#: apps/written_evaluations/services.py:142
+msgid ""
+"You have been assigned a memorandum for written evaluation. Log in to your "
+"judge cabinet to begin."
+msgstr ""
+"Вам назначен меморандум для письменной оценки. Войдите в кабинет судьи, "
+"чтобы начать."
+
+#: apps/written_evaluations/services.py:146
+#, python-format
+msgid " Deadline: %(deadline)s."
+msgstr " Срок: %(deadline)s."
+
+#: apps/written_evaluations/services.py:160
+msgid "Reason is required for reassignment."
+msgstr "Для переназначения необходима причина."
+
+#: apps/written_evaluations/services.py:162
+msgid "New judge must be approved."
+msgstr "Новый судья должен быть утверждён."
+
+#: apps/written_evaluations/services.py:164
+msgid "Assignment already belongs to this judge."
+msgstr "Назначение уже принадлежит этому судье."
+
+#: apps/written_evaluations/services.py:166
+msgid "New judge has a declared conflict with this team."
+msgstr "У нового судьи заявлен конфликт интересов с этой командой."
+
+#: apps/written_evaluations/services.py:172
+msgid "This judge is already assigned to this memorandum."
+msgstr "Этот судья уже назначен на данный меморандум."
+
+#: apps/written_evaluations/services.py:196
+msgid ""
+"You have been assigned a memorandum for written evaluation (reassignment)."
+msgstr "Вам назначен меморандум для письменной оценки (переназначение)."
+
+#: apps/written_evaluations/services.py:214
+#: apps/written_evaluations/services.py:255
+#, python-format
+msgid "%(field)s must be between 0 and %(max)s."
+msgstr "%(field)s должно быть в диапазоне от 0 до %(max)s."
+
+#: apps/written_evaluations/services.py:235
+msgid "This assignment is not active."
+msgstr "Это назначение не активно."
+
+#: apps/written_evaluations/services.py:238
+msgid "Submitted evaluation cannot be changed (FR-WEV-004)."
+msgstr "Отправленную оценку изменить нельзя (FR-WEV-004)."
+
+#: apps/written_evaluations/services.py:289
+msgid "Reason is required to reopen an evaluation."
+msgstr "Для повторного открытия оценки необходима причина."
+
+#: apps/written_evaluations/services.py:291
+msgid "Evaluation is not submitted."
+msgstr "Оценка не отправлена."
+
+#: apps/written_evaluations/services.py:311
+msgid "Evaluation reopened — International Digital Law Moot"
+msgstr "Оценка открыта повторно — International Digital Law Moot"
+
+#: apps/written_evaluations/services.py:312
+#, python-format
+msgid ""
+"Your written evaluation has been reopened by the Organizing Committee: "
+"%(reason)s"
+msgstr ""
+"Ваша письменная оценка была повторно открыта Организационным комитетом: "
+"%(reason)s"
+
+#: apps/written_evaluations/tasks.py:35
+msgid "Overdue evaluation — International Digital Law Moot"
+msgstr "Просроченная оценка — International Digital Law Moot"
+
+#: apps/written_evaluations/tasks.py:37
+msgid ""
+"Your written evaluation deadline has passed. Please submit it as soon as "
+"possible or contact the Organizing Committee."
+msgstr ""
+"Срок вашей письменной оценки истёк. Пожалуйста, отправьте её как можно "
+"скорее или свяжитесь с Организационным комитетом."
+
+#: apps/written_evaluations/tasks.py:45
+msgid "Evaluation deadline approaching — International Digital Law Moot"
+msgstr "Приближается срок оценки — International Digital Law Moot"
+
+#: apps/written_evaluations/tasks.py:46
+#, python-format
+msgid "Reminder: your written evaluation is due at %(deadline)s."
+msgstr "Напоминание: срок вашей письменной оценки — %(deadline)s."
+
+#: apps/written_evaluations/tasks.py:52
+msgid "Overdue written evaluations:"
+msgstr "Просроченные письменные оценки:"
+
+#: apps/written_evaluations/tasks.py:54
+msgid "Overdue written evaluations — IDL Moot"
+msgstr "Просроченные письменные оценки — IDL Moot"
+
+#: apps/written_evaluations/views.py:40
+msgid "In progress"
+msgstr "В процессе"
+
+#: apps/written_evaluations/views.py:41
+msgid "Draft saved"
+msgstr "Черновик сохранён"
+
+#: templates/accounts/login.html:4 templates/accounts/login.html:8
+#: templates/accounts/login.html:48
+#: templates/accounts/password_reset_complete.html:13
+#: templates/judges/signup.html:34 templates/teams/signup.html:45
+msgid "Sign in"
+msgstr "Вход"
+
+#: templates/accounts/login.html:55
+msgid "Forgot your password?"
+msgstr "Забыли пароль?"
+
+#: templates/accounts/password_reset_complete.html:4
+#: templates/accounts/password_reset_complete.html:8
+msgid "Password updated"
+msgstr "Пароль обновлён"
+
+#: templates/accounts/password_reset_complete.html:9
+msgid "Your password has been changed successfully."
+msgstr "Ваш пароль успешно изменён."
+
+#: templates/accounts/password_reset_confirm.html:4
+msgid "Set new password"
+msgstr "Установка нового пароля"
+
+#: templates/accounts/password_reset_confirm.html:9
+msgid "Set a new password"
+msgstr "Установите новый пароль"
+
+#: templates/accounts/password_reset_confirm.html:47
+msgid "Change password"
+msgstr "Изменить пароль"
+
+#: templates/accounts/password_reset_confirm.html:51
+msgid "Link invalid"
+msgstr "Ссылка недействительна"
+
+#: templates/accounts/password_reset_confirm.html:53
+msgid ""
+"This password reset link is invalid or has already been used. Please request"
+" a new one."
+msgstr ""
+"Эта ссылка для сброса пароля недействительна или уже использована. "
+"Пожалуйста, запросите новую."
+
+#: templates/accounts/password_reset_confirm.html:58
+msgid "Request new link"
+msgstr "Запросить новую ссылку"
+
+#: templates/accounts/password_reset_done.html:4
+#: templates/accounts/password_reset_done.html:8
+#: templates/judges/signup_done.html:4 templates/judges/signup_done.html:8
+#: templates/teams/signup_done.html:4 templates/teams/signup_done.html:8
+msgid "Check your email"
+msgstr "Проверьте почту"
+
+#: templates/accounts/password_reset_done.html:10
+msgid ""
+"If an account exists with the email you entered, we have sent instructions "
+"for resetting your password. The link will expire after a limited time."
+msgstr ""
+"Если аккаунт с указанным email существует, мы отправили инструкции по сбросу"
+" пароля. Срок действия ссылки ограничен."
+
+#: templates/accounts/password_reset_form.html:4
+msgid "Reset password"
+msgstr "Сброс пароля"
+
+#: templates/accounts/password_reset_form.html:8
+msgid "Reset your password"
+msgstr "Сбросьте пароль"
+
+#: templates/accounts/password_reset_form.html:10
+msgid ""
+"Enter your account email and we will send you a link to reset your password."
+msgstr ""
+"Введите email вашего аккаунта, и мы отправим ссылку для сброса пароля."
+
+#: templates/accounts/password_reset_form.html:30
+msgid "Send reset link"
+msgstr "Отправить ссылку"
+
+#: templates/accounts/verify_failed.html:4
+msgid "Verification failed"
+msgstr "Проверка не пройдена"
+
+#: templates/accounts/verify_failed.html:9
+msgid "Verification link invalid"
+msgstr "Ссылка проверки недействительна"
+
+#: templates/accounts/verify_failed.html:12
+msgid ""
+"This email verification link is invalid or has expired. Please sign in and "
+"request a new verification email, or contact the organizers if the problem "
+"persists."
+msgstr ""
+"Эта ссылка проверки email недействительна или срок её действия истёк. "
+"Пожалуйста, войдите и запросите новое письмо для проверки, а если проблема "
+"сохраняется — свяжитесь с организаторами."
+
+#: templates/accounts/verify_failed.html:18
+msgid "Back to sign in"
+msgstr "Вернуться ко входу"
+
+#: templates/appeals/form.html:4 templates/appeals/list.html:12
+msgid "New appeal"
+msgstr "Новая апелляция"
+
+#: templates/appeals/form.html:8
+msgid "Submit an appeal"
+msgstr "Подать апелляцию"
+
+#: templates/appeals/form.html:12
+msgid "Please read before submitting:"
+msgstr "Пожалуйста, прочитайте перед отправкой:"
+
+#: templates/appeals/form.html:14
+msgid ""
+"Appeals against a judge's legal position or score are not accepted. Appeals "
+"may only report procedural violations or irregularities — for example a rule"
+" breach, an anonymity breach, or an administrative error."
+msgstr ""
+"Апелляции на правовую позицию судьи или выставленный балл не принимаются. В "
+"апелляции можно сообщать только о процедурных нарушениях или сбоях — "
+"например, о нарушении правил, нарушении анонимности или административной "
+"ошибке."
+
+#: templates/appeals/form.html:34
+msgid "Evidence files (optional)"
+msgstr "Файлы доказательств (необязательно)"
+
+#: templates/appeals/form.html:40
+msgid "You may attach one or more supporting files."
+msgstr "Вы можете приложить один или несколько подтверждающих файлов."
+
+#: templates/appeals/form.html:47
+msgid "Submit appeal"
+msgstr "Отправить апелляцию"
+
+#: templates/appeals/form.html:50
+#: templates/management/cases/batch_form.html:20
+#: templates/management/cases/case_form.html:29
+#: templates/management/certificates/templates.html:55
+#: templates/management/content/confirm_delete.html:19
+#: templates/management/content/documents_form.html:22
+#: templates/management/content/media_form.html:22
+#: templates/management/content/news_form.html:22
+#: templates/management/content/opportunities_form.html:22
+#: templates/management/content/sponsors_form.html:22
+#: templates/management/institutions/merge.html:53
+#: templates/management/memorandums/deadline_extension.html:30
+#: templates/management/oral_rounds/stages.html:121
+#: templates/management/results/dashboard.html:221
+#: templates/management/seasons/deadline_form.html:49
+#: templates/management/seasons/form.html:49
+#: templates/memorandums/ai_declaration.html:34
+#: templates/memorandums/upload.html:55
+#: templates/teams/change_request_form.html:32
+#: templates/teams/member_form.html:36 templates/teams/team_form.html:36
+msgid "Cancel"
+msgstr "Отмена"
+
+#: templates/appeals/list.html:25 templates/cases/questions.html:67
+#, python-format
+msgid "Submitted %(submitted_at)s"
+msgstr "Отправлено %(submitted_at)s"
+
+#: templates/appeals/list.html:31
+#, python-format
+msgid "Requested action: %(action)s"
+msgstr "Запрашиваемое действие: %(action)s"
+
+#: templates/appeals/list.html:36
+#, python-format
+msgid "Related round: %(stage_name)s — Round %(round_num)s"
+msgstr "Связанный раунд: %(stage_name)s — Раунд %(round_num)s"
+
+#: templates/appeals/list.html:42
+msgid "Decision:"
+msgstr "Решение:"
+
+#: templates/appeals/list.html:51
+msgid "You have not submitted any appeals yet."
+msgstr "Вы ещё не подавали апелляций."
+
+#: templates/appeals/list.html:57 templates/judges/availability_list.html:84
+#: templates/judges/conflicts_list.html:111
+#: templates/judges/documents_list.html:92
+#: templates/judges/expertise_list.html:80
+#: templates/judges/profile_form.html:64
+#: templates/memorandums/overview.html:110
+#: templates/oral_rounds/judge_rounds.html:88
+#: templates/oral_rounds/team_schedule.html:84
+#: templates/teams/change_requests_list.html:43
+#: templates/teams/coach_form.html:40 templates/teams/members_list.html:88
+#: templates/written_evaluations/assignments_list.html:64
+msgid "Back to dashboard"
+msgstr "Вернуться в панель управления"
+
+#: templates/base.html:21 templates/public/about.html:4
+msgid "About"
+msgstr "О конкурсе"
+
+#: templates/base.html:22
+msgid "Case"
+msgstr "Фабула"
+
+#: templates/base.html:23 templates/cases/clarifications.html:4
+#: templates/management/cases/batch_list.html:28
+#: templates/management/includes/sidebar.html:49
+msgid "Clarifications"
+msgstr "Разъяснения"
+
+#: templates/base.html:24 templates/content/news_list.html:4
+#: templates/content/news_list.html:8
+#: templates/management/content/news_form.html:8
+#: templates/management/content/news_list.html:4
+#: templates/management/content/news_list.html:8
+#: templates/management/includes/sidebar.html:25
+msgid "News"
+msgstr "Новости"
+
+#: templates/base.html:25 templates/management/includes/sidebar.html:87
+#: templates/management/results/dashboard.html:4
+#: templates/management/results/dashboard.html:8
+#: templates/results/public.html:4 templates/results/public.html:8
+#: templates/results/team.html:4
+msgid "Results"
+msgstr "Результаты"
+
+#: templates/base.html:26 templates/public/calendar.html:4
+#: templates/public/calendar.html:8
+msgid "Calendar"
+msgstr "Календарь"
+
+#: templates/base.html:27 templates/judges/dashboard.html:40
+#: templates/judges/documents_list.html:4
+#: templates/management/content/documents_form.html:8
+#: templates/management/content/documents_list.html:4
+#: templates/management/content/documents_list.html:8
+#: templates/management/includes/sidebar.html:29
+#: templates/management/judges/detail.html:70
+#: templates/management/judges/list.html:48
+#: templates/management/teams/detail.html:66
+#: templates/teams/members_list.html:38
+msgid "Documents"
+msgstr "Документы"
+
+#: templates/base.html:28 templates/content/opportunities.html:4
+#: templates/content/opportunities.html:8
+#: templates/management/content/opportunities_form.html:8
+#: templates/management/content/opportunities_list.html:4
+#: templates/management/content/opportunities_list.html:8
+#: templates/management/includes/sidebar.html:41
+msgid "Opportunities"
+msgstr "Возможности"
+
+#: templates/base.html:29 templates/public/contact.html:4
+#: templates/public/contact.html:8
+msgid "Contact"
+msgstr "Контакты"
+
+#: templates/base.html:35 templates/notifications/list.html:4
+#: templates/notifications/list.html:9
+msgid "Notifications"
+msgstr "Уведомления"
+
+#: templates/base.html:47
+msgid "Log out"
+msgstr "Выход"
+
+#: templates/base.html:53
+msgid "Log in"
+msgstr "Вход"
+
+#: templates/base.html:66
+msgid "Tashkent State University of Law"
+msgstr "Ташкентский государственный юридический университет"
+
+#: templates/cases/case.html:4 templates/cases/case.html:8
+msgid "Case (Fabula)"
+msgstr "Фабула"
+
+#: templates/cases/case.html:11
+#, python-format
+msgid "Published case files for %(season_name)s."
+msgstr "Опубликованные файлы фабулы для %(season_name)s."
+
+#: templates/cases/case.html:13 templates/cases/clarifications.html:13
+#: templates/judges/conflicts_list.html:10
+msgid "No competition season is currently configured."
+msgstr "Сезон конкурса пока не настроен."
+
+#: templates/cases/case.html:29
+msgid "FINAL VERSION"
+msgstr "ОКОНЧАТЕЛЬНАЯ ВЕРСИЯ"
+
+#: templates/cases/case.html:34
+#, python-format
+msgid "Version %(version)s &middot; %(lang)s &middot; Published %(pub_date)s"
+msgstr ""
+"Версия %(version)s &middot; %(lang)s &middot; Опубликовано %(pub_date)s"
+
+#: templates/cases/case.html:43 templates/content/documents.html:38
+#: templates/content/media.html:84 templates/judges/documents_list.html:35
+#: templates/management/appeals/detail.html:65
+#: templates/management/certificates/list.html:109
+#: templates/management/judges/detail.html:88 templates/public/rules.html:40
+#: templates/results/team.html:77
+msgid "Download"
+msgstr "Скачать"
+
+#: templates/cases/case.html:51
+msgid "No case file has been published yet. Check back later."
+msgstr "Файл фабулы пока не опубликован. Проверьте позже."
+
+#: templates/cases/clarifications.html:8
+msgid "Official Clarifications"
+msgstr "Официальные разъяснения"
+
+#: templates/cases/clarifications.html:11
+#, python-format
+msgid ""
+"Clarifications published for %(season_name)s, in the order they were "
+"released. All teams receive each batch at the same time."
+msgstr ""
+"Разъяснения, опубликованные для %(season_name)s, в порядке их выпуска. Все "
+"команды получают каждую партию одновременно."
+
+#: templates/cases/clarifications.html:25 templates/content/documents.html:29
+#: templates/public/rules.html:31
+#, python-format
+msgid "Published %(pub_date)s"
+msgstr "Опубликовано %(pub_date)s"
+
+#: templates/cases/clarifications.html:33
+msgid "Download batch file"
+msgstr "Скачать файл партии"
+
+#: templates/cases/clarifications.html:42
+#, python-format
+msgid "Question %(counter)s"
+msgstr "Вопрос %(counter)s"
+
+#: templates/cases/clarifications.html:55
+msgid "No clarifications have been published yet."
+msgstr "Разъяснения пока не опубликованы."
+
+#: templates/cases/questions.html:4 templates/cases/questions.html:7
+#: templates/management/cases/questions_list.html:8
+msgid "Clarification questions"
+msgstr "Вопросы для разъяснения"
+
+#: templates/cases/questions.html:10
+msgid "Ask a question"
+msgstr "Задать вопрос"
+
+#: templates/cases/questions.html:15
+#, python-format
+msgid "The clarification question window closed on %(closed_at)s."
+msgstr "Приём вопросов для разъяснения закрыт %(closed_at)s."
+
+#: templates/cases/questions.html:17
+#, python-format
+msgid "Questions are open until %(open_until)s."
+msgstr "Вопросы принимаются до %(open_until)s."
+
+#: templates/cases/questions.html:45
+msgid "Submit question"
+msgstr "Отправить вопрос"
+
+#: templates/cases/questions.html:52
+msgid "Your questions"
+msgstr "Ваши вопросы"
+
+#: templates/cases/questions.html:72
+msgid "Note:"
+msgstr "Примечание:"
+
+#: templates/cases/questions.html:80
+msgid "You have not submitted any questions yet."
+msgstr "Вы ещё не отправляли вопросов."
+
+#: templates/certificates/verify.html:4 templates/certificates/verify.html:8
+msgid "Certificate Verification"
+msgstr "Проверка сертификата"
+
+#: templates/certificates/verify.html:10
+msgid "Enter the certificate number or scan the QR code on the certificate."
+msgstr "Введите номер сертификата или отсканируйте QR-код на сертификате."
+
+#: templates/certificates/verify.html:14
+msgid "e.g. IDL-2026-C00001"
+msgstr "например, IDL-2026-C00001"
+
+#: templates/certificates/verify.html:18
+#: templates/management/judges/detail.html:100
+msgid "Verify"
+msgstr "Проверить"
+
+#: templates/certificates/verify.html:26
+msgid "Valid certificate"
+msgstr "Сертификат действителен"
+
+#: templates/certificates/verify.html:28
+msgid "Number:"
+msgstr "Номер:"
+
+#: templates/certificates/verify.html:29
+msgid "Holder:"
+msgstr "Владелец:"
+
+#: templates/certificates/verify.html:30
+msgid "Type:"
+msgstr "Тип:"
+
+#: templates/certificates/verify.html:32
+msgid "Award:"
+msgstr "Награда:"
+
+#: templates/certificates/verify.html:34
+msgid "Season:"
+msgstr "Сезон:"
+
+#: templates/certificates/verify.html:35
+msgid "Issued:"
+msgstr "Выдан:"
+
+#: templates/certificates/verify.html:39
+msgid "Download PDF"
+msgstr "Скачать PDF"
+
+#: templates/certificates/verify.html:44
+msgid "Certificate revoked"
+msgstr "Сертификат аннулирован"
+
+#: templates/certificates/verify.html:46
+#, python-format
+msgid "Certificate %(serial)s was issued but has been revoked."
+msgstr "Сертификат %(serial)s был выдан, но аннулирован."
+
+#: templates/certificates/verify.html:51
+msgid "Not found"
+msgstr "Не найдено"
+
+#: templates/certificates/verify.html:52
+msgid "No certificate matches this number or code."
+msgstr "Сертификат с таким номером или кодом не найден."
+
+#: templates/content/documents.html:4 templates/content/documents.html:8
+msgid "Official Documents"
+msgstr "Официальные документы"
+
+#: templates/content/documents.html:9
+msgid "Regulations, rules, evaluation criteria and other official files."
+msgstr "Положение, правила, критерии оценки и другие официальные файлы."
+
+#: templates/content/documents.html:27 templates/public/rules.html:29
+#, python-format
+msgid "Version %(version)s"
+msgstr "Версия %(version)s"
+
+#: templates/content/documents.html:31 templates/public/rules.html:33
+msgid "Publication date not set"
+msgstr "Дата публикации не указана"
+
+#: templates/content/documents.html:49
+msgid "No public documents available yet."
+msgstr "Публичных документов пока нет."
+
+#: templates/content/media.html:4 templates/content/media.html:8
+#: templates/management/content/media_form.html:8
+#: templates/management/content/media_list.html:4
+#: templates/management/content/media_list.html:8
+#: templates/management/includes/sidebar.html:33
+msgid "Media"
+msgstr "Медиа"
+
+#: templates/content/media.html:9
+msgid "Photo gallery, video materials, live stream links and press releases."
+msgstr ""
+"Фотогалерея, видеоматериалы, ссылки на прямые трансляции и пресс-релизы."
+
+#: templates/content/media.html:13
+msgid "Photo Gallery"
+msgstr "Фотогалерея"
+
+#: templates/content/media.html:29
+msgid "No photos published yet."
+msgstr "Фотографии пока не опубликованы."
+
+#: templates/content/media.html:35
+msgid "Video & Live Stream"
+msgstr "Видео и прямая трансляция"
+
+#: templates/content/media.html:51
+msgid "Watch"
+msgstr "Смотреть"
+
+#: templates/content/media.html:57
+#: templates/written_evaluations/assignments_list.html:50
+msgid "Open"
+msgstr "Открыть"
+
+#: templates/content/media.html:65
+msgid "No video or live stream links yet."
+msgstr "Ссылок на видео или прямые трансляции пока нет."
+
+#: templates/content/media.html:71
+msgid "Press Releases"
+msgstr "Пресс-релизы"
+
+#: templates/content/media.html:80
+#: templates/management/oral_rounds/rounds.html:97
+#: templates/management/written_evaluations/list.html:140
+#: templates/notifications/list.html:50
+#: templates/oral_rounds/judge_rounds.html:73
+msgid "View"
+msgstr "Просмотреть"
+
+#: templates/content/media.html:92
+msgid "No press releases yet."
+msgstr "Пресс-релизов пока нет."
+
+#: templates/content/news_detail.html:9
+msgid "Back to news"
+msgstr "Вернуться к новостям"
+
+#: templates/content/news_list.html:9
+msgid "Latest updates from the competition."
+msgstr "Последние новости конкурса."
+
+#: templates/content/news_list.html:33
+msgid "Read more"
+msgstr "Подробнее"
+
+#: templates/content/news_list.html:41
+msgid "News pagination"
+msgstr "Постраничная навигация по новостям"
+
+#: templates/content/news_list.html:46 templates/management/audit/list.html:93
+#: templates/management/emails/list.html:88
+#: templates/management/includes/pagination.html:11
+#: templates/notifications/list.html:72
+msgid "Previous"
+msgstr "Предыдущая"
+
+#: templates/content/news_list.html:51
+#, python-format
+msgid "Page %(num)s of %(total)s"
+msgstr "Страница %(num)s из %(total)s"
+
+#: templates/content/news_list.html:57 templates/management/audit/list.html:99
+#: templates/management/emails/list.html:94
+#: templates/management/includes/pagination.html:17
+#: templates/notifications/list.html:81
+msgid "Next"
+msgstr "Следующая"
+
+#: templates/content/news_list.html:65
+msgid "No news published yet."
+msgstr "Новости пока не опубликованы."
+
+#: templates/content/opportunities.html:10
+msgid ""
+"Grants, scholarships, internships and other opportunities that may be "
+"awarded to winning teams or participants. This page is informational — it is"
+" not an application form."
+msgstr ""
+"Гранты, стипендии, стажировки и другие возможности, которые могут быть "
+"предоставлены командам-победителям или участникам. Эта страница носит "
+"информационный характер — это не форма заявки."
+
+#: templates/content/opportunities.html:25
+#, python-format
+msgid "Provided by %(provider)s"
+msgstr "Предоставляет %(provider)s"
+
+#: templates/content/opportunities.html:32
+#, python-format
+msgid "Deadline: %(d)s"
+msgstr "Срок: %(d)s"
+
+#: templates/content/opportunities.html:35
+#, python-format
+msgid "Related award: %(award)s"
+msgstr "Связанная награда: %(award)s"
+
+#: templates/content/opportunities.html:41
+msgid "Learn more"
+msgstr "Узнать больше"
+
+#: templates/content/opportunities.html:45
+msgid "View details"
+msgstr "Подробности"
+
+#: templates/content/opportunities.html:53
+msgid "No opportunities published yet."
+msgstr "Возможности пока не опубликованы."
+
+#: templates/content/sponsors.html:4
+#: templates/management/content/sponsors_form.html:8
+#: templates/management/content/sponsors_list.html:4
+#: templates/management/content/sponsors_list.html:8
+#: templates/management/includes/sidebar.html:37
+msgid "Sponsors"
+msgstr "Спонсоры"
+
+#: templates/content/sponsors.html:8 templates/home.html:114
+msgid "Sponsors & Partners"
+msgstr "Спонсоры и партнёры"
+
+#: templates/content/sponsors.html:9
+msgid "Organizations supporting the International Digital Law Moot."
+msgstr "Организации, поддерживающие International Digital Law Moot."
+
+#: templates/content/sponsors.html:28
+msgid "Visit website"
+msgstr "Перейти на сайт"
+
+#: templates/content/sponsors.html:39
+msgid "No sponsors listed yet."
+msgstr "Спонсоры пока не указаны."
+
+#: templates/emails/password_reset_email.txt:1
+#, python-format
+msgid ""
+"You're receiving this email because you requested a password reset for your "
+"account at %(site)s."
+msgstr ""
+"Вы получили это письмо, потому что запросили сброс пароля для своей учётной "
+"записи на %(site)s."
+
+#: templates/emails/password_reset_email.txt:4
+msgid "Please go to the following page and choose a new password:"
+msgstr "Пожалуйста, перейдите на следующую страницу и выберите новый пароль:"
+
+#: templates/emails/password_reset_email.txt:8
+#, python-format
+msgid "Your email, in case you've forgotten: %(username)s"
+msgstr "Ваш адрес электронной почты, если вы его забыли: %(username)s"
+
+#: templates/emails/password_reset_email.txt:10
+msgid ""
+"If you did not request this, you can safely ignore this email — your "
+"password will not be changed."
+msgstr ""
+"Если вы не запрашивали это, просто проигнорируйте письмо — ваш пароль не "
+"будет изменён."
+
+#: templates/emails/verify_email.txt:1
+#, python-format
+msgid "Hello %(email)s,"
+msgstr "Здравствуйте, %(email)s,"
+
+#: templates/emails/verify_email.txt:3
+msgid ""
+"Please verify your email address for the International Digital Law Moot by "
+"opening the link below:"
+msgstr ""
+"Пожалуйста, подтвердите свой адрес электронной почты для International "
+"Digital Law Moot, открыв ссылку ниже:"
+
+#: templates/emails/verify_email.txt:8
+msgid ""
+"This link will expire in 48 hours. If you did not create an account, you can"
+" safely ignore this email."
+msgstr ""
+"Срок действия ссылки — 48 часов. Если вы не создавали учётную запись, просто"
+" проигнорируйте это письмо."
+
+#: templates/home.html:14
+msgid ""
+"Official electronic platform of the international moot competition in "
+"digital law, organized by Tashkent State University of Law."
+msgstr ""
+"Официальная электронная платформа международного студенческого конкурса по "
+"цифровому праву, организованного Ташкентским государственным юридическим "
+"университетом."
+
+#: templates/home.html:44
+msgid "Key Upcoming Deadlines"
+msgstr "Ключевые ближайшие сроки"
+
+#: templates/home.html:55 templates/management/seasons/detail.html:138
+#: templates/public/calendar.html:43
+msgid "Hard deadline"
+msgstr "Жёсткий срок"
+
+#: templates/home.html:64
+msgid "View full calendar"
+msgstr "Смотреть полный календарь"
+
+#: templates/home.html:74
+msgid "Latest News"
+msgstr "Последние новости"
+
+#: templates/home.html:78
+msgid "All news"
+msgstr "Все новости"
+
+#: templates/home.html:118
+msgid "All sponsors"
+msgstr "Все спонсоры"
+
+#: templates/home.html:136
+msgid "Questions about the competition?"
+msgstr "Есть вопросы о конкурсе?"
+
+#: templates/home.html:140
+msgid "Contact page"
+msgstr "Страница контактов"
+
+#: templates/judges/_form_field.html:19 templates/teams/_form_field.html:19
+#, python-format
+msgid "Current file: %(filename)s"
+msgstr "Текущий файл: %(filename)s"
+
+#: templates/judges/availability_list.html:4
+#: templates/judges/availability_list.html:7
+#: templates/judges/dashboard.html:44
+#: templates/management/judges/detail.html:119
+msgid "Availability"
+msgstr "График доступности"
+
+#: templates/judges/availability_list.html:9
+msgid ""
+"Keep your availability up to date throughout the season — this is used to "
+"assign written evaluations and oral rounds."
+msgstr ""
+"Поддерживайте свой график доступности в актуальном состоянии в течение "
+"сезона — он используется для назначения письменных оценок и устных раундов."
+
+#: templates/judges/availability_list.html:18
+msgid "From"
+msgstr "Начало"
+
+#: templates/judges/availability_list.html:19
+msgid "To"
+msgstr "Окончание"
+
+#: templates/judges/availability_list.html:20
+#: templates/judges/availability_list.html:33
+#: templates/management/judges/detail.html:127
+msgid "Available"
+msgstr "Доступен"
+
+#: templates/judges/availability_list.html:21
+#: templates/judges/expertise_list.html:23
+#: templates/management/judges/detail.html:128
+msgid "Note"
+msgstr "Примечание"
+
+#: templates/judges/availability_list.html:36
+msgid "Unavailable"
+msgstr "Недоступен"
+
+#: templates/judges/availability_list.html:45
+#: templates/judges/documents_list.html:50
+#: templates/judges/expertise_list.html:38
+#: templates/management/cases/batch_detail.html:48
+#: templates/management/oral_rounds/round_detail.html:65
+#: templates/teams/members_list.html:72
+msgid "Remove"
+msgstr "Удалить"
+
+#: templates/judges/availability_list.html:55
+msgid "No availability windows added yet."
+msgstr "Интервалы доступности пока не добавлены."
+
+#: templates/judges/availability_list.html:60
+msgid "Add availability window"
+msgstr "Добавить интервал доступности"
+
+#: templates/judges/availability_list.html:77
+#: templates/judges/expertise_list.html:72
+msgid "Add"
+msgstr "Добавить"
+
+#: templates/judges/conflicts_list.html:4 templates/judges/dashboard.html:48
+#: templates/management/judges/conflicts.html:4
+#: templates/management/judges/conflicts.html:12
+#: templates/management/judges/detail.html:149
+#: templates/management/judges/list.html:10
+msgid "Conflict declarations"
+msgstr "Декларации о конфликтах"
+
+#: templates/judges/conflicts_list.html:7
+msgid "Conflict of interest declarations"
+msgstr "Декларации о конфликте интересов"
+
+#: templates/judges/conflicts_list.html:20
+#: templates/judges/documents_list.html:22
+#: templates/management/appeals/detail.html:81
+#: templates/management/certificates/list.html:50
+#: templates/management/certificates/list.html:78
+#: templates/management/content/documents_list.html:21
+#: templates/management/content/media_list.html:21
+#: templates/management/judges/conflicts.html:38
+#: templates/management/judges/detail.html:76
+#: templates/management/judges/detail.html:155
+#: templates/management/oral_rounds/venues.html:42
+#: templates/management/results/dashboard.html:129
+#: templates/management/seasons/detail.html:135
+#: templates/public/calendar.html:27
+msgid "Type"
+msgstr "Тип"
+
+#: templates/judges/conflicts_list.html:21
+msgid "Scope"
+msgstr "Область действия"
+
+#: templates/judges/conflicts_list.html:22
+msgid "Conflict?"
+msgstr "Конфликт?"
+
+#: templates/judges/conflicts_list.html:23
+#: templates/management/audit/detail.html:39
+msgid "Details"
+msgstr "Подробности"
+
+#: templates/judges/conflicts_list.html:24
+#: templates/management/appeals/list.html:24
+#: templates/management/appeals/list.html:44
+#: templates/management/cases/batch_list.html:27
+#: templates/management/cases/questions_list.html:17
+#: templates/management/cases/questions_list.html:47
+#: templates/management/certificates/list.html:80
+#: templates/management/content/news_list.html:22
+#: templates/management/emails/list.html:18
+#: templates/management/emails/list.html:38
+#: templates/management/judges/list.html:22
+#: templates/management/judges/list.html:47
+#: templates/management/memorandums/detail.html:29
+#: templates/management/memorandums/list.html:62
+#: templates/management/memorandums/list.html:98
+#: templates/management/oral_rounds/round_detail.html:90
+#: templates/management/oral_rounds/rounds.html:40
+#: templates/management/oral_rounds/rounds.html:67
+#: templates/management/results/dashboard.html:77
+#: templates/management/seasons/detail.html:48
+#: templates/management/seasons/list.html:21
+#: templates/management/teams/list.html:19
+#: templates/management/teams/list.html:53
+#: templates/management/written_evaluations/list.html:68
+#: templates/management/written_evaluations/list.html:101
+#: templates/oral_rounds/team_schedule.html:25
+#: templates/written_evaluations/assignments_list.html:21
+msgid "Status"
+msgstr "Статус"
+
+#: templates/judges/conflicts_list.html:40
+msgid "Whole season"
+msgstr "Весь сезон"
+
+#: templates/judges/conflicts_list.html:46
+#: templates/management/judges/conflicts.html:40
+#: templates/management/judges/detail.html:157
+msgid "Conflict"
+msgstr "Конфликт"
+
+#: templates/judges/conflicts_list.html:49
+msgid "No conflict"
+msgstr "Нет конфликта"
+
+#: templates/judges/conflicts_list.html:57
+#, python-format
+msgid "Confirmed %(confirmed_date)s"
+msgstr "Подтверждено %(confirmed_date)s"
+
+#: templates/judges/conflicts_list.html:61
+msgid "Unconfirmed"
+msgstr "Не подтверждено"
+
+#: templates/judges/conflicts_list.html:70
+msgid "Confirm"
+msgstr "Подтвердить"
+
+#: templates/judges/conflicts_list.html:81
+msgid "No declarations yet."
+msgstr "Деклараций пока нет."
+
+#: templates/judges/conflicts_list.html:86
+msgid "New declaration"
+msgstr "Новая декларация"
+
+#: templates/judges/conflicts_list.html:103
+msgid "Submit declaration"
+msgstr "Отправить декларацию"
+
+#: templates/judges/dashboard.html:4 templates/judges/dashboard.html:7
+msgid "Judge dashboard"
+msgstr "Панель управления судьи"
+
+#: templates/judges/dashboard.html:24
+#: templates/management/judges/detail.html:45
+#: templates/management/teams/detail.html:47 templates/teams/dashboard.html:53
+msgid "Rejection reason:"
+msgstr "Причина отклонения:"
+
+#: templates/judges/dashboard.html:32
+#: templates/management/judges/detail.html:22
+msgid "Profile"
+msgstr "Профиль"
+
+#: templates/judges/dashboard.html:36 templates/judges/expertise_list.html:4
+#: templates/management/judges/detail.html:52
+#: templates/management/judges/list.html:46
+msgid "Expertise"
+msgstr "Специализация"
+
+#: templates/judges/dashboard.html:52
+#, python-format
+msgid "%(counter)s pending"
+msgid_plural "%(counter)s pending"
+msgstr[0] "%(counter)s на рассмотрении"
+msgstr[1] "%(counter)s на рассмотрении"
+msgstr[2] "%(counter)s на рассмотрении"
+msgstr[3] "%(counter)s на рассмотрении"
+
+#: templates/judges/dashboard.html:61 templates/teams/dashboard.html:84
+msgid "Application progress"
+msgstr "Прогресс заявки"
+
+#: templates/judges/dashboard.html:84 templates/teams/dashboard.html:107
+msgid "Submit application"
+msgstr "Отправить заявку"
+
+#: templates/judges/documents_list.html:7
+msgid "Supporting documents"
+msgstr "Подтверждающие документы"
+
+#: templates/judges/documents_list.html:12
+#, python-format
+msgid ""
+"Documents cannot be edited while your application is in \"%(status)s\" "
+"status."
+msgstr ""
+"Пока ваша заявка находится в статусе \"%(status)s\", документы нельзя "
+"редактировать."
+
+#: templates/judges/documents_list.html:23
+#: templates/management/judges/detail.html:77
+msgid "File"
+msgstr "Файл"
+
+#: templates/judges/documents_list.html:24
+#: templates/management/judges/detail.html:78
+msgid "Verification"
+msgstr "Проверка"
+
+#: templates/judges/documents_list.html:61
+msgid "No documents uploaded yet."
+msgstr "Документы пока не загружены."
+
+#: templates/judges/documents_list.html:67
+msgid "Upload document"
+msgstr "Загрузить документ"
+
+#: templates/judges/documents_list.html:84
+#: templates/memorandums/upload.html:52
+msgid "Upload"
+msgstr "Загрузить"
+
+#: templates/judges/expertise_list.html:7
+msgid "Areas of expertise"
+msgstr "Области специализации"
+
+#: templates/judges/expertise_list.html:12
+#, python-format
+msgid ""
+"Expertise areas cannot be edited while your application is in \"%(status)s\""
+" status."
+msgstr ""
+"Пока ваша заявка находится в статусе \"%(status)s\", области специализации "
+"нельзя редактировать."
+
+#: templates/judges/expertise_list.html:22
+msgid "Area"
+msgstr "Область"
+
+#: templates/judges/expertise_list.html:49
+msgid "No expertise areas added yet."
+msgstr "Области специализации пока не добавлены."
+
+#: templates/judges/expertise_list.html:55
+msgid "Add expertise area"
+msgstr "Добавить область специализации"
+
+#: templates/judges/profile_form.html:4 templates/judges/profile_form.html:8
+msgid "Judge profile"
+msgstr "Профиль судьи"
+
+#: templates/judges/profile_form.html:13
+#, python-format
+msgid ""
+"Your profile can no longer be edited while your application is in\n"
+"      \"%(status)s\" status. Contact the Organizing Committee if you need\n"
+"      to make a change."
+msgstr ""
+"Пока ваша заявка находится в статусе «%(status)s», профиль редактировать "
+"нельзя. Если требуется внести изменение, свяжитесь с Организационным "
+"комитетом."
+
+#: templates/judges/profile_form.html:19
+#: templates/management/judges/detail.html:26
+#: templates/management/teams/detail.html:28
+#: templates/management/teams/detail.html:107
+msgid "Phone"
+msgstr "Телефон"
+
+#: templates/judges/profile_form.html:21
+#: templates/management/judges/detail.html:27
+#: templates/management/judges/list.html:44
+#: templates/management/written_evaluations/assignment.html:27
+msgid "Organization"
+msgstr "Организация"
+
+#: templates/judges/profile_form.html:24
+#: templates/management/judges/detail.html:28
+#: templates/management/teams/detail.html:104
+msgid "Position"
+msgstr "Должность"
+
+#: templates/judges/profile_form.html:27
+#: templates/management/judges/detail.html:30
+msgid "Years of experience"
+msgstr "Стаж работы (лет)"
+
+#: templates/judges/profile_form.html:31
+#: templates/management/judges/detail.html:31
+msgid "Languages"
+msgstr "Языки"
+
+#: templates/judges/profile_form.html:35
+msgid "Biography"
+msgstr "Биография"
+
+#: templates/judges/profile_form.html:57
+#: templates/management/cases/case_form.html:27
+#: templates/management/content/documents_form.html:20
+#: templates/management/content/media_form.html:20
+#: templates/management/content/news_form.html:20
+#: templates/management/content/opportunities_form.html:20
+#: templates/management/content/sponsors_form.html:20
+#: templates/management/oral_rounds/venue_form.html:26
+#: templates/management/seasons/deadline_form.html:47
+#: templates/management/seasons/form.html:47
+#: templates/teams/coach_form.html:36 templates/teams/member_form.html:33
+#: templates/teams/team_form.html:33
+msgid "Save"
+msgstr "Сохранить"
+
+#: templates/judges/signup.html:4 templates/judges/signup.html:8
+msgid "Register as a judge"
+msgstr "Регистрация в качестве судьи"
+
+#: templates/judges/signup.html:27 templates/teams/signup.html:38
+msgid "Create account"
+msgstr "Создать аккаунт"
+
+#: templates/judges/signup.html:32 templates/teams/signup.html:43
+msgid "Already have an account?"
+msgstr "Уже есть аккаунт?"
+
+#: templates/judges/signup_done.html:10
+#, python-format
+msgid ""
+"We've sent a verification link to <strong>%(email)s</strong>. Open it to activate\n"
+"    your account, then sign in to start your judge application."
+msgstr ""
+"Мы отправили ссылку для подтверждения на <strong>%(email)s</strong>. "
+"Откройте её, чтобы активировать аккаунт, затем войдите в систему и начните "
+"заявку судьи."
+
+#: templates/judges/signup_done.html:16 templates/teams/signup_done.html:16
+msgid "Go to sign in"
+msgstr "Перейти ко входу"
+
+#: templates/judges/verify_required.html:10
+msgid ""
+"Your account email is not verified yet. Check your inbox for the "
+"verification link we sent when you registered, then come back to your judge "
+"dashboard."
+msgstr ""
+"Электронная почта вашего аккаунта ещё не подтверждена. Найдите во входящих "
+"ссылку для подтверждения, отправленную при регистрации, затем вернитесь в "
+"панель управления судьи."
+
+#: templates/management/appeals/detail.html:4
+#: templates/management/appeals/detail.html:24
+msgid "Appeal"
+msgstr "Апелляция"
+
+#: templates/management/appeals/detail.html:4
+#: templates/management/appeals/list.html:4
+#: templates/management/audit/detail.html:4
+#: templates/management/audit/list.html:4
+#: templates/management/cases/batch_detail.html:4
+#: templates/management/cases/batch_form.html:4
+#: templates/management/cases/batch_list.html:4
+#: templates/management/cases/case_form.html:4
+#: templates/management/cases/case_list.html:4
+#: templates/management/cases/questions_list.html:4
+#: templates/management/certificates/form.html:4
+#: templates/management/certificates/list.html:4
+#: templates/management/certificates/templates.html:4
+#: templates/management/content/confirm_delete.html:4
+#: templates/management/content/documents_form.html:4
+#: templates/management/content/documents_list.html:4
+#: templates/management/content/media_form.html:4
+#: templates/management/content/media_list.html:4
+#: templates/management/content/news_form.html:4
+#: templates/management/content/news_list.html:4
+#: templates/management/content/opportunities_form.html:4
+#: templates/management/content/opportunities_list.html:4
+#: templates/management/content/sponsors_form.html:4
+#: templates/management/content/sponsors_list.html:4
+#: templates/management/dashboard.html:4
+#: templates/management/emails/list.html:4
+#: templates/management/institutions/list.html:4
+#: templates/management/institutions/merge.html:4
+#: templates/management/judges/conflicts.html:4
+#: templates/management/judges/detail.html:4
+#: templates/management/judges/list.html:4
+#: templates/management/memorandums/deadline_extension.html:4
+#: templates/management/memorandums/detail.html:4
+#: templates/management/memorandums/list.html:4
+#: templates/management/oral_rounds/round_detail.html:4
+#: templates/management/oral_rounds/round_form.html:4
+#: templates/management/oral_rounds/rounds.html:4
+#: templates/management/oral_rounds/stages.html:4
+#: templates/management/oral_rounds/venue_form.html:4
+#: templates/management/oral_rounds/venues.html:4
+#: templates/management/reports/hub.html:4
+#: templates/management/reports/statistics.html:4
+#: templates/management/results/dashboard.html:4
+#: templates/management/seasons/detail.html:4
+#: templates/management/seasons/form.html:4
+#: templates/management/seasons/list.html:4
+#: templates/management/teams/detail.html:4
+#: templates/management/teams/list.html:4
+#: templates/management/written_evaluations/assignment.html:4
+#: templates/management/written_evaluations/list.html:4
+#: templates/management/written_evaluations/scores.html:4
+msgid "Management"
+msgstr "Управление"
+
+#: templates/management/appeals/detail.html:11
+#, python-format
+msgid "Appeal — %(code)s"
+msgstr "Апелляция — %(code)s"
+
+#: templates/management/appeals/detail.html:26
+#: templates/management/appeals/list.html:13
+#: templates/management/cases/batch_list.html:26
+#: templates/management/cases/case_list.html:18
+#: templates/management/cases/case_list.html:42
+#: templates/management/cases/questions_list.html:26
+#: templates/management/certificates/list.html:39
+#: templates/management/content/documents_list.html:22
+#: templates/management/content/media_list.html:22
+#: templates/management/content/news_list.html:21
+#: templates/management/memorandums/detail.html:26
+#: templates/management/memorandums/list.html:42
+#: templates/management/oral_rounds/rounds.html:17
+#: templates/management/oral_rounds/stages.html:23
+#: templates/management/oral_rounds/venues.html:23
+#: templates/management/reports/hub.html:16
+#: templates/management/reports/statistics.html:17
+#: templates/management/results/dashboard.html:21
+#: templates/management/teams/detail.html:24
+#: templates/management/teams/list.html:30
+#: templates/management/teams/list.html:52
+#: templates/management/written_evaluations/list.html:17
+#: templates/management/written_evaluations/scores.html:14
+msgid "Season"
+msgstr "Сезон"
+
+#: templates/management/appeals/detail.html:27
+#: templates/management/appeals/list.html:45
+#: templates/management/cases/questions_list.html:48
+#: templates/management/judges/detail.html:32
+#: templates/management/memorandums/detail.html:31
+#: templates/management/memorandums/list.html:99
+#: templates/management/teams/detail.html:30
+#: templates/management/teams/list.html:55
+#: templates/management/written_evaluations/assignment.html:52
+msgid "Submitted at"
+msgstr "Время отправки"
+
+#: templates/management/appeals/detail.html:29
+msgid "Related team"
+msgstr "Связанная команда"
+
+#: templates/management/appeals/detail.html:32
+msgid "Related round"
+msgstr "Связанный раунд"
+
+#: templates/management/appeals/detail.html:47
+msgid "Decision"
+msgstr "Решение"
+
+#: templates/management/appeals/detail.html:58
+#, python-format
+msgid "Evidence (%(count)s)"
+msgstr "Доказательства (%(count)s)"
+
+#: templates/management/appeals/detail.html:68
+msgid "No evidence files attached."
+msgstr "Файлы доказательств не приложены."
+
+#: templates/management/appeals/detail.html:75
+#, python-format
+msgid "Penalties (%(count)s)"
+msgstr "Штрафы (%(count)s)"
+
+#: templates/management/appeals/detail.html:82
+msgid "Points"
+msgstr "Баллы"
+
+#: templates/management/appeals/detail.html:83
+#: templates/management/appeals/detail.html:100
+#: templates/management/audit/detail.html:31
+#: templates/management/audit/list.html:51
+#: templates/management/certificates/list.html:115
+#: templates/management/teams/detail.html:242
+msgid "Reason"
+msgstr "Причина"
+
+#: templates/management/appeals/detail.html:84
+#: templates/management/content/opportunities_list.html:23
+#: templates/management/content/opportunities_list.html:39
+#: templates/management/content/sponsors_list.html:23
+#: templates/management/content/sponsors_list.html:39
+#: templates/management/memorandums/detail.html:73
+#: templates/management/teams/detail.html:65
+#: templates/memorandums/versions.html:25
+#: templates/memorandums/versions.html:60
+msgid "Active"
+msgstr "Активен"
+
+#: templates/management/appeals/detail.html:85
+#: templates/management/certificates/list.html:81
+#: templates/management/judges/detail.html:79
+#: templates/management/judges/detail.html:188
+#: templates/management/oral_rounds/rounds.html:69
+#: templates/management/oral_rounds/venues.html:44
+#: templates/management/results/dashboard.html:134
+#: templates/management/teams/detail.html:158
+#: templates/management/written_evaluations/list.html:103
+msgid "Actions"
+msgstr "Действия"
+
+#: templates/management/appeals/detail.html:94
+#: templates/management/memorandums/detail.html:50
+#: templates/management/memorandums/detail.html:85
+#: templates/management/memorandums/detail.html:114
+#: templates/management/seasons/detail.html:59
+#: templates/management/written_evaluations/assignment.html:55
+#: templates/oral_rounds/judge_evaluate.html:85
+msgid "Yes"
+msgstr "Да"
+
+#: templates/management/appeals/detail.html:94
+#: templates/management/memorandums/detail.html:50
+#: templates/management/memorandums/detail.html:85
+#: templates/management/memorandums/detail.html:114
+#: templates/management/seasons/detail.html:61
+#: templates/management/written_evaluations/assignment.html:55
+#: templates/oral_rounds/judge_evaluate.html:85
+msgid "No"
+msgstr "Нет"
+
+#: templates/management/appeals/detail.html:102
+msgid "Deactivate"
+msgstr "Деактивировать"
+
+#: templates/management/appeals/detail.html:108
+msgid "No penalties on this appeal."
+msgstr "По этой апелляции штрафов нет."
+
+#: templates/management/appeals/detail.html:118
+msgid "Decision (FR-APL-003,004)"
+msgstr "Решение (FR-APL-003,004)"
+
+#: templates/management/appeals/detail.html:124
+msgid "Decision (required for Satisfied / Rejected)"
+msgstr "Решение (обязательно для «Удовлетворено» / «Отклонено»)"
+
+#: templates/management/appeals/detail.html:139
+msgid "No transitions available from this status."
+msgstr "Из этого статуса переходы недоступны."
+
+#: templates/management/appeals/detail.html:144
+msgid "Apply penalty (FR-APL-004)"
+msgstr "Применить штраф (FR-APL-004)"
+
+#: templates/management/appeals/detail.html:150
+msgid "Apply penalty"
+msgstr "Применить штраф"
+
+#: templates/management/appeals/list.html:15
+#: templates/management/appeals/list.html:26
+#: templates/management/audit/list.html:20
+#: templates/management/audit/list.html:29
+#: templates/management/cases/case_list.html:20
+#: templates/management/cases/questions_list.html:19
+#: templates/management/cases/questions_list.html:28
+#: templates/management/certificates/list.html:41
+#: templates/management/certificates/list.html:52
+#: templates/management/certificates/list.html:61
+#: templates/management/emails/list.html:20
+#: templates/management/judges/list.html:24
+#: templates/management/memorandums/list.html:44
+#: templates/management/memorandums/list.html:55
+#: templates/management/memorandums/list.html:64
+#: templates/management/memorandums/list.html:73
+#: templates/management/memorandums/list.html:80
+#: templates/management/oral_rounds/rounds.html:31
+#: templates/management/oral_rounds/rounds.html:42
+#: templates/management/teams/list.html:21
+#: templates/management/teams/list.html:32
+#: templates/management/written_evaluations/list.html:70
+#: templates/management/written_evaluations/list.html:79
+msgid "All"
+msgstr "Все"
+
+#: templates/management/appeals/list.html:34
+#: templates/management/audit/list.html:39
+#: templates/management/cases/case_list.html:29
+#: templates/management/cases/questions_list.html:37
+#: templates/management/certificates/list.html:68
+#: templates/management/emails/list.html:28
+#: templates/management/judges/conflicts.html:19
+#: templates/management/judges/conflicts.html:29
+#: templates/management/judges/list.html:34
+#: templates/management/memorandums/list.html:88
+#: templates/management/oral_rounds/rounds.html:49
+#: templates/management/teams/list.html:42
+#: templates/management/written_evaluations/list.html:89
+msgid "Filter"
+msgstr "Фильтр"
+
+#: templates/management/appeals/list.html:43
+msgid "Excerpt"
+msgstr "Фрагмент"
+
+#: templates/management/appeals/list.html:67
+msgid "No appeals found."
+msgstr "Апелляции не найдены."
+
+#: templates/management/audit/detail.html:4
+msgid "Audit entry"
+msgstr "Запись аудита"
+
+#: templates/management/audit/detail.html:8
+#: templates/management/audit/list.html:4
+#: templates/management/audit/list.html:8
+msgid "Audit log"
+msgstr "Журнал аудита"
+
+#: templates/management/audit/detail.html:20
+msgid "Before"
+msgstr "До"
+
+#: templates/management/audit/detail.html:25
+msgid "After"
+msgstr "После"
+
+#: templates/management/audit/detail.html:40
+#: templates/management/audit/list.html:55
+msgid "System"
+msgstr "Система"
+
+#: templates/management/audit/detail.html:42
+#: templates/management/audit/list.html:47
+msgid "Created at"
+msgstr "Время создания"
+
+#: templates/management/audit/detail.html:43
+#: templates/management/audit/list.html:48
+msgid "Actor"
+msgstr "Исполнитель"
+
+#: templates/management/audit/detail.html:44
+#: templates/management/audit/list.html:18
+#: templates/management/audit/list.html:49
+msgid "Action"
+msgstr "Действие"
+
+#: templates/management/audit/detail.html:45
+msgid "IP address"
+msgstr "IP-адрес"
+
+#: templates/management/audit/detail.html:47
+msgid "User agent"
+msgstr "User agent"
+
+#: templates/management/audit/list.html:13
+#: templates/management/cases/case_list.html:13
+#: templates/management/emails/list.html:13
+#: templates/management/judges/list.html:16
+#: templates/management/memorandums/list.html:36
+#: templates/management/teams/list.html:13
+msgid "Search"
+msgstr "Поиск"
+
+#: templates/management/audit/list.html:14
+msgid "Actor email, object id, action…"
+msgstr "Email исполнителя, ID объекта, действие…"
+
+#: templates/management/audit/list.html:27
+msgid "Object type"
+msgstr "Тип объекта"
+
+#: templates/management/audit/list.html:50
+msgid "Object"
+msgstr "Объект"
+
+#: templates/management/audit/list.html:77
+msgid "No audit log entries found."
+msgstr "Записи журнала аудита не найдены."
+
+#: templates/management/audit/list.html:87
+#: templates/management/emails/list.html:82
+#, python-format
+msgid "Page %(number)s of %(pages)s (%(total)s total)"
+msgstr "Страница %(number)s из %(pages)s (всего %(total)s)"
+
+#: templates/management/cases/batch_detail.html:8
+#: templates/management/cases/batch_form.html:8
+msgid "Batches"
+msgstr "Пакеты"
+
+#: templates/management/cases/batch_detail.html:13
+#, python-format
+msgid "Published %(date)s"
+msgstr "Опубликовано %(date)s"
+
+#: templates/management/cases/batch_detail.html:21
+#, python-format
+msgid "Season: %(season)s"
+msgstr "Сезон: %(season)s"
+
+#: templates/management/cases/batch_detail.html:28
+#, python-format
+msgid "Clarifications (%(count)s)"
+msgstr "Разъяснения (%(count)s)"
+
+#: templates/management/cases/batch_detail.html:39
+#, python-format
+msgid ""
+"Linked to question from\n"
+"                  %(team_code)s"
+msgstr "Связано с вопросом от %(team_code)s"
+
+#: templates/management/cases/batch_detail.html:55
+msgid "No clarifications added yet."
+msgstr "Разъяснения пока не добавлены."
+
+#: templates/management/cases/batch_detail.html:61
+#: templates/management/cases/batch_detail.html:66
+msgid "Add clarification"
+msgstr "Добавить разъяснение"
+
+#: templates/management/cases/batch_detail.html:75
+#: templates/management/cases/case_list.html:87
+msgid "Publish"
+msgstr "Опубликовать"
+
+#: templates/management/cases/batch_detail.html:77
+msgid "This batch has already been published."
+msgstr "Этот пакет уже опубликован."
+
+#: templates/management/cases/batch_detail.html:80
+msgid ""
+"Publishing sends an email to ALL approved teams for this season, simultaneously.\n"
+"          This cannot be undone."
+msgstr ""
+"Публикация одновременно отправляет письмо ВСЕМ утверждённым командам этого "
+"сезона. Отменить это действие нельзя."
+
+#: templates/management/cases/batch_detail.html:83
+msgid ""
+"Publish this batch now? All approved teams will be emailed simultaneously."
+msgstr ""
+"Опубликовать этот пакет сейчас? Всем утверждённым командам будет "
+"одновременно отправлено письмо."
+
+#: templates/management/cases/batch_detail.html:88
+msgid "Publish batch"
+msgstr "Опубликовать пакет"
+
+#: templates/management/cases/batch_form.html:4
+msgid "New Clarification Batch"
+msgstr "Новый пакет разъяснений"
+
+#: templates/management/cases/batch_form.html:9
+msgid "New clarification batch"
+msgstr "Новый пакет разъяснений"
+
+#: templates/management/cases/batch_form.html:18
+#: templates/teams/team_form.html:33
+msgid "Create"
+msgstr "Создать"
+
+#: templates/management/cases/batch_list.html:4
+msgid "Clarification Batches"
+msgstr "Пакеты разъяснений"
+
+#: templates/management/cases/batch_list.html:8
+#: templates/management/cases/questions_list.html:11
+msgid "Clarification batches"
+msgstr "Пакеты разъяснений"
+
+#: templates/management/cases/batch_list.html:12
+msgid "Review questions"
+msgstr "Рассмотреть вопросы"
+
+#: templates/management/cases/batch_list.html:16
+msgid "New batch"
+msgstr "Новый пакет"
+
+#: templates/management/cases/batch_list.html:25
+#: templates/management/cases/case_list.html:41
+#: templates/management/content/documents_list.html:20
+#: templates/management/content/media_list.html:20
+#: templates/management/content/news_list.html:20
+#: templates/management/content/opportunities_list.html:20
+#: templates/management/results/dashboard.html:130
+msgid "Title"
+msgstr "Заголовок"
+
+#: templates/management/cases/batch_list.html:29
+#: templates/management/cases/case_list.html:45
+#: templates/management/content/documents_list.html:24
+#: templates/management/content/media_list.html:23
+#: templates/management/content/news_list.html:23
+msgid "Published at"
+msgstr "Время публикации"
+
+#: templates/management/cases/batch_list.html:57
+msgid "No batches yet."
+msgstr "Пакетов пока нет."
+
+#: templates/management/cases/case_form.html:4
+msgid "Edit Case File"
+msgstr "Редактировать файл фабулы"
+
+#: templates/management/cases/case_form.html:4
+msgid "New Case File"
+msgstr "Новый файл фабулы"
+
+#: templates/management/cases/case_form.html:8
+msgid "Case files"
+msgstr "Файлы фабулы"
+
+#: templates/management/cases/case_form.html:10
+#: templates/management/content/documents_form.html:10
+#: templates/management/content/media_form.html:10
+#: templates/management/content/news_form.html:10
+#: templates/management/content/opportunities_form.html:10
+#, python-format
+msgid "Edit %(title)s"
+msgstr "Редактировать %(title)s"
+
+#: templates/management/cases/case_form.html:10
+#: templates/management/cases/case_list.html:33
+msgid "New case file"
+msgstr "Новый файл фабулы"
+
+#: templates/management/cases/case_form.html:16
+msgid ""
+"A final version has already been published for at least one season. Publishing another\n"
+"    \"final\" version does not automatically withdraw the previous one — check the season carefully."
+msgstr ""
+"Как минимум для одного сезона финальная версия уже опубликована. Публикация "
+"ещё одной «финальной» версии не отзывает предыдущую автоматически — "
+"внимательно проверьте сезон."
+
+#: templates/management/cases/case_list.html:4
+msgid "Case Files"
+msgstr "Файлы фабулы"
+
+#: templates/management/cases/case_list.html:8
+msgid "Case / Fabula files"
+msgstr "Файлы фабулы (case)"
+
+#: templates/management/cases/case_list.html:14
+msgid "Title…"
+msgstr "Заголовок…"
+
+#: templates/management/cases/case_list.html:43
+msgid "Version"
+msgstr "Версия"
+
+#: templates/management/cases/case_list.html:69
+msgid "Final already published for this season"
+msgstr "Финальная версия для этого сезона уже опубликована"
+
+#: templates/management/cases/case_list.html:83
+#: templates/management/certificates/templates.html:25
+#: templates/management/content/documents_list.html:47
+#: templates/management/content/media_list.html:39
+#: templates/management/content/news_list.html:43
+#: templates/management/content/opportunities_list.html:45
+#: templates/management/content/sponsors_list.html:45
+#: templates/management/oral_rounds/stages.html:53
+#: templates/management/oral_rounds/venues.html:63
+#: templates/management/results/dashboard.html:148
+#: templates/management/seasons/detail.html:156
+#: templates/management/seasons/list.html:53
+#: templates/teams/members_list.html:66
+msgid "Edit"
+msgstr "Редактировать"
+
+#: templates/management/cases/case_list.html:94
+msgid "No case files yet."
+msgstr "Файлов фабулы пока нет."
+
+#: templates/management/cases/questions_list.html:46
+msgid "Question"
+msgstr "Вопрос"
+
+#: templates/management/cases/questions_list.html:49
+msgid "Admin note"
+msgstr "Заметка администратора"
+
+#: templates/management/cases/questions_list.html:50
+msgid "Update status"
+msgstr "Обновить статус"
+
+#: templates/management/cases/questions_list.html:77
+msgid "Admin note (optional)"
+msgstr "Заметка администратора (необязательно)"
+
+#: templates/management/cases/questions_list.html:80
+msgid "Apply"
+msgstr "Применить"
+
+#: templates/management/cases/questions_list.html:87
+msgid "No questions found."
+msgstr "Вопросы не найдены."
+
+#: templates/management/certificates/form.html:4
+msgid "Generate Certificate"
+msgstr "Сгенерировать сертификат"
+
+#: templates/management/certificates/form.html:8
+#: templates/management/certificates/list.html:4
+#: templates/management/certificates/list.html:8
+#: templates/management/certificates/templates.html:9
+#: templates/management/includes/sidebar.html:91
+#: templates/results/team.html:60
+msgid "Certificates"
+msgstr "Сертификаты"
+
+#: templates/management/certificates/form.html:9
+#: templates/management/certificates/form.html:18
+#: templates/management/certificates/list.html:13
+msgid "Generate certificate"
+msgstr "Сгенерировать сертификат"
+
+#: templates/management/certificates/list.html:10
+msgid "Templates"
+msgstr "Шаблоны"
+
+#: templates/management/certificates/list.html:20
+msgid "Bulk generate (FR-CER-002, &sect;22)"
+msgstr "Массовая генерация (FR-CER-002, &sect;22)"
+
+#: templates/management/certificates/list.html:23
+msgid ""
+"Issues certificates in the background for all active members and coaches of approved teams,\n"
+"    plus approved judges. People who already hold a non-revoked certificate of the same type are\n"
+"    skipped."
+msgstr ""
+"В фоновом режиме выдаёт сертификаты всем активным участникам и тренерам "
+"утверждённых команд, а также утверждённым судьям. Люди, у которых уже есть "
+"неаннулированный сертификат того же типа, пропускаются."
+
+#: templates/management/certificates/list.html:32
+msgid "Start bulk generation"
+msgstr "Запустить массовую генерацию"
+
+#: templates/management/certificates/list.html:59
+#: templates/management/certificates/list.html:103
+msgid "Revoked"
+msgstr "Аннулирован"
+
+#: templates/management/certificates/list.html:62
+msgid "Valid only"
+msgstr "Только действительные"
+
+#: templates/management/certificates/list.html:63
+msgid "Revoked only"
+msgstr "Только аннулированные"
+
+#: templates/management/certificates/list.html:76
+msgid "Serial"
+msgstr "Серийный номер"
+
+#: templates/management/certificates/list.html:77
+#: templates/management/emails/list.html:36
+msgid "Recipient"
+msgstr "Получатель"
+
+#: templates/management/certificates/list.html:79
+msgid "Issued"
+msgstr "Выдан"
+
+#: templates/management/certificates/list.html:99
+msgid "Valid"
+msgstr "Действителен"
+
+#: templates/management/certificates/list.html:112
+msgid "Revoke"
+msgstr "Аннулировать"
+
+#: templates/management/certificates/list.html:119
+msgid "Confirm revoke"
+msgstr "Подтвердите аннулирование"
+
+#: templates/management/certificates/list.html:128
+msgid "No certificates found."
+msgstr "Сертификаты не найдены."
+
+#: templates/management/certificates/templates.html:4
+#: templates/management/certificates/templates.html:8
+msgid "Certificate Templates"
+msgstr "Шаблоны сертификатов"
+
+#: templates/management/certificates/templates.html:22
+msgid "inactive"
+msgstr "неактивен"
+
+#: templates/management/certificates/templates.html:29
+msgid ""
+"No templates yet — the default built-in template is used until one is "
+"created."
+msgstr ""
+"Шаблонов пока нет — до создания шаблона используется стандартный встроенный."
+
+#: templates/management/certificates/templates.html:36
+msgid "Edit template"
+msgstr "Редактировать шаблон"
+
+#: templates/management/certificates/templates.html:36
+msgid "New template"
+msgstr "Новый шаблон"
+
+#: templates/management/certificates/templates.html:47
+#: templates/management/oral_rounds/stages.html:117
+#: templates/management/results/dashboard.html:217
+msgid "Save changes"
+msgstr "Сохранить изменения"
+
+#: templates/management/certificates/templates.html:47
+msgid "Create template"
+msgstr "Создать шаблон"
+
+#: templates/management/certificates/templates.html:51
+msgid "Preview PDF"
+msgstr "Предпросмотр PDF"
+
+#: templates/management/certificates/templates.html:61
+msgid "Show default built-in template source"
+msgstr "Показать исходный код стандартного встроенного шаблона"
+
+#: templates/management/content/confirm_delete.html:4
+#, python-format
+msgid "Delete %(type)s"
+msgstr "Удалить %(type)s"
+
+#: templates/management/content/confirm_delete.html:8
+#, python-format
+msgid "Delete %(type)s?"
+msgstr "Удалить %(type)s?"
+
+#: templates/management/content/confirm_delete.html:10
+#, python-format
+msgid ""
+"Are you sure you want to delete <strong>%(object)s</strong>? This action "
+"cannot be undone."
+msgstr ""
+"Вы действительно хотите удалить <strong>%(object)s</strong>? Это действие "
+"нельзя отменить."
+
+#: templates/management/content/confirm_delete.html:17
+#: templates/management/content/documents_list.html:48
+#: templates/management/content/media_list.html:40
+#: templates/management/content/news_list.html:44
+#: templates/management/content/opportunities_list.html:46
+#: templates/management/content/sponsors_list.html:46
+#: templates/management/results/dashboard.html:151
+msgid "Delete"
+msgstr "Удалить"
+
+#: templates/management/content/documents_form.html:4
+msgid "Edit Document"
+msgstr "Редактировать документ"
+
+#: templates/management/content/documents_form.html:4
+msgid "New Document"
+msgstr "Новый документ"
+
+#: templates/management/content/documents_form.html:10
+#: templates/management/content/documents_list.html:12
+#: templates/management/dashboard.html:51
+msgid "New document"
+msgstr "Новый документ"
+
+#: templates/management/content/documents_list.html:13
+#: templates/management/content/media_list.html:13
+#: templates/management/content/news_list.html:13
+#: templates/management/content/opportunities_list.html:13
+msgid "Search by title…"
+msgstr "Поиск по заголовку…"
+
+#: templates/management/content/documents_list.html:23
+#: templates/management/content/documents_list.html:40
+msgid "Public"
+msgstr "Публичный"
+
+#: templates/management/content/documents_list.html:42
+msgid "Private"
+msgstr "Закрытый"
+
+#: templates/management/content/documents_list.html:53
+msgid "No documents yet."
+msgstr "Документов пока нет."
+
+#: templates/management/content/media_form.html:4
+msgid "Edit Media Item"
+msgstr "Редактировать медиаэлемент"
+
+#: templates/management/content/media_form.html:4
+msgid "New Media Item"
+msgstr "Новый медиаэлемент"
+
+#: templates/management/content/media_form.html:10
+#: templates/management/content/media_list.html:12
+#: templates/management/dashboard.html:55
+msgid "New media item"
+msgstr "Новый медиаэлемент"
+
+#: templates/management/content/media_list.html:45
+msgid "No media items yet."
+msgstr "Медиаэлементов пока нет."
+
+#: templates/management/content/news_form.html:4
+msgid "Edit News Post"
+msgstr "Редактировать новость"
+
+#: templates/management/content/news_form.html:4
+msgid "New News Post"
+msgstr "Новая новость"
+
+#: templates/management/content/news_form.html:10
+#: templates/management/content/news_list.html:12
+#: templates/management/dashboard.html:47
+msgid "New news post"
+msgstr "Новая новость"
+
+#: templates/management/content/news_list.html:49
+msgid "No news posts yet."
+msgstr "Новостей пока нет."
+
+#: templates/management/content/opportunities_form.html:4
+msgid "Edit Opportunity"
+msgstr "Редактировать возможность"
+
+#: templates/management/content/opportunities_form.html:4
+msgid "New Opportunity"
+msgstr "Новая возможность"
+
+#: templates/management/content/opportunities_form.html:10
+#: templates/management/content/opportunities_list.html:12
+#: templates/management/dashboard.html:63
+msgid "New opportunity"
+msgstr "Новая возможность"
+
+#: templates/management/content/opportunities_list.html:21
+msgid "Category"
+msgstr "Категория"
+
+#: templates/management/content/opportunities_list.html:22
+#: templates/management/memorandums/detail.html:30
+#: templates/management/written_evaluations/assignment.html:28
+#: templates/management/written_evaluations/list.html:100
+#: templates/public/calendar.html:26
+#: templates/written_evaluations/assignments_list.html:20
+msgid "Deadline"
+msgstr "Срок"
+
+#: templates/management/content/opportunities_list.html:51
+msgid "No opportunities yet."
+msgstr "Возможностей пока нет."
+
+#: templates/management/content/sponsors_form.html:4
+msgid "Edit Sponsor"
+msgstr "Редактировать спонсора"
+
+#: templates/management/content/sponsors_form.html:4
+msgid "New Sponsor"
+msgstr "Новый спонсор"
+
+#: templates/management/content/sponsors_form.html:10
+#: templates/management/seasons/form.html:10
+#, python-format
+msgid "Edit %(name)s"
+msgstr "Редактировать %(name)s"
+
+#: templates/management/content/sponsors_form.html:10
+#: templates/management/content/sponsors_list.html:12
+#: templates/management/dashboard.html:59
+msgid "New sponsor"
+msgstr "Новый спонсор"
+
+#: templates/management/content/sponsors_list.html:13
+msgid "Search by name…"
+msgstr "Поиск по названию…"
+
+#: templates/management/content/sponsors_list.html:20
+#: templates/management/institutions/list.html:24
+#: templates/management/judges/detail.html:24
+#: templates/management/judges/list.html:43
+#: templates/management/oral_rounds/venues.html:40
+#: templates/management/seasons/list.html:20
+#: templates/management/teams/detail.html:61
+#: templates/management/teams/detail.html:103
+#: templates/management/teams/list.html:50
+#: templates/oral_rounds/judge_evaluate.html:70
+#: templates/oral_rounds/judge_evaluate.html:155
+#: templates/teams/members_list.html:35
+msgid "Name"
+msgstr "Название"
+
+#: templates/management/content/sponsors_list.html:21
+msgid "Level"
+msgstr "Уровень"
+
+#: templates/management/content/sponsors_list.html:22
+msgid "Order"
+msgstr "Порядок"
+
+#: templates/management/content/sponsors_list.html:51
+msgid "No sponsors yet."
+msgstr "Спонсоров пока нет."
+
+#: templates/management/dashboard.html:4 templates/management/dashboard.html:8
+#: templates/management/includes/sidebar.html:6
+msgid "Dashboard"
+msgstr "Панель управления"
+
+#: templates/management/dashboard.html:11
+msgid "Current season:"
+msgstr "Текущий сезон:"
+
+#: templates/management/dashboard.html:15
+msgid "No season is marked as current yet."
+msgstr "Ни один сезон ещё не отмечен как текущий."
+
+#: templates/management/dashboard.html:21
+#: templates/management/includes/sidebar.html:15
+#: templates/management/seasons/detail.html:8
+#: templates/management/seasons/form.html:8
+#: templates/management/seasons/list.html:4
+#: templates/management/seasons/list.html:8
+msgid "Seasons"
+msgstr "Сезоны"
+
+#: templates/management/dashboard.html:25
+msgid "Published news"
+msgstr "Опубликованные новости"
+
+#: templates/management/dashboard.html:29
+msgid "Active sponsors"
+msgstr "Активные спонсоры"
+
+#: templates/management/dashboard.html:33
+msgid "Public documents"
+msgstr "Публичные документы"
+
+#: templates/management/dashboard.html:39
+msgid "Quick links"
+msgstr "Быстрые ссылки"
+
+#: templates/management/dashboard.html:43
+#: templates/management/seasons/form.html:10
+#: templates/management/seasons/list.html:11
+msgid "New season"
+msgstr "Новый сезон"
+
+#: templates/management/emails/list.html:4
+#: templates/management/emails/list.html:8
+msgid "Email log"
+msgstr "Журнал писем"
+
+#: templates/management/emails/list.html:14
+msgid "Recipient or subject…"
+msgstr "Получатель или тема…"
+
+#: templates/management/emails/list.html:37
+msgid "Subject"
+msgstr "Тема"
+
+#: templates/management/emails/list.html:39
+msgid "Attempts"
+msgstr "Попытки"
+
+#: templates/management/emails/list.html:40
+msgid "Sent at"
+msgstr "Отправлено"
+
+#: templates/management/emails/list.html:41
+msgid "Error"
+msgstr "Ошибка"
+
+#: templates/management/emails/list.html:65
+msgid "Retry"
+msgstr "Повторить"
+
+#: templates/management/emails/list.html:72
+msgid "No email log entries found."
+msgstr "Записи журнала писем не найдены."
+
+#: templates/management/includes/list_toolbar.html:2
+msgid "Search…"
+msgstr "Поиск…"
+
+#: templates/management/includes/pagination.html:5
+#, python-format
+msgid "Page %(number)s of %(total_pages)s (%(total)s total)"
+msgstr "Страница %(number)s из %(total_pages)s (всего %(total)s)"
+
+#: templates/management/includes/sidebar.html:11
+msgid "Competition"
+msgstr "Конкурс"
+
+#: templates/management/includes/sidebar.html:21
+msgid "Content"
+msgstr "Контент"
+
+#: templates/management/includes/sidebar.html:45
+msgid "Case / Fabula"
+msgstr "Фабула"
+
+#: templates/management/includes/sidebar.html:55
+msgid "Coming soon"
+msgstr "Скоро"
+
+#: templates/management/includes/sidebar.html:59
+#: templates/management/institutions/list.html:27
+#: templates/management/oral_rounds/rounds.html:63
+#: templates/management/reports/statistics.html:18
+#: templates/management/teams/detail.html:9
+#: templates/management/teams/list.html:4
+#: templates/management/teams/list.html:8
+msgid "Teams"
+msgstr "Команды"
+
+#: templates/management/includes/sidebar.html:63
+#: templates/management/institutions/list.html:4
+#: templates/management/institutions/list.html:8
+#: templates/management/institutions/merge.html:8
+#: templates/management/reports/statistics.html:20
+msgid "Institutions"
+msgstr "Вузы"
+
+#: templates/management/includes/sidebar.html:67
+#: templates/management/judges/conflicts.html:10
+#: templates/management/judges/detail.html:9
+#: templates/management/judges/list.html:4
+#: templates/management/judges/list.html:8
+#: templates/management/oral_rounds/round_detail.html:43
+#: templates/management/oral_rounds/rounds.html:66
+msgid "Judges"
+msgstr "Судьи"
+
+#: templates/management/includes/sidebar.html:71
+#: templates/management/memorandums/deadline_extension.html:8
+#: templates/management/memorandums/detail.html:8
+#: templates/management/memorandums/list.html:4
+#: templates/management/memorandums/list.html:8
+#: templates/memorandums/not_approved.html:4
+#: templates/memorandums/not_approved.html:8
+#: templates/memorandums/overview.html:4 templates/memorandums/overview.html:7
+msgid "Memorandums"
+msgstr "Меморандумы"
+
+#: templates/management/includes/sidebar.html:75
+#: templates/management/written_evaluations/assignment.html:8
+#: templates/management/written_evaluations/list.html:4
+#: templates/management/written_evaluations/list.html:8
+#: templates/management/written_evaluations/scores.html:9
+msgid "Written Evaluations"
+msgstr "Письменные оценки"
+
+#: templates/management/includes/sidebar.html:93
+#: templates/management/reports/hub.html:4
+#: templates/management/reports/hub.html:8
+#: templates/management/reports/statistics.html:8
+msgid "Reports"
+msgstr "Отчёты"
+
+#: templates/management/includes/sidebar.html:94
+#: templates/management/reports/statistics.html:4
+msgid "Statistics"
+msgstr "Статистика"
+
+#: templates/management/includes/sidebar.html:95
+msgid "Email Log"
+msgstr "Журнал писем"
+
+#: templates/management/includes/sidebar.html:96
+msgid "Audit"
+msgstr "Аудит"
+
+#: templates/management/institutions/list.html:11
+msgid "Merge duplicates"
+msgstr "Объединить дубликаты"
+
+#: templates/management/institutions/list.html:16
+msgid "Search by name, city, country…"
+msgstr "Поиск по названию, городу, стране…"
+
+#: templates/management/institutions/list.html:40
+msgid "No institutions yet."
+msgstr "Вузов пока нет."
+
+#: templates/management/institutions/merge.html:4
+msgid "Merge Institutions"
+msgstr "Объединение вузов"
+
+#: templates/management/institutions/merge.html:9
+msgid "Merge duplicate institutions"
+msgstr "Объединение дублирующихся вузов"
+
+#: templates/management/institutions/merge.html:11
+msgid ""
+"All teams belonging to the duplicate are repointed to the primary institution, then the\n"
+"    duplicate is deleted. This cannot be undone."
+msgstr ""
+"Все команды, относящиеся к дубликату, переносятся в основной вуз, после чего\n"
+"    дубликат удаляется. Это действие необратимо."
+
+#: templates/management/institutions/merge.html:20
+msgid "Duplicate (will be deleted)"
+msgstr "Дубликат (будет удалён)"
+
+#: templates/management/institutions/merge.html:24
+#: templates/management/institutions/merge.html:39
+msgid "Select institution…"
+msgstr "Выберите вуз…"
+
+#: templates/management/institutions/merge.html:27
+#: templates/management/institutions/merge.html:42
+#, python-format
+msgid "%(name)s (%(counter)s team)"
+msgid_plural "%(name)s (%(counter)s teams)"
+msgstr[0] "%(name)s (%(counter)s команда)"
+msgstr[1] "%(name)s (%(counter)s команды)"
+msgstr[2] "%(name)s (%(counter)s команд)"
+msgstr[3] "%(name)s (%(counter)s команды)"
+
+#: templates/management/institutions/merge.html:35
+msgid "Primary (kept)"
+msgstr "Основной (сохраняется)"
+
+#: templates/management/institutions/merge.html:51
+msgid "Merge"
+msgstr "Объединить"
+
+#: templates/management/judges/conflicts.html:7
+#: templates/management/judges/detail.html:7
+#: templates/management/results/dashboard.html:138
+#: templates/management/teams/detail.html:7
+msgid "Yes,No"
+msgstr "Да,Нет"
+
+#: templates/management/judges/conflicts.html:8
+msgid "No current season"
+msgstr "Нет текущего сезона"
+
+#: templates/management/judges/conflicts.html:21
+msgid "All declarations"
+msgstr "Все декларации"
+
+#: templates/management/judges/conflicts.html:23
+msgid "Has conflict only"
+msgstr "Только с конфликтом"
+
+#: templates/management/judges/conflicts.html:39
+#: templates/management/judges/detail.html:156
+msgid "Target"
+msgstr "Объект"
+
+#: templates/management/judges/conflicts.html:41
+#: templates/management/judges/detail.html:158
+#: templates/management/memorandums/detail.html:118
+msgid "Confirmed at"
+msgstr "Подтверждено"
+
+#: templates/management/judges/conflicts.html:59
+#: templates/management/judges/detail.html:171
+msgid "All (season-wide)"
+msgstr "Все (по всему сезону)"
+
+#: templates/management/judges/conflicts.html:72
+msgid "No declarations found."
+msgstr "Декларации не найдены."
+
+#: templates/management/judges/detail.html:33
+#: templates/management/teams/detail.html:31
+msgid "Approved at"
+msgstr "Утверждено"
+
+#: templates/management/judges/detail.html:34
+#: templates/management/teams/detail.html:32
+msgid "Approved by"
+msgstr "Кем утверждено"
+
+#: templates/management/judges/detail.html:37
+msgid "Biography:"
+msgstr "Биография:"
+
+#: templates/management/judges/detail.html:43
+#: templates/management/teams/detail.html:39
+msgid "Status notes"
+msgstr "Примечания к статусу"
+
+#: templates/management/judges/detail.html:64
+msgid "No expertise areas declared."
+msgstr "Области специализации не указаны."
+
+#: templates/management/judges/detail.html:104
+#: templates/management/judges/detail.html:216
+#: templates/management/teams/detail.html:197
+msgid "Reject"
+msgstr "Отклонить"
+
+#: templates/management/judges/detail.html:110
+msgid "No documents."
+msgstr "Документов нет."
+
+#: templates/management/judges/detail.html:125
+#: templates/oral_rounds/operator.html:63
+msgid "Start"
+msgstr "Начало"
+
+#: templates/management/judges/detail.html:126
+msgid "End"
+msgstr "Окончание"
+
+#: templates/management/judges/detail.html:140
+msgid "No availability declared."
+msgstr "График доступности не указан."
+
+#: templates/management/judges/detail.html:178
+msgid "No conflict declarations."
+msgstr "Деклараций о конфликте интересов нет."
+
+#: templates/management/judges/detail.html:195
+#: templates/management/teams/detail.html:165
+msgid "Start review"
+msgstr "Начать проверку"
+
+#: templates/management/judges/detail.html:205
+#: templates/management/teams/detail.html:175
+msgid "Approve"
+msgstr "Утвердить"
+
+#: templates/management/judges/detail.html:211
+#: templates/management/teams/detail.html:192
+msgid "Rejection reason"
+msgstr "Причина отклонения"
+
+#: templates/management/judges/detail.html:224
+msgid "Suspension reason"
+msgstr "Причина приостановки"
+
+#: templates/management/judges/detail.html:229
+msgid "Suspend"
+msgstr "Приостановить"
+
+#: templates/management/judges/detail.html:239
+msgid "Reinstate"
+msgstr "Восстановить"
+
+#: templates/management/judges/detail.html:246
+#: templates/management/teams/detail.html:228
+#, python-format
+msgid "No actions available for status \"%(status)s\"."
+msgstr "Для статуса «%(status)s» действия недоступны."
+
+#: templates/management/judges/detail.html:253
+msgid "Workload limits"
+msgstr "Ограничения нагрузки"
+
+#: templates/management/judges/detail.html:257
+msgid "Max written assignments"
+msgstr "Максимум письменных назначений"
+
+#: templates/management/judges/detail.html:261
+msgid "Max oral rounds"
+msgstr "Максимум устных раундов"
+
+#: templates/management/judges/detail.html:267
+msgid "Update workload"
+msgstr "Обновить нагрузку"
+
+#: templates/management/judges/list.html:18
+msgid "Email, organization, country…"
+msgstr "Email, организация, страна…"
+
+#: templates/management/judges/list.html:49
+msgid "Workload"
+msgstr "Нагрузка"
+
+#: templates/management/judges/list.html:77
+#, python-format
+msgid "%(written)s written / %(oral)s oral"
+msgstr "%(written)s письменных / %(oral)s устных"
+
+#: templates/management/judges/list.html:82
+msgid "No judges found."
+msgstr "Судьи не найдены."
+
+#: templates/management/memorandums/deadline_extension.html:4
+msgid "Extend deadline for all"
+msgstr "Продлить срок для всех"
+
+#: templates/management/memorandums/deadline_extension.html:9
+msgid "Outage mode: extend deadline for all"
+msgstr "Режим сбоя: продлить срок для всех"
+
+#: templates/management/memorandums/deadline_extension.html:11
+msgid ""
+"FR-MEM-009 — use only for a confirmed technical outage. This immediately moves the\n"
+"    selected deadline for every team in the season, not just one."
+msgstr ""
+"FR-MEM-009 — используйте только при подтверждённом техническом сбое. Это немедленно\n"
+"    сдвигает выбранный срок для каждой команды сезона, а не для одной."
+
+#: templates/management/memorandums/deadline_extension.html:17
+msgid ""
+"Warning: submitting this form emails <strong>every approved team</strong> in the selected\n"
+"  season simultaneously to notify them of the new deadline. This action is logged and cannot\n"
+"  be undone automatically."
+msgstr ""
+"Внимание: отправка этой формы одновременно разошлёт письма <strong>всем утверждённым командам</strong> выбранного\n"
+"  сезона с уведомлением о новом сроке. Это действие записывается в журнал и не может быть\n"
+"  отменено автоматически."
+
+#: templates/management/memorandums/deadline_extension.html:28
+msgid "Extend deadline for all approved teams"
+msgstr "Продлить срок для всех утверждённых команд"
+
+#: templates/management/memorandums/detail.html:24
+msgid "Memorandum"
+msgstr "Меморандум"
+
+#: templates/management/memorandums/detail.html:28
+#: templates/management/memorandums/list.html:53
+#: templates/management/memorandums/list.html:97
+#: templates/management/written_evaluations/list.html:98
+#: templates/management/written_evaluations/scores.html:32
+#: templates/written_evaluations/assignments_list.html:19
+msgid "Side"
+msgstr "Сторона"
+
+#: templates/management/memorandums/detail.html:32
+msgid "Late minutes"
+msgstr "Минуты опоздания"
+
+#: templates/management/memorandums/detail.html:34
+msgid "Penalty points"
+msgstr "Штрафные баллы"
+
+#: templates/management/memorandums/detail.html:39
+#: templates/management/memorandums/list.html:128
+msgid "overridden"
+msgstr "изменено вручную"
+
+#: templates/management/memorandums/detail.html:45
+msgid "Anonymity status"
+msgstr "Статус анонимности"
+
+#: templates/management/memorandums/detail.html:49
+msgid "Late exception granted"
+msgstr "Исключение за опоздание предоставлено"
+
+#: templates/management/memorandums/detail.html:54
+msgid "Late exception reason"
+msgstr "Причина исключения за опоздание"
+
+#: templates/management/memorandums/detail.html:63
+#, python-format
+msgid "Versions (%(count)s)"
+msgstr "Версии (%(count)s)"
+
+#: templates/management/memorandums/detail.html:70
+msgid "Uploaded at"
+msgstr "Загружено"
+
+#: templates/management/memorandums/detail.html:71
+msgid "Uploaded by"
+msgstr "Кем загружено"
+
+#: templates/management/memorandums/detail.html:72
+msgid "Scan status"
+msgstr "Статус сканирования"
+
+#: templates/management/memorandums/detail.html:74
+msgid "Metadata issues"
+msgstr "Проблемы с метаданными"
+
+#: templates/management/memorandums/detail.html:75
+msgid "Files"
+msgstr "Файлы"
+
+#: templates/management/memorandums/detail.html:89
+#, python-format
+msgid "%(counter)s issue"
+msgid_plural "%(counter)s issues"
+msgstr[0] "%(counter)s проблема"
+msgstr[1] "%(counter)s проблемы"
+msgstr[2] "%(counter)s проблем"
+msgstr[3] "%(counter)s проблемы"
+
+#: templates/management/memorandums/detail.html:99
+#: templates/memorandums/versions.html:23
+msgid "Editable"
+msgstr "Редактируемый"
+
+#: templates/management/memorandums/detail.html:103
+#: templates/memorandums/versions.html:70
+msgid "No versions uploaded yet."
+msgstr "Версии ещё не загружены."
+
+#: templates/management/memorandums/detail.html:111
+#: templates/memorandums/overview.html:100
+msgid "AI declaration"
+msgstr "Декларация об использовании ИИ"
+
+#: templates/management/memorandums/detail.html:114
+msgid "Used AI"
+msgstr "ИИ использовался"
+
+#: templates/management/memorandums/detail.html:115
+msgid "Tools"
+msgstr "Инструменты"
+
+#: templates/management/memorandums/detail.html:116
+msgid "Purpose"
+msgstr "Цель"
+
+#: templates/management/memorandums/detail.html:117
+msgid "Confirmed by"
+msgstr "Кем подтверждено"
+
+#: templates/management/memorandums/detail.html:120
+msgid "Usage description"
+msgstr "Описание использования"
+
+#: templates/management/memorandums/detail.html:125
+msgid "No AI declaration submitted yet."
+msgstr "Декларация об использовании ИИ ещё не отправлена."
+
+#: templates/management/memorandums/detail.html:133
+msgid "Penalty override (BR-PEN-002)"
+msgstr "Ручное изменение штрафа (BR-PEN-002)"
+
+#: templates/management/memorandums/detail.html:140
+msgid "Override penalty"
+msgstr "Изменить штраф"
+
+#: templates/management/memorandums/detail.html:147
+msgid "Late-submission exception (FR-MEM-008)"
+msgstr "Исключение за позднюю отправку (FR-MEM-008)"
+
+#: templates/management/memorandums/detail.html:154
+msgid "Grant exception"
+msgstr "Предоставить исключение"
+
+#: templates/management/memorandums/detail.html:161
+msgid "Anonymity status (FR-MEM-005)"
+msgstr "Статус анонимности (FR-MEM-005)"
+
+#: templates/management/memorandums/detail.html:168
+msgid "Update anonymity status"
+msgstr "Обновить статус анонимности"
+
+#: templates/management/memorandums/list.html:11
+msgid "Outage: extend deadline for all"
+msgstr "Сбой: продлить срок для всех"
+
+#: templates/management/memorandums/list.html:21
+msgid "Not submitted"
+msgstr "Не отправлено"
+
+#: templates/management/memorandums/list.html:29
+msgid "Flagged (anonymity)"
+msgstr "Отмечено (анонимность)"
+
+#: templates/management/memorandums/list.html:38
+msgid "Anonymous code, team name…"
+msgstr "Шифр, название команды…"
+
+#: templates/management/memorandums/list.html:71
+#: templates/management/memorandums/list.html:103
+msgid "Anonymity"
+msgstr "Анонимность"
+
+#: templates/management/memorandums/list.html:74
+msgid "Flagged only"
+msgstr "Только отмеченные"
+
+#: templates/management/memorandums/list.html:78
+#: templates/management/memorandums/list.html:102
+#: templates/memorandums/versions.html:24
+msgid "Scan"
+msgstr "Сканирование"
+
+#: templates/management/memorandums/list.html:100
+msgid "Late"
+msgstr "Опоздание"
+
+#: templates/management/memorandums/list.html:101
+#: templates/management/written_evaluations/scores.html:36
+msgid "Penalty"
+msgstr "Штраф"
+
+#: templates/management/memorandums/list.html:104
+msgid "Versions"
+msgstr "Версии"
+
+#: templates/management/memorandums/list.html:123
+#, python-format
+msgid "%(minutes)s min"
+msgstr "%(minutes)s мин"
+
+#: templates/management/memorandums/list.html:158
+msgid "No memorandums found."
+msgstr "Меморандумы не найдены."
+
+#: templates/management/oral_rounds/round_detail.html:9
+#: templates/management/oral_rounds/round_form.html:10
+msgid "Rounds"
+msgstr "Раунды"
+
+#: templates/management/oral_rounds/round_detail.html:12
+#: templates/oral_rounds/judge_evaluate.html:11
+#: templates/oral_rounds/operator.html:32
+#, python-format
+msgid "Round %(n)s"
+msgstr "Раунд %(n)s"
+
+#: templates/management/oral_rounds/round_detail.html:19
+#: templates/management/oral_rounds/rounds.html:80
+#: templates/oral_rounds/operator.html:36
+msgid "vs"
+msgstr "против"
+
+#: templates/management/oral_rounds/round_detail.html:28
+msgid "Schedule"
+msgstr "Расписание"
+
+#: templates/management/oral_rounds/round_detail.html:35
+msgid "Save schedule"
+msgstr "Сохранить расписание"
+
+#: templates/management/oral_rounds/round_detail.html:48
+#: templates/management/written_evaluations/list.html:58
+msgid "Assign judges"
+msgstr "Назначить судей"
+
+#: templates/management/oral_rounds/round_detail.html:59
+msgid "Presiding"
+msgstr "Председательствующий"
+
+#: templates/management/oral_rounds/round_detail.html:69
+msgid "No judges assigned yet."
+msgstr "Судьи ещё не назначены."
+
+#: templates/management/oral_rounds/round_detail.html:76
+msgid "Timers"
+msgstr "Таймеры"
+
+#: templates/management/oral_rounds/round_detail.html:81
+msgid "Create timers"
+msgstr "Создать таймеры"
+
+#: templates/management/oral_rounds/round_detail.html:88
+msgid "Segment"
+msgstr "Сегмент"
+
+#: templates/management/oral_rounds/round_detail.html:89
+#: templates/oral_rounds/operator.html:57
+msgid "Allocated"
+msgstr "Выделено"
+
+#: templates/management/oral_rounds/round_detail.html:91
+msgid "Elapsed"
+msgstr "Прошло"
+
+#: templates/management/oral_rounds/round_detail.html:104
+msgid "Timers not created yet."
+msgstr "Таймеры ещё не созданы."
+
+#: templates/management/oral_rounds/round_detail.html:112
+msgid "Operator link"
+msgstr "Ссылка для оператора"
+
+#: templates/management/oral_rounds/round_detail.html:114
+msgid ""
+"Issues a one-time, time-limited link to the timer operator page. The raw "
+"link is shown once in the confirmation banner above — copy it immediately, "
+"it cannot be retrieved again."
+msgstr ""
+"Выдаёт одноразовую ссылку с ограниченным сроком действия на страницу "
+"оператора таймера. Сама ссылка показывается один раз в баннере подтверждения"
+" выше — скопируйте её сразу, повторно получить её нельзя."
+
+#: templates/management/oral_rounds/round_detail.html:120
+msgid "Issue operator link"
+msgstr "Выдать ссылку для оператора"
+
+#: templates/management/oral_rounds/round_detail.html:129
+msgid "Scores"
+msgstr "Баллы"
+
+#: templates/management/oral_rounds/round_detail.html:132
+#: templates/management/oral_rounds/round_detail.html:136
+#, python-format
+msgid "%(code)s average"
+msgstr "Средний балл %(code)s"
+
+#: templates/management/oral_rounds/round_detail.html:140
+msgid "Suggested winner"
+msgstr "Предполагаемый победитель"
+
+#: templates/management/oral_rounds/round_detail.html:142
+msgid "— tie / pending —"
+msgstr "— ничья / на рассмотрении —"
+
+#: templates/management/oral_rounds/round_detail.html:147
+msgid "Finalized winner"
+msgstr "Итоговый победитель"
+
+#: templates/management/oral_rounds/round_detail.html:159
+msgid "Finalize round"
+msgstr "Завершить раунд"
+
+#: templates/management/oral_rounds/round_form.html:4
+msgid "Add round"
+msgstr "Добавить раунд"
+
+#: templates/management/oral_rounds/round_form.html:12
+#: templates/management/oral_rounds/rounds.html:53
+#: templates/management/oral_rounds/stages.html:94
+msgid "Add round manually"
+msgstr "Добавить раунд вручную"
+
+#: templates/management/oral_rounds/round_form.html:14
+msgid "manual pairing method: pick the stage and the two teams directly."
+msgstr "ручная жеребьёвка: выберите этап и две команды напрямую."
+
+#: templates/management/oral_rounds/round_form.html:25
+msgid "Create round"
+msgstr "Создать раунд"
+
+#: templates/management/oral_rounds/rounds.html:11
+#: templates/management/oral_rounds/stages.html:4
+#: templates/management/oral_rounds/stages.html:8
+#: templates/management/oral_rounds/venues.html:12
+msgid "Stages"
+msgstr "Этапы"
+
+#: templates/management/oral_rounds/rounds.html:20
+#: templates/management/oral_rounds/stages.html:26
+#: templates/management/oral_rounds/venues.html:26
+#: templates/management/results/dashboard.html:24
+#: templates/management/seasons/list.html:22
+#: templates/management/seasons/list.html:44
+#: templates/management/written_evaluations/list.html:20
+#: templates/management/written_evaluations/scores.html:17
+msgid "Current"
+msgstr "Текущий"
+
+#: templates/management/oral_rounds/rounds.html:29
+#: templates/management/oral_rounds/rounds.html:61
+#: templates/oral_rounds/judge_rounds.html:18
+#: templates/oral_rounds/team_schedule.html:20
+#: templates/public/calendar.html:24
+msgid "Stage"
+msgstr "Этап"
+
+#: templates/management/oral_rounds/rounds.html:64
+#: templates/management/seasons/detail.html:74
+#: templates/management/seasons/detail.html:136
+#: templates/oral_rounds/judge_rounds.html:20
+#: templates/oral_rounds/team_schedule.html:22
+msgid "Starts at"
+msgstr "Начало"
+
+#: templates/management/oral_rounds/rounds.html:65
+msgid "Venue"
+msgstr "Площадка"
+
+#: templates/management/oral_rounds/rounds.html:68
+msgid "Winner"
+msgstr "Победитель"
+
+#: templates/management/oral_rounds/rounds.html:84
+#, python-format
+msgid "%(claimant)s vs %(respondent)s"
+msgstr "%(claimant)s против %(respondent)s"
+
+#: templates/management/oral_rounds/rounds.html:102
+msgid "No rounds found."
+msgstr "Раунды не найдены."
+
+#: templates/management/oral_rounds/stages.html:12
+msgid "All rounds"
+msgstr "Все раунды"
+
+#: templates/management/oral_rounds/stages.html:16
+#: templates/management/oral_rounds/venue_form.html:10
+#: templates/management/oral_rounds/venues.html:4
+#: templates/management/oral_rounds/venues.html:8
+msgid "Venues"
+msgstr "Площадки"
+
+#: templates/management/oral_rounds/stages.html:45
+#, python-format
+msgid "%(counter)s judge/round"
+msgid_plural "%(counter)s judges/round"
+msgstr[0] "%(counter)s судья/раунд"
+msgstr[1] "%(counter)s судьи/раунд"
+msgstr[2] "%(counter)s судей/раунд"
+msgstr[3] "%(counter)s судьи/раунд"
+
+#: templates/management/oral_rounds/stages.html:46
+#, python-format
+msgid "top %(n)s advance"
+msgstr "лучшие %(n)s проходят дальше"
+
+#: templates/management/oral_rounds/stages.html:51
+#, python-format
+msgid "%(counter)s round"
+msgid_plural "%(counter)s rounds"
+msgstr[0] "%(counter)s раунд"
+msgstr[1] "%(counter)s раунда"
+msgstr[2] "%(counter)s раундов"
+msgstr[3] "%(counter)s раунда"
+
+#: templates/management/oral_rounds/stages.html:56
+msgid "View rounds"
+msgstr "Просмотр раундов"
+
+#: templates/management/oral_rounds/stages.html:63
+msgid "Pairings already generated for this stage."
+msgstr "Жеребьёвка для этого этапа уже проведена."
+
+#: templates/management/oral_rounds/stages.html:69
+msgid "Generate pairings (random draw)"
+msgstr "Провести жеребьёвку (случайный выбор)"
+
+#: templates/management/oral_rounds/stages.html:75
+msgid "Generate pairings (seeded)"
+msgstr "Провести жеребьёвку (по рейтингу)"
+
+#: templates/management/oral_rounds/stages.html:80
+msgid "Ranked team codes (one per line, best seed first)"
+msgstr "Шифры команд по рейтингу (по одному в строке, сильнейшая первой)"
+
+#: templates/management/oral_rounds/stages.html:87
+msgid "Generate pairings"
+msgstr "Провести жеребьёвку"
+
+#: templates/management/oral_rounds/stages.html:100
+msgid "No stages yet for this season."
+msgstr "Для этого сезона этапов пока нет."
+
+#: templates/management/oral_rounds/stages.html:107
+msgid "Edit stage"
+msgstr "Редактировать этап"
+
+#: templates/management/oral_rounds/stages.html:107
+msgid "New stage"
+msgstr "Новый этап"
+
+#: templates/management/oral_rounds/stages.html:117
+msgid "Create stage"
+msgstr "Создать этап"
+
+#: templates/management/oral_rounds/venue_form.html:4
+#: templates/management/oral_rounds/venue_form.html:13
+msgid "Edit venue"
+msgstr "Редактировать площадку"
+
+#: templates/management/oral_rounds/venue_form.html:4
+#: templates/management/oral_rounds/venue_form.html:13
+#: templates/management/oral_rounds/venues.html:16
+msgid "Add venue"
+msgstr "Добавить площадку"
+
+#: templates/management/oral_rounds/venues.html:41
+msgid "Room"
+msgstr "Аудитория"
+
+#: templates/management/oral_rounds/venues.html:43
+msgid "Meeting link"
+msgstr "Ссылка на встречу"
+
+#: templates/management/oral_rounds/venues.html:56
+msgid "Link"
+msgstr "Ссылка"
+
+#: templates/management/oral_rounds/venues.html:68
+msgid "No venues yet."
+msgstr "Площадок пока нет."
+
+#: templates/management/reports/hub.html:10
+#: templates/management/reports/statistics.html:9
+msgid "Cross-season statistics"
+msgstr "Статистика по всем сезонам"
+
+#: templates/management/reports/hub.html:34
+msgid "Scoped to the selected season."
+msgstr "В пределах выбранного сезона."
+
+#: templates/management/reports/hub.html:36
+msgid "Covers all seasons (judges are not season-specific)."
+msgstr "Охватывает все сезоны (судьи не привязаны к сезону)."
+
+#: templates/management/reports/hub.html:40
+msgid "Select a season to download."
+msgstr "Выберите сезон для скачивания."
+
+#: templates/management/reports/hub.html:44
+msgid "Download .xlsx"
+msgstr "Скачать .xlsx"
+
+#: templates/management/reports/hub.html:49
+msgid "No reports registered."
+msgstr "Отчёты не зарегистрированы."
+
+#: templates/management/reports/statistics.html:10
+msgid "Read-only overview — one row per season (TZ §23)."
+msgstr "Обзор только для чтения — по одной строке на сезон (TZ §23)."
+
+#: templates/management/reports/statistics.html:19
+msgid "Countries"
+msgstr "Страны"
+
+#: templates/management/reports/statistics.html:21
+msgid "Memoranda submitted"
+msgstr "Отправлено меморандумов"
+
+#: templates/management/reports/statistics.html:22
+msgid "Judges approved"
+msgstr "Утверждено судей"
+
+#: templates/management/reports/statistics.html:23
+msgid "Rounds finalized"
+msgstr "Завершено раундов"
+
+#: templates/management/reports/statistics.html:24
+msgid "Certificates issued"
+msgstr "Выдано сертификатов"
+
+#: templates/management/reports/statistics.html:44
+#: templates/management/seasons/list.html:59
+msgid "No seasons yet."
+msgstr "Сезонов пока нет."
+
+#: templates/management/results/dashboard.html:14
+msgid "Calculate results"
+msgstr "Рассчитать результаты"
+
+#: templates/management/results/dashboard.html:37
+msgid "Workflow status:"
+msgstr "Статус процесса:"
+
+#: templates/management/results/dashboard.html:40
+msgid "Mixed states — recalculate before advancing."
+msgstr "Смешанные статусы — пересчитайте перед переходом дальше."
+
+#: templates/management/results/dashboard.html:51
+msgid "I understand this becomes public + teams emailed"
+msgstr ""
+"Я понимаю, что это станет публичным и командам будет отправлено письмо"
+
+#: templates/management/results/dashboard.html:56
+#, python-format
+msgid "Advance to %(target)s"
+msgstr "Перейти к этапу %(target)s"
+
+#: templates/management/results/dashboard.html:60
+msgid "Final stage reached."
+msgstr "Достигнут финальный этап."
+
+#: templates/management/results/dashboard.html:69
+#: templates/results/public.html:19 templates/results/team.html:24
+msgid "Rank"
+msgstr "Место"
+
+#: templates/management/results/dashboard.html:71
+#: templates/results/public.html:21 templates/results/team.html:29
+#, python-format
+msgid "Written %%"
+msgstr "Письменная %%"
+
+#: templates/management/results/dashboard.html:72
+#: templates/results/public.html:22 templates/results/team.html:35
+#, python-format
+msgid "Oral %%"
+msgstr "Устная %%"
+
+#: templates/management/results/dashboard.html:73
+msgid "Penalties"
+msgstr "Штрафы"
+
+#: templates/management/results/dashboard.html:75
+#: templates/results/public.html:24 templates/results/team.html:47
+msgid "Wins"
+msgstr "Победы"
+
+#: templates/management/results/dashboard.html:76
+msgid "Tie-break"
+msgstr "Тай-брейк"
+
+#: templates/management/results/dashboard.html:111
+msgid "No results calculated for this season yet."
+msgstr "Результаты для этого сезона ещё не рассчитаны."
+
+#: templates/management/results/dashboard.html:123
+msgid "Awards (FR-RES-007)"
+msgstr "Награды (FR-RES-007)"
+
+#: templates/management/results/dashboard.html:132
+msgid "Member"
+msgstr "Участник"
+
+#: templates/management/results/dashboard.html:156
+msgid "No awards yet."
+msgstr "Наград пока нет."
+
+#: templates/management/results/dashboard.html:165
+msgid "Best memorandum — hint (highest written raw score)"
+msgstr ""
+"Лучший меморандум — подсказка (наивысший исходный балл письменной части)"
+
+#: templates/management/results/dashboard.html:167
+#: templates/management/results/dashboard.html:187
+msgid "Suggestion only — the award above still requires a manual pick."
+msgstr "Только подсказка — награду выше всё равно нужно выбрать вручную."
+
+#: templates/management/results/dashboard.html:177
+msgid "No written scores yet."
+msgstr "Письменных баллов пока нет."
+
+#: templates/management/results/dashboard.html:185
+msgid "Best speaker — hint (highest average SpeakerEvaluation score)"
+msgstr "Лучший оратор — подсказка (наивысший средний балл SpeakerEvaluation)"
+
+#: templates/management/results/dashboard.html:197
+msgid "No eligible speaker evaluations yet."
+msgstr "Подходящих оценок ораторов пока нет."
+
+#: templates/management/results/dashboard.html:207
+msgid "Edit award"
+msgstr "Редактировать награду"
+
+#: templates/management/results/dashboard.html:207
+msgid "New award"
+msgstr "Новая награда"
+
+#: templates/management/results/dashboard.html:217
+msgid "Create award"
+msgstr "Создать награду"
+
+#: templates/management/seasons/deadline_form.html:4
+msgid "Edit Deadline"
+msgstr "Редактировать срок"
+
+#: templates/management/seasons/deadline_form.html:4
+msgid "New Deadline"
+msgstr "Новый срок"
+
+#: templates/management/seasons/deadline_form.html:10
+msgid "Edit deadline"
+msgstr "Редактировать срок"
+
+#: templates/management/seasons/deadline_form.html:10
+msgid "New deadline"
+msgstr "Новый срок"
+
+#: templates/management/seasons/detail.html:14
+msgid "Edit season"
+msgstr "Редактировать сезон"
+
+#: templates/management/seasons/detail.html:18
+msgid "Archived (read-only)"
+msgstr "В архиве (только чтение)"
+
+#: templates/management/seasons/detail.html:21
+msgid ""
+"Archive this season? The season becomes read-only — no further edits, "
+"submissions, or scoring will be possible. This cannot be undone from here."
+msgstr ""
+"Архивировать этот сезон? Сезон станет доступен только для чтения — "
+"дальнейшее редактирование, отправка работ и оценивание будут невозможны. "
+"Отменить это отсюда нельзя."
+
+#: templates/management/seasons/detail.html:27
+msgid "Archive season"
+msgstr "Архивировать сезон"
+
+#: templates/management/seasons/detail.html:37
+msgid "Overview"
+msgstr "Обзор"
+
+#: templates/management/seasons/detail.html:40
+#: templates/management/seasons/list.html:19
+msgid "Year"
+msgstr "Год"
+
+#: templates/management/seasons/detail.html:44
+msgid "Slug"
+msgstr "Slug"
+
+#: templates/management/seasons/detail.html:56
+msgid "Current season"
+msgstr "Текущий сезон"
+
+#: templates/management/seasons/detail.html:66
+msgid "Timezone"
+msgstr "Часовой пояс"
+
+#: templates/management/seasons/detail.html:70
+msgid "Language"
+msgstr "Язык"
+
+#: templates/management/seasons/detail.html:78
+#: templates/management/seasons/detail.html:137
+msgid "Ends at"
+msgstr "Окончание"
+
+#: templates/management/seasons/detail.html:88
+msgid "Scoring configuration"
+msgstr "Настройки оценивания"
+
+#: templates/management/seasons/detail.html:92
+msgid "Written weight"
+msgstr "Вес письменной части"
+
+#: templates/management/seasons/detail.html:96
+msgid "Oral weight"
+msgstr "Вес устной части"
+
+#: templates/management/seasons/detail.html:100
+msgid "Written max score"
+msgstr "Максимальный балл письменной части"
+
+#: templates/management/seasons/detail.html:104
+msgid "Oral max score"
+msgstr "Максимальный балл устной части"
+
+#: templates/management/seasons/detail.html:108
+msgid "Decimal step"
+msgstr "Десятичный шаг"
+
+#: templates/management/seasons/detail.html:112
+msgid "Tie-break order"
+msgstr "Порядок тай-брейка"
+
+#: templates/management/seasons/detail.html:117
+msgid "No scoring configuration yet."
+msgstr "Настройки оценивания пока не заданы."
+
+#: templates/management/seasons/detail.html:124
+#: templates/management/seasons/list.html:23
+msgid "Deadlines"
+msgstr "Сроки"
+
+#: templates/management/seasons/detail.html:127
+msgid "Add deadline"
+msgstr "Добавить срок"
+
+#: templates/management/seasons/detail.html:150
+msgid "Hard"
+msgstr "Жёсткий"
+
+#: templates/management/seasons/detail.html:152
+msgid "Soft"
+msgstr "Мягкий"
+
+#: templates/management/seasons/detail.html:161
+msgid "No deadlines yet."
+msgstr "Сроков пока нет."
+
+#: templates/management/seasons/form.html:4
+msgid "Edit Season"
+msgstr "Редактировать сезон"
+
+#: templates/management/seasons/form.html:4
+msgid "New Season"
+msgstr "Новый сезон"
+
+#: templates/management/teams/detail.html:22
+msgid "Application"
+msgstr "Заявка"
+
+#: templates/management/teams/detail.html:26
+msgid "Representative"
+msgstr "Представитель"
+
+#: templates/management/teams/detail.html:27
+msgid "Contact email"
+msgstr "Контактный email"
+
+#: templates/management/teams/detail.html:29
+msgid "Consent confirmed"
+msgstr "Согласие подтверждено"
+
+#: templates/management/teams/detail.html:33
+msgid "Anonymous code"
+msgstr "Шифр"
+
+#: templates/management/teams/detail.html:42
+msgid "Admin comment:"
+msgstr "Комментарий администратора:"
+
+#: templates/management/teams/detail.html:55
+#: templates/management/teams/list.html:54 templates/teams/dashboard.html:67
+#: templates/teams/members_list.html:4
+msgid "Members"
+msgstr "Участники"
+
+#: templates/management/teams/detail.html:63
+#: templates/teams/members_list.html:37
+msgid "Study level"
+msgstr "Уровень обучения"
+
+#: templates/management/teams/detail.html:64
+msgid "Course"
+msgstr "Курс"
+
+#: templates/management/teams/detail.html:80
+#: templates/teams/members_list.html:52
+msgid "Student doc"
+msgstr "Студенческий документ"
+
+#: templates/management/teams/detail.html:84
+msgid "Translated doc"
+msgstr "Перевод документа"
+
+#: templates/management/teams/detail.html:92
+msgid "No members."
+msgstr "Участников нет."
+
+#: templates/management/teams/detail.html:110
+msgid "No coach registered."
+msgstr "Тренер не зарегистрирован."
+
+#: templates/management/teams/detail.html:115
+#: templates/teams/change_requests_list.html:4
+#: templates/teams/change_requests_list.html:8
+#: templates/teams/dashboard.html:76
+msgid "Change requests"
+msgstr "Запросы на изменение"
+
+#: templates/management/teams/detail.html:127
+#: templates/teams/change_requests_list.html:28
+msgid "Attached document"
+msgstr "Прикреплённый документ"
+
+#: templates/management/teams/detail.html:130
+#: templates/teams/change_requests_list.html:32
+#, python-format
+msgid "Admin comment: %(comment)s"
+msgstr "Комментарий администратора: %(comment)s"
+
+#: templates/management/teams/detail.html:135
+msgid "Comment (optional)"
+msgstr "Комментарий (необязательно)"
+
+#: templates/management/teams/detail.html:140
+msgid "Approve request"
+msgstr "Утвердить запрос"
+
+#: templates/management/teams/detail.html:144
+msgid "Reject request"
+msgstr "Отклонить запрос"
+
+#: templates/management/teams/detail.html:151
+msgid "No change requests."
+msgstr "Запросов на изменение нет."
+
+#: templates/management/teams/detail.html:181
+msgid "Comment for the team"
+msgstr "Комментарий для команды"
+
+#: templates/management/teams/detail.html:186
+msgid "Needs correction"
+msgstr "Требует исправления"
+
+#: templates/management/teams/detail.html:205
+msgid "Disqualification reason"
+msgstr "Причина дисквалификации"
+
+#: templates/management/teams/detail.html:210
+msgid "Disqualify"
+msgstr "Дисквалифицировать"
+
+#: templates/management/teams/detail.html:216
+msgid "Withdrawal reason (optional)"
+msgstr "Причина снятия с участия (необязательно)"
+
+#: templates/management/teams/detail.html:221
+msgid "Withdraw"
+msgstr "Снять с участия"
+
+#: templates/management/teams/detail.html:235
+msgid "Anonymous code override"
+msgstr "Изменение шифра вручную"
+
+#: templates/management/teams/detail.html:239
+msgid "New code"
+msgstr "Новый шифр"
+
+#: templates/management/teams/detail.html:247
+msgid "Override code"
+msgstr "Изменить шифр"
+
+#: templates/management/teams/list.html:15
+msgid "Name, institution, representative email…"
+msgstr "Название, вуз, email представителя…"
+
+#: templates/management/teams/list.html:56
+msgid "Code"
+msgstr "Шифр"
+
+#: templates/management/teams/list.html:80
+msgid "No teams found."
+msgstr "Команды не найдены."
+
+#: templates/management/written_evaluations/assignment.html:4
+#: templates/management/written_evaluations/assignment.html:24
+msgid "Assignment"
+msgstr "Назначение"
+
+#: templates/management/written_evaluations/assignment.html:29
+msgid "Assigned by"
+msgstr "Кем назначено"
+
+#: templates/management/written_evaluations/assignment.html:30
+msgid "Assigned at"
+msgstr "Дата назначения"
+
+#: templates/management/written_evaluations/assignment.html:33
+msgid "Reassigned from"
+msgstr "Переназначено от"
+
+#: templates/management/written_evaluations/assignment.html:41
+#: templates/management/written_evaluations/list.html:102
+#: templates/oral_rounds/judge_rounds.html:24
+msgid "Evaluation"
+msgstr "Оценка"
+
+#: templates/management/written_evaluations/assignment.html:50
+#: templates/oral_rounds/judge_evaluate.html:50
+#: templates/written_evaluations/evaluate.html:68
+msgid "Total"
+msgstr "Итого"
+
+#: templates/management/written_evaluations/assignment.html:51
+msgid "Draft saved at"
+msgstr "Черновик сохранён"
+
+#: templates/management/written_evaluations/assignment.html:54
+msgid "Anonymity violation flagged"
+msgstr "Отмечено нарушение анонимности"
+
+#: templates/management/written_evaluations/assignment.html:62
+msgid "Last reopened"
+msgstr "Последнее переоткрытие"
+
+#: templates/management/written_evaluations/assignment.html:63
+#, python-format
+msgid "%(reopened_at)s by %(reopened_by)s — %(reopen_reason)s"
+msgstr "%(reopened_at)s, %(reopened_by)s — %(reopen_reason)s"
+
+#: templates/management/written_evaluations/assignment.html:73
+msgid "Reopen evaluation (FR-WEV-004)"
+msgstr "Переоткрыть оценку (FR-WEV-004)"
+
+#: templates/management/written_evaluations/assignment.html:78
+msgid "No evaluation started yet."
+msgstr "Оценивание ещё не начато."
+
+#: templates/management/written_evaluations/assignment.html:87
+msgid "Reassign (FR-ASG-003)"
+msgstr "Переназначить (FR-ASG-003)"
+
+#: templates/management/written_evaluations/assignment.html:94
+msgid "Reassign"
+msgstr "Переназначить"
+
+#: templates/management/written_evaluations/assignment.html:100
+msgid "Assignment history"
+msgstr "История назначений"
+
+#: templates/management/written_evaluations/list.html:11
+msgid "Scores overview"
+msgstr "Обзор баллов"
+
+#: templates/management/written_evaluations/list.html:32
+msgid "Memoranda needing judges"
+msgstr "Меморандумы, которым нужны судьи"
+
+#: templates/management/written_evaluations/list.html:36
+msgid "Active assignments"
+msgstr "Активные назначения"
+
+#: templates/management/written_evaluations/list.html:40
+msgid "Evaluations submitted"
+msgstr "Отправлено оценок"
+
+#: templates/management/written_evaluations/list.html:44
+msgid "Evaluations pending"
+msgstr "Оценок в ожидании"
+
+#: templates/management/written_evaluations/list.html:48
+msgid "Overdue"
+msgstr "Просрочено"
+
+#: templates/management/written_evaluations/list.html:61
+msgid ""
+"Auto-assigns 2 approved judges to every submitted memorandum still short of "
+"judges (FR-ASG-002)."
+msgstr ""
+"Автоматически назначает 2 утверждённых судей каждому отправленному "
+"меморандуму, которому не хватает судей (FR-ASG-002)."
+
+#: templates/management/written_evaluations/list.html:125
+#, python-format
+msgid "Submitted — %(score)s"
+msgstr "Отправлено — %(score)s"
+
+#: templates/management/written_evaluations/list.html:133
+msgid "None"
+msgstr "Нет"
+
+#: templates/management/written_evaluations/list.html:146
+msgid "No assignments found."
+msgstr "Назначения не найдены."
+
+#: templates/management/written_evaluations/scores.html:4
+#: templates/management/written_evaluations/scores.html:8
+msgid "Written evaluation scores"
+msgstr "Баллы письменной оценки"
+
+#: templates/management/written_evaluations/scores.html:33
+msgid "Judge 1"
+msgstr "Судья 1"
+
+#: templates/management/written_evaluations/scores.html:34
+msgid "Judge 2"
+msgstr "Судья 2"
+
+#: templates/management/written_evaluations/scores.html:35
+msgid "Average"
+msgstr "Среднее"
+
+#: templates/management/written_evaluations/scores.html:38
+msgid "Completeness"
+msgstr "Полнота"
+
+#: templates/management/written_evaluations/scores.html:57
+msgid "Complete"
+msgstr "Полностью"
+
+#: templates/management/written_evaluations/scores.html:61
+#, python-format
+msgid "%(count)s of 2"
+msgstr "%(count)s из 2"
+
+#: templates/management/written_evaluations/scores.html:68
+msgid "No submitted memorandums yet."
+msgstr "Отправленных меморандумов пока нет."
+
+#: templates/memorandums/ai_declaration.html:4
+#, python-format
+msgid "%(side)s AI declaration"
+msgstr "%(side)s — декларация об ИИ"
+
+#: templates/memorandums/ai_declaration.html:8
+#, python-format
+msgid "%(side)s — AI use declaration"
+msgstr "%(side)s — декларация об использовании ИИ"
+
+#: templates/memorandums/ai_declaration.html:10
+msgid ""
+"Declare any use of AI tools in preparing this memorandum (FR-MEM-006). "
+"Saving this form records who confirmed it and when."
+msgstr ""
+"Укажите любое использование ИИ-инструментов при подготовке данного "
+"меморандума (FR-MEM-006). Сохранение формы фиксирует, кто и когда её "
+"подтвердил."
+
+#: templates/memorandums/ai_declaration.html:31
+msgid "Save declaration"
+msgstr "Сохранить декларацию"
+
+#: templates/memorandums/not_approved.html:11
+#, python-format
+msgid ""
+"Memorandum submission opens once your team application is approved. Your "
+"team is currently in \"%(status)s\" status — check your <a "
+"href=\"%(v_url)s\" class=\"underline hover:text-slate-900\">dashboard</a> "
+"for details."
+msgstr ""
+"Отправка меморандума открывается после утверждения заявки вашей команды. "
+"Ваша команда сейчас в статусе «%(status)s» — подробности см. в <a "
+"href=\"%(v_url)s\" class=\"underline hover:text-slate-900\">панели "
+"управления</a>."
+
+#: templates/memorandums/overview.html:22
+#: templates/written_evaluations/evaluate.html:20
+msgid "Deadline:"
+msgstr "Срок:"
+
+#: templates/memorandums/overview.html:27
+msgid "— deadline passed"
+msgstr "— срок истёк"
+
+#: templates/memorandums/overview.html:29
+#, python-format
+msgid "— %(hours)sh left"
+msgstr "— осталось %(hours)s ч"
+
+#: templates/memorandums/overview.html:32
+msgid "No deadline configured for this side yet."
+msgstr "Для этой стороны срок пока не задан."
+
+#: templates/memorandums/overview.html:40
+#, python-format
+msgid "Active version %(version)s"
+msgstr "Активная версия %(version)s"
+
+#: templates/memorandums/overview.html:43
+#, python-format
+msgid "Uploaded %(uploaded_at)s (Asia/Tashkent)"
+msgstr "Загружено: %(uploaded_at)s (Asia/Tashkent)"
+
+#: templates/memorandums/overview.html:56
+msgid "Scan status:"
+msgstr "Статус сканирования:"
+
+#: templates/memorandums/overview.html:65
+#, python-format
+msgid ""
+"A version was uploaded but has not passed the scan yet — it is not active. "
+"See the <a href=\"%(v_url)s\" class=\"underline\">version history</a> for "
+"status."
+msgstr ""
+"Версия загружена, но ещё не прошла сканирование — она не активна. Статус см."
+" в <a href=\"%(v_url)s\" class=\"underline\">истории версий</a>."
+
+#: templates/memorandums/overview.html:68
+msgid "No version uploaded yet."
+msgstr "Версии пока не загружены."
+
+#: templates/memorandums/overview.html:74
+#, python-format
+msgid "Submitted %(minutes)s minutes late — penalty %(points)s points."
+msgstr ""
+"Отправлено с опозданием на %(minutes)s минут — штраф %(points)s баллов."
+
+#: templates/memorandums/overview.html:80
+msgid "Anonymity check:"
+msgstr "Проверка анонимности:"
+
+#: templates/memorandums/overview.html:90
+#: templates/memorandums/versions.html:11
+msgid "Upload new version"
+msgstr "Загрузить новую версию"
+
+#: templates/memorandums/overview.html:95
+msgid "Version history"
+msgstr "История версий"
+
+#: templates/memorandums/overview.html:101
+msgid "(not filed)"
+msgstr "(не подано)"
+
+#: templates/memorandums/upload.html:4 templates/memorandums/upload.html:8
+#, python-format
+msgid "Upload %(side)s memorandum"
+msgstr "Загрузить меморандум: %(side)s"
+
+#: templates/memorandums/upload.html:17 templates/memorandums/versions.html:75
+msgid "Back to memorandums"
+msgstr "Назад к меморандумам"
+
+#: templates/memorandums/upload.html:22
+msgid ""
+"Both the PDF and the editable file must include your team's anonymous code "
+"in the filename, and must not reveal your team or institution name."
+msgstr ""
+"И PDF, и редактируемый файл должны содержать шифр вашей команды в имени "
+"файла и не должны раскрывать название команды или вуза."
+
+#: templates/memorandums/versions.html:4
+#, python-format
+msgid "%(side)s versions"
+msgstr "Версии: %(side)s"
+
+#: templates/memorandums/versions.html:8
+#, python-format
+msgid "%(side)s — version history"
+msgstr "%(side)s — история версий"
+
+#: templates/memorandums/versions.html:21
+msgid "Uploaded"
+msgstr "Загружено"
+
+#: templates/memorandums/versions.html:22
+msgid "PDF"
+msgstr "PDF"
+
+#: templates/notifications/list.html:12
+#, python-format
+msgid "%(counter)s unread"
+msgid_plural "%(counter)s unread"
+msgstr[0] "%(counter)s непрочитанное"
+msgstr[1] "%(counter)s непрочитанных"
+msgstr[2] "%(counter)s непрочитанных"
+msgstr[3] "%(counter)s непрочитанного"
+
+#: templates/notifications/list.html:14
+msgid "You're all caught up."
+msgstr "Все уведомления прочитаны."
+
+#: templates/notifications/list.html:23
+msgid "Mark all read"
+msgstr "Отметить все как прочитанные"
+
+#: templates/notifications/list.html:36
+msgid "Unread"
+msgstr "Непрочитанное"
+
+#: templates/notifications/list.html:58
+msgid "Mark read"
+msgstr "Отметить как прочитанное"
+
+#: templates/notifications/list.html:67
+msgid "Notifications pagination"
+msgstr "Постраничная навигация по уведомлениям"
+
+#: templates/notifications/list.html:76
+#, python-format
+msgid "Page %(current)s of %(total)s"
+msgstr "Страница %(current)s из %(total)s"
+
+#: templates/notifications/list.html:89
+msgid "No notifications yet."
+msgstr "Уведомлений пока нет."
+
+#: templates/oral_rounds/judge_evaluate.html:4
+#: templates/oral_rounds/judge_rounds.html:73
+msgid "Evaluate"
+msgstr "Оценить"
+
+#: templates/oral_rounds/judge_evaluate.html:8
+msgid "Oral evaluation"
+msgstr "Оценка устного раунда"
+
+#: templates/oral_rounds/judge_evaluate.html:18
+#: templates/written_evaluations/evaluate.html:38
+msgid "Submitted evaluation"
+msgstr "Отправленная оценка"
+
+#: templates/oral_rounds/judge_evaluate.html:22
+msgid "Legal knowledge"
+msgstr "Правовые знания"
+
+#: templates/oral_rounds/judge_evaluate.html:28
+msgid "Answers"
+msgstr "Ответы"
+
+#: templates/oral_rounds/judge_evaluate.html:32
+msgid "Advocacy"
+msgstr "Ораторское мастерство"
+
+#: templates/oral_rounds/judge_evaluate.html:44
+msgid "Etiquette"
+msgstr "Этикет"
+
+#: templates/oral_rounds/judge_evaluate.html:63
+msgid "Speaker scores"
+msgstr "Баллы спикеров"
+
+#: templates/oral_rounds/judge_evaluate.html:71
+#: templates/oral_rounds/judge_evaluate.html:156
+msgid "Score"
+msgstr "Балл"
+
+#: templates/oral_rounds/judge_evaluate.html:72
+#: templates/oral_rounds/judge_evaluate.html:157
+msgid "Best-speaker eligible"
+msgstr "Претендент на лучшего спикера"
+
+#: templates/oral_rounds/judge_evaluate.html:73
+#: templates/oral_rounds/judge_evaluate.html:158
+#: templates/public/calendar.html:28
+msgid "Notes"
+msgstr "Заметки"
+
+#: templates/oral_rounds/judge_evaluate.html:97
+msgid "No active team members."
+msgstr "Активных участников команды нет."
+
+#: templates/oral_rounds/judge_evaluate.html:101
+#, python-format
+msgid ""
+"Submitted %(submitted_at)s. Submitted evaluations are locked —\n"
+"      contact the organizers if this needs to be reopened."
+msgstr ""
+"Отправлено: %(submitted_at)s. Отправленные оценки заблокированы —\n"
+"      обратитесь к организаторам, если требуется их переоткрыть."
+
+#: templates/oral_rounds/judge_evaluate.html:128
+#: templates/written_evaluations/evaluate.html:113
+msgid "Running total:"
+msgstr "Текущий итог:"
+
+#: templates/oral_rounds/judge_evaluate.html:135
+msgid "Speaker scores — best-speaker nomination"
+msgstr "Баллы спикеров — номинация «Лучший спикер»"
+
+#: templates/oral_rounds/judge_evaluate.html:138
+msgid ""
+"Fill in a score only for members who spoke; rows left blank are not counted "
+"for best-speaker eligibility."
+msgstr ""
+"Указывайте балл только для выступавших участников; незаполненные строки не "
+"учитываются при отборе на звание лучшего спикера."
+
+#: templates/oral_rounds/judge_evaluate.html:182
+msgid "No active team members to score."
+msgstr "Нет активных участников команды для оценивания."
+
+#: templates/oral_rounds/judge_evaluate.html:187
+msgid ""
+"Once submitted, this evaluation is locked and cannot be changed. Continue?"
+msgstr ""
+"После отправки эта оценка блокируется и не может быть изменена. Продолжить?"
+
+#: templates/oral_rounds/judge_evaluate.html:192
+msgid "Submit evaluation"
+msgstr "Отправить оценку"
+
+#: templates/oral_rounds/judge_evaluate.html:200
+msgid "Back to oral rounds"
+msgstr "Назад к устным раундам"
+
+#: templates/oral_rounds/judge_rounds.html:4
+#: templates/oral_rounds/judge_rounds.html:7
+msgid "Oral rounds"
+msgstr "Устные раунды"
+
+#: templates/oral_rounds/judge_rounds.html:9
+msgid ""
+"Teams are shown by anonymous code only. Team names and institutions are "
+"never disclosed to judges."
+msgstr ""
+"Команды отображаются только по шифру. Названия команд и вузов судьям никогда"
+" не раскрываются."
+
+#: templates/oral_rounds/judge_rounds.html:19
+#: templates/oral_rounds/team_schedule.html:21
+msgid "Round"
+msgstr "Раунд"
+
+#: templates/oral_rounds/judge_rounds.html:21
+#: templates/oral_rounds/team_schedule.html:23
+msgid "Venue / link"
+msgstr "Площадка / ссылка"
+
+#: templates/oral_rounds/judge_rounds.html:22
+msgid "Round status"
+msgstr "Статус раунда"
+
+#: templates/oral_rounds/judge_rounds.html:52
+#: templates/oral_rounds/team_schedule.html:49
+msgid "Join link"
+msgstr "Ссылка для подключения"
+
+#: templates/oral_rounds/judge_rounds.html:83
+msgid "No oral rounds assigned yet."
+msgstr "Устные раунды пока не назначены."
+
+#: templates/oral_rounds/operator.html:9
+#: templates/oral_rounds/operator.html:10
+msgid "Timer"
+msgstr "Таймер"
+
+#: templates/oral_rounds/operator.html:9
+msgid "access denied"
+msgstr "доступ запрещён"
+
+#: templates/oral_rounds/operator.html:20
+msgid "Access denied"
+msgstr "Доступ запрещён"
+
+#: templates/oral_rounds/operator.html:22
+msgid ""
+"This timer link is invalid or has expired. Ask the organizers for a new "
+"link."
+msgstr ""
+"Эта ссылка на таймер недействительна или истекла. Запросите новую ссылку у "
+"организаторов."
+
+#: templates/oral_rounds/operator.html:56
+msgid "Status:"
+msgstr "Статус:"
+
+#: templates/oral_rounds/operator.html:68
+msgid "Pause"
+msgstr "Пауза"
+
+#: templates/oral_rounds/operator.html:73
+msgid "Resume"
+msgstr "Продолжить"
+
+#: templates/oral_rounds/operator.html:78
+msgid "Finish"
+msgstr "Завершить"
+
+#: templates/oral_rounds/operator.html:83
+msgid "Reset"
+msgstr "Сбросить"
+
+#: templates/oral_rounds/operator.html:103
+msgid "Connection lost — retrying…"
+msgstr "Соединение потеряно — повторная попытка…"
+
+#: templates/oral_rounds/operator.html:104
+msgid "Connection lost — try again."
+msgstr "Соединение потеряно — попробуйте ещё раз."
+
+#: templates/oral_rounds/operator.html:105
+msgid "Reset this segment's timer? All progress will be lost."
+msgstr "Сбросить таймер этого сегмента? Весь прогресс будет потерян."
+
+#: templates/oral_rounds/operator.html:106
+msgid "Action failed."
+msgstr "Не удалось выполнить действие."
+
+#: templates/oral_rounds/team_schedule.html:4
+#: templates/oral_rounds/team_schedule.html:7
+msgid "Oral schedule"
+msgstr "Расписание устных раундов"
+
+#: templates/oral_rounds/team_schedule.html:9
+msgid "Opponents are shown by anonymous code only."
+msgstr "Соперники отображаются только по шифру."
+
+#: templates/oral_rounds/team_schedule.html:13 templates/results/team.html:11
+msgid "No team application found for the current season."
+msgstr "Заявка команды на текущий сезон не найдена."
+
+#: templates/oral_rounds/team_schedule.html:24
+msgid "Opponent"
+msgstr "Соперник"
+
+#: templates/oral_rounds/team_schedule.html:26
+msgid "Result"
+msgstr "Результат"
+
+#: templates/oral_rounds/team_schedule.html:79
+msgid "No oral rounds scheduled yet."
+msgstr "Устные раунды пока не запланированы."
+
+#: templates/public/about.html:8
+msgid "About the Competition"
+msgstr "О конкурсе"
+
+#: templates/public/about.html:12
+msgid ""
+"The <strong>International Digital Law Moot</strong> is an official "
+"competition organized by Tashkent State University of Law (TSUL), bringing "
+"together student teams from law schools to argue a simulated digital-law "
+"dispute before a panel of practicing and academic judges."
+msgstr ""
+"<strong>International Digital Law Moot</strong> — официальный конкурс, "
+"организуемый Ташкентским государственным юридическим университетом (ТГЮУ), "
+"который объединяет студенческие команды юридических вузов для состязания по "
+"смоделированному спору в сфере цифрового права перед коллегией практикующих "
+"и академических судей."
+
+#: templates/public/about.html:18
+msgid ""
+"Teams research and draft written memorandums for both sides of a "
+"hypothetical case, then argue their positions in live oral rounds. "
+"Submissions are evaluated double-blind — judges never see a team's name or "
+"home institution, only an anonymous participant code — so that every "
+"argument is assessed strictly on its merits."
+msgstr ""
+"Команды проводят исследование и готовят письменные меморандумы за обе "
+"стороны гипотетической фабулы, затем отстаивают свои позиции в живых устных "
+"раундах. Работы оцениваются двойным слепым методом — судьи никогда не видят "
+"названия команды или её вуза, только анонимный шифр участника, — чтобы "
+"каждый аргумент оценивался строго по существу."
+
+#: templates/public/about.html:24
+msgid ""
+"The competition aims to strengthen participants' skills in legal research, "
+"written advocacy and oral argumentation in the fast-evolving field of "
+"digital and technology law, and to connect the next generation of lawyers "
+"across institutions."
+msgstr ""
+"Конкурс призван укрепить навыки участников в правовых исследованиях, "
+"письменной и устной юридической аргументации в стремительно развивающейся "
+"сфере цифрового и технологического права, а также объединить новое поколение"
+" юристов из разных вузов."
+
+#: templates/public/about.html:31
+#, python-format
+msgid ""
+"For the full set of rules, see the <a href=\"%(rules_url)s\" class=\"font-"
+"medium text-slate-900 hover:underline\">Rules and Regulations</a> page. For "
+"key dates, see the <a href=\"%(calendar_url)s\" class=\"font-medium text-"
+"slate-900 hover:underline\">Calendar</a>."
+msgstr ""
+"Полный свод правил см. на странице <a href=\"%(rules_url)s\" class=\"font-"
+"medium text-slate-900 hover:underline\">Правила и регламент</a>. Ключевые "
+"даты — в разделе <a href=\"%(calendar_url)s\" class=\"font-medium text-"
+"slate-900 hover:underline\">Календарь</a>."
+
+#: templates/public/calendar.html:11
+#, python-format
+msgid "Key dates for %(season)s. All times are shown in %(tz)s."
+msgstr ""
+"Ключевые даты сезона %(season)s. Всё время указано в часовом поясе %(tz)s."
+
+#: templates/public/calendar.html:15
+msgid "No active season is currently configured."
+msgstr "Активный сезон сейчас не настроен."
+
+#: templates/public/calendar.html:25
+msgid "Opens"
+msgstr "Открывается"
+
+#: templates/public/calendar.html:48
+msgid "Indicative date"
+msgstr "Ориентировочная дата"
+
+#: templates/public/calendar.html:60
+msgid "No deadlines published for the current season yet."
+msgstr "Сроки для текущего сезона пока не опубликованы."
+
+#: templates/public/contact.html:10
+msgid ""
+"Questions about the competition, registration or rules? Reach the organizing"
+" committee using the details below."
+msgstr ""
+"Есть вопросы о конкурсе, регистрации или правилах? Свяжитесь с "
+"организационным комитетом по указанным ниже контактам."
+
+#: templates/public/contact.html:26
+msgid "Address"
+msgstr "Адрес"
+
+#: templates/public/contact.html:27
+msgid "Tashkent State University of Law, Tashkent, Uzbekistan"
+msgstr ""
+"Ташкентский государственный юридический университет, Ташкент, Узбекистан"
+
+#: templates/public/rules.html:4 templates/public/rules.html:8
+msgid "Rules and Regulations"
+msgstr "Правила и регламент"
+
+#: templates/public/rules.html:10
+msgid ""
+"The regulation, competition rules and evaluation criteria governing the "
+"competition."
+msgstr ""
+"Положение, правила конкурса и критерии оценивания, регулирующие конкурс."
+
+#: templates/public/rules.html:48
+msgid "No rules documents published yet."
+msgstr "Документы с правилами пока не опубликованы."
+
+#: templates/results/public.html:23 templates/results/team.html:41
+msgid "Final score"
+msgstr "Итоговый балл"
+
+#: templates/results/public.html:55
+msgid "Awards"
+msgstr "Награды"
+
+#: templates/results/public.html:76
+msgid "Results have not been published yet."
+msgstr "Результаты ещё не опубликованы."
+
+#: templates/results/team.html:7
+msgid "Your results"
+msgstr "Ваши результаты"
+
+#: templates/results/team.html:16
+msgid ""
+"Your results have been approved and are pending publication. Your rank will "
+"be shown once results are published."
+msgstr ""
+"Ваши результаты утверждены и ожидают публикации. Ваше место будет показано "
+"после публикации результатов."
+
+#: templates/results/team.html:54
+msgid "Results are not available yet."
+msgstr "Результаты пока недоступны."
+
+#: templates/results/team.html:72
+#, python-format
+msgid "%(serial)s · issued %(issued_date)s"
+msgstr "%(serial)s · выдан %(issued_date)s"
+
+#: templates/results/team.html:84
+msgid "No certificates issued yet."
+msgstr "Сертификаты пока не выданы."
+
+#: templates/teams/change_request_form.html:4
+msgid "New change request"
+msgstr "Новый запрос на изменение"
+
+#: templates/teams/change_request_form.html:8
+msgid "Request a change"
+msgstr "Запросить изменение"
+
+#: templates/teams/change_request_form.html:28
+msgid "Submit request"
+msgstr "Отправить запрос"
+
+#: templates/teams/change_requests_list.html:12
+msgid "New request"
+msgstr "Новый запрос"
+
+#: templates/teams/change_requests_list.html:38
+msgid "No change requests yet."
+msgstr "Запросов на изменение пока нет."
+
+#: templates/teams/coach_form.html:13
+#, python-format
+msgid ""
+"The coach cannot be edited while the application is in \"%(status)s\" "
+"status."
+msgstr ""
+"Тренера нельзя редактировать, пока заявка находится в статусе «%(status)s»."
+
+#: templates/teams/dashboard.html:4 templates/teams/dashboard.html:7
+msgid "Team dashboard"
+msgstr "Панель управления командой"
+
+#: templates/teams/dashboard.html:13
+#, python-format
+msgid "You have not started a team application for %(season_name)s yet."
+msgstr "Вы ещё не начали заявку команды на сезон %(season_name)s."
+
+#: templates/teams/dashboard.html:15
+msgid ""
+"No competition season is currently configured. You can still start a draft "
+"application; it will be linked to a season once one opens for registration."
+msgstr ""
+"Сезон конкурса сейчас не настроен. Вы всё равно можете начать черновик "
+"заявки; он будет привязан к сезону, как только откроется регистрация."
+
+#: templates/teams/dashboard.html:21 templates/teams/team_form.html:5
+msgid "Create application"
+msgstr "Создать заявку"
+
+#: templates/teams/dashboard.html:38
+msgid "Anonymous code:"
+msgstr "Шифр:"
+
+#: templates/teams/dashboard.html:46
+msgid "Correction requested:"
+msgstr "Запрошено исправление:"
+
+#: templates/teams/dashboard.html:62
+msgid "Edit profile"
+msgstr "Редактировать профиль"
+
+#: templates/teams/member_form.html:5 templates/teams/member_form.html:33
+#: templates/teams/members_list.html:13
+msgid "Add member"
+msgstr "Добавить участника"
+
+#: templates/teams/member_form.html:5
+msgid "Edit member"
+msgstr "Редактировать участника"
+
+#: templates/teams/member_form.html:12
+msgid "Add team member"
+msgstr "Добавить участника команды"
+
+#: templates/teams/member_form.html:12
+msgid "Edit team member"
+msgstr "Редактировать участника команды"
+
+#: templates/teams/members_list.html:8
+msgid "Team members"
+msgstr "Участники команды"
+
+#: templates/teams/members_list.html:19
+#, python-format
+msgid ""
+"A team must have between %(min)s and %(max)s active members. Currently: "
+"%(count_now)s."
+msgstr ""
+"В команде должно быть от %(min)s до %(max)s активных участников. Сейчас: "
+"%(count_now)s."
+
+#: templates/teams/members_list.html:25
+#, python-format
+msgid ""
+"The member list cannot be edited while the application is in \"%(status)s\" "
+"status."
+msgstr ""
+"Список участников нельзя редактировать, пока заявка находится в статусе "
+"«%(status)s»."
+
+#: templates/teams/members_list.html:58
+msgid "Translation"
+msgstr "Перевод"
+
+#: templates/teams/members_list.html:83
+msgid "No members added yet."
+msgstr "Участники пока не добавлены."
+
+#: templates/teams/signup.html:4 templates/teams/signup.html:8
+msgid "Register your team"
+msgstr "Зарегистрируйте свою команду"
+
+#: templates/teams/signup.html:13
+#, python-format
+msgid ""
+"Registration for the %(season_name)s season is not currently open. You can still\n"
+"        create an account now — submission will be enforced against the season deadline."
+msgstr ""
+"Регистрация на сезон %(season_name)s сейчас не открыта. Вы всё равно можете\n"
+"        создать аккаунт сейчас — отправка будет контролироваться по сроку сезона."
+
+#: templates/teams/signup.html:16
+msgid ""
+"No competition season is configured yet. You can still create an account now"
+" and start a draft application once registration opens."
+msgstr ""
+"Сезон конкурса пока не настроен. Вы всё равно можете создать аккаунт сейчас "
+"и начать черновик заявки, как только откроется регистрация."
+
+#: templates/teams/signup_done.html:10
+#, python-format
+msgid ""
+"We've sent a verification link to <strong>%(email)s</strong>. Open it to activate\n"
+"    your account, then sign in to start your team application."
+msgstr ""
+"Мы отправили ссылку для подтверждения на <strong>%(email)s</strong>. Откройте её, чтобы активировать\n"
+"    аккаунт, затем войдите, чтобы начать заявку команды."
+
+#: templates/teams/team_form.html:5
+msgid "Edit application"
+msgstr "Редактировать заявку"
+
+#: templates/teams/team_form.html:12
+msgid "Create team application"
+msgstr "Создать заявку команды"
+
+#: templates/teams/team_form.html:12
+msgid "Edit team application"
+msgstr "Редактировать заявку команды"
+
+#: templates/teams/verify_required.html:10
+msgid ""
+"Your account email is not verified yet. Check your inbox for the "
+"verification link we sent when you registered, then come back to your team "
+"dashboard."
+msgstr ""
+"Электронная почта вашего аккаунта ещё не подтверждена. Проверьте почту — там"
+" ссылка для подтверждения, отправленная при регистрации, — затем вернитесь в"
+" панель управления командой."
+
+#: templates/written_evaluations/assignments_list.html:4
+#: templates/written_evaluations/assignments_list.html:7
+msgid "Written evaluation assignments"
+msgstr "Назначения на письменную оценку"
+
+#: templates/written_evaluations/assignments_list.html:9
+msgid ""
+"Memoranda are shown by anonymous code only. Team names and institutions are "
+"never disclosed to judges."
+msgstr ""
+"Меморандумы отображаются только по шифру. Названия команд и вузов судьям "
+"никогда не раскрываются."
+
+#: templates/written_evaluations/assignments_list.html:18
+msgid "Team code"
+msgstr "Шифр команды"
+
+#: templates/written_evaluations/assignments_list.html:59
+msgid "No written evaluation assignments yet."
+msgstr "Назначений на письменную оценку пока нет."
+
+#: templates/written_evaluations/evaluate.html:5
+#, python-format
+msgid "Evaluate %(code)s"
+msgstr "Оценить %(code)s"
+
+#: templates/written_evaluations/evaluate.html:10
+msgid "Written evaluation"
+msgstr "Письменная оценка"
+
+#: templates/written_evaluations/evaluate.html:16
+msgid "Side:"
+msgstr "Сторона:"
+
+#: templates/written_evaluations/evaluate.html:29
+msgid "Download memorandum (PDF)"
+msgstr "Скачать меморандум (PDF)"
+
+#: templates/written_evaluations/evaluate.html:82
+msgid "You flagged this document as revealing the team's identity."
+msgstr "Вы отметили этот документ как раскрывающий личность команды."
+
+#: templates/written_evaluations/evaluate.html:87
+#, python-format
+msgid ""
+"Submitted %(submitted_at)s. Submitted evaluations are locked — contact the "
+"organizers if this needs to be reopened."
+msgstr ""
+"Отправлено: %(submitted_at)s. Отправленные оценки заблокированы — обратитесь"
+" к организаторам, если требуется их переоткрыть."
+
+#: templates/written_evaluations/evaluate.html:123
+msgid "Save draft"
+msgstr "Сохранить черновик"
+
+#: templates/written_evaluations/evaluate.html:125
+msgid ""
+"Once submitted, this evaluation is locked and cannot be changed by you. "
+"Continue?"
+msgstr ""
+"После отправки эта оценка блокируется, и вы не сможете её изменить. "
+"Продолжить?"
+
+#: templates/written_evaluations/evaluate.html:130
+msgid "Submit final evaluation"
+msgstr "Отправить итоговую оценку"
+
+#: templates/written_evaluations/evaluate.html:139
+msgid "Back to assignments"
+msgstr "Назад к назначениям"

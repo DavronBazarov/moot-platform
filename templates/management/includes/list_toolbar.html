@@ -1,7 +1,9 @@
+{% load i18n %}
+{% translate "Search…" as default_search_placeholder %}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
   <form method="get" class="flex-1 max-w-sm">
     <input type="search" name="q" value="{{ q }}"
-           placeholder="{{ search_placeholder|default:'Search…' }}"
+           placeholder="{{ search_placeholder|default:default_search_placeholder }}"
            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
   </form>
   <a href="{{ create_url }}"

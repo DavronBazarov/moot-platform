@@ -1,12 +1,13 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}{% if news_post %}Edit News Post{% else %}New News Post{% endif %} — Management{% endblock %}
+{% block title %}{% if news_post %}{% translate "Edit News Post" %}{% else %}{% translate "New News Post" %}{% endif %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
-  <a href="{% url 'content_mgmt:news_list' %}" class="text-sm text-slate-500 hover:underline">&larr; News</a>
+  <a href="{% url 'content_mgmt:news_list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "News" %}</a>
   <h1 class="mt-2 text-2xl font-bold tracking-tight">
-    {% if news_post %}Edit {{ news_post.title }}{% else %}New news post{% endif %}
+    {% if news_post %}{% blocktranslate with title=news_post.title %}Edit {{ title }}{% endblocktranslate %}{% else %}{% translate "New news post" %}{% endif %}
   </h1>
 </div>
 
@@ -16,9 +17,9 @@
 
   <div class="flex items-center gap-3 pt-2">
     <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      Save
+      {% translate "Save" %}
     </button>
-    <a href="{% url 'content_mgmt:news_list' %}" class="text-sm text-slate-500 hover:underline">Cancel</a>
+    <a href="{% url 'content_mgmt:news_list' %}" class="text-sm text-slate-500 hover:underline">{% translate "Cancel" %}</a>
   </div>
 </form>
 {% endblock %}

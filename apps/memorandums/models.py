@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 from apps.common.storages import private_storage
@@ -11,22 +12,22 @@ from apps.teams.models import Team
 class Side(models.TextChoices):
     """TZ FR-MEM-001: har bir jamoa ikkala tomon uchun alohida memorandum topshiradi."""
 
-    CLAIMANT = "claimant", "Claimant"
-    RESPONDENT = "respondent", "Respondent"
+    CLAIMANT = "claimant", _("Claimant")
+    RESPONDENT = "respondent", _("Respondent")
 
 
 class MemorandumStatus(models.TextChoices):
     """TZ §11.2 soddalashtirilgan memorandum holati."""
 
-    NOT_SUBMITTED = "not_submitted", "Not Submitted"
-    SUBMITTED = "submitted", "Submitted"
-    DISQUALIFIED = "disqualified", "Written Stage Disqualified"
+    NOT_SUBMITTED = "not_submitted", _("Not Submitted")
+    SUBMITTED = "submitted", _("Submitted")
+    DISQUALIFIED = "disqualified", _("Written Stage Disqualified")
 
 
 class AnonymityStatus(models.TextChoices):
-    PENDING = "pending", "Pending Check"
-    PASSED = "passed", "Passed"
-    FLAGGED = "flagged", "Flagged for Review"
+    PENDING = "pending", _("Pending Check")
+    PASSED = "passed", _("Passed")
+    FLAGGED = "flagged", _("Flagged for Review")
 
 
 class Memorandum(BaseModel):
@@ -69,10 +70,10 @@ class Memorandum(BaseModel):
 
 
 class ScanStatus(models.TextChoices):
-    PENDING = "pending", "Pending"
-    CLEAN = "clean", "Clean"
-    INFECTED = "infected", "Infected"
-    ERROR = "error", "Scan Error"
+    PENDING = "pending", _("Pending")
+    CLEAN = "clean", _("Clean")
+    INFECTED = "infected", _("Infected")
+    ERROR = "error", _("Scan Error")
 
 
 class MemorandumVersion(BaseModel):

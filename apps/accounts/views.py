@@ -12,6 +12,7 @@ from django.contrib.auth.views import PasswordResetView as DjangoPasswordResetVi
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.urls import reverse_lazy
+from django.utils.translation import gettext as _
 
 from apps.accounts.forms import (
     EmailAuthenticationForm,
@@ -35,7 +36,7 @@ def verify_email(request: HttpRequest, token: str) -> HttpResponse:
     """Consume an email-verification token sent via `services.send_verification_email`."""
     user = verify_email_token(token)
     if user is not None:
-        messages.success(request, "Email verified")
+        messages.success(request, _("Email verified"))
         return redirect("accounts:login")
     return render(request, "accounts/verify_failed.html", status=400)
 

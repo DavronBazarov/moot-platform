@@ -1,16 +1,17 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Notifications — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Notifications" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
   <div>
-    <h1 class="text-2xl font-bold tracking-tight">Notifications</h1>
+    <h1 class="text-2xl font-bold tracking-tight">{% translate "Notifications" %}</h1>
     <p class="mt-1 text-sm text-slate-500">
       {% if unread_count %}
-        {{ unread_count }} unread
+        {% blocktranslate count counter=unread_count %}{{ counter }} unread{% plural %}{{ counter }} unread{% endblocktranslate %}
       {% else %}
-        You're all caught up.
+        {% translate "You're all caught up." %}
       {% endif %}
     </p>
   </div>
@@ -19,7 +20,7 @@
       {% csrf_token %}
       <button type="submit"
               class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-        Mark all read
+        {% translate "Mark all read" %}
       </button>
     </form>
   {% endif %}
@@ -32,7 +33,7 @@
         <div class="flex items-start justify-between gap-3">
           <div class="flex min-w-0 items-start gap-2">
             {% if not notification.is_read %}
-              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" title="Unread"></span>
+              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" title="{% translate 'Unread' %}"></span>
             {% else %}
               <span class="mt-1.5 h-2 w-2 shrink-0" aria-hidden="true"></span>
             {% endif %}
@@ -46,7 +47,7 @@
               <div class="mt-2 flex items-center gap-3 text-xs text-slate-400">
                 <span>{{ notification.created_at|date:"Y-m-d H:i" }}</span>
                 {% if notification.url %}
-                  <a href="{{ notification.url }}" class="text-slate-600 hover:underline">View</a>
+                  <a href="{{ notification.url }}" class="text-slate-600 hover:underline">{% translate "View" %}</a>
                 {% endif %}
               </div>
             </div>
@@ -54,7 +55,7 @@
           {% if not notification.is_read %}
             <form method="post" action="{% url 'notifications:mark-read' notification.pk %}" class="shrink-0">
               {% csrf_token %}
-              <button type="submit" class="text-xs text-slate-500 hover:underline">Mark read</button>
+              <button type="submit" class="text-xs text-slate-500 hover:underline">{% translate "Mark read" %}</button>
             </form>
           {% endif %}
         </div>
@@ -63,21 +64,21 @@
   </ul>
 
   {% if is_paginated %}
-    <nav class="mt-8 flex items-center justify-between text-sm" aria-label="Notifications pagination">
+    <nav class="mt-8 flex items-center justify-between text-sm" aria-label="{% translate 'Notifications pagination' %}">
       <div>
         {% if page_obj.has_previous %}
           <a href="?page={{ page_obj.previous_page_number }}"
              class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-            &larr; Previous
+            &larr; {% translate "Previous" %}
           </a>
         {% endif %}
       </div>
-      <p class="text-slate-500">Page {{ page_obj.number }} of {{ paginator.num_pages }}</p>
+      <p class="text-slate-500">{% blocktranslate with current=page_obj.number total=paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktranslate %}</p>
       <div>
         {% if page_obj.has_next %}
           <a href="?page={{ page_obj.next_page_number }}"
              class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-            Next &rarr;
+            {% translate "Next" %} &rarr;
           </a>
         {% endif %}
       </div>
@@ -85,7 +86,7 @@
   {% endif %}
 {% else %}
   <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    No notifications yet.
+    {% translate "No notifications yet." %}
   </p>
 {% endif %}
 {% endblock %}

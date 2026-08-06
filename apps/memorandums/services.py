@@ -8,6 +8,7 @@ from decimal import Decimal
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.audit.services import log_action
 from apps.competitions.models import DeadlineType, SeasonDeadline
@@ -37,8 +38,8 @@ class SubmissionClosed(Exception):
 
 def get_or_create_memorandum(team: Team, side: str) -> Memorandum:
     if team.status != TeamStatus.APPROVED:
-        raise ValidationError("Only approved teams may submit memoranda.")
-    memorandum, _ = Memorandum.objects.get_or_create(season=team.season, team=team, side=side)
+        raise ValidationError(_("Only approved teams may submit memoranda."))
+    memorandum, __ = Memorandum.objects.get_or_create(season=team.season, team=team, side=side)
     return memorandum
 
 
@@ -76,7 +77,7 @@ def _validate_filenames(memorandum: Memorandum, pdf_name: str, editable_name: st
     """FR-MEM-005: fayl nomida shifr bo'lishi, jamoa/OTM nomi bo'lmasligi kerak."""
     code = memorandum.team.anonymous_code
     if not code:
-        raise ValidationError("Team has no anonymous code assigned yet.")
+        raise ValidationError(_("Team has no anonymous code assigned yet."))
     forbidden_words = [w.lower() for w in re.split(r"\W+", memorandum.team.name) if len(w) > 3]
     if memorandum.team.institution:
         forbidden_words += [
@@ -85,13 +86,17 @@ def _validate_filenames(memorandum: Memorandum, pdf_name: str, editable_name: st
     for name, allowed_exts in ((pdf_name, ALLOWED_PDF_EXT), (editable_name, ALLOWED_EDITABLE_EXT)):
         lower = name.lower()
         if not any(lower.endswith(ext) for ext in allowed_exts):
-            raise ValidationError(f"File type not allowed: {name}")
+            raise ValidationError(_("File type not allowed: %(name)s") % {"name": name})
         if code.lower() not in lower:
-            raise ValidationError(f"File name must contain your anonymous code {code}: {name}")
+            raise ValidationError(
+                _("File name must contain your anonymous code %(code)s: %(name)s")
+                % {"code": code, "name": name}
+            )
         for word in forbidden_words:
             if word in lower:
                 raise ValidationError(
-                    f'File name must not reveal your team or university ("{word}"): {name}'
+                    _('File name must not reveal your team or university ("%(word)s"): %(name)s')
+                    % {"word": word, "name": name}
                 )
 
 
@@ -103,12 +108,15 @@ def upload_version(
 
     ensure_not_archived(memorandum.season)
     if memorandum.status == MemorandumStatus.DISQUALIFIED:
-        raise SubmissionClosed("This memorandum is disqualified from the written stage.")
+        raise SubmissionClosed(_("This memorandum is disqualified from the written stage."))
 
     max_mb = int(memorandum.season.settings.get("max_memorandum_mb", 20))
     for f in (pdf_file, editable_file):
         if f.size > max_mb * 1024 * 1024:
-            raise ValidationError(f"File exceeds the {max_mb} MB limit: {f.name}")
+            raise ValidationError(
+                _("File exceeds the %(max_mb)s MB limit: %(name)s")
+                % {"max_mb": max_mb, "name": f.name}
+            )
 
     _validate_filenames(memorandum, pdf_file.name, editable_file.name)
 
@@ -121,8 +129,11 @@ def upload_version(
         if late_minutes > max_hours * 60 and not memorandum.late_exception_granted:
             _disqualify(memorandum, actor, late_minutes, request=request)
             raise SubmissionClosed(
-                f"Submissions are closed: more than {max_hours} hours past the deadline. "
-                "The team is disqualified from the written stage."
+                _(
+                    "Submissions are closed: more than %(max_hours)s hours past the deadline. "
+                    "The team is disqualified from the written stage."
+                )
+                % {"max_hours": max_hours}
             )
 
     with transaction.atomic():
@@ -174,17 +185,24 @@ def upload_version(
 
     scan_version.delay(str(version.pk))
 
+    body = _(
+        "Your %(side)s memorandum (version %(version)s, submission no. %(submission_no)s) "
+        "was received at %(received_at)s."
+    ) % {
+        "side": memorandum.get_side_display(),
+        "version": version.version_number,
+        "submission_no": str(version.pk)[:8].upper(),
+        "received_at": f"{now:%Y-%m-%d %H:%M %Z}",
+    }
+    if late_minutes:
+        body += _(" Late by %(late_minutes)s minutes — penalty %(penalty)s points.") % {
+            "late_minutes": late_minutes,
+            "penalty": memorandum.penalty_points,
+        }
     notify_user(
         memorandum.team.representative_user,
-        "Memorandum received — International Digital Law Moot",
-        f"Your {memorandum.get_side_display()} memorandum (version {version.version_number}, "
-        f"submission no. {str(version.pk)[:8].upper()}) was received at "
-        f"{now:%Y-%m-%d %H:%M %Z}."
-        + (
-            f" Late by {late_minutes} minutes — penalty {memorandum.penalty_points} points."
-            if late_minutes
-            else ""
-        ),
+        _("Memorandum received") + " — International Digital Law Moot",
+        body,
     )
     return version
 
@@ -206,16 +224,18 @@ def _disqualify(memorandum: Memorandum, actor, late_minutes: int, request=None) 
     )
     notify_user(
         team.representative_user,
-        "Written stage disqualification — International Digital Law Moot",
-        "Your team has been disqualified from the written stage: the memorandum was more than "
-        "24 hours late. You may contact the Organizing Committee.",
+        _("Written stage disqualification") + " — International Digital Law Moot",
+        _(
+            "Your team has been disqualified from the written stage: the memorandum was more "
+            "than 24 hours late. You may contact the Organizing Committee."
+        ),
     )
 
 
 def grant_late_exception(memorandum: Memorandum, actor, reason: str, request=None) -> Memorandum:
     """FR-MEM-008: favqulodda istisno — faqat admin, audit bilan."""
     if not reason.strip():
-        raise ValidationError("Reason is required for a late-submission exception.")
+        raise ValidationError(_("Reason is required for a late-submission exception."))
     memorandum.late_exception_granted = True
     memorandum.late_exception_reason = reason
     if memorandum.status == MemorandumStatus.DISQUALIFIED:
@@ -244,7 +264,7 @@ def override_penalty(
 ) -> Memorandum:
     """BR-PEN-002: admin jarimani faqat sabab bilan o'zgartiradi."""
     if not reason.strip():
-        raise ValidationError("Reason is required to override a penalty.")
+        raise ValidationError(_("Reason is required to override a penalty."))
     before = memorandum.penalty_points
     memorandum.penalty_points = points
     memorandum.penalty_overridden = True
@@ -266,10 +286,10 @@ def extend_deadline_for_all(
 ) -> SeasonDeadline:
     """FR-MEM-009: umumiy texnik nosozlikda deadline BARCHA jamoalar uchun uzaytiriladi."""
     if not reason.strip():
-        raise ValidationError("Reason is required to extend a deadline.")
+        raise ValidationError(_("Reason is required to extend a deadline."))
     deadline = get_season_deadline(season, deadline_type)
     if deadline is None:
-        raise ValidationError("No such deadline configured for this season.")
+        raise ValidationError(_("No such deadline configured for this season."))
     before = deadline.ends_at
     deadline.ends_at = new_ends_at
     deadline.save(update_fields=["ends_at", "updated_at"])
@@ -288,10 +308,15 @@ def extend_deadline_for_all(
     for team in teams:
         notify_user(
             team.representative_user,
-            "Deadline extended — International Digital Law Moot",
-            f"Due to a confirmed technical issue, the deadline "
-            f"({deadline.get_type_display()}) has been extended to "
-            f"{new_ends_at:%Y-%m-%d %H:%M %Z} for all teams.",
+            _("Deadline extended") + " — International Digital Law Moot",
+            _(
+                "Due to a confirmed technical issue, the deadline (%(deadline_type)s) has been "
+                "extended to %(new_ends_at)s for all teams."
+            )
+            % {
+                "deadline_type": deadline.get_type_display(),
+                "new_ends_at": f"{new_ends_at:%Y-%m-%d %H:%M %Z}",
+            },
         )
     return deadline
 

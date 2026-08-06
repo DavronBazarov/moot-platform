@@ -1,15 +1,16 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Media — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Media" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">Media</h1>
-  <p class="mt-2 text-slate-600">Photo gallery, video materials, live stream links and press releases.</p>
+  <h1 class="text-3xl font-bold tracking-tight">{% translate "Media" %}</h1>
+  <p class="mt-2 text-slate-600">{% translate "Photo gallery, video materials, live stream links and press releases." %}</p>
 </div>
 
 <section class="mb-12">
-  <h2 class="mb-4 text-xl font-semibold tracking-tight">Photo Gallery</h2>
+  <h2 class="mb-4 text-xl font-semibold tracking-tight">{% translate "Photo Gallery" %}</h2>
   {% if photos %}
     <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
       {% for item in photos %}
@@ -25,13 +26,13 @@
     </div>
   {% else %}
     <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-      No photos published yet.
+      {% translate "No photos published yet." %}
     </p>
   {% endif %}
 </section>
 
 <section class="mb-12">
-  <h2 class="mb-4 text-xl font-semibold tracking-tight">Video &amp; Live Stream</h2>
+  <h2 class="mb-4 text-xl font-semibold tracking-tight">{% translate "Video & Live Stream" %}</h2>
   {% if videos %}
     <ul class="divide-y divide-slate-200 overflow-hidden rounded-md border border-slate-200 bg-white">
       {% for item in videos %}
@@ -47,13 +48,13 @@
             <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
                class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium
                       text-slate-700 hover:bg-slate-100">
-              Watch &rarr;
+              {% translate "Watch" %} &rarr;
             </a>
           {% elif item.file %}
             <a href="{{ item.file.url }}"
                class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium
                       text-slate-700 hover:bg-slate-100">
-              Open
+              {% translate "Open" %}
             </a>
           {% endif %}
         </li>
@@ -61,13 +62,13 @@
     </ul>
   {% else %}
     <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-      No video or live stream links yet.
+      {% translate "No video or live stream links yet." %}
     </p>
   {% endif %}
 </section>
 
 <section>
-  <h2 class="mb-4 text-xl font-semibold tracking-tight">Press Releases</h2>
+  <h2 class="mb-4 text-xl font-semibold tracking-tight">{% translate "Press Releases" %}</h2>
   {% if press_items %}
     <ul class="divide-y divide-slate-200 overflow-hidden rounded-md border border-slate-200 bg-white">
       {% for item in press_items %}
@@ -76,11 +77,11 @@
           {% if item.external_url %}
             <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
                class="text-sm font-medium text-slate-700 hover:underline">
-              View &rarr;
+              {% translate "View" %} &rarr;
             </a>
           {% elif item.file %}
             <a href="{{ item.file.url }}" class="text-sm font-medium text-slate-700 hover:underline">
-              Download
+              {% translate "Download" %}
             </a>
           {% endif %}
         </li>
@@ -88,7 +89,7 @@
     </ul>
   {% else %}
     <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-      No press releases yet.
+      {% translate "No press releases yet." %}
     </p>
   {% endif %}
 </section>

@@ -2,6 +2,9 @@
 
 from django.core.exceptions import ValidationError
 from django.utils import timezone
+from django.utils.text import format_lazy
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _lazy
 
 from apps.audit.services import log_action
 from apps.judges.models import ConflictDeclaration, JudgeProfile, JudgeStatus
@@ -17,22 +20,26 @@ ALLOWED_TRANSITIONS: dict[str, set[str]] = {
 
 STATUS_EMAILS = {
     JudgeStatus.SUBMITTED: (
-        "Judge application received — International Digital Law Moot",
-        "Your judge application has been received and will be reviewed by the Organizing "
-        "Committee.",
+        format_lazy("{} — International Digital Law Moot", _lazy("Judge application received")),
+        _lazy(
+            "Your judge application has been received and will be reviewed by the Organizing "
+            "Committee."
+        ),
     ),
     JudgeStatus.APPROVED: (
-        "Judge application approved — International Digital Law Moot",
-        "Congratulations! Your judge application has been approved.",
+        format_lazy("{} — International Digital Law Moot", _lazy("Judge application approved")),
+        _lazy("Congratulations! Your judge application has been approved."),
     ),
     JudgeStatus.REJECTED: (
-        "Judge application decision — International Digital Law Moot",
-        "We are sorry to inform you that your judge application was not approved.",
+        format_lazy("{} — International Digital Law Moot", _lazy("Judge application decision")),
+        _lazy("We are sorry to inform you that your judge application was not approved."),
     ),
     JudgeStatus.SUSPENDED: (
-        "Judge status update — International Digital Law Moot",
-        "Your judge status has been temporarily suspended. The Organizing Committee will "
-        "contact you.",
+        format_lazy("{} — International Digital Law Moot", _lazy("Judge status update")),
+        _lazy(
+            "Your judge status has been temporarily suspended. The Organizing Committee will "
+            "contact you."
+        ),
     ),
 }
 
@@ -44,7 +51,10 @@ class InvalidTransition(Exception):
 def _transition(profile: JudgeProfile, new_status: str, actor, reason: str = "", request=None):
     allowed = ALLOWED_TRANSITIONS.get(profile.status, set())
     if new_status not in allowed:
-        raise InvalidTransition(f"{profile.status} → {new_status} is not allowed")
+        raise InvalidTransition(
+            _("%(from_status)s → %(to_status)s is not allowed")
+            % {"from_status": profile.status, "to_status": new_status}
+        )
     before = profile.status
     profile.status = new_status
     profile.save(update_fields=["status", "updated_at"])
@@ -65,9 +75,11 @@ def _transition(profile: JudgeProfile, new_status: str, actor, reason: str = "",
 
 def submit_application(profile: JudgeProfile, actor, request=None) -> JudgeProfile:
     if profile.status not in (JudgeStatus.DRAFT,):
-        raise InvalidTransition(f"Cannot submit from status {profile.status}")
+        raise InvalidTransition(
+            _("Cannot submit from status %(status)s") % {"status": profile.status}
+        )
     if not profile.documents.exists():
-        raise ValidationError("At least one supporting document is required.")
+        raise ValidationError(_("At least one supporting document is required."))
     profile.submitted_at = timezone.now()
     profile.save(update_fields=["submitted_at", "updated_at"])
     return _transition(profile, JudgeStatus.SUBMITTED, actor, request=request)

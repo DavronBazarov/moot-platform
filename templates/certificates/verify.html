@@ -1,20 +1,21 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Certificate Verification — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Certificate Verification" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <section class="mx-auto max-w-xl py-12">
-  <h1 class="text-2xl font-bold tracking-tight">Certificate Verification</h1>
+  <h1 class="text-2xl font-bold tracking-tight">{% translate "Certificate Verification" %}</h1>
   <p class="mt-2 text-sm text-slate-600">
-    Enter the certificate number or scan the QR code on the certificate.
+    {% translate "Enter the certificate number or scan the QR code on the certificate." %}
   </p>
 
   <form method="get" class="mt-6 flex gap-2">
-    <input type="text" name="code" value="{{ code }}" placeholder="e.g. IDL-2026-C00001"
+    <input type="text" name="code" value="{{ code }}" placeholder="{% translate 'e.g. IDL-2026-C00001' %}"
            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:border-slate-500 focus:outline-none">
     <button type="submit"
             class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      Verify
+      {% translate "Verify" %}
     </button>
   </form>
 
@@ -22,33 +23,33 @@
     <div class="mt-8">
       {% if certificate and certificate.is_valid %}
         <div class="rounded-md border border-green-300 bg-green-50 p-5">
-          <p class="font-semibold text-green-800">✓ Valid certificate</p>
+          <p class="font-semibold text-green-800">✓ {% translate "Valid certificate" %}</p>
           <dl class="mt-3 space-y-1 text-sm text-slate-700">
-            <div><dt class="inline font-medium">Number:</dt> <dd class="inline">{{ certificate.serial_number }}</dd></div>
-            <div><dt class="inline font-medium">Holder:</dt> <dd class="inline">{{ certificate.recipient_name }}</dd></div>
-            <div><dt class="inline font-medium">Type:</dt> <dd class="inline">{{ certificate.get_recipient_type_display }}</dd></div>
+            <div><dt class="inline font-medium">{% translate "Number:" %}</dt> <dd class="inline">{{ certificate.serial_number }}</dd></div>
+            <div><dt class="inline font-medium">{% translate "Holder:" %}</dt> <dd class="inline">{{ certificate.recipient_name }}</dd></div>
+            <div><dt class="inline font-medium">{% translate "Type:" %}</dt> <dd class="inline">{{ certificate.get_recipient_type_display }}</dd></div>
             {% if certificate.award_title %}
-              <div><dt class="inline font-medium">Award:</dt> <dd class="inline">{{ certificate.award_title }}</dd></div>
+              <div><dt class="inline font-medium">{% translate "Award:" %}</dt> <dd class="inline">{{ certificate.award_title }}</dd></div>
             {% endif %}
-            <div><dt class="inline font-medium">Season:</dt> <dd class="inline">{{ certificate.season.name }}</dd></div>
-            <div><dt class="inline font-medium">Issued:</dt> <dd class="inline">{{ certificate.issued_at|date:"d M Y" }}</dd></div>
+            <div><dt class="inline font-medium">{% translate "Season:" %}</dt> <dd class="inline">{{ certificate.season.name }}</dd></div>
+            <div><dt class="inline font-medium">{% translate "Issued:" %}</dt> <dd class="inline">{{ certificate.issued_at|date:"d M Y" }}</dd></div>
           </dl>
           <a href="{% url 'certificates:download' certificate.verification_code %}"
              class="mt-4 inline-block rounded-md border border-green-400 px-4 py-2 text-sm font-medium text-green-800 hover:bg-green-100">
-            Download PDF
+            {% translate "Download PDF" %}
           </a>
         </div>
       {% elif certificate %}
         <div class="rounded-md border border-red-300 bg-red-50 p-5">
-          <p class="font-semibold text-red-800">✗ Certificate revoked</p>
+          <p class="font-semibold text-red-800">✗ {% translate "Certificate revoked" %}</p>
           <p class="mt-2 text-sm text-slate-700">
-            Certificate {{ certificate.serial_number }} was issued but has been revoked.
+            {% blocktranslate with serial=certificate.serial_number %}Certificate {{ serial }} was issued but has been revoked.{% endblocktranslate %}
           </p>
         </div>
       {% else %}
         <div class="rounded-md border border-red-300 bg-red-50 p-5">
-          <p class="font-semibold text-red-800">✗ Not found</p>
-          <p class="mt-2 text-sm text-slate-700">No certificate matches this number or code.</p>
+          <p class="font-semibold text-red-800">✗ {% translate "Not found" %}</p>
+          <p class="mt-2 text-sm text-slate-700">{% translate "No certificate matches this number or code." %}</p>
         </div>
       {% endif %}
     </div>

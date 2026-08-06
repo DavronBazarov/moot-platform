@@ -12,6 +12,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import Count, QuerySet
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views import View
 
 from apps.accounts.models import Roles
@@ -57,10 +58,10 @@ class InstitutionMergeView(ManagementRoleMixin, View):
         primary_id = request.POST.get("primary", "").strip()
         duplicate_id = request.POST.get("duplicate", "").strip()
         if not primary_id or not duplicate_id:
-            messages.error(request, "Select both a primary and a duplicate institution.")
+            messages.error(request, _("Select both a primary and a duplicate institution."))
             return redirect("institutions_mgmt:merge")
         if primary_id == duplicate_id:
-            messages.error(request, "Primary and duplicate institutions must be different.")
+            messages.error(request, _("Primary and duplicate institutions must be different."))
             return redirect("institutions_mgmt:merge")
 
         primary = get_object_or_404(Institution, pk=primary_id)
@@ -71,5 +72,9 @@ class InstitutionMergeView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, " ".join(exc.messages))
         else:
-            messages.success(request, f'Merged "{duplicate_name}" into "{primary.name}".')
+            messages.success(
+                request,
+                _('Merged "%(duplicate)s" into "%(primary)s".')
+                % {"duplicate": duplicate_name, "primary": primary.name},
+            )
         return redirect("institutions_mgmt:list")

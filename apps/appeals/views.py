@@ -14,6 +14,7 @@ from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.http import HttpRequest, HttpResponse, HttpResponseForbidden
 from django.shortcuts import redirect, render
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import TemplateView
 
@@ -60,10 +61,10 @@ class AppealListView(RepresentativeRequiredMixin, TemplateView):
             return guard
         self.team = _resolve_team(request)
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         if self.team.status != TeamStatus.APPROVED:
-            return HttpResponseForbidden("Appeals are only available for approved teams.")
+            return HttpResponseForbidden(_("Appeals are only available for approved teams."))
         return super().dispatch(request, *args, **kwargs)
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -91,10 +92,10 @@ class AppealCreateView(RepresentativeRequiredMixin, View):
             return guard
         self.team = _resolve_team(request)
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         if self.team.status != TeamStatus.APPROVED:
-            return HttpResponseForbidden("Appeals are only available for approved teams.")
+            return HttpResponseForbidden(_("Appeals are only available for approved teams."))
         return super().dispatch(request, *args, **kwargs)
 
     def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
@@ -118,7 +119,7 @@ class AppealCreateView(RepresentativeRequiredMixin, View):
             return self._render(form)
         for uploaded_file in request.FILES.getlist("evidence"):
             AppealEvidence.objects.create(appeal=appeal, file=uploaded_file)
-        messages.success(request, "Appeal submitted.")
+        messages.success(request, _("Appeal submitted."))
         return redirect("appeals:list")
 
     def _render(self, form: AppealForm) -> HttpResponse:

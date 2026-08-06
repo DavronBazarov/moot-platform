@@ -11,6 +11,7 @@ from typing import Any, ClassVar
 
 from django.db.models import Q, QuerySet
 from django.urls import reverse, reverse_lazy
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import CreateView, DeleteView, ListView, UpdateView
 
 from apps.accounts.models import Roles
@@ -61,7 +62,7 @@ class ManagementDeleteView(ManagementRoleMixin, DeleteView):
 
     template_name = "management/content/confirm_delete.html"
     list_url_name: str = ""
-    type_label: str = "item"
+    type_label: str = _("item")
 
     def get_success_url(self) -> str:
         return reverse(self.list_url_name)
@@ -106,7 +107,7 @@ class NewsUpdateView(ManagementRoleMixin, UpdateView):
 class NewsDeleteView(ManagementDeleteView):
     model = NewsPost
     list_url_name = "content_mgmt:news_list"
-    type_label = "news post"
+    type_label = _("news post")
 
 
 # -- Documents ---------------------------------------------------------------
@@ -138,7 +139,7 @@ class DocumentUpdateView(ManagementRoleMixin, UpdateView):
 class DocumentDeleteView(ManagementDeleteView):
     model = OfficialDocument
     list_url_name = "content_mgmt:documents_list"
-    type_label = "document"
+    type_label = _("document")
 
 
 # -- Media ---------------------------------------------------------------------
@@ -170,7 +171,7 @@ class MediaUpdateView(ManagementRoleMixin, UpdateView):
 class MediaDeleteView(ManagementDeleteView):
     model = MediaItem
     list_url_name = "content_mgmt:media_list"
-    type_label = "media item"
+    type_label = _("media item")
 
 
 # -- Sponsors --------------------------------------------------------------------
@@ -202,7 +203,7 @@ class SponsorUpdateView(ManagementRoleMixin, UpdateView):
 class SponsorDeleteView(ManagementDeleteView):
     model = Sponsor
     list_url_name = "content_mgmt:sponsors_list"
-    type_label = "sponsor"
+    type_label = _("sponsor")
 
 
 # -- Opportunities ---------------------------------------------------------------
@@ -234,4 +235,4 @@ class OpportunityUpdateView(ManagementRoleMixin, UpdateView):
 class OpportunityDeleteView(ManagementDeleteView):
     model = Opportunity
     list_url_name = "content_mgmt:opportunities_list"
-    type_label = "opportunity"
+    type_label = _("opportunity")

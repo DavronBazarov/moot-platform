@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Conflict declarations — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Conflict declarations" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-2 text-2xl font-semibold tracking-tight">Conflict of interest declarations</h1>
+<h1 class="mb-2 text-2xl font-semibold tracking-tight">{% translate "Conflict of interest declarations" %}</h1>
 
 {% if not season %}
-  <p class="mb-6 text-slate-500">No competition season is currently configured.</p>
+  <p class="mb-6 text-slate-500">{% translate "No competition season is currently configured." %}</p>
 {% else %}
   <p class="mb-6 text-sm text-slate-500">{{ season.name }}</p>
 
@@ -16,11 +17,11 @@
         <thead class="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide
                        text-slate-500">
           <tr>
-            <th class="px-4 py-2">Type</th>
-            <th class="px-4 py-2">Scope</th>
-            <th class="px-4 py-2">Conflict?</th>
-            <th class="px-4 py-2">Details</th>
-            <th class="px-4 py-2">Status</th>
+            <th class="px-4 py-2">{% translate "Type" %}</th>
+            <th class="px-4 py-2">{% translate "Scope" %}</th>
+            <th class="px-4 py-2">{% translate "Conflict?" %}</th>
+            <th class="px-4 py-2">{% translate "Details" %}</th>
+            <th class="px-4 py-2">{% translate "Status" %}</th>
             <th class="px-4 py-2"></th>
           </tr>
         </thead>
@@ -36,16 +37,16 @@
                 {% elif declaration.institution %}
                   {{ declaration.institution.name }}
                 {% else %}
-                  Whole season
+                  {% translate "Whole season" %}
                 {% endif %}
               </td>
               <td class="whitespace-nowrap px-4 py-2">
                 {% if declaration.has_conflict %}
                   <span class="rounded-full border border-red-300 bg-red-50 px-2 py-0.5 text-xs
-                               font-medium text-red-800">Conflict</span>
+                               font-medium text-red-800">{% translate "Conflict" %}</span>
                 {% else %}
                   <span class="rounded-full border border-green-300 bg-green-50 px-2 py-0.5
-                               text-xs font-medium text-green-800">No conflict</span>
+                               text-xs font-medium text-green-800">{% translate "No conflict" %}</span>
                 {% endif %}
               </td>
               <td class="px-4 py-2">{{ declaration.details|default:"—" }}</td>
@@ -53,11 +54,11 @@
                 {% if declaration.confirmed_at %}
                   <span class="rounded-full border border-slate-300 bg-slate-50 px-2 py-0.5
                                text-xs font-medium text-slate-700">
-                    Confirmed {{ declaration.confirmed_at|date:"Y-m-d H:i" }}
+                    {% blocktranslate with confirmed_date=declaration.confirmed_at|date:"Y-m-d H:i" %}Confirmed {{ confirmed_date }}{% endblocktranslate %}
                   </span>
                 {% else %}
                   <span class="rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5
-                               text-xs font-medium text-amber-800">Unconfirmed</span>
+                               text-xs font-medium text-amber-800">{% translate "Unconfirmed" %}</span>
                 {% endif %}
               </td>
               <td class="whitespace-nowrap px-4 py-2 text-right">
@@ -66,7 +67,7 @@
                         action="{% url 'judges:conflict-confirm' declaration.pk %}" class="inline">
                     {% csrf_token %}
                     <button type="submit" class="text-slate-700 underline hover:text-slate-900">
-                      Confirm
+                      {% translate "Confirm" %}
                     </button>
                   </form>
                 {% endif %}
@@ -77,12 +78,12 @@
       </table>
     </div>
   {% else %}
-    <p class="mb-6 text-slate-500">No declarations yet.</p>
+    <p class="mb-6 text-slate-500">{% translate "No declarations yet." %}</p>
   {% endif %}
 
   <div class="max-w-lg rounded-lg border border-slate-200 bg-white p-6">
     <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
-      New declaration
+      {% translate "New declaration" %}
     </h3>
     {% if form.non_field_errors %}
       <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
@@ -99,7 +100,7 @@
       <button type="submit"
               class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
                      hover:bg-slate-800">
-        Submit declaration
+        {% translate "Submit declaration" %}
       </button>
     </form>
   </div>
@@ -107,7 +108,7 @@
 
 <p class="mt-6">
   <a href="{% url 'judges:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
-    Back to dashboard
+    {% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

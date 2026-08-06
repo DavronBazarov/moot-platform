@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 from apps.common.storages import private_storage
@@ -11,14 +12,14 @@ from apps.institutions.models import Institution
 class TeamStatus(models.TextChoices):
     """TZ FR-TEAM-007: jamoa arizasi holatlari."""
 
-    DRAFT = "draft", "Draft"
-    SUBMITTED = "submitted", "Submitted"
-    UNDER_REVIEW = "under_review", "Under Review"
-    NEEDS_CORRECTION = "needs_correction", "Needs Correction"
-    APPROVED = "approved", "Approved"
-    REJECTED = "rejected", "Rejected"
-    WITHDRAWN = "withdrawn", "Withdrawn"
-    DISQUALIFIED = "disqualified", "Disqualified"
+    DRAFT = "draft", _("Draft")
+    SUBMITTED = "submitted", _("Submitted")
+    UNDER_REVIEW = "under_review", _("Under Review")
+    NEEDS_CORRECTION = "needs_correction", _("Needs Correction")
+    APPROVED = "approved", _("Approved")
+    REJECTED = "rejected", _("Rejected")
+    WITHDRAWN = "withdrawn", _("Withdrawn")
+    DISQUALIFIED = "disqualified", _("Disqualified")
 
 
 class Team(BaseModel):
@@ -75,9 +76,9 @@ class Team(BaseModel):
 
 
 class StudyLevel(models.TextChoices):
-    BACHELOR = "bachelor", "Bachelor"
-    MASTER = "master", "Master"
-    OTHER = "other", "Other"
+    BACHELOR = "bachelor", _("Bachelor")
+    MASTER = "master", _("Master")
+    OTHER = "other", _("Other")
 
 
 class TeamMember(BaseModel):
@@ -128,16 +129,16 @@ class Coach(BaseModel):
     phone = models.CharField(max_length=50, blank=True)
 
     class Meta:
-        verbose_name_plural = "coaches"
+        verbose_name_plural = _("coaches")
 
     def __str__(self) -> str:
         return f"{self.last_name} {self.first_name}"
 
 
 class ChangeRequestStatus(models.TextChoices):
-    SUBMITTED = "submitted", "Submitted"
-    APPROVED = "approved", "Approved"
-    REJECTED = "rejected", "Rejected"
+    SUBMITTED = "submitted", _("Submitted")
+    APPROVED = "approved", _("Approved")
+    REJECTED = "rejected", _("Rejected")
 
 
 class TeamChangeRequest(BaseModel):

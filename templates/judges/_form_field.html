@@ -1,3 +1,4 @@
+{% load i18n %}
 {% comment %}
   Renders a single bound form field with the project's Tailwind styling.
   Expects `field` (a BoundField) in context — used via {% include %}, which
@@ -15,7 +16,7 @@
     </label>
     {{ field }}
     {% if field.field.widget.input_type == 'file' and field.value %}
-      <p class="mt-1 text-xs text-slate-500">Current file: {{ field.value }}</p>
+      <p class="mt-1 text-xs text-slate-500">{% blocktranslate with filename=field.value %}Current file: {{ filename }}{% endblocktranslate %}</p>
     {% endif %}
   {% endif %}
   {% if field.help_text %}

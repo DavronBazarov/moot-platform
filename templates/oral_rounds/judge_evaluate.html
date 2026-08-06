@@ -1,75 +1,76 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Evaluate {{ team.anonymous_code }} — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Evaluate" %} {{ team.anonymous_code }} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <h1 class="mb-2 text-2xl font-semibold tracking-tight">
-  Oral evaluation — <span class="font-mono">{{ team.anonymous_code }}</span>
+  {% translate "Oral evaluation" %} — <span class="font-mono">{{ team.anonymous_code }}</span>
 </h1>
 <p class="mb-6 text-sm text-slate-500">
-  {{ oral_round.stage.name }} — Round {{ oral_round.round_number }}
+  {{ oral_round.stage.name }} — {% blocktranslate with n=oral_round.round_number %}Round {{ n }}{% endblocktranslate %}
 </p>
 
 {% if evaluation %}
   {# -- Read-only summary: a submitted oral evaluation cannot be edited here -- #}
   <div class="rounded-lg border border-slate-200 bg-white p-6">
     <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
-      Submitted evaluation
+      {% translate "Submitted evaluation" %}
     </h2>
     <dl class="mb-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
       <div>
-        <dt class="text-slate-500">Legal knowledge</dt>
+        <dt class="text-slate-500">{% translate "Legal knowledge" %}</dt>
         <dd class="font-medium">
           {{ evaluation.legal_knowledge_score }} / {{ criteria_max.legal_knowledge_score }}
         </dd>
       </div>
       <div>
-        <dt class="text-slate-500">Answers</dt>
+        <dt class="text-slate-500">{% translate "Answers" %}</dt>
         <dd class="font-medium">{{ evaluation.answers_score }} / {{ criteria_max.answers_score }}</dd>
       </div>
       <div>
-        <dt class="text-slate-500">Advocacy</dt>
+        <dt class="text-slate-500">{% translate "Advocacy" %}</dt>
         <dd class="font-medium">
           {{ evaluation.advocacy_score }} / {{ criteria_max.advocacy_score }}
         </dd>
       </div>
       <div>
-        <dt class="text-slate-500">Rebuttal</dt>
+        <dt class="text-slate-500">{% translate "Rebuttal" %}</dt>
         <dd class="font-medium">
           {{ evaluation.rebuttal_score }} / {{ criteria_max.rebuttal_score }}
         </dd>
       </div>
       <div>
-        <dt class="text-slate-500">Etiquette</dt>
+        <dt class="text-slate-500">{% translate "Etiquette" %}</dt>
         <dd class="font-medium">
           {{ evaluation.etiquette_score }} / {{ criteria_max.etiquette_score }}
         </dd>
       </div>
       <div>
-        <dt class="text-slate-500">Total</dt>
+        <dt class="text-slate-500">{% translate "Total" %}</dt>
         <dd class="text-lg font-semibold">{{ evaluation.total_score }} / 75</dd>
       </div>
     </dl>
 
     {% if evaluation.comments %}
       <div class="mb-6">
-        <p class="text-slate-500">Comments</p>
+        <p class="text-slate-500">{% translate "Comments" %}</p>
         <p class="whitespace-pre-line">{{ evaluation.comments }}</p>
       </div>
     {% endif %}
 
     <h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
-      Speaker scores
+      {% translate "Speaker scores" %}
     </h3>
     {% if speaker_rows %}
       <div class="overflow-x-auto">
         <table class="min-w-full divide-y divide-slate-200 text-sm">
           <thead class="text-left text-xs font-medium uppercase tracking-wide text-slate-500">
             <tr>
-              <th class="py-1 pr-4">Name</th>
-              <th class="py-1 pr-4">Score</th>
-              <th class="py-1 pr-4">Best-speaker eligible</th>
-              <th class="py-1">Notes</th>
+              <th class="py-1 pr-4">{% translate "Name" %}</th>
+              <th class="py-1 pr-4">{% translate "Score" %}</th>
+              <th class="py-1 pr-4">{% translate "Best-speaker eligible" %}</th>
+              <th class="py-1">{% translate "Notes" %}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
@@ -81,7 +82,7 @@
                 </td>
                 <td class="py-1 pr-4">
                   {% if row.speaker %}
-                    {% if row.speaker.eligible_for_best_speaker %}Yes{% else %}No{% endif %}
+                    {% if row.speaker.eligible_for_best_speaker %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}
                   {% else %}
                     —
                   {% endif %}
@@ -93,12 +94,12 @@
         </table>
       </div>
     {% else %}
-      <p class="text-slate-500">No active team members.</p>
+      <p class="text-slate-500">{% translate "No active team members." %}</p>
     {% endif %}
 
     <p class="mt-6 text-sm text-slate-500">
-      Submitted {{ evaluation.submitted_at|date:"Y-m-d H:i" }}. Submitted evaluations are locked —
-      contact the organizers if this needs to be reopened.
+      {% blocktranslate with submitted_at=evaluation.submitted_at|date:"Y-m-d H:i" %}Submitted {{ submitted_at }}. Submitted evaluations are locked —
+      contact the organizers if this needs to be reopened.{% endblocktranslate %}
     </p>
   </div>
 {% else %}
@@ -124,18 +125,17 @@
     </div>
 
     <div class="rounded-md border border-slate-200 bg-slate-50 px-4 py-3 text-sm">
-      Running total: <span id="eval-total" class="font-semibold">0</span> / 75
+      {% translate "Running total:" %} <span id="eval-total" class="font-semibold">0</span> / 75
     </div>
 
     {% include "judges/_form_field.html" with field=form.comments %}
 
     <div>
       <h3 class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
-        Speaker scores — best-speaker nomination (FR-OEV-002)
+        {% translate "Speaker scores — best-speaker nomination" %} (FR-OEV-002)
       </h3>
       <p class="mb-3 text-xs text-slate-500">
-        Fill in a score only for members who spoke; rows left blank are not counted for
-        best-speaker eligibility.
+        {% translate "Fill in a score only for members who spoke; rows left blank are not counted for best-speaker eligibility." %}
       </p>
       {{ formset.management_form }}
       {% if formset.non_form_errors %}
@@ -152,10 +152,10 @@
             <thead class="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide
                            text-slate-500">
               <tr>
-                <th class="px-3 py-2">Name</th>
-                <th class="px-3 py-2">Score</th>
-                <th class="px-3 py-2">Best-speaker eligible</th>
-                <th class="px-3 py-2">Notes</th>
+                <th class="px-3 py-2">{% translate "Name" %}</th>
+                <th class="px-3 py-2">{% translate "Score" %}</th>
+                <th class="px-3 py-2">{% translate "Best-speaker eligible" %}</th>
+                <th class="px-3 py-2">{% translate "Notes" %}</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-100">
@@ -179,16 +179,17 @@
           </table>
         </div>
       {% else %}
-        <p class="text-slate-500">No active team members to score.</p>
+        <p class="text-slate-500">{% translate "No active team members to score." %}</p>
       {% endif %}
     </div>
 
     <div class="flex flex-wrap gap-3">
+      {% translate "Once submitted, this evaluation is locked and cannot be changed. Continue?" as submit_confirm %}
       <button type="submit"
-              onclick="return confirm('Once submitted, this evaluation is locked and cannot be changed. Continue?');"
+              onclick="return confirm('{{ submit_confirm|escapejs }}');"
               class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
                      hover:bg-slate-800">
-        Submit evaluation
+        {% translate "Submit evaluation" %}
       </button>
     </div>
   </form>
@@ -196,7 +197,7 @@
 
 <p class="mt-6">
   <a href="{% url 'oral_rounds:judge-rounds' %}" class="text-sm text-slate-500 hover:text-slate-700">
-    Back to oral rounds
+    {% translate "Back to oral rounds" %}
   </a>
 </p>
 {% endblock %}

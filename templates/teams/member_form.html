@@ -1,14 +1,15 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}
-  {% if is_create %}Add member{% else %}Edit member{% endif %}
+  {% if is_create %}{% translate "Add member" %}{% else %}{% translate "Edit member" %}{% endif %}
   — International Digital Law Moot
 {% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-2xl">
   <h1 class="mb-6 text-2xl font-semibold tracking-tight">
-    {% if is_create %}Add team member{% else %}Edit team member{% endif %}
+    {% if is_create %}{% translate "Add team member" %}{% else %}{% translate "Edit team member" %}{% endif %}
   </h1>
 
   {% if form.non_field_errors %}
@@ -29,10 +30,10 @@
       <button type="submit"
               class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
                      hover:bg-slate-800">
-        {% if is_create %}Add member{% else %}Save{% endif %}
+        {% if is_create %}{% translate "Add member" %}{% else %}{% translate "Save" %}{% endif %}
       </button>
       <a href="{% url 'teams:members' %}" class="text-sm text-slate-500 hover:text-slate-700">
-        Cancel
+        {% translate "Cancel" %}
       </a>
     </div>
   </form>

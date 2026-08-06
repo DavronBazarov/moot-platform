@@ -1,6 +1,7 @@
 """Forms for the team-facing Case (Fabula) UI (TZ FR-CLA-002)."""
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 TEXTAREA_CLASSES = (
     "w-full rounded-md border border-slate-300 px-3 py-2 text-sm "
@@ -17,7 +18,7 @@ class QuestionForm(forms.Form):
     """
 
     question = forms.CharField(
-        label="Your question",
+        label=_("Your question"),
         max_length=5000,
         widget=forms.Textarea(attrs={"rows": 5, "class": TEXTAREA_CLASSES}),
     )

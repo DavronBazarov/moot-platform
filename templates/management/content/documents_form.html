@@ -1,12 +1,13 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}{% if document %}Edit Document{% else %}New Document{% endif %} — Management{% endblock %}
+{% block title %}{% if document %}{% translate "Edit Document" %}{% else %}{% translate "New Document" %}{% endif %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
-  <a href="{% url 'content_mgmt:documents_list' %}" class="text-sm text-slate-500 hover:underline">&larr; Documents</a>
+  <a href="{% url 'content_mgmt:documents_list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "Documents" %}</a>
   <h1 class="mt-2 text-2xl font-bold tracking-tight">
-    {% if document %}Edit {{ document.title }}{% else %}New document{% endif %}
+    {% if document %}{% blocktranslate with title=document.title %}Edit {{ title }}{% endblocktranslate %}{% else %}{% translate "New document" %}{% endif %}
   </h1>
 </div>
 
@@ -16,9 +17,9 @@
 
   <div class="flex items-center gap-3 pt-2">
     <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      Save
+      {% translate "Save" %}
     </button>
-    <a href="{% url 'content_mgmt:documents_list' %}" class="text-sm text-slate-500 hover:underline">Cancel</a>
+    <a href="{% url 'content_mgmt:documents_list' %}" class="text-sm text-slate-500 hover:underline">{% translate "Cancel" %}</a>
   </div>
 </form>
 {% endblock %}

@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 from apps.common.storages import private_storage
@@ -9,12 +10,12 @@ from apps.competitions.models import Season
 class CertificateType(models.TextChoices):
     """TZ FR-CER-001: qabul qiluvchi toifalari."""
 
-    PARTICIPANT = "participant", "Participant"
-    COACH = "coach", "Coach"
-    JUDGE = "judge", "Judge"
-    EXPERT = "expert", "Expert"
-    ORGANIZER = "organizer", "Organizer"
-    WINNER = "winner", "Winner / Award"
+    PARTICIPANT = "participant", _("Participant")
+    COACH = "coach", _("Coach")
+    JUDGE = "judge", _("Judge")
+    EXPERT = "expert", _("Expert")
+    ORGANIZER = "organizer", _("Organizer")
+    WINNER = "winner", _("Winner / Award")
 
 
 class CertificateTemplate(BaseModel):
@@ -28,8 +29,10 @@ class CertificateTemplate(BaseModel):
         max_length=20, choices=CertificateType.choices, default=CertificateType.PARTICIPANT
     )
     html_template = models.TextField(
-        help_text="Django template: {{ recipient_name }}, {{ role }}, {{ team_name }}, "
-        "{{ season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
+        help_text=_(
+            "Django template: {{ recipient_name }}, {{ role }}, {{ team_name }}, "
+            "{{ season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
+        )
     )
     background_file = models.ImageField(upload_to="cert_backgrounds/", null=True, blank=True)
     is_active = models.BooleanField(default=True)
@@ -46,7 +49,7 @@ class Certificate(BaseModel):
     recipient_name = models.CharField(max_length=255)
     recipient_email = models.EmailField(blank=True)
     recipient_reference = models.CharField(
-        max_length=64, blank=True, help_text="TeamMember/Judge/Coach ID (ixtiyoriy)"
+        max_length=64, blank=True, help_text=_("TeamMember/Judge/Coach ID (optional)")
     )
     team_or_institution = models.CharField(max_length=255, blank=True)
     award_title = models.CharField(max_length=255, blank=True)

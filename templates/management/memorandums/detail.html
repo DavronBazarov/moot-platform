@@ -1,10 +1,11 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}{{ memorandum.team.anonymous_code }} — {{ memorandum.get_side_display }} — Management{% endblock %}
+{% block title %}{{ memorandum.team.anonymous_code }} — {{ memorandum.get_side_display }} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
-  <a href="{% url 'memorandums_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; Memorandums</a>
+  <a href="{% url 'memorandums_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "Memorandums" %}</a>
   <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
     <h1 class="text-2xl font-bold tracking-tight">
       {{ memorandum.team.anonymous_code|default:"—" }} — {{ memorandum.get_side_display }}
@@ -20,37 +21,37 @@
   <div class="space-y-6 lg:col-span-2">
 
     <section class="rounded-md border border-slate-200 bg-white p-5">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Memorandum</h2>
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{% translate "Memorandum" %}</h2>
       <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-        <div><dt class="text-slate-500">Season</dt><dd>{{ memorandum.season }}</dd></div>
-        <div><dt class="text-slate-500">Institution</dt><dd>{{ memorandum.team.institution|default:"—" }}</dd></div>
-        <div><dt class="text-slate-500">Side</dt><dd>{{ memorandum.get_side_display }}</dd></div>
-        <div><dt class="text-slate-500">Status</dt><dd>{{ memorandum.get_status_display }}</dd></div>
-        <div><dt class="text-slate-500">Deadline</dt><dd>{{ deadline.ends_at|default:"—" }}</dd></div>
-        <div><dt class="text-slate-500">Submitted at</dt><dd>{{ memorandum.submitted_at|default:"—" }}</dd></div>
-        <div><dt class="text-slate-500">Late minutes</dt><dd>{{ memorandum.late_minutes }}</dd></div>
+        <div><dt class="text-slate-500">{% translate "Season" %}</dt><dd>{{ memorandum.season }}</dd></div>
+        <div><dt class="text-slate-500">{% translate "Institution" %}</dt><dd>{{ memorandum.team.institution|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">{% translate "Side" %}</dt><dd>{{ memorandum.get_side_display }}</dd></div>
+        <div><dt class="text-slate-500">{% translate "Status" %}</dt><dd>{{ memorandum.get_status_display }}</dd></div>
+        <div><dt class="text-slate-500">{% translate "Deadline" %}</dt><dd>{{ deadline.ends_at|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">{% translate "Submitted at" %}</dt><dd>{{ memorandum.submitted_at|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">{% translate "Late minutes" %}</dt><dd>{{ memorandum.late_minutes }}</dd></div>
         <div>
-          <dt class="text-slate-500">Penalty points</dt>
+          <dt class="text-slate-500">{% translate "Penalty points" %}</dt>
           <dd>
             {{ memorandum.penalty_points }}
             {% if memorandum.penalty_overridden %}
               <span class="ml-1 inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
-                overridden
+                {% translate "overridden" %}
               </span>
             {% endif %}
           </dd>
         </div>
         <div>
-          <dt class="text-slate-500">Anonymity status</dt>
+          <dt class="text-slate-500">{% translate "Anonymity status" %}</dt>
           <dd>{{ memorandum.get_anonymity_status_display }}</dd>
         </div>
         <div>
-          <dt class="text-slate-500">Late exception granted</dt>
-          <dd>{{ memorandum.late_exception_granted|yesno:"Yes,No" }}</dd>
+          <dt class="text-slate-500">{% translate "Late exception granted" %}</dt>
+          <dd>{% if memorandum.late_exception_granted %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</dd>
         </div>
         {% if memorandum.late_exception_reason %}
           <div class="col-span-2">
-            <dt class="text-slate-500">Late exception reason</dt>
+            <dt class="text-slate-500">{% translate "Late exception reason" %}</dt>
             <dd>{{ memorandum.late_exception_reason }}</dd>
           </div>
         {% endif %}
@@ -59,19 +60,19 @@
 
     <section class="rounded-md border border-slate-200 bg-white p-5">
       <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
-        Versions ({{ versions|length }})
+        {% blocktranslate with count=versions|length %}Versions ({{ count }}){% endblocktranslate %}
       </h2>
       <div class="overflow-x-auto">
         <table class="w-full text-sm">
           <thead>
             <tr class="border-b border-slate-200 text-left text-slate-500">
               <th class="py-2 pr-3 font-medium">#</th>
-              <th class="py-2 pr-3 font-medium">Uploaded at</th>
-              <th class="py-2 pr-3 font-medium">Uploaded by</th>
-              <th class="py-2 pr-3 font-medium">Scan status</th>
-              <th class="py-2 pr-3 font-medium">Active</th>
-              <th class="py-2 pr-3 font-medium">Metadata issues</th>
-              <th class="py-2 pr-3 font-medium">Files</th>
+              <th class="py-2 pr-3 font-medium">{% translate "Uploaded at" %}</th>
+              <th class="py-2 pr-3 font-medium">{% translate "Uploaded by" %}</th>
+              <th class="py-2 pr-3 font-medium">{% translate "Scan status" %}</th>
+              <th class="py-2 pr-3 font-medium">{% translate "Active" %}</th>
+              <th class="py-2 pr-3 font-medium">{% translate "Metadata issues" %}</th>
+              <th class="py-2 pr-3 font-medium">{% translate "Files" %}</th>
             </tr>
           </thead>
           <tbody>
@@ -81,11 +82,11 @@
                 <td class="py-2 pr-3">{{ version.uploaded_at }}</td>
                 <td class="py-2 pr-3">{{ version.uploaded_by|default:"—" }}</td>
                 <td class="py-2 pr-3">{{ version.get_malware_scan_status_display }}</td>
-                <td class="py-2 pr-3">{{ version.is_active|yesno:"Yes,No" }}</td>
+                <td class="py-2 pr-3">{% if version.is_active %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</td>
                 <td class="py-2 pr-3">
                   {% with issues=version.metadata_check_result.issues %}
                     {% if issues %}
-                      <span class="text-red-600">{{ issues|length }} issue(s)</span>
+                      <span class="text-red-600">{% blocktranslate count counter=issues|length %}{{ counter }} issue{% plural %}{{ counter }} issues{% endblocktranslate %}</span>
                     {% else %}
                       <span class="text-slate-400">—</span>
                     {% endif %}
@@ -95,11 +96,11 @@
                   <a class="text-slate-600 hover:underline"
                      href="{% url 'memorandum_files:version-file' version.pk 'pdf' %}">PDF</a>
                   <a class="ml-2 text-slate-600 hover:underline"
-                     href="{% url 'memorandum_files:version-file' version.pk 'editable' %}">Editable</a>
+                     href="{% url 'memorandum_files:version-file' version.pk 'editable' %}">{% translate "Editable" %}</a>
                 </td>
               </tr>
             {% empty %}
-              <tr><td colspan="7" class="py-4 text-center text-slate-400">No versions uploaded yet.</td></tr>
+              <tr><td colspan="7" class="py-4 text-center text-slate-400">{% translate "No versions uploaded yet." %}</td></tr>
             {% endfor %}
           </tbody>
         </table>
@@ -107,21 +108,21 @@
     </section>
 
     <section class="rounded-md border border-slate-200 bg-white p-5">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">AI declaration</h2>
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{% translate "AI declaration" %}</h2>
       {% if ai_declaration %}
         <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-          <div><dt class="text-slate-500">Used AI</dt><dd>{{ ai_declaration.used_ai|yesno:"Yes,No" }}</dd></div>
-          <div><dt class="text-slate-500">Tools</dt><dd>{{ ai_declaration.tools|default:"—" }}</dd></div>
-          <div><dt class="text-slate-500">Purpose</dt><dd>{{ ai_declaration.purpose|default:"—" }}</dd></div>
-          <div><dt class="text-slate-500">Confirmed by</dt><dd>{{ ai_declaration.confirmed_by|default:"—" }}</dd></div>
-          <div><dt class="text-slate-500">Confirmed at</dt><dd>{{ ai_declaration.confirmed_at|default:"—" }}</dd></div>
+          <div><dt class="text-slate-500">{% translate "Used AI" %}</dt><dd>{% if ai_declaration.used_ai %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</dd></div>
+          <div><dt class="text-slate-500">{% translate "Tools" %}</dt><dd>{{ ai_declaration.tools|default:"—" }}</dd></div>
+          <div><dt class="text-slate-500">{% translate "Purpose" %}</dt><dd>{{ ai_declaration.purpose|default:"—" }}</dd></div>
+          <div><dt class="text-slate-500">{% translate "Confirmed by" %}</dt><dd>{{ ai_declaration.confirmed_by|default:"—" }}</dd></div>
+          <div><dt class="text-slate-500">{% translate "Confirmed at" %}</dt><dd>{{ ai_declaration.confirmed_at|default:"—" }}</dd></div>
           <div class="col-span-2">
-            <dt class="text-slate-500">Usage description</dt>
+            <dt class="text-slate-500">{% translate "Usage description" %}</dt>
             <dd>{{ ai_declaration.usage_description|default:"—" }}</dd>
           </div>
         </dl>
       {% else %}
-        <p class="text-sm text-slate-400">No AI declaration submitted yet.</p>
+        <p class="text-sm text-slate-400">{% translate "No AI declaration submitted yet." %}</p>
       {% endif %}
     </section>
   </div>
@@ -129,42 +130,42 @@
   <div class="space-y-4">
     <section class="rounded-md border border-slate-200 bg-white p-5">
       <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
-        Penalty override (BR-PEN-002)
+        {% translate "Penalty override (BR-PEN-002)" %}
       </h2>
       <form method="post" action="{% url 'memorandums_mgmt:penalty' memorandum.pk %}" class="space-y-3">
         {% csrf_token %}
         {% include "management/includes/form_fields.html" with form=penalty_form %}
         <button type="submit"
                 class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-          Override penalty
+          {% translate "Override penalty" %}
         </button>
       </form>
     </section>
 
     <section class="rounded-md border border-slate-200 bg-white p-5">
       <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
-        Late-submission exception (FR-MEM-008)
+        {% translate "Late-submission exception (FR-MEM-008)" %}
       </h2>
       <form method="post" action="{% url 'memorandums_mgmt:exception' memorandum.pk %}" class="space-y-3">
         {% csrf_token %}
         {% include "management/includes/form_fields.html" with form=exception_form %}
         <button type="submit"
                 class="w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500">
-          Grant exception
+          {% translate "Grant exception" %}
         </button>
       </form>
     </section>
 
     <section class="rounded-md border border-slate-200 bg-white p-5">
       <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
-        Anonymity status (FR-MEM-005)
+        {% translate "Anonymity status (FR-MEM-005)" %}
       </h2>
       <form method="post" action="{% url 'memorandums_mgmt:anonymity' memorandum.pk %}" class="space-y-3">
         {% csrf_token %}
         {% include "management/includes/form_fields.html" with form=anonymity_form %}
         <button type="submit"
                 class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-          Update anonymity status
+          {% translate "Update anonymity status" %}
         </button>
       </form>
     </section>

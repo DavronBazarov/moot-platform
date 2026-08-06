@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 from apps.competitions.models import Season
@@ -8,17 +9,17 @@ from apps.teams.models import Team, TeamMember
 
 
 class StageType(models.TextChoices):
-    QUALIFYING = "qualifying", "Qualifying"
-    QUARTERFINAL = "quarterfinal", "Quarterfinal"
-    SEMIFINAL = "semifinal", "Semifinal"
-    FINAL = "final", "Final"
-    OTHER = "other", "Other"
+    QUALIFYING = "qualifying", _("Qualifying")
+    QUARTERFINAL = "quarterfinal", _("Quarterfinal")
+    SEMIFINAL = "semifinal", _("Semifinal")
+    FINAL = "final", _("Final")
+    OTHER = "other", _("Other")
 
 
 class PairingMethod(models.TextChoices):
-    RANDOM = "random", "Random Draw"
-    SEED = "seed", "Seeded by Ranking"
-    MANUAL = "manual", "Manual / Admin Draw"
+    RANDOM = "random", _("Random Draw")
+    SEED = "seed", _("Seeded by Ranking")
+    MANUAL = "manual", _("Manual / Admin Draw")
 
 
 class RoundStage(BaseModel):
@@ -44,9 +45,9 @@ class RoundStage(BaseModel):
 
 class Venue(BaseModel):
     class VenueType(models.TextChoices):
-        OFFLINE = "offline", "Offline"
-        ONLINE = "online", "Online"
-        HYBRID = "hybrid", "Hybrid"
+        OFFLINE = "offline", _("Offline")
+        ONLINE = "online", _("Online")
+        HYBRID = "hybrid", _("Hybrid")
 
     season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="venues")
     name = models.CharField(max_length=255)
@@ -62,13 +63,13 @@ class Venue(BaseModel):
 class RoundStatus(models.TextChoices):
     """TZ §11.4 raund holat mashinasi."""
 
-    DRAFT = "draft", "Draft"
-    SCHEDULED = "scheduled", "Scheduled"
-    READY = "ready", "Ready"
-    IN_PROGRESS = "in_progress", "In Progress"
-    COMPLETED = "completed", "Completed"
-    SCORES_PENDING = "scores_pending", "Scores Pending"
-    FINALIZED = "finalized", "Finalized"
+    DRAFT = "draft", _("Draft")
+    SCHEDULED = "scheduled", _("Scheduled")
+    READY = "ready", _("Ready")
+    IN_PROGRESS = "in_progress", _("In Progress")
+    COMPLETED = "completed", _("Completed")
+    SCORES_PENDING = "scores_pending", _("Scores Pending")
+    FINALIZED = "finalized", _("Finalized")
 
 
 class OralRound(BaseModel):
@@ -121,17 +122,17 @@ class RoundJudge(BaseModel):
 
 
 class TimerSegment(models.TextChoices):
-    CLAIMANT_MAIN = "claimant_main", "Claimant — Main (15 min)"
-    CLAIMANT_REBUTTAL = "claimant_rebuttal", "Claimant — Rebuttal (3 min)"
-    RESPONDENT_MAIN = "respondent_main", "Respondent — Main (15 min)"
-    RESPONDENT_FINAL = "respondent_final", "Respondent — Final Reply (3 min)"
+    CLAIMANT_MAIN = "claimant_main", _("Claimant — Main (15 min)")
+    CLAIMANT_REBUTTAL = "claimant_rebuttal", _("Claimant — Rebuttal (3 min)")
+    RESPONDENT_MAIN = "respondent_main", _("Respondent — Main (15 min)")
+    RESPONDENT_FINAL = "respondent_final", _("Respondent — Final Reply (3 min)")
 
 
 class TimerStatus(models.TextChoices):
-    IDLE = "idle", "Idle"
-    RUNNING = "running", "Running"
-    PAUSED = "paused", "Paused"
-    FINISHED = "finished", "Finished"
+    IDLE = "idle", _("Idle")
+    RUNNING = "running", _("Running")
+    PAUSED = "paused", _("Paused")
+    FINISHED = "finished", _("Finished")
 
 
 class TimerSession(BaseModel):

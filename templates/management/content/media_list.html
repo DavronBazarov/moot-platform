@@ -1,23 +1,26 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}Media — Management{% endblock %}
+{% block title %}{% translate "Media" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6 flex items-center justify-between">
-  <h1 class="text-2xl font-bold tracking-tight">Media</h1>
+  <h1 class="text-2xl font-bold tracking-tight">{% translate "Media" %}</h1>
 </div>
 
 {% url 'content_mgmt:media_create' as create_url %}
-{% include "management/includes/list_toolbar.html" with create_url=create_url create_label="New media item" search_placeholder="Search by title…" %}
+{% translate "New media item" as create_label %}
+{% translate "Search by title…" as search_placeholder %}
+{% include "management/includes/list_toolbar.html" with create_url=create_url create_label=create_label search_placeholder=search_placeholder %}
 
 <div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
   <table class="w-full text-sm">
     <thead>
       <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
-        <th class="px-4 py-3 font-medium">Title</th>
-        <th class="px-4 py-3 font-medium">Type</th>
-        <th class="px-4 py-3 font-medium">Season</th>
-        <th class="px-4 py-3 font-medium">Published at</th>
+        <th class="px-4 py-3 font-medium">{% translate "Title" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Type" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Season" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Published at" %}</th>
         <th class="px-4 py-3 font-medium"></th>
       </tr>
     </thead>
@@ -33,13 +36,13 @@
           <td class="px-4 py-3">{{ media_item.season|default:"—" }}</td>
           <td class="px-4 py-3">{{ media_item.published_at|default:"—" }}</td>
           <td class="px-4 py-3 text-right">
-            <a href="{% url 'content_mgmt:media_edit' media_item.pk %}" class="text-slate-600 hover:underline">Edit</a>
-            <a href="{% url 'content_mgmt:media_delete' media_item.pk %}" class="ml-3 text-red-600 hover:underline">Delete</a>
+            <a href="{% url 'content_mgmt:media_edit' media_item.pk %}" class="text-slate-600 hover:underline">{% translate "Edit" %}</a>
+            <a href="{% url 'content_mgmt:media_delete' media_item.pk %}" class="ml-3 text-red-600 hover:underline">{% translate "Delete" %}</a>
           </td>
         </tr>
       {% empty %}
         <tr>
-          <td colspan="5" class="px-4 py-6 text-center text-slate-400">No media items yet.</td>
+          <td colspan="5" class="px-4 py-6 text-center text-slate-400">{% translate "No media items yet." %}</td>
         </tr>
       {% endfor %}
     </tbody>

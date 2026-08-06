@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 from apps.judges.models import JudgeProfile
@@ -7,9 +8,9 @@ from apps.memorandums.models import Memorandum
 
 
 class AssignmentStatus(models.TextChoices):
-    ASSIGNED = "assigned", "Assigned"
-    COMPLETED = "completed", "Completed"
-    REASSIGNED = "reassigned", "Reassigned"
+    ASSIGNED = "assigned", _("Assigned")
+    COMPLETED = "completed", _("Completed")
+    REASSIGNED = "reassigned", _("Reassigned")
 
 
 class WrittenAssignment(BaseModel):

@@ -1,38 +1,37 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}About — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "About" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-3xl">
-  <h1 class="text-3xl font-bold tracking-tight">About the Competition</h1>
+  <h1 class="text-3xl font-bold tracking-tight">{% translate "About the Competition" %}</h1>
 
   <div class="prose prose-slate mt-6 max-w-none space-y-4 text-slate-700">
     <p>
-      The <strong>International Digital Law Moot</strong> is an official competition organized
+      {% blocktranslate trimmed %}The <strong>International Digital Law Moot</strong> is an official competition organized
       by Tashkent State University of Law (TSUL), bringing together student teams from law
       schools to argue a simulated digital-law dispute before a panel of practicing and
-      academic judges.
+      academic judges.{% endblocktranslate %}
     </p>
     <p>
-      Teams research and draft written memorandums for both sides of a hypothetical case,
+      {% blocktranslate trimmed %}Teams research and draft written memorandums for both sides of a hypothetical case,
       then argue their positions in live oral rounds. Submissions are evaluated
       double-blind — judges never see a team's name or home institution, only an
-      anonymous participant code — so that every argument is assessed strictly on its merits.
+      anonymous participant code — so that every argument is assessed strictly on its merits.{% endblocktranslate %}
     </p>
     <p>
-      The competition aims to strengthen participants' skills in legal research, written
+      {% blocktranslate trimmed %}The competition aims to strengthen participants' skills in legal research, written
       advocacy and oral argumentation in the fast-evolving field of digital and technology
-      law, and to connect the next generation of lawyers across institutions.
+      law, and to connect the next generation of lawyers across institutions.{% endblocktranslate %}
     </p>
+    {% url 'content:rules' as rules_url %}
+    {% url 'content:calendar' as calendar_url %}
     <p>
-      For the full set of rules, see the
-      <a href="{% url 'content:rules' %}" class="font-medium text-slate-900 hover:underline">
-        Rules and Regulations
-      </a>
+      {% blocktranslate trimmed %}For the full set of rules, see the
+      <a href="{{ rules_url }}" class="font-medium text-slate-900 hover:underline">Rules and Regulations</a>
       page. For key dates, see the
-      <a href="{% url 'content:calendar' %}" class="font-medium text-slate-900 hover:underline">
-        Calendar
-      </a>.
+      <a href="{{ calendar_url }}" class="font-medium text-slate-900 hover:underline">Calendar</a>.{% endblocktranslate %}
     </p>
   </div>
 </div>

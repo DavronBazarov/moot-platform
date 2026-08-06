@@ -7,6 +7,7 @@ hajm limiti va bajariladigan (executable) fayllarni taqiqlash.
 from pathlib import Path
 
 from django.core.exceptions import ValidationError
+from django.utils.translation import gettext as _
 
 DOCUMENT_EXTENSIONS = {".pdf", ".doc", ".docx", ".jpg", ".jpeg", ".png"}
 EVIDENCE_EXTENSIONS = DOCUMENT_EXTENSIONS | {".xlsx", ".zip"}
@@ -56,16 +57,20 @@ def validate_upload(
     suffix = Path(name).suffix.lower()
 
     if suffix in FORBIDDEN_EXTENSIONS:
-        raise ValidationError(f"Executable and script files are not allowed: {name}")
+        raise ValidationError(
+            _("Executable and script files are not allowed: %(name)s") % {"name": name}
+        )
     allowed = allowed_extensions or DOCUMENT_EXTENSIONS
     if suffix not in allowed:
         raise ValidationError(
-            f"File type '{suffix or '(none)'}' is not allowed. "
-            f"Permitted: {', '.join(sorted(allowed))}"
+            _("File type '%(suffix)s' is not allowed. Permitted: %(allowed)s")
+            % {"suffix": suffix or "(none)", "allowed": ", ".join(sorted(allowed))}
         )
     size = getattr(uploaded_file, "size", 0) or 0
     if size > max_mb * 1024 * 1024:
-        raise ValidationError(f"File exceeds the {max_mb} MB limit: {name}")
+        raise ValidationError(
+            _("File exceeds the %(max_mb)s MB limit: %(name)s") % {"max_mb": max_mb, "name": name}
+        )
     return uploaded_file
 
 

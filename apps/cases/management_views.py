@@ -21,6 +21,7 @@ from django.db.models import QuerySet
 from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
@@ -125,10 +126,10 @@ class CaseFilePublishView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest, pk) -> HttpResponseRedirect:
         case_file = get_object_or_404(CaseFile, pk=pk)
         if case_file.published_at:
-            messages.error(request, "This case file version has already been published.")
+            messages.error(request, _("This case file version has already been published."))
         else:
             services.publish_case_file(case_file, actor=request.user, request=request)
-            messages.success(request, "Case file published; approved teams notified.")
+            messages.success(request, _("Case file published; approved teams notified."))
         return redirect("cases_mgmt:list")
 
 
@@ -181,7 +182,7 @@ class QuestionStatusView(ManagementRoleMixin, View):
         )
         form = QuestionStatusForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "Select a valid target status.")
+            messages.error(request, _("Select a valid target status."))
             return redirect(redirect_url)
         try:
             services.set_question_status(
@@ -194,7 +195,7 @@ class QuestionStatusView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Question status updated.")
+            messages.success(request, _("Question status updated."))
         return redirect(redirect_url)
 
 
@@ -246,17 +247,19 @@ class ClarificationAddView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest, pk) -> HttpResponseRedirect:
         batch = get_object_or_404(ClarificationBatch, pk=pk)
         if batch.status != ClarificationBatch.Status.DRAFT:
-            messages.error(request, "This batch is already published and can no longer be edited.")
+            messages.error(
+                request, _("This batch is already published and can no longer be edited.")
+            )
             return redirect("cases_mgmt:batch-detail", pk=batch.pk)
         form = ClarificationForm(request.POST, season=batch.season)
         if not form.is_valid():
-            messages.error(request, "Could not add clarification — please check the form.")
+            messages.error(request, _("Could not add clarification — please check the form."))
             return redirect("cases_mgmt:batch-detail", pk=batch.pk)
         clarification = form.save(commit=False)
         clarification.season = batch.season
         clarification.batch = batch
         clarification.save()
-        messages.success(request, "Clarification added to the batch.")
+        messages.success(request, _("Clarification added to the batch."))
         return redirect("cases_mgmt:batch-detail", pk=batch.pk)
 
 
@@ -265,10 +268,12 @@ class ClarificationRemoveView(ManagementRoleMixin, View):
         clarification = get_object_or_404(Clarification, pk=pk)
         batch = clarification.batch
         if batch is not None and batch.status != ClarificationBatch.Status.DRAFT:
-            messages.error(request, "This batch is already published and can no longer be edited.")
+            messages.error(
+                request, _("This batch is already published and can no longer be edited.")
+            )
             return redirect("cases_mgmt:batch-detail", pk=batch.pk)
         clarification.delete()
-        messages.success(request, "Clarification removed.")
+        messages.success(request, _("Clarification removed."))
         if batch is not None:
             return redirect("cases_mgmt:batch-detail", pk=batch.pk)
         return redirect("cases_mgmt:batches")
@@ -286,5 +291,5 @@ class BatchPublishView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Batch published; approved teams notified simultaneously.")
+            messages.success(request, _("Batch published; approved teams notified simultaneously."))
         return redirect("cases_mgmt:batch-detail", pk=batch.pk)

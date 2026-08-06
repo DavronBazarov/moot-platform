@@ -15,6 +15,7 @@ from django.forms import (
     ModelForm,
     Textarea,
 )
+from django.utils.translation import gettext_lazy as _
 
 from apps.memorandums.models import AIDeclaration
 
@@ -46,11 +47,11 @@ class MemorandumUploadForm(Form):
     """Two required files; `services.upload_version` does the real validation."""
 
     pdf_file = FileField(
-        label="Memorandum (PDF)",
+        label=_("Memorandum (PDF)"),
         widget=ClearableFileInput(attrs={"accept": ".pdf"}),
     )
     editable_file = FileField(
-        label="Editable file (DOC/DOCX)",
+        label=_("Editable file (DOC/DOCX)"),
         widget=ClearableFileInput(attrs={"accept": ".doc,.docx"}),
     )
 
@@ -75,9 +76,9 @@ class AIDeclarationForm(ModelForm):
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
-        self.fields["tools"].label = "AI tools used"
-        self.fields["purpose"].label = "Purpose of use"
-        self.fields["usage_description"].label = "How was AI used?"
+        self.fields["tools"].label = _("AI tools used")
+        self.fields["purpose"].label = _("Purpose of use")
+        self.fields["usage_description"].label = _("How was AI used?")
         self.fields["declaration_file"].required = False
-        self.fields["declaration_file"].help_text = "Optional supporting document."
+        self.fields["declaration_file"].help_text = _("Optional supporting document.")
         _style(self.fields)

@@ -1,10 +1,11 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Results — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Results" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">Results</h1>
+  <h1 class="text-3xl font-bold tracking-tight">{% translate "Results" %}</h1>
   {% if season %}
     <p class="mt-2 text-slate-600">{{ season.name }}</p>
   {% endif %}
@@ -15,12 +16,12 @@
     <table class="min-w-full divide-y divide-slate-200 text-sm">
       <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
         <tr>
-          <th class="px-4 py-3">Rank</th>
-          <th class="px-4 py-3">Team</th>
-          <th class="px-4 py-3">Written %</th>
-          <th class="px-4 py-3">Oral %</th>
-          <th class="px-4 py-3">Final score</th>
-          <th class="px-4 py-3">Wins</th>
+          <th class="px-4 py-3">{% translate "Rank" %}</th>
+          <th class="px-4 py-3">{% translate "Team" %}</th>
+          <th class="px-4 py-3">{% translate "Written %" %}</th>
+          <th class="px-4 py-3">{% translate "Oral %" %}</th>
+          <th class="px-4 py-3">{% translate "Final score" %}</th>
+          <th class="px-4 py-3">{% translate "Wins" %}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-slate-100">
@@ -51,7 +52,7 @@
 
   {% if awards %}
     <div class="mt-10">
-      <h2 class="mb-4 text-xl font-semibold tracking-tight">Awards</h2>
+      <h2 class="mb-4 text-xl font-semibold tracking-tight">{% translate "Awards" %}</h2>
       <ul class="grid gap-4 md:grid-cols-2">
         {% for award in awards %}
           <li class="rounded-lg border border-slate-200 bg-white p-4">
@@ -72,7 +73,7 @@
   {% endif %}
 {% else %}
   <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    Results have not been published yet.
+    {% translate "Results have not been published yet." %}
   </p>
 {% endif %}
 {% endblock %}

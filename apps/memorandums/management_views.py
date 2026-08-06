@@ -17,6 +17,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import Count, QuerySet
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import DetailView
 
@@ -155,7 +156,7 @@ class PenaltyOverrideView(ManagementRoleMixin, View):
         memorandum = get_object_or_404(Memorandum, pk=pk)
         form = PenaltyOverrideForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "Enter valid penalty points and a reason.")
+            messages.error(request, _("Enter valid penalty points and a reason."))
             return _redirect_to_detail(pk)
         try:
             services.override_penalty(
@@ -168,7 +169,7 @@ class PenaltyOverrideView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Penalty overridden.")
+            messages.success(request, _("Penalty overridden."))
         return _redirect_to_detail(pk)
 
 
@@ -177,7 +178,7 @@ class LateExceptionView(ManagementRoleMixin, View):
         memorandum = get_object_or_404(Memorandum, pk=pk)
         form = LateExceptionForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "A reason is required for a late-submission exception.")
+            messages.error(request, _("A reason is required for a late-submission exception."))
             return _redirect_to_detail(pk)
         try:
             services.grant_late_exception(
@@ -189,7 +190,7 @@ class LateExceptionView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Late-submission exception granted.")
+            messages.success(request, _("Late-submission exception granted."))
         return _redirect_to_detail(pk)
 
 
@@ -198,7 +199,7 @@ class AnonymityStatusView(ManagementRoleMixin, View):
         memorandum = get_object_or_404(Memorandum, pk=pk)
         form = AnonymityStatusForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "Select a valid anonymity status.")
+            messages.error(request, _("Select a valid anonymity status."))
             return _redirect_to_detail(pk)
         try:
             services.set_anonymity_status(
@@ -211,7 +212,7 @@ class AnonymityStatusView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Anonymity status updated.")
+            messages.success(request, _("Anonymity status updated."))
         return _redirect_to_detail(pk)
 
 
@@ -242,5 +243,7 @@ class DeadlineExtensionView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
             return render(request, self.template_name, {"form": form})
-        messages.success(request, "Deadline extended for all approved teams; notifications sent.")
+        messages.success(
+            request, _("Deadline extended for all approved teams; notifications sent.")
+        )
         return redirect("memorandums_mgmt:deadline-extension")

@@ -18,6 +18,7 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import ListView
 
@@ -68,5 +69,5 @@ class MarkAllReadView(LoginRequiredMixin, View):
         Notification.objects.filter(user=request.user, read_at__isnull=True).update(
             read_at=timezone.now(), updated_at=timezone.now()
         )
-        messages.success(request, "All notifications marked as read.")
+        messages.success(request, _("All notifications marked as read."))
         return redirect(reverse("notifications:list"))

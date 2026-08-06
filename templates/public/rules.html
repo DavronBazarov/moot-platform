@@ -1,12 +1,13 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Rules and Regulations — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Rules and Regulations" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight">Rules and Regulations</h1>
+  <h1 class="text-3xl font-bold tracking-tight">{% translate "Rules and Regulations" %}</h1>
   <p class="mt-2 text-slate-600">
-    The regulation, competition rules and evaluation criteria governing the competition.
+    {% translate "The regulation, competition rules and evaluation criteria governing the competition." %}
   </p>
 </div>
 
@@ -25,18 +26,18 @@
               <p class="mt-1 text-sm text-slate-500">{{ document.description }}</p>
             {% endif %}
             <p class="mt-1 text-xs text-slate-400">
-              {% if document.version %}Version {{ document.version }} &middot; {% endif %}
+              {% if document.version %}{% blocktranslate with version=document.version %}Version {{ version }}{% endblocktranslate %} &middot; {% endif %}
               {% if document.published_at %}
-                Published {{ document.published_at|date:"d M Y" }}
+                {% blocktranslate with pub_date=document.published_at|date:"d M Y" %}Published {{ pub_date }}{% endblocktranslate %}
               {% else %}
-                Publication date not set
+                {% translate "Publication date not set" %}
               {% endif %}
             </p>
           </div>
           <a href="{{ document.file.url }}"
              class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium
                     text-slate-700 hover:bg-slate-100">
-            Download
+            {% translate "Download" %}
           </a>
         </li>
       {% endfor %}
@@ -44,7 +45,7 @@
   </div>
 {% else %}
   <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
-    No rules documents published yet.
+    {% translate "No rules documents published yet." %}
   </p>
 {% endif %}
 {% endblock %}

@@ -20,6 +20,7 @@ from django.db.models import QuerySet
 from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import ListView
 
@@ -64,9 +65,9 @@ def _error_text(exc: Exception) -> str:
 def _form_error_text(form) -> str:
     parts = []
     for field, errors in form.errors.items():
-        label = "General" if field == "__all__" else field
+        label = _("General") if field == "__all__" else field
         parts.append(f"{label}: {' '.join(errors)}")
-    return " ".join(parts) or "Invalid input."
+    return " ".join(parts) or _("Invalid input.")
 
 
 def _list_url(season: str = "") -> str:
@@ -148,7 +149,9 @@ class CertificateGenerateView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
             return render(request, self.template_name, {"form": form})
-        messages.success(request, f"Certificate {certificate.serial_number} generated.")
+        messages.success(
+            request, _("Certificate %(serial)s generated.") % {"serial": certificate.serial_number}
+        )
         return redirect(_list_url(str(certificate.season_id)))
 
 
@@ -157,7 +160,7 @@ class CertificateRevokeView(ManagementRoleMixin, View):
         certificate = get_object_or_404(Certificate, pk=pk)
         form = CertificateRevokeForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "A reason is required to revoke a certificate.")
+            messages.error(request, _("A reason is required to revoke a certificate."))
             return redirect(_list_url())
         try:
             services.revoke_certificate(
@@ -166,7 +169,10 @@ class CertificateRevokeView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, f"Certificate {certificate.serial_number} revoked.")
+            messages.success(
+                request,
+                _("Certificate %(serial)s revoked.") % {"serial": certificate.serial_number},
+            )
         return redirect(_list_url())
 
 
@@ -176,7 +182,7 @@ class BulkGenerateView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest) -> HttpResponseRedirect:
         form = BulkGenerateForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "Select a season.")
+            messages.error(request, _("Select a season."))
             return redirect(_list_url())
         season = form.cleaned_data["season"]
         bulk_generate_certificates.delay(
@@ -184,7 +190,7 @@ class BulkGenerateView(ManagementRoleMixin, View):
             actor_id=str(request.user.pk),
             base_url=request.build_absolute_uri("/")[:-1],
         )
-        messages.success(request, "Bulk certificate generation started in background.")
+        messages.success(request, _("Bulk certificate generation started in background."))
         return redirect(_list_url(str(season.pk)))
 
 
@@ -218,7 +224,7 @@ class CertificateTemplateCreateView(ManagementRoleMixin, View):
             messages.error(request, _form_error_text(form))
             return redirect(_templates_url())
         template = form.save()
-        messages.success(request, f'Template "{template.name}" created.')
+        messages.success(request, _('Template "%(name)s" created.') % {"name": template.name})
         return redirect(_templates_url())
 
 
@@ -230,7 +236,7 @@ class CertificateTemplateUpdateView(ManagementRoleMixin, View):
             messages.error(request, _form_error_text(form))
             return redirect(f"{_templates_url()}?edit={pk}")
         form.save()
-        messages.success(request, f'Template "{template.name}" updated.')
+        messages.success(request, _('Template "%(name)s" updated.') % {"name": template.name})
         return redirect(_templates_url())
 
 

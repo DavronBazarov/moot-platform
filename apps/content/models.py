@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 from apps.common.validators import public_document_validator
@@ -9,11 +10,11 @@ from apps.competitions.models import Season
 class DocumentType(models.TextChoices):
     """TZ FR-PUB-002: rasmiy hujjat turlari."""
 
-    REGULATION = "regulation", "Regulation"
-    COMPETITION_RULES = "competition_rules", "Competition Rules"
-    EVALUATION_CRITERIA = "evaluation_criteria", "Evaluation Criteria"
-    CALENDAR = "calendar", "Calendar Plan"
-    OTHER = "other", "Other"
+    REGULATION = "regulation", _("Regulation")
+    COMPETITION_RULES = "competition_rules", _("Competition Rules")
+    EVALUATION_CRITERIA = "evaluation_criteria", _("Evaluation Criteria")
+    CALENDAR = "calendar", _("Calendar Plan")
+    OTHER = "other", _("Other")
 
 
 class OfficialDocument(BaseModel):
@@ -36,10 +37,10 @@ class OfficialDocument(BaseModel):
 
 
 class NewsStatus(models.TextChoices):
-    DRAFT = "draft", "Draft"
-    SCHEDULED = "scheduled", "Scheduled"
-    PUBLISHED = "published", "Published"
-    ARCHIVED = "archived", "Archived"
+    DRAFT = "draft", _("Draft")
+    SCHEDULED = "scheduled", _("Scheduled")
+    PUBLISHED = "published", _("Published")
+    ARCHIVED = "archived", _("Archived")
 
 
 class NewsPost(BaseModel):
@@ -67,10 +68,10 @@ class NewsPost(BaseModel):
 
 
 class MediaType(models.TextChoices):
-    PHOTO = "photo", "Photo"
-    VIDEO = "video", "Video"
-    STREAM = "stream", "Live Stream"
-    PRESS = "press", "Press Release"
+    PHOTO = "photo", _("Photo")
+    VIDEO = "video", _("Video")
+    STREAM = "stream", _("Live Stream")
+    PRESS = "press", _("Press Release")
 
 
 class MediaItem(BaseModel):
@@ -99,10 +100,10 @@ class MediaItem(BaseModel):
 
 
 class SponsorLevel(models.TextChoices):
-    GENERAL = "general", "General Partner"
-    GOLD = "gold", "Gold"
-    SILVER = "silver", "Silver"
-    PARTNER = "partner", "Partner"
+    GENERAL = "general", _("General Partner")
+    GOLD = "gold", _("Gold")
+    SILVER = "silver", _("Silver")
+    PARTNER = "partner", _("Partner")
 
 
 class Sponsor(BaseModel):
@@ -129,13 +130,13 @@ class Sponsor(BaseModel):
 
 
 class OpportunityCategory(models.TextChoices):
-    GRANT = "grant", "Grant"
-    SCHOLARSHIP = "scholarship", "Scholarship"
-    INTERNSHIP = "internship", "Internship"
-    PRACTICE = "practice", "Practice Program"
-    EXCHANGE = "exchange", "Exchange Program"
-    EDUCATION = "education", "Special Education"
-    PARTNER_OFFER = "partner_offer", "Partner Offer"
+    GRANT = "grant", _("Grant")
+    SCHOLARSHIP = "scholarship", _("Scholarship")
+    INTERNSHIP = "internship", _("Internship")
+    PRACTICE = "practice", _("Practice Program")
+    EXCHANGE = "exchange", _("Exchange Program")
+    EDUCATION = "education", _("Special Education")
+    PARTNER_OFFER = "partner_offer", _("Partner Offer")
 
 
 class Opportunity(BaseModel):
@@ -165,7 +166,7 @@ class Opportunity(BaseModel):
 
     class Meta:
         ordering = ["-published_at", "-created_at"]
-        verbose_name_plural = "opportunities"
+        verbose_name_plural = _("opportunities")
 
     def __str__(self) -> str:
         return self.title

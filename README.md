@@ -54,7 +54,9 @@ Useful `make` targets (see `Makefile`):
 | `make migrate` / `make makemigrations` | Run/create Django migrations inside the web container |
 | `make sh` | Open a shell in the web container |
 | `make test` | Run the pytest suite |
-| `make check` | `ruff check` + `ruff format --check` + `makemigrations --check --dry-run` + `pytest` (the same gate CI runs) |
+| `make check` | `ruff check` + `ruff format --check` + `makemigrations --check --dry-run` + `i18n_validate` + `pytest` (the same gate CI runs) |
+| `make messages` | Rescan code/templates into the `uz`/`ru`/`en` `.po` catalogues |
+| `make messages-compile` | Compile `.po` → `.mo` (restart `web` to pick them up) |
 
 ## Documentation
 
@@ -65,6 +67,7 @@ Detailed guides live under [`docs/`](docs/):
 - [`docs/admin-guide.md`](docs/admin-guide.md) — full season lifecycle walkthrough for organizers
 - [`docs/judge-guide.md`](docs/judge-guide.md) — judge registration, written and oral evaluation
 - [`docs/team-guide.md`](docs/team-guide.md) — team registration, memoranda, schedule, results
+- [`docs/i18n.md`](docs/i18n.md) — the uz/ru/en setup, translation workflow, and the pitfalls to avoid
 - [`docs/url-map.md`](docs/url-map.md) — URL prefixes, purpose, and required role, by app
 - [`docs/business-formulas.md`](docs/business-formulas.md) — penalty, scoring, 30/70, tie-break formulas with worked examples
 - [`docs/acceptance-checklist.md`](docs/acceptance-checklist.md) — the 25 TZ §25 acceptance criteria and how to verify each

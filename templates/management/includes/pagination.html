@@ -1,20 +1,20 @@
+{% load i18n %}
 {% if is_paginated %}
   <div class="mt-4 flex items-center justify-between text-sm text-slate-500">
     <div>
-      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
-      ({{ page_obj.paginator.count }} total)
+      {% blocktranslate with number=page_obj.number total_pages=page_obj.paginator.num_pages total=page_obj.paginator.count %}Page {{ number }} of {{ total_pages }} ({{ total }} total){% endblocktranslate %}
     </div>
     <div class="flex items-center gap-2">
       {% if page_obj.has_previous %}
         <a href="?page={{ page_obj.previous_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}"
            class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50">
-          Previous
+          {% translate "Previous" %}
         </a>
       {% endif %}
       {% if page_obj.has_next %}
         <a href="?page={{ page_obj.next_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}"
            class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50">
-          Next
+          {% translate "Next" %}
         </a>
       {% endif %}
     </div>

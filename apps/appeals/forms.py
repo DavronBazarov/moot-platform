@@ -12,6 +12,7 @@ from typing import Any
 
 from django.db.models import QuerySet
 from django.forms import CharField, Form, ModelChoiceField, Select, Textarea
+from django.utils.translation import gettext_lazy as _
 
 from apps.oral_rounds.models import OralRound
 
@@ -31,7 +32,10 @@ class RoundChoiceField(ModelChoiceField):
     """Labels an `OralRound` by stage + round number (own team's rounds only)."""
 
     def label_from_instance(self, obj: OralRound) -> str:
-        return f"{obj.stage.name} — Round {obj.round_number}"
+        return _("%(stage)s — Round %(number)s") % {
+            "stage": obj.stage.name,
+            "number": obj.round_number,
+        }
 
 
 class AppealForm(Form):
@@ -39,19 +43,19 @@ class AppealForm(Form):
 
     description = CharField(
         required=True,
-        label="Description",
+        label=_("Description"),
         widget=Textarea(attrs={"rows": 5}),
-        help_text="Describe the rule violation or irregularity you are reporting.",
+        help_text=_("Describe the rule violation or irregularity you are reporting."),
     )
     requested_action = CharField(
         required=False,
-        label="Requested action",
+        label=_("Requested action"),
         widget=Textarea(attrs={"rows": 3}),
     )
     related_round = RoundChoiceField(
         queryset=OralRound.objects.none(),
         required=False,
-        label="Related round (optional)",
+        label=_("Related round (optional)"),
         widget=Select,
     )
 

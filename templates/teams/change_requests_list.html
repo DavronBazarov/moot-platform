@@ -1,14 +1,15 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Change requests — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Change requests" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-6 flex items-center justify-between">
-  <h1 class="text-2xl font-semibold tracking-tight">Change requests</h1>
+  <h1 class="text-2xl font-semibold tracking-tight">{% translate "Change requests" %}</h1>
   <a href="{% url 'teams:change-request-new' %}"
      class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
             hover:bg-slate-800">
-    New request
+    {% translate "New request" %}
   </a>
 </div>
 
@@ -24,22 +25,22 @@
         {% if cr.document %}
           <a href="{% url 'team_files:change-request-document' cr.pk %}"
              class="mt-2 inline-block text-sm text-slate-700 underline hover:text-slate-900">
-            Attached document
+            {% translate "Attached document" %}
           </a>
         {% endif %}
         {% if cr.admin_comment %}
-          <p class="mt-2 text-sm text-slate-500">Admin comment: {{ cr.admin_comment }}</p>
+          <p class="mt-2 text-sm text-slate-500">{% blocktranslate with comment=cr.admin_comment %}Admin comment: {{ comment }}{% endblocktranslate %}</p>
         {% endif %}
       </li>
     {% endfor %}
   </ul>
 {% else %}
-  <p class="text-slate-500">No change requests yet.</p>
+  <p class="text-slate-500">{% translate "No change requests yet." %}</p>
 {% endif %}
 
 <p class="mt-6">
   <a href="{% url 'teams:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
-    Back to dashboard
+    {% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

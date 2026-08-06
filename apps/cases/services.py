@@ -3,6 +3,7 @@
 from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.audit.services import log_action
 from apps.cases.models import (
@@ -30,9 +31,12 @@ def publish_case_file(case_file: CaseFile, actor, request=None) -> CaseFile:
     )
     _notify_approved_teams(
         case_file.season,
-        "Case published — International Digital Law Moot",
-        f'The case file "{case_file.title}" (v{case_file.version}) has been published. '
-        "Log in to your team cabinet to download it.",
+        _("Case published") + " — International Digital Law Moot",
+        _(
+            'The case file "%(title)s" (v%(version)s) has been published. '
+            "Log in to your team cabinet to download it."
+        )
+        % {"title": case_file.title, "version": case_file.version},
     )
     return case_file
 
@@ -43,12 +47,12 @@ def submit_question(team: Team, question_text: str, request=None) -> Clarificati
 
     ensure_not_archived(team.season)
     if team.status != TeamStatus.APPROVED:
-        raise ValidationError("Only approved teams may submit clarification questions.")
+        raise ValidationError(_("Only approved teams may submit clarification questions."))
     deadline = get_season_deadline(team.season, DeadlineType.CLARIFICATION_QUESTIONS)
     if deadline and deadline.ends_at < timezone.now():
-        raise ValidationError("The clarification question deadline has passed.")
+        raise ValidationError(_("The clarification question deadline has passed."))
     if not question_text.strip():
-        raise ValidationError("Question text is required.")
+        raise ValidationError(_("Question text is required."))
     question = ClarificationQuestion.objects.create(
         season=team.season, team=team, question=question_text.strip()
     )
@@ -76,7 +80,10 @@ def set_question_status(
 ) -> ClarificationQuestion:
     allowed = QUESTION_TRANSITIONS.get(question.status, set())
     if new_status not in allowed:
-        raise ValidationError(f"{question.status} → {new_status} is not allowed")
+        raise ValidationError(
+            _("%(from_status)s → %(to_status)s is not allowed")
+            % {"from_status": question.status, "to_status": new_status}
+        )
     before = question.status
     question.status = new_status
     if note:
@@ -97,9 +104,9 @@ def set_question_status(
 def publish_batch(batch: ClarificationBatch, actor, request=None) -> ClarificationBatch:
     """FR-CLA-004: to'plamni BIR VAQTDA e'lon qilish — atomik, keyin ommaviy email."""
     if batch.status == ClarificationBatch.Status.PUBLISHED:
-        raise ValidationError("This batch is already published.")
+        raise ValidationError(_("This batch is already published."))
     if not batch.clarifications.exists() and not batch.file:
-        raise ValidationError("Cannot publish an empty batch (no clarifications, no file).")
+        raise ValidationError(_("Cannot publish an empty batch (no clarifications, no file)."))
     now = timezone.now()
     with transaction.atomic():
         batch.status = ClarificationBatch.Status.PUBLISHED
@@ -122,9 +129,12 @@ def publish_batch(batch: ClarificationBatch, actor, request=None) -> Clarificati
         )
     _notify_approved_teams(
         batch.season,
-        "Official clarifications published — International Digital Law Moot",
-        f'Official clarifications "{batch.title}" have been published. '
-        "All teams receive this notification at the same time.",
+        _("Official clarifications published") + " — International Digital Law Moot",
+        _(
+            'Official clarifications "%(title)s" have been published. '
+            "All teams receive this notification at the same time."
+        )
+        % {"title": batch.title},
     )
     return batch
 

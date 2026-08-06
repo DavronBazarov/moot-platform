@@ -1,24 +1,24 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Team dashboard — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Team dashboard" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-6 text-2xl font-semibold tracking-tight">Team dashboard</h1>
+<h1 class="mb-6 text-2xl font-semibold tracking-tight">{% translate "Team dashboard" %}</h1>
 
 {% if not team %}
   <div class="rounded-lg border border-slate-200 bg-white p-6">
     <p class="mb-4 text-slate-600">
       {% if season %}
-        You have not started a team application for {{ season.name }} yet.
+        {% blocktranslate with season_name=season.name %}You have not started a team application for {{ season_name }} yet.{% endblocktranslate %}
       {% else %}
-        No competition season is currently configured. You can still start a draft
-        application; it will be linked to a season once one opens for registration.
+        {% translate "No competition season is currently configured. You can still start a draft application; it will be linked to a season once one opens for registration." %}
       {% endif %}
     </p>
     <a href="{% url 'teams:apply' %}"
        class="inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
               hover:bg-slate-800">
-      Create application
+      {% translate "Create application" %}
     </a>
   </div>
 {% else %}
@@ -35,7 +35,7 @@
 
     {% if team.anonymous_code %}
       <p class="mt-4 text-sm text-slate-600">
-        Anonymous code:
+        {% translate "Anonymous code:" %}
         <span class="font-mono font-medium text-slate-900">{{ team.anonymous_code }}</span>
       </p>
     {% endif %}
@@ -43,14 +43,14 @@
     {% if team.status == 'needs_correction' and team.admin_comment %}
       <div class="mt-4 rounded-md border border-orange-300 bg-orange-50 px-4 py-3 text-sm
                   text-orange-800">
-        <p class="font-medium">Correction requested:</p>
+        <p class="font-medium">{% translate "Correction requested:" %}</p>
         <p>{{ team.admin_comment }}</p>
       </div>
     {% endif %}
 
     {% if team.status == 'rejected' and team.rejection_reason %}
       <div class="mt-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-        <p class="font-medium">Rejection reason:</p>
+        <p class="font-medium">{% translate "Rejection reason:" %}</p>
         <p>{{ team.rejection_reason }}</p>
       </div>
     {% endif %}
@@ -59,21 +59,21 @@
       {% if can_edit %}
         <a href="{% url 'teams:edit' %}"
            class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-          Edit profile
+          {% translate "Edit profile" %}
         </a>
       {% endif %}
       <a href="{% url 'teams:members' %}"
          class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-        Members
+        {% translate "Members" %}
       </a>
       <a href="{% url 'teams:coach' %}"
          class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-        Coach
+        {% translate "Coach" %}
       </a>
       {% if team.status == 'approved' %}
         <a href="{% url 'teams:change-requests' %}"
            class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-          Change requests
+          {% translate "Change requests" %}
         </a>
       {% endif %}
     </div>
@@ -81,7 +81,7 @@
 
   <div class="rounded-lg border border-slate-200 bg-white p-6">
     <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
-      Application progress
+      {% translate "Application progress" %}
     </h3>
     <ul class="space-y-2 text-sm">
       {% for item in checklist %}
@@ -104,7 +104,7 @@
         <button type="submit"
                 class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
                        hover:bg-slate-800">
-          Submit application
+          {% translate "Submit application" %}
         </button>
       </form>
     {% endif %}

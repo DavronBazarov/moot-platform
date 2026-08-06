@@ -5,11 +5,11 @@ from django.core.signing import BadSignature, TimestampSigner
 from django.http import HttpRequest
 from django.template.loader import render_to_string
 from django.urls import reverse
+from django.utils.translation import gettext as _
 
 from apps.accounts.models import User
 
 VERIFY_EMAIL_SALT = "email-verify"
-VERIFY_EMAIL_SUBJECT = "Verify your email — International Digital Law Moot"
 
 
 def send_verification_email(user: User, request: HttpRequest | None = None) -> None:
@@ -28,7 +28,7 @@ def send_verification_email(user: User, request: HttpRequest | None = None) -> N
         {"user": user, "verify_url": verify_url},
     )
     send_mail(
-        subject=VERIFY_EMAIL_SUBJECT,
+        subject=_("Verify your email") + " — International Digital Law Moot",
         message=message,
         from_email=None,
         recipient_list=[user.email],

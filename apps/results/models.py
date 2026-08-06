@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 from apps.competitions.models import Season
@@ -9,10 +10,10 @@ from apps.teams.models import Team, TeamMember
 class ResultStatus(models.TextChoices):
     """TZ FR-RES-006: natija workflow."""
 
-    CALCULATED = "calculated", "Calculated"
-    UNDER_REVIEW = "under_review", "Under Review"
-    APPROVED = "approved", "Approved"
-    PUBLISHED = "published", "Published"
+    CALCULATED = "calculated", _("Calculated")
+    UNDER_REVIEW = "under_review", _("Under Review")
+    APPROVED = "approved", _("Approved")
+    PUBLISHED = "published", _("Published")
 
 
 class TeamSeasonResult(BaseModel):
@@ -49,10 +50,10 @@ class TeamSeasonResult(BaseModel):
 class AwardType(models.TextChoices):
     """TZ FR-RES-007 nominatsiyalari."""
 
-    CHAMPION = "champion", "Competition Champion"
-    BEST_MEMORANDUM = "best_memorandum", "Best Memorandum"
-    BEST_SPEAKER = "best_speaker", "Best Oralist"
-    CUSTOM = "custom", "Custom Award"
+    CHAMPION = "champion", _("Competition Champion")
+    BEST_MEMORANDUM = "best_memorandum", _("Best Memorandum")
+    BEST_SPEAKER = "best_speaker", _("Best Oralist")
+    CUSTOM = "custom", _("Custom Award")
 
 
 class Award(BaseModel):

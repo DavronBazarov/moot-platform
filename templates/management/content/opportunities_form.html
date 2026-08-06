@@ -1,12 +1,13 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}{% if opportunity %}Edit Opportunity{% else %}New Opportunity{% endif %} — Management{% endblock %}
+{% block title %}{% if opportunity %}{% translate "Edit Opportunity" %}{% else %}{% translate "New Opportunity" %}{% endif %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
-  <a href="{% url 'content_mgmt:opportunities_list' %}" class="text-sm text-slate-500 hover:underline">&larr; Opportunities</a>
+  <a href="{% url 'content_mgmt:opportunities_list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "Opportunities" %}</a>
   <h1 class="mt-2 text-2xl font-bold tracking-tight">
-    {% if opportunity %}Edit {{ opportunity.title }}{% else %}New opportunity{% endif %}
+    {% if opportunity %}{% blocktranslate with title=opportunity.title %}Edit {{ title }}{% endblocktranslate %}{% else %}{% translate "New opportunity" %}{% endif %}
   </h1>
 </div>
 
@@ -16,9 +17,9 @@
 
   <div class="flex items-center gap-3 pt-2">
     <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      Save
+      {% translate "Save" %}
     </button>
-    <a href="{% url 'content_mgmt:opportunities_list' %}" class="text-sm text-slate-500 hover:underline">Cancel</a>
+    <a href="{% url 'content_mgmt:opportunities_list' %}" class="text-sm text-slate-500 hover:underline">{% translate "Cancel" %}</a>
   </div>
 </form>
 {% endblock %}

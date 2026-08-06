@@ -23,6 +23,8 @@ from django.core.exceptions import ValidationError
 from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _lazy
 from django.views import View
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import TemplateView
@@ -31,14 +33,29 @@ from apps.competitions.selectors import get_current_season
 from apps.judges.views import JudgeRequiredMixin
 from apps.oral_rounds import selectors, services
 from apps.oral_rounds.forms import OralEvaluationForm, SpeakerScoreFormSet
-from apps.oral_rounds.models import ORAL_CRITERIA_MAX, OralEvaluation, OralRound, RoundStatus
+from apps.oral_rounds.models import (
+    ORAL_CRITERIA_MAX,
+    OralEvaluation,
+    OralRound,
+    RoundStatus,
+    TimerStatus,
+)
 from apps.teams.models import Team, TeamMember
 from apps.teams.selectors import get_team_for
 from apps.teams.views import RepresentativeRequiredMixin
 
-EVAL_STATUS_NOT_STARTED = "Not started"
-EVAL_STATUS_IN_PROGRESS = "In progress"
-EVAL_STATUS_SUBMITTED = "Submitted"
+# Kalitlar barqaror kod bo'lishi SHART: tarjima qilingan matn kalit sifatida
+# ishlatilsa, lug'at import paytidagi til bilan quriladi va so'rov paytida
+# boshqa tilda qidirilib KeyError beradi. Shablon ham shu kodlar bilan solishtiradi.
+EVAL_STATUS_NOT_STARTED = "not_started"
+EVAL_STATUS_IN_PROGRESS = "in_progress"
+EVAL_STATUS_SUBMITTED = "submitted"
+
+EVAL_STATUS_LABELS = {
+    EVAL_STATUS_NOT_STARTED: _lazy("Not started"),
+    EVAL_STATUS_IN_PROGRESS: _lazy("In progress"),
+    EVAL_STATUS_SUBMITTED: _lazy("Submitted"),
+}
 
 EVAL_STATUS_BADGE_CLASSES = {
     EVAL_STATUS_NOT_STARTED: "border-slate-300 bg-slate-50 text-slate-700",
@@ -93,6 +110,8 @@ class OperatorView(View):
                 **row,
                 "remaining_display": _format_mmss(row["remaining"]),
                 "allocated_display": _format_mmss(row["allocated_seconds"]),
+                # Ko'rinadigan matn tarjima qilinadi; `status` kodi JS mantig'i uchun xom qoladi
+                "status_label": TimerStatus(row["status"]).label,
             }
             for row in state["segments"]
         ]
@@ -115,7 +134,7 @@ class OperatorStateView(View):
     def get(self, request: HttpRequest, round_id: str, token: str) -> JsonResponse:
         oral_round = get_object_or_404(OralRound, pk=round_id)
         if not services.verify_operator_token(oral_round, token):
-            return JsonResponse({"error": "Invalid or expired token."}, status=403)
+            return JsonResponse({"error": _("Invalid or expired token.")}, status=403)
         return JsonResponse(selectors.round_state_json(oral_round))
 
 
@@ -126,18 +145,18 @@ class OperatorActionView(View):
     def post(self, request: HttpRequest, round_id: str, token: str) -> JsonResponse:
         oral_round = get_object_or_404(OralRound, pk=round_id)
         if not services.verify_operator_token(oral_round, token):
-            return JsonResponse({"error": "Invalid or expired token."}, status=403)
+            return JsonResponse({"error": _("Invalid or expired token.")}, status=403)
 
         try:
             payload = json.loads(request.body or "{}")
         except json.JSONDecodeError:
-            return JsonResponse({"error": "Invalid request body."}, status=400)
+            return JsonResponse({"error": _("Invalid request body.")}, status=400)
 
         segment = payload.get("segment")
         action = payload.get("action")
         timer = oral_round.timers.filter(segment=segment).first()
         if timer is None:
-            return JsonResponse({"error": "Unknown timer segment."}, status=400)
+            return JsonResponse({"error": _("Unknown timer segment.")}, status=400)
 
         try:
             services.timer_action(timer, action, operator=oral_round.operator_name or "operator")
@@ -169,16 +188,17 @@ class JudgeRoundsListView(JudgeRequiredMixin, TemplateView):
             for team in (oral_round.claimant_team, oral_round.respondent_team):
                 evaluation = evaluations.get(team.pk)
                 if evaluation is not None and evaluation.is_submitted:
-                    status_label = EVAL_STATUS_SUBMITTED
+                    status = EVAL_STATUS_SUBMITTED
                 elif evaluation is not None:
-                    status_label = EVAL_STATUS_IN_PROGRESS
+                    status = EVAL_STATUS_IN_PROGRESS
                 else:
-                    status_label = EVAL_STATUS_NOT_STARTED
+                    status = EVAL_STATUS_NOT_STARTED
                 teams.append(
                     {
                         "team": team,
-                        "status_label": status_label,
-                        "status_badge_class": EVAL_STATUS_BADGE_CLASSES[status_label],
+                        "status": status,
+                        "status_label": EVAL_STATUS_LABELS[status],
+                        "status_badge_class": EVAL_STATUS_BADGE_CLASSES[status],
                     }
                 )
             rows.append({"round": oral_round, "teams": teams})
@@ -265,7 +285,7 @@ class JudgeEvaluateView(JudgeRequiredMixin, View):
                 messages.error(request, message)
             return self._render_form(form, formset)
 
-        messages.success(request, "Oral evaluation submitted.")
+        messages.success(request, _("Oral evaluation submitted."))
         return redirect("oral_rounds:judge-rounds")
 
     def _render_form(self, form: OralEvaluationForm, formset: SpeakerScoreFormSet) -> HttpResponse:
@@ -325,7 +345,7 @@ class TeamScheduleView(RepresentativeRequiredMixin, TemplateView):
                 )
                 result = None
                 if oral_round.status == RoundStatus.FINALIZED:
-                    result = "Won" if oral_round.winner_team_id == team.pk else "Lost"
+                    result = _("Won") if oral_round.winner_team_id == team.pk else _("Lost")
                 rows.append(
                     {
                         "round": oral_round,

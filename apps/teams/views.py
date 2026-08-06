@@ -14,6 +14,7 @@ from django.db import IntegrityError, transaction
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import CreateView, FormView, TemplateView, UpdateView
 
@@ -111,14 +112,17 @@ def _build_checklist(team: Team, active_members: list[TeamMember]) -> list[dict[
     has_coach = hasattr(team, "coach")
     docs_ok = member_count > 0 and all(m.student_document for m in active_members)
     return [
-        {"label": "Team info completed", "done": bool(team.institution_id and team.contact_email)},
         {
-            "label": f"Members ({MIN_MEMBERS}–{MAX_MEMBERS})",
+            "label": _("Team info completed"),
+            "done": bool(team.institution_id and team.contact_email),
+        },
+        {
+            "label": _("Members (%(min)s–%(max)s)") % {"min": MIN_MEMBERS, "max": MAX_MEMBERS},
             "done": MIN_MEMBERS <= member_count <= MAX_MEMBERS,
         },
-        {"label": "Coach added", "done": has_coach},
-        {"label": "Member documents uploaded", "done": docs_ok},
-        {"label": "Application submitted", "done": team.status != TeamStatus.DRAFT},
+        {"label": _("Coach added"), "done": has_coach},
+        {"label": _("Member documents uploaded"), "done": docs_ok},
+        {"label": _("Application submitted"), "done": team.status != TeamStatus.DRAFT},
     ]
 
 
@@ -160,7 +164,7 @@ class TeamCreateView(RepresentativeRequiredMixin, CreateView):
             return guard
         self.season = get_current_season()
         if self.season is not None and get_team_for(request.user, self.season) is not None:
-            messages.info(request, "You already have a team application for this season.")
+            messages.info(request, _("You already have a team application for this season."))
             return redirect("teams:dashboard")
         return super().dispatch(request, *args, **kwargs)
 
@@ -172,7 +176,7 @@ class TeamCreateView(RepresentativeRequiredMixin, CreateView):
 
     def form_valid(self, form: TeamForm) -> HttpResponse:
         if self.season is None:
-            form.add_error(None, "No active season is open for registration right now.")
+            form.add_error(None, _("No active season is open for registration right now."))
             return self.form_invalid(form)
         form.instance.representative_user = self.request.user
         form.instance.season = self.season
@@ -180,9 +184,9 @@ class TeamCreateView(RepresentativeRequiredMixin, CreateView):
             with transaction.atomic():
                 self.object = form.save()
         except IntegrityError:
-            form.add_error(None, "You already have a team application for this season.")
+            form.add_error(None, _("You already have a team application for this season."))
             return self.form_invalid(form)
-        messages.success(self.request, "Application created. Add your team members next.")
+        messages.success(self.request, _("Application created. Add your team members next."))
         return redirect("teams:dashboard")
 
 
@@ -200,10 +204,10 @@ class TeamUpdateView(RepresentativeRequiredMixin, UpdateView):
         season = get_current_season()
         self.team = get_team_for(request.user, season) if season else None
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         if self.team.status not in EDITABLE_STATUSES:
-            messages.info(request, "This application can no longer be edited.")
+            messages.info(request, _("This application can no longer be edited."))
             return redirect("teams:dashboard")
         return super().dispatch(request, *args, **kwargs)
 
@@ -216,7 +220,7 @@ class TeamUpdateView(RepresentativeRequiredMixin, UpdateView):
         return context
 
     def get_success_url(self) -> str:
-        messages.success(self.request, "Application updated.")
+        messages.success(self.request, _("Application updated."))
         return reverse("teams:dashboard")
 
 
@@ -235,7 +239,7 @@ class MembersListView(RepresentativeRequiredMixin, TemplateView):
         season = get_current_season()
         self.team = get_team_for(request.user, season) if season else None
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         return super().dispatch(request, *args, **kwargs)
 
@@ -263,10 +267,10 @@ class MemberCreateView(RepresentativeRequiredMixin, CreateView):
         season = get_current_season()
         self.team = get_team_for(request.user, season) if season else None
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         if self.team.status not in EDITABLE_STATUSES:
-            messages.info(request, "Members cannot be edited right now.")
+            messages.info(request, _("Members cannot be edited right now."))
             return redirect("teams:members")
         return super().dispatch(request, *args, **kwargs)
 
@@ -279,7 +283,7 @@ class MemberCreateView(RepresentativeRequiredMixin, CreateView):
     def form_valid(self, form: MemberForm) -> HttpResponse:
         form.instance.team = self.team
         response = super().form_valid(form)
-        messages.success(self.request, "Member added.")
+        messages.success(self.request, _("Member added."))
         return response
 
     def get_success_url(self) -> str:
@@ -300,9 +304,9 @@ class MemberUpdateView(RepresentativeRequiredMixin, UpdateView):
         season = get_current_season()
         self.team = get_team_for(request.user, season) if season else None
         if self.team is None:
-            raise Http404("No team application found.")
+            raise Http404(_("No team application found."))
         if self.team.status not in EDITABLE_STATUSES:
-            messages.info(request, "Members cannot be edited right now.")
+            messages.info(request, _("Members cannot be edited right now."))
             return redirect("teams:members")
         return super().dispatch(request, *args, **kwargs)
 
@@ -318,7 +322,7 @@ class MemberUpdateView(RepresentativeRequiredMixin, UpdateView):
         return context
 
     def get_success_url(self) -> str:
-        messages.success(self.request, "Member updated.")
+        messages.success(self.request, _("Member updated."))
         return reverse("teams:members")
 
 
@@ -329,14 +333,14 @@ class MemberDeactivateView(RepresentativeRequiredMixin, View):
         season = get_current_season()
         team = get_team_for(request.user, season) if season else None
         if team is None:
-            raise Http404("No team application found.")
+            raise Http404(_("No team application found."))
         if team.status not in EDITABLE_STATUSES:
-            messages.info(request, "Members cannot be edited right now.")
+            messages.info(request, _("Members cannot be edited right now."))
             return redirect("teams:members")
         member = get_object_or_404(TeamMember, pk=kwargs["pk"], team=team)
         member.is_active = False
         member.save(update_fields=["is_active", "updated_at"])
-        messages.success(request, "Member removed.")
+        messages.success(request, _("Member removed."))
         return redirect("teams:members")
 
 
@@ -355,7 +359,7 @@ class CoachView(RepresentativeRequiredMixin, View):
         season = get_current_season()
         self.team = get_team_for(request.user, season) if season else None
         if self.team is None:
-            messages.info(request, "Create your team application first.")
+            messages.info(request, _("Create your team application first."))
             return redirect("teams:apply")
         self.can_edit = self.team.status in EDITABLE_STATUSES
         return super().dispatch(request, *args, **kwargs)
@@ -367,7 +371,7 @@ class CoachView(RepresentativeRequiredMixin, View):
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         if not self.can_edit:
-            messages.info(request, "The coach cannot be edited right now.")
+            messages.info(request, _("The coach cannot be edited right now."))
             return redirect("teams:dashboard")
         coach = getattr(self.team, "coach", None)
         form = CoachForm(request.POST, instance=coach)
@@ -375,7 +379,7 @@ class CoachView(RepresentativeRequiredMixin, View):
             coach = form.save(commit=False)
             coach.team = self.team
             coach.save()
-            messages.success(request, "Coach saved.")
+            messages.success(request, _("Coach saved."))
             return redirect("teams:dashboard")
         return self._render(form)
 
@@ -403,14 +407,14 @@ class SubmitView(RepresentativeRequiredMixin, View):
         season = get_current_season()
         team = get_team_for(request.user, season) if season else None
         if team is None:
-            raise Http404("No team application found.")
+            raise Http404(_("No team application found."))
         try:
             services.submit_team(team, actor=request.user, request=request)
         except (ValidationError, services.InvalidTransition) as exc:
             for message in _service_error_messages(exc):
                 messages.error(request, message)
             return redirect("teams:dashboard")
-        messages.success(request, "Application submitted")
+        messages.success(request, _("Application submitted"))
         return redirect("teams:dashboard")
 
 
@@ -429,7 +433,7 @@ class ChangeRequestListView(RepresentativeRequiredMixin, TemplateView):
         season = get_current_season()
         self.team = get_team_for(request.user, season) if season else None
         if self.team is None or self.team.status != TeamStatus.APPROVED:
-            messages.info(request, "Change requests are only available for approved teams.")
+            messages.info(request, _("Change requests are only available for approved teams."))
             return redirect("teams:dashboard")
         return super().dispatch(request, *args, **kwargs)
 
@@ -454,7 +458,7 @@ class ChangeRequestCreateView(RepresentativeRequiredMixin, CreateView):
         season = get_current_season()
         self.team = get_team_for(request.user, season) if season else None
         if self.team is None or self.team.status != TeamStatus.APPROVED:
-            messages.info(request, "Change requests are only available for approved teams.")
+            messages.info(request, _("Change requests are only available for approved teams."))
             return redirect("teams:dashboard")
         return super().dispatch(request, *args, **kwargs)
 
@@ -467,7 +471,7 @@ class ChangeRequestCreateView(RepresentativeRequiredMixin, CreateView):
         form.instance.team = self.team
         form.instance.requested_by = self.request.user
         response = super().form_valid(form)
-        messages.success(self.request, "Change request submitted.")
+        messages.success(self.request, _("Change request submitted."))
         return response
 
     def get_success_url(self) -> str:

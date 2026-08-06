@@ -1,16 +1,17 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}Add round — Management{% endblock %}
+{% block title %}{% translate "Add round" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
   <a href="{% url 'rounds_mgmt:rounds' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
      class="text-sm text-slate-500 hover:underline">
-    &larr; Rounds
+    &larr; {% translate "Rounds" %}
   </a>
-  <h1 class="mt-2 text-2xl font-bold tracking-tight">Add round manually</h1>
+  <h1 class="mt-2 text-2xl font-bold tracking-tight">{% translate "Add round manually" %}</h1>
   <p class="mt-1 text-sm text-slate-500">
-    FR-RND-001 — manual pairing method: pick the stage and the two teams directly.
+    FR-RND-001 — {% translate "manual pairing method: pick the stage and the two teams directly." %}
   </p>
 </div>
 
@@ -21,7 +22,7 @@
     {% include "management/includes/form_fields.html" with form=form %}
     <button type="submit"
             class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      Create round
+      {% translate "Create round" %}
     </button>
   </form>
 </div>

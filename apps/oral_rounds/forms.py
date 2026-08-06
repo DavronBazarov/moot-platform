@@ -9,6 +9,7 @@ never be the only line of defense.
 from typing import Any
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.oral_rounds.models import ORAL_CRITERIA_MAX
 from apps.teams.models import TeamMember
@@ -21,11 +22,11 @@ CHECKBOX_CLASSES = "mt-0.5 h-4 w-4 rounded border-slate-300 text-slate-900 focus
 
 # TZ FR-OEV-001 mezonlar — model field order.
 CRITERION_LABELS = {
-    "legal_knowledge_score": "Legal knowledge & depth of argumentation",
-    "answers_score": "Answers to questions",
-    "advocacy_score": "Advocacy skill & time management",
-    "rebuttal_score": "Rebuttal",
-    "etiquette_score": "Courtroom etiquette",
+    "legal_knowledge_score": _("Legal knowledge & depth of argumentation"),
+    "answers_score": _("Answers to questions"),
+    "advocacy_score": _("Advocacy skill & time management"),
+    "rebuttal_score": _("Rebuttal"),
+    "etiquette_score": _("Courtroom etiquette"),
 }
 
 
@@ -39,7 +40,7 @@ class OralEvaluationForm(forms.Form):
 
     comments = forms.CharField(
         required=False,
-        label="Comments",
+        label=_("Comments"),
         widget=forms.Textarea(attrs={"rows": 4, "class": INPUT_CLASSES}),
     )
 

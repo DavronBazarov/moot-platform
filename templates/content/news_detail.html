@@ -1,11 +1,12 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block title %}{{ news.title }} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <article class="mx-auto max-w-3xl">
   <a href="{% url 'content:news_list' %}" class="text-sm text-slate-500 hover:underline">
-    &larr; Back to news
+    &larr; {% translate "Back to news" %}
   </a>
 
   <p class="mt-4 text-xs font-medium uppercase tracking-wide text-slate-400">

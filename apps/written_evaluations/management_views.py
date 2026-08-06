@@ -21,6 +21,7 @@ from django.http import HttpRequest, HttpResponse, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import DetailView, ListView
 
@@ -150,16 +151,19 @@ class AssignJudgesView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest) -> HttpResponseRedirect:
         season = _resolve_season(request)
         if season is None:
-            messages.error(request, "Select a season first.")
+            messages.error(request, _("Select a season first."))
             return redirect("wev_mgmt:list")
         try:
             report = services.assign_judges(season, actor=request.user, request=request)
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, f"Assigned {report['assigned']} judge assignment(s).")
+            messages.success(
+                request,
+                _("Assigned %(count)s judge assignment(s).") % {"count": report["assigned"]},
+            )
             for line in report["skipped"]:
-                messages.warning(request, f"Skipped — {line}")
+                messages.warning(request, _("Skipped — %(line)s") % {"line": line})
         return redirect(f"{reverse('wev_mgmt:list')}?season={season.pk}")
 
 
@@ -198,7 +202,7 @@ class ReassignView(ManagementRoleMixin, View):
         )
         form = ReassignForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "Select a judge and provide a reason.")
+            messages.error(request, _("Select a judge and provide a reason."))
             return redirect("wev_mgmt:assignment", pk=pk)
         try:
             new_assignment = services.reassign(
@@ -211,7 +215,7 @@ class ReassignView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
             return redirect("wev_mgmt:assignment", pk=pk)
-        messages.success(request, "Assignment reassigned.")
+        messages.success(request, _("Assignment reassigned."))
         return redirect("wev_mgmt:assignment", pk=new_assignment.pk)
 
 
@@ -222,7 +226,7 @@ class ReopenEvaluationView(ManagementRoleMixin, View):
         )
         form = ReopenForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "A reason is required to reopen an evaluation.")
+            messages.error(request, _("A reason is required to reopen an evaluation."))
             return redirect("wev_mgmt:assignment", pk=evaluation.assignment_id)
         try:
             services.reopen_evaluation(
@@ -231,7 +235,7 @@ class ReopenEvaluationView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Evaluation reopened.")
+            messages.success(request, _("Evaluation reopened."))
         return redirect("wev_mgmt:assignment", pk=evaluation.assignment_id)
 
 

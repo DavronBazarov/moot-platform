@@ -9,6 +9,7 @@ import string
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.audit.services import log_action
 from apps.notifications.services import notify_user
@@ -38,7 +39,10 @@ class InvalidTransition(Exception):
 def _transition(team: Team, new_status: str, actor, reason: str = "", request=None) -> Team:
     allowed = ALLOWED_TRANSITIONS.get(team.status, set())
     if new_status not in allowed:
-        raise InvalidTransition(f"{team.status} → {new_status} is not allowed")
+        raise InvalidTransition(
+            _("%(before)s → %(after)s is not allowed")
+            % {"before": team.status, "after": new_status}
+        )
     before = team.status
     team.status = new_status
     team.save(update_fields=["status", "updated_at"])
@@ -58,9 +62,15 @@ def validate_team_composition(team: Team) -> None:
     """FR-TEAM-002: 2–4 talaba. Murabbiy OneToOne bilan cheklangan (FR-TEAM-003)."""
     count = team.members.filter(is_active=True).count()
     if count < MIN_MEMBERS:
-        raise ValidationError(f"Team must have at least {MIN_MEMBERS} members (has {count}).")
+        raise ValidationError(
+            _("Team must have at least %(min)s members (has %(count)s).")
+            % {"min": MIN_MEMBERS, "count": count}
+        )
     if count > MAX_MEMBERS:
-        raise ValidationError(f"Team must have at most {MAX_MEMBERS} members (has {count}).")
+        raise ValidationError(
+            _("Team must have at most %(max)s members (has %(count)s).")
+            % {"max": MAX_MEMBERS, "count": count}
+        )
 
 
 def validate_student_uniqueness(team: Team) -> None:
@@ -68,7 +78,7 @@ def validate_student_uniqueness(team: Team) -> None:
     emails = list(team.members.filter(is_active=True).values_list("email", flat=True))
     lowered = [e.lower() for e in emails]
     if len(set(lowered)) != len(lowered):
-        raise ValidationError("Duplicate member emails inside the team.")
+        raise ValidationError(_("Duplicate member emails inside the team."))
     from apps.teams.models import TeamMember
 
     clash = (
@@ -83,7 +93,8 @@ def validate_student_uniqueness(team: Team) -> None:
     )
     if clash:
         raise ValidationError(
-            f"Student {clash.email} is already registered in another team this season."
+            _("Student %(email)s is already registered in another team this season.")
+            % {"email": clash.email}
         )
 
 
@@ -99,7 +110,9 @@ def validate_university_limit(team: Team) -> None:
         .count()
     )
     if existing >= limit:
-        raise ValidationError("This university has already reached its team limit for the season.")
+        raise ValidationError(
+            _("This university has already reached its team limit for the season.")
+        )
 
 
 def submit_team(team: Team, actor, request=None) -> Team:
@@ -108,12 +121,12 @@ def submit_team(team: Team, actor, request=None) -> Team:
 
     ensure_not_archived(team.season)
     if team.status not in (TeamStatus.DRAFT, TeamStatus.NEEDS_CORRECTION):
-        raise InvalidTransition(f"Cannot submit from status {team.status}")
+        raise InvalidTransition(_("Cannot submit from status %(status)s") % {"status": team.status})
     validate_team_composition(team)
     validate_student_uniqueness(team)
     validate_university_limit(team)
     if not team.consent_confirmed:
-        raise ValidationError("Consent must be confirmed before submission.")
+        raise ValidationError(_("Consent must be confirmed before submission."))
     before = team.status
     team.status = TeamStatus.SUBMITTED
     team.submitted_at = timezone.now()
@@ -128,9 +141,12 @@ def submit_team(team: Team, actor, request=None) -> Team:
     )
     notify_user(
         team.representative_user,
-        "Application received — International Digital Law Moot",
-        f'Your team application "{team.name}" has been received and will be reviewed by the '
-        "Organizing Committee.",
+        _("Application received — International Digital Law Moot"),
+        _(
+            'Your team application "%(name)s" has been received and will be reviewed by the '
+            "Organizing Committee."
+        )
+        % {"name": team.name},
     )
     return team
 
@@ -145,8 +161,9 @@ def return_for_correction(team: Team, actor, comment: str, request=None) -> Team
     team = _transition(team, TeamStatus.NEEDS_CORRECTION, actor, reason=comment, request=request)
     notify_user(
         team.representative_user,
-        "Application needs correction — International Digital Law Moot",
-        f'Your team application "{team.name}" was returned for correction:\n\n{comment}',
+        _("Application needs correction — International Digital Law Moot"),
+        _('Your team application "%(name)s" was returned for correction:\n\n%(comment)s')
+        % {"name": team.name, "comment": comment},
     )
     return team
 
@@ -157,8 +174,9 @@ def reject_team(team: Team, actor, reason: str, request=None) -> Team:
     team = _transition(team, TeamStatus.REJECTED, actor, reason=reason, request=request)
     notify_user(
         team.representative_user,
-        "Application decision — International Digital Law Moot",
-        f'We are sorry to inform you that your team application "{team.name}" was not approved.',
+        _("Application decision — International Digital Law Moot"),
+        _('We are sorry to inform you that your team application "%(name)s" was not approved.')
+        % {"name": team.name},
     )
     return team
 
@@ -182,9 +200,12 @@ def approve_team(team: Team, actor, request=None) -> Team:
             assign_anonymous_code(team, actor=actor, request=request)
     notify_user(
         team.representative_user,
-        "Application approved — International Digital Law Moot",
-        f'Congratulations! Your team "{team.name}" has been approved. '
-        f"Your anonymous code is {team.anonymous_code}. Use it on all submitted documents.",
+        _("Application approved — International Digital Law Moot"),
+        _(
+            'Congratulations! Your team "%(name)s" has been approved. '
+            "Your anonymous code is %(code)s. Use it on all submitted documents."
+        )
+        % {"name": team.name, "code": team.anonymous_code},
     )
     return team
 
@@ -198,7 +219,7 @@ def generate_anonymous_code(year: int) -> str:
 
 def assign_anonymous_code(team: Team, actor=None, request=None, max_attempts: int = 50) -> str:
     """Mavsum ichida unique shifr biriktiradi; urinishlar audit bilan."""
-    for _ in range(max_attempts):
+    for __ in range(max_attempts):
         code = generate_anonymous_code(team.season.year)
         team.anonymous_code = code
         try:
@@ -220,7 +241,7 @@ def assign_anonymous_code(team: Team, actor=None, request=None, max_attempts: in
 def override_anonymous_code(team: Team, new_code: str, actor, reason: str, request=None) -> Team:
     """FR-TEAM-010: shifrni qo'lda o'zgartirish — faqat admin, sabab va audit bilan."""
     if not reason.strip():
-        raise ValidationError("Reason is required to change an anonymous code.")
+        raise ValidationError(_("Reason is required to change an anonymous code."))
     before = team.anonymous_code
     team.anonymous_code = new_code
     team.save(update_fields=["anonymous_code", "updated_at"])

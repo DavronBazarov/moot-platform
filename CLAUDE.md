@@ -9,7 +9,9 @@ Reja va progress: `PLAN.md` (100 vazifa, 12 faza) — vazifa bajarilganda checkb
 - Python 3.13 · Django 5.2 LTS (`Django>=5.2,<5.3`) · PostgreSQL 17 · psycopg3
 - Frontend: **faqat** Django Templates + HTMX 2 + Tailwind CSS 4 CLI + vanilla JS. **React/Vue/SPA/DRF API TAQIQLANADI** (TZ §14.2, §26)
 - Celery + Redis (fon vazifalari), ClamAV (fayl skan), WeasyPrint (PDF), private storage
-- UI tili: **English**. Kod/kommentlar: English. Foydalanuvchi bilan muloqot: **O'zbek tilida**
+- UI **3 tilli**: `uz` (asosiy, prefikssiz `/`), `ru` (`/ru/`), `en` (`/en/`).
+  Manba matnlar (msgid) **ingliz tilida** yoziladi, tarjimalar `locale/<til>/LC_MESSAGES/django.po` da.
+  Kod/kommentlar: English. Foydalanuvchi bilan muloqot: **O'zbek tilida**
 - Dev: Docker Compose, LAN port **:8350**
 
 ## Arxitektura qoidalari (TZ §13)
@@ -26,6 +28,25 @@ Reja va progress: `PLAN.md` (100 vazifa, 12 faza) — vazifa bajarilganda checkb
 3. **Ruxsatlar**: har bir view server tomonda permission tekshiradi (common/permissions.py mixinlari); tugma yashirish himoya emas
 4. Muhim amallar `audit.services.log_action` bilan yoziladi (FR-AUD-002 ro'yxati)
 5. Submit qilingan baho hakam tomonidan o'zgartirilmaydi; faqat admin sabab bilan qayta ochadi
+
+## Ko'p tillilik (i18n) qoidalari
+
+- Foydalanuvchiga ko'rinadigan **har qanday yangi matn** darhol o'raladi:
+  shablonda `{% translate %}` / `{% blocktranslate %}`, Python'da `gettext_lazy as _`
+  (model/forma) yoki `gettext as _` (view/service). O'ralmagan matn = xato.
+- `blocktranslate` ichida filtr/`{% url %}` ishlamaydi — `with` orqali oldindan hisobla.
+- JS ga matn `{% translate "..." as var %}` + `{{ var|escapejs }}` orqali uzatiladi
+  (tarjimadagi apostrof satrni buzmasligi uchun).
+- **Lug'at kalitlari hech qachon tarjima qilingan matn bo'lmasin** — lazy proxy'ning
+  hash'i faol tilga qarab o'zgaradi va `KeyError` beradi. Kalit — barqaror kod,
+  yorliq alohida lug'atda (namuna: `apps/oral_rounds/views.py` `EVAL_STATUS_*`).
+- Shablondagi solishtirishlar ham kod bo'yicha: `{% if t.status == "submitted" %}`,
+  tarjima qilinadigan yorliq bo'yicha emas.
+- Oqim: `make messages` → `.po` ni tarjima qil → `make messages-check` → `make messages-compile`
+  → `docker compose restart web`. `.mo` fayllar repoga kiradi (prod образда kompilyatsiya yo'q).
+- `choices`/`verbose_name` tarjimasi migratsiya to'polon qilmasin deb
+  `apps/common/management/commands/makemigrations.py` tarjimalarni o'chirib ishlaydi — o'chirma.
+- Testlar `LANGUAGE_CODE = "en"` bilan ishlaydi (manba matnlar bo'yicha assert qiladi).
 
 ## Ish tartibi
 

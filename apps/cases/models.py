@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 from apps.common.validators import public_document_validator
@@ -29,11 +30,11 @@ class CaseFile(BaseModel):
 class QuestionStatus(models.TextChoices):
     """TZ FR-CLA-002: savol holatlari."""
 
-    SUBMITTED = "submitted", "Submitted"
-    UNDER_REVIEW = "under_review", "Under Review"
-    ACCEPTED = "accepted", "Accepted"
-    REJECTED = "rejected", "Rejected"
-    INCLUDED = "included", "Included in Clarifications"
+    SUBMITTED = "submitted", _("Submitted")
+    UNDER_REVIEW = "under_review", _("Under Review")
+    ACCEPTED = "accepted", _("Accepted")
+    REJECTED = "rejected", _("Rejected")
+    INCLUDED = "included", _("Included in Clarifications")
 
 
 class ClarificationQuestion(BaseModel):
@@ -59,8 +60,8 @@ class ClarificationBatch(BaseModel):
     """TZ FR-CLA-004: izohlar to'plami — barcha jamoalarga bir vaqtda e'lon qilinadi."""
 
     class Status(models.TextChoices):
-        DRAFT = "draft", "Draft"
-        PUBLISHED = "published", "Published"
+        DRAFT = "draft", _("Draft")
+        PUBLISHED = "published", _("Published")
 
     season = models.ForeignKey(
         Season, on_delete=models.CASCADE, related_name="clarification_batches"
@@ -80,7 +81,7 @@ class ClarificationBatch(BaseModel):
 
     class Meta:
         ordering = ["-created_at"]
-        verbose_name_plural = "clarification batches"
+        verbose_name_plural = _("clarification batches")
 
     def __str__(self) -> str:
         return self.title

@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 from apps.common.storages import private_storage
@@ -13,12 +14,12 @@ from apps.teams.models import Team
 class AppealStatus(models.TextChoices):
     """TZ FR-APL-003."""
 
-    SUBMITTED = "submitted", "Submitted"
-    UNDER_REVIEW = "under_review", "Under Review"
-    INFO_REQUESTED = "info_requested", "Additional Information Requested"
-    SATISFIED = "satisfied", "Satisfied"
-    REJECTED = "rejected", "Rejected"
-    CLOSED = "closed", "Closed"
+    SUBMITTED = "submitted", _("Submitted")
+    UNDER_REVIEW = "under_review", _("Under Review")
+    INFO_REQUESTED = "info_requested", _("Additional Information Requested")
+    SATISFIED = "satisfied", _("Satisfied")
+    REJECTED = "rejected", _("Rejected")
+    CLOSED = "closed", _("Closed")
 
 
 class Appeal(BaseModel):
@@ -61,18 +62,18 @@ class AppealEvidence(BaseModel):
     description = models.CharField(max_length=255, blank=True)
 
     class Meta:
-        verbose_name_plural = "appeal evidence"
+        verbose_name_plural = _("appeal evidence")
 
     def __str__(self) -> str:
         return f"Evidence — {self.appeal}"
 
 
 class PenaltyType(models.TextChoices):
-    LATE_SUBMISSION = "late_submission", "Late Submission"
-    RULE_VIOLATION = "rule_violation", "Rule Violation"
-    ANONYMITY_BREACH = "anonymity_breach", "Anonymity Breach"
-    ETHICS = "ethics", "Ethics Violation"
-    OTHER = "other", "Other"
+    LATE_SUBMISSION = "late_submission", _("Late Submission")
+    RULE_VIOLATION = "rule_violation", _("Rule Violation")
+    ANONYMITY_BREACH = "anonymity_breach", _("Anonymity Breach")
+    ETHICS = "ethics", _("Ethics Violation")
+    OTHER = "other", _("Other")
 
 
 class Penalty(BaseModel):
@@ -99,7 +100,7 @@ class Penalty(BaseModel):
 
     class Meta:
         ordering = ["-created_at"]
-        verbose_name_plural = "penalties"
+        verbose_name_plural = _("penalties")
 
     def __str__(self) -> str:
         return f"{self.get_type_display()} — {self.points} pts"

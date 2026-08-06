@@ -2,6 +2,7 @@ from typing import Any
 
 from django.core.exceptions import ValidationError
 from django.db import transaction
+from django.utils.translation import gettext as _
 
 from apps.competitions.models import Season, SeasonScoringConfig, SeasonStatus
 
@@ -17,7 +18,7 @@ def create_season_with_defaults(**fields: Any) -> Season:
 def ensure_not_archived(season: Season) -> None:
     """TZ §19: arxivlangan mavsum read-only — yozish amallari bloklanadi."""
     if season.status == SeasonStatus.ARCHIVED:
-        raise ValidationError("This season is archived and read-only.")
+        raise ValidationError(_("This season is archived and read-only."))
 
 
 def archive_season(season: Season, actor, request=None) -> Season:

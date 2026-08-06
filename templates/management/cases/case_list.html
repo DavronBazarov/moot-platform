@@ -1,22 +1,23 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}Case Files — Management{% endblock %}
+{% block title %}{% translate "Case Files" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6 flex items-center justify-between">
-  <h1 class="text-2xl font-bold tracking-tight">Case / Fabula files</h1>
+  <h1 class="text-2xl font-bold tracking-tight">{% translate "Case / Fabula files" %}</h1>
 </div>
 
 <form method="get" class="mb-6 flex flex-wrap items-end gap-3">
   <div class="max-w-sm flex-1">
-    <label class="mb-1 block text-xs font-medium text-slate-500">Search</label>
-    <input type="search" name="q" value="{{ q }}" placeholder="Title…"
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Search" %}</label>
+    <input type="search" name="q" value="{{ q }}" placeholder="{% translate 'Title…' %}"
            class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
   </div>
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">Season</label>
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Season" %}</label>
     <select name="season" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">All</option>
+      <option value="">{% translate "All" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
           {{ season }}
@@ -25,11 +26,11 @@
     </select>
   </div>
   <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-    Filter
+    {% translate "Filter" %}
   </button>
   <a href="{% url 'cases_mgmt:add' %}"
      class="ml-auto whitespace-nowrap rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-    New case file
+    {% translate "New case file" %}
   </a>
 </form>
 
@@ -37,11 +38,11 @@
   <table class="w-full text-sm">
     <thead>
       <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
-        <th class="px-4 py-3 font-medium">Title</th>
-        <th class="px-4 py-3 font-medium">Season</th>
-        <th class="px-4 py-3 font-medium">Version</th>
-        <th class="px-4 py-3 font-medium">Final</th>
-        <th class="px-4 py-3 font-medium">Published at</th>
+        <th class="px-4 py-3 font-medium">{% translate "Title" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Season" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Version" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Final" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Published at" %}</th>
         <th class="px-4 py-3 font-medium"></th>
       </tr>
     </thead>
@@ -58,14 +59,14 @@
           <td class="px-4 py-3">
             {% if case_file.is_final %}
               <span class="inline-flex items-center rounded-full border border-indigo-300 bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">
-                Final
+                {% translate "Final" %}
               </span>
             {% else %}
               <span class="text-slate-400">—</span>
             {% endif %}
             {% if case_file.season_id in final_published_season_ids and not case_file.published_at %}
               <span class="ml-1 inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
-                Final already published for this season
+                {% translate "Final already published for this season" %}
               </span>
             {% endif %}
           </td>
@@ -75,22 +76,22 @@
                 {{ case_file.published_at }}
               </span>
             {% else %}
-              <span class="text-slate-400">Draft</span>
+              <span class="text-slate-400">{% translate "Draft" %}</span>
             {% endif %}
           </td>
           <td class="px-4 py-3 text-right">
-            <a href="{% url 'cases_mgmt:edit' case_file.pk %}" class="text-slate-600 hover:underline">Edit</a>
+            <a href="{% url 'cases_mgmt:edit' case_file.pk %}" class="text-slate-600 hover:underline">{% translate "Edit" %}</a>
             {% if not case_file.published_at %}
               <form method="post" action="{% url 'cases_mgmt:publish' case_file.pk %}" class="ml-3 inline">
                 {% csrf_token %}
-                <button type="submit" class="text-emerald-600 hover:underline">Publish</button>
+                <button type="submit" class="text-emerald-600 hover:underline">{% translate "Publish" %}</button>
               </form>
             {% endif %}
           </td>
         </tr>
       {% empty %}
         <tr>
-          <td colspan="6" class="px-4 py-6 text-center text-slate-400">No case files yet.</td>
+          <td colspan="6" class="px-4 py-6 text-center text-slate-400">{% translate "No case files yet." %}</td>
         </tr>
       {% endfor %}
     </tbody>

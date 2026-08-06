@@ -1,12 +1,13 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}{% if sponsor %}Edit Sponsor{% else %}New Sponsor{% endif %} — Management{% endblock %}
+{% block title %}{% if sponsor %}{% translate "Edit Sponsor" %}{% else %}{% translate "New Sponsor" %}{% endif %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
-  <a href="{% url 'content_mgmt:sponsors_list' %}" class="text-sm text-slate-500 hover:underline">&larr; Sponsors</a>
+  <a href="{% url 'content_mgmt:sponsors_list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "Sponsors" %}</a>
   <h1 class="mt-2 text-2xl font-bold tracking-tight">
-    {% if sponsor %}Edit {{ sponsor.name }}{% else %}New sponsor{% endif %}
+    {% if sponsor %}{% blocktranslate with name=sponsor.name %}Edit {{ name }}{% endblocktranslate %}{% else %}{% translate "New sponsor" %}{% endif %}
   </h1>
 </div>
 
@@ -16,9 +17,9 @@
 
   <div class="flex items-center gap-3 pt-2">
     <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      Save
+      {% translate "Save" %}
     </button>
-    <a href="{% url 'content_mgmt:sponsors_list' %}" class="text-sm text-slate-500 hover:underline">Cancel</a>
+    <a href="{% url 'content_mgmt:sponsors_list' %}" class="text-sm text-slate-500 hover:underline">{% translate "Cancel" %}</a>
   </div>
 </form>
 {% endblock %}

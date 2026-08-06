@@ -8,6 +8,7 @@ and type-checks the POSTed values, it never rejects an incomplete draft.
 from typing import Any
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.written_evaluations.models import CRITERIA_MAX
 
@@ -18,11 +19,11 @@ INPUT_CLASSES = (
 CHECKBOX_CLASSES = "mt-0.5 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-500"
 
 CRITERION_LABELS = {
-    "legal_analysis_score": "Legal analysis",
-    "facts_score": "Facts",
-    "sources_score": "Sources",
-    "structure_score": "Structure",
-    "formatting_score": "Formatting",
+    "legal_analysis_score": _("Legal analysis"),
+    "facts_score": _("Facts"),
+    "sources_score": _("Sources"),
+    "structure_score": _("Structure"),
+    "formatting_score": _("Formatting"),
 }
 
 
@@ -33,12 +34,12 @@ class EvaluationForm(forms.Form):
 
     comments = forms.CharField(
         required=False,
-        label="Comments",
+        label=_("Comments"),
         widget=forms.Textarea(attrs={"rows": 5, "class": INPUT_CLASSES}),
     )
     anonymity_violation_flag = forms.BooleanField(
         required=False,
-        label="The document reveals the team's identity",
+        label=_("The document reveals the team's identity"),
         widget=forms.CheckboxInput(attrs={"class": CHECKBOX_CLASSES}),
     )
 

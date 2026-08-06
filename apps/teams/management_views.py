@@ -17,6 +17,7 @@ from django.db.models import Count, Q, QuerySet
 from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect
 from django.utils import timezone
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import DetailView
 
@@ -130,7 +131,7 @@ class StartReviewView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Team moved to Under Review.")
+            messages.success(request, _("Team moved to Under Review."))
         return _redirect_to_detail(pk)
 
 
@@ -142,7 +143,7 @@ class ApproveTeamView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Team approved; anonymous code assigned.")
+            messages.success(request, _("Team approved; anonymous code assigned."))
         return _redirect_to_detail(pk)
 
 
@@ -151,7 +152,7 @@ class ReturnForCorrectionView(ManagementRoleMixin, View):
         team = get_object_or_404(Team, pk=pk)
         form = ReturnForCorrectionForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "A comment is required to request corrections.")
+            messages.error(request, _("A comment is required to request corrections."))
             return _redirect_to_detail(pk)
         try:
             services.return_for_correction(
@@ -160,7 +161,7 @@ class ReturnForCorrectionView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Team returned for correction.")
+            messages.success(request, _("Team returned for correction."))
         return _redirect_to_detail(pk)
 
 
@@ -169,7 +170,7 @@ class RejectTeamView(ManagementRoleMixin, View):
         team = get_object_or_404(Team, pk=pk)
         form = RejectTeamForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "A rejection reason is required.")
+            messages.error(request, _("A rejection reason is required."))
             return _redirect_to_detail(pk)
         try:
             services.reject_team(
@@ -178,7 +179,7 @@ class RejectTeamView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Team rejected.")
+            messages.success(request, _("Team rejected."))
         return _redirect_to_detail(pk)
 
 
@@ -187,7 +188,7 @@ class DisqualifyTeamView(ManagementRoleMixin, View):
         team = get_object_or_404(Team, pk=pk)
         form = DisqualifyTeamForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "A disqualification reason is required.")
+            messages.error(request, _("A disqualification reason is required."))
             return _redirect_to_detail(pk)
         try:
             services.disqualify_team(
@@ -196,7 +197,7 @@ class DisqualifyTeamView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Team disqualified.")
+            messages.success(request, _("Team disqualified."))
         return _redirect_to_detail(pk)
 
 
@@ -210,7 +211,7 @@ class WithdrawTeamView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Team withdrawn.")
+            messages.success(request, _("Team withdrawn."))
         return _redirect_to_detail(pk)
 
 
@@ -219,7 +220,7 @@ class OverrideCodeView(ManagementRoleMixin, View):
         team = get_object_or_404(Team, pk=pk)
         form = OverrideCodeForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "A new code is required.")
+            messages.error(request, _("A new code is required."))
             return _redirect_to_detail(pk)
         try:
             services.override_anonymous_code(
@@ -232,7 +233,7 @@ class OverrideCodeView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Anonymous code updated.")
+            messages.success(request, _("Anonymous code updated."))
         return _redirect_to_detail(pk)
 
 
@@ -243,7 +244,7 @@ class ChangeRequestDecideView(ManagementRoleMixin, View):
         change_request = get_object_or_404(TeamChangeRequest.objects.select_related("team"), pk=pk)
         form = ChangeRequestDecisionForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "Select a decision (approve or reject).")
+            messages.error(request, _("Select a decision (approve or reject)."))
             return _redirect_to_detail(change_request.team_id)
 
         before_status = change_request.status
@@ -263,5 +264,5 @@ class ChangeRequestDecideView(ManagementRoleMixin, View):
             reason=change_request.admin_comment,
             request=request,
         )
-        messages.success(request, "Change request decision recorded.")
+        messages.success(request, _("Change request decision recorded."))
         return _redirect_to_detail(change_request.team_id)

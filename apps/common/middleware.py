@@ -6,6 +6,7 @@ va sertifikat tekshirish sahifasini qamrab oladi. Limitlar cache (Redis) da.
 
 from django.core.cache import cache
 from django.http import HttpResponse
+from django.utils.translation import gettext as _
 
 # path prefiksi → (maksimal so'rov, oyna soniyalarda) — faqat POST uchun
 POST_LIMITS: dict[str, tuple[int, int]] = {
@@ -42,7 +43,7 @@ class RateLimitMiddleware:
                     break
                 if count > max_requests:
                     return HttpResponse(
-                        "Too many requests. Please try again later.",
+                        _("Too many requests. Please try again later."),
                         status=429,
                         content_type="text/plain",
                     )

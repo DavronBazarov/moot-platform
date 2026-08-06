@@ -18,6 +18,7 @@ from django.core.exceptions import ValidationError
 from django.db.models import Count, QuerySet
 from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import DetailView, ListView
 
@@ -133,7 +134,7 @@ class StartReviewView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Judge application moved to Under Review.")
+            messages.success(request, _("Judge application moved to Under Review."))
         return _redirect_to_detail(pk)
 
 
@@ -145,7 +146,7 @@ class ApproveJudgeView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Judge approved.")
+            messages.success(request, _("Judge approved."))
         return _redirect_to_detail(pk)
 
 
@@ -154,7 +155,7 @@ class RejectJudgeView(ManagementRoleMixin, View):
         profile = get_object_or_404(JudgeProfile, pk=pk)
         form = RejectJudgeForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "A rejection reason is required.")
+            messages.error(request, _("A rejection reason is required."))
             return _redirect_to_detail(pk)
         try:
             services.reject_judge(
@@ -163,7 +164,7 @@ class RejectJudgeView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Judge application rejected.")
+            messages.success(request, _("Judge application rejected."))
         return _redirect_to_detail(pk)
 
 
@@ -172,7 +173,7 @@ class SuspendJudgeView(ManagementRoleMixin, View):
         profile = get_object_or_404(JudgeProfile, pk=pk)
         form = SuspendJudgeForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "A suspension reason is required.")
+            messages.error(request, _("A suspension reason is required."))
             return _redirect_to_detail(pk)
         try:
             services.suspend_judge(
@@ -181,7 +182,7 @@ class SuspendJudgeView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Judge suspended.")
+            messages.success(request, _("Judge suspended."))
         return _redirect_to_detail(pk)
 
 
@@ -195,7 +196,7 @@ class ReinstateJudgeView(ManagementRoleMixin, View):
         except (InvalidTransition, ValidationError) as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, "Judge reinstated.")
+            messages.success(request, _("Judge reinstated."))
         return _redirect_to_detail(pk)
 
 
@@ -204,7 +205,7 @@ class SetWorkloadView(ManagementRoleMixin, View):
         profile = get_object_or_404(JudgeProfile, pk=pk)
         form = WorkloadForm(request.POST)
         if not form.is_valid():
-            messages.error(request, "Enter valid workload limits (0-50).")
+            messages.error(request, _("Enter valid workload limits (0-50)."))
             return _redirect_to_detail(pk)
         services.set_workload(
             profile,
@@ -213,7 +214,7 @@ class SetWorkloadView(ManagementRoleMixin, View):
             max_oral=form.cleaned_data["max_oral_rounds"],
             request=request,
         )
-        messages.success(request, "Workload limits updated.")
+        messages.success(request, _("Workload limits updated."))
         return _redirect_to_detail(pk)
 
 
@@ -229,7 +230,7 @@ class DocumentDecideView(ManagementRoleMixin, View):
             JudgeDocument.VerificationStatus.REJECTED,
         }
         if decision not in valid_decisions:
-            messages.error(request, "Select verify or reject.")
+            messages.error(request, _("Select verify or reject."))
             return _redirect_to_detail(document.judge_id)
 
         before_status = document.verification_status
@@ -243,7 +244,7 @@ class DocumentDecideView(ManagementRoleMixin, View):
             after={"verification_status": decision},
             request=request,
         )
-        messages.success(request, "Document verification status updated.")
+        messages.success(request, _("Document verification status updated."))
         return _redirect_to_detail(document.judge_id)
 
 

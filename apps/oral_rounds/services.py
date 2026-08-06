@@ -10,6 +10,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Count
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.audit.services import log_action
 from apps.judges.models import JudgeProfile, JudgeStatus
@@ -51,7 +52,7 @@ def _role_counts(season) -> dict:
 def generate_qualifying_pairings(stage: RoundStage, actor, request=None) -> dict:
     """TZ FR-RND-002: random pairing — OTM ajratish, rol balansi, takror oldini olish."""
     if stage.rounds.exists():
-        raise ValidationError("This stage already has rounds. Delete them first.")
+        raise ValidationError(_("This stage already has rounds. Delete them first."))
     teams = list(
         Team.objects.filter(
             season=stage.season,
@@ -59,7 +60,7 @@ def generate_qualifying_pairings(stage: RoundStage, actor, request=None) -> dict
         ).select_related("institution")
     )
     if len(teams) < 2:
-        raise ValidationError("At least two eligible teams are required.")
+        raise ValidationError(_("At least two eligible teams are required."))
 
     previous = _previous_opponents(stage.season)
     roles = _role_counts(stage.season)
@@ -129,11 +130,11 @@ def generate_qualifying_pairings(stage: RoundStage, actor, request=None) -> dict
 def generate_seeded_pairings(stage: RoundStage, ranked_team_ids: list, actor, request=None) -> dict:
     """TZ FR-RND-003: seed bo'yicha (1 - oxirgi, 2 - oxirgidan oldingi...)."""
     if stage.rounds.exists():
-        raise ValidationError("This stage already has rounds. Delete them first.")
+        raise ValidationError(_("This stage already has rounds. Delete them first."))
     teams = {t.pk: t for t in Team.objects.filter(pk__in=ranked_team_ids)}
     ordered = [teams[pk] for pk in ranked_team_ids if pk in teams]
     if len(ordered) < 2 or len(ordered) % 2 != 0:
-        raise ValidationError("Seeded pairing requires an even number of teams.")
+        raise ValidationError(_("Seeded pairing requires an even number of teams."))
 
     created = []
     with transaction.atomic():
@@ -167,7 +168,7 @@ def assign_round_judges(oral_round: OralRound, actor, request=None) -> list:
     if needed <= 0:
         return []
     if stage.judge_count % 2 == 0:
-        raise ValidationError("Judge count per round must be odd (FR-RND-006).")
+        raise ValidationError(_("Judge count per round must be odd (FR-RND-006)."))
 
     season = stage.season
     load = {
@@ -196,7 +197,10 @@ def assign_round_judges(oral_round: OralRound, actor, request=None) -> list:
         picked.append(judge)
 
     if len(picked) < needed:
-        raise ValidationError(f"Only {len(picked)} eligible judges found, {needed} required.")
+        raise ValidationError(
+            _("Only %(picked)s eligible judges found, %(needed)s required.")
+            % {"picked": len(picked), "needed": needed}
+        )
 
     created = []
     with transaction.atomic():
@@ -225,7 +229,7 @@ def create_timers(oral_round: OralRound) -> list:
     overrides = oral_round.stage.season.settings.get("oral_timer_seconds", {})
     timers = []
     for segment, default_seconds in DEFAULT_TIMER_SEGMENTS.items():
-        timer, _ = TimerSession.objects.get_or_create(
+        timer, __ = TimerSession.objects.get_or_create(
             oral_round=oral_round,
             segment=segment,
             defaults={"allocated_seconds": int(overrides.get(segment, default_seconds))},
@@ -280,23 +284,23 @@ def timer_action(timer: TimerSession, action: str, operator: str = "") -> TimerS
     now = timezone.now()
     if action == "start":
         if timer.status != TimerStatus.IDLE:
-            raise ValidationError("Timer already started.")
+            raise ValidationError(_("Timer already started."))
         timer.started_at = now
         timer.status = TimerStatus.RUNNING
     elif action == "pause":
         if timer.status != TimerStatus.RUNNING:
-            raise ValidationError("Timer is not running.")
+            raise ValidationError(_("Timer is not running."))
         timer.last_paused_at = now
         timer.status = TimerStatus.PAUSED
     elif action == "resume":
         if timer.status != TimerStatus.PAUSED:
-            raise ValidationError("Timer is not paused.")
+            raise ValidationError(_("Timer is not paused."))
         timer.paused_seconds += int((now - timer.last_paused_at).total_seconds())
         timer.last_paused_at = None
         timer.status = TimerStatus.RUNNING
     elif action == "finish":
         if timer.status not in (TimerStatus.RUNNING, TimerStatus.PAUSED):
-            raise ValidationError("Timer is not active.")
+            raise ValidationError(_("Timer is not active."))
         if timer.status == TimerStatus.PAUSED and timer.last_paused_at:
             timer.paused_seconds += int((now - timer.last_paused_at).total_seconds())
             timer.last_paused_at = None
@@ -309,7 +313,7 @@ def timer_action(timer: TimerSession, action: str, operator: str = "") -> TimerS
         timer.last_paused_at = None
         timer.status = TimerStatus.IDLE
     else:
-        raise ValidationError(f"Unknown timer action: {action}")
+        raise ValidationError(_("Unknown timer action: %(action)s") % {"action": action})
 
     timer.audit_data = [
         *timer.audit_data,
@@ -328,12 +332,17 @@ def _validate_oral_scores(scores: dict, season) -> Decimal:
     for field, max_value in ORAL_CRITERIA_MAX.items():
         value = scores.get(field)
         if value is None:
-            raise ValidationError(f"Score required: {field}")
+            raise ValidationError(_("Score required: %(field)s") % {"field": field})
         value = Decimal(str(value))
         if value < 0 or value > max_value:
-            raise ValidationError(f"{field} must be between 0 and {max_value}.")
+            raise ValidationError(
+                _("%(field)s must be between 0 and %(max_value)s.")
+                % {"field": field, "max_value": max_value}
+            )
         if step and (value % step) != 0:
-            raise ValidationError(f"{field} must be in steps of {step}.")
+            raise ValidationError(
+                _("%(field)s must be in steps of %(step)s.") % {"field": field, "step": step}
+            )
         total += value
     return total
 
@@ -350,15 +359,15 @@ def submit_oral_evaluation(
 ) -> OralEvaluation:
     """FR-OEV-001,002: raunddagi bitta jamoa uchun hakam bahosi + notiq ballari."""
     if not oral_round.judges.filter(judge=judge).exists():
-        raise ValidationError("Judge is not assigned to this round.")
+        raise ValidationError(_("Judge is not assigned to this round."))
     if team.pk not in (oral_round.claimant_team_id, oral_round.respondent_team_id):
-        raise ValidationError("Team is not part of this round.")
+        raise ValidationError(_("Team is not part of this round."))
 
-    evaluation, _ = OralEvaluation.objects.get_or_create(
+    evaluation, __ = OralEvaluation.objects.get_or_create(
         oral_round=oral_round, judge=judge, team=team
     )
     if evaluation.is_submitted:
-        raise ValidationError("Submitted oral evaluation cannot be changed.")
+        raise ValidationError(_("Submitted oral evaluation cannot be changed."))
 
     total = _validate_oral_scores(scores, oral_round.stage.season)
     for field in ORAL_CRITERIA_MAX:
@@ -371,7 +380,7 @@ def submit_oral_evaluation(
     for row in speaker_scores or []:
         member = row["team_member"]
         if member.team_id != team.pk:
-            raise ValidationError("Speaker does not belong to this team.")
+            raise ValidationError(_("Speaker does not belong to this team."))
         SpeakerEvaluation.objects.update_or_create(
             oral_evaluation=evaluation,
             team_member=member,
@@ -427,12 +436,15 @@ def finalize_round(
         oral_round=oral_round, submitted_at__isnull=False
     ).count()
     if submitted < expected:
-        raise ValidationError(f"Not all evaluations are submitted ({submitted}/{expected}).")
+        raise ValidationError(
+            _("Not all evaluations are submitted (%(submitted)s/%(expected)s).")
+            % {"submitted": submitted, "expected": expected}
+        )
     winner = winner or suggest_winner(oral_round)
     if winner is None:
-        raise ValidationError("Tie or missing scores — admin must choose the winner explicitly.")
+        raise ValidationError(_("Tie or missing scores — admin must choose the winner explicitly."))
     if winner.pk not in (oral_round.claimant_team_id, oral_round.respondent_team_id):
-        raise ValidationError("Winner must be one of the round's teams.")
+        raise ValidationError(_("Winner must be one of the round's teams."))
     oral_round.winner_team = winner
     oral_round.status = RoundStatus.FINALIZED
     oral_round.finalized_at = timezone.now()

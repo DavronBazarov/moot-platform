@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.models import BaseModel
 from apps.common.storages import private_storage
@@ -12,12 +13,12 @@ from apps.teams.models import Team
 class JudgeStatus(models.TextChoices):
     """TZ FR-JUD-002: hakam arizasi holatlari."""
 
-    DRAFT = "draft", "Draft"
-    SUBMITTED = "submitted", "Submitted"
-    UNDER_REVIEW = "under_review", "Under Review"
-    APPROVED = "approved", "Approved"
-    REJECTED = "rejected", "Rejected"
-    SUSPENDED = "suspended", "Suspended"
+    DRAFT = "draft", _("Draft")
+    SUBMITTED = "submitted", _("Submitted")
+    UNDER_REVIEW = "under_review", _("Under Review")
+    APPROVED = "approved", _("Approved")
+    REJECTED = "rejected", _("Rejected")
+    SUSPENDED = "suspended", _("Suspended")
 
 
 class JudgeProfile(BaseModel):
@@ -56,13 +57,13 @@ class JudgeProfile(BaseModel):
 
 
 class ExpertiseArea(models.TextChoices):
-    DIGITAL_LAW = "digital_law", "Digital / IT Law"
-    INTERNATIONAL_LAW = "international_law", "International Law"
-    ARBITRATION = "arbitration", "Arbitration"
-    DATA_PROTECTION = "data_protection", "Data Protection & Privacy"
-    IP_LAW = "ip_law", "Intellectual Property"
-    COMMERCIAL_LAW = "commercial_law", "Commercial Law"
-    OTHER = "other", "Other"
+    DIGITAL_LAW = "digital_law", _("Digital / IT Law")
+    INTERNATIONAL_LAW = "international_law", _("International Law")
+    ARBITRATION = "arbitration", _("Arbitration")
+    DATA_PROTECTION = "data_protection", _("Data Protection & Privacy")
+    IP_LAW = "ip_law", _("Intellectual Property")
+    COMMERCIAL_LAW = "commercial_law", _("Commercial Law")
+    OTHER = "other", _("Other")
 
 
 class JudgeExpertise(BaseModel):
@@ -74,7 +75,7 @@ class JudgeExpertise(BaseModel):
         constraints = [
             models.UniqueConstraint(fields=["judge", "area"], name="uniq_judge_expertise")
         ]
-        verbose_name_plural = "judge expertises"
+        verbose_name_plural = _("judge expertises")
 
     def __str__(self) -> str:
         return f"{self.judge} — {self.get_area_display()}"
@@ -84,15 +85,15 @@ class JudgeDocument(BaseModel):
     """Tasdiqlovchi hujjatlar — maxfiy storage'da (TZ §18.4)."""
 
     class DocumentType(models.TextChoices):
-        CV = "cv", "CV / Resume"
-        DIPLOMA = "diploma", "Diploma"
-        CERTIFICATE = "certificate", "Certificate"
-        OTHER = "other", "Other"
+        CV = "cv", _("CV / Resume")
+        DIPLOMA = "diploma", _("Diploma")
+        CERTIFICATE = "certificate", _("Certificate")
+        OTHER = "other", _("Other")
 
     class VerificationStatus(models.TextChoices):
-        PENDING = "pending", "Pending"
-        VERIFIED = "verified", "Verified"
-        REJECTED = "rejected", "Rejected"
+        PENDING = "pending", _("Pending")
+        VERIFIED = "verified", _("Verified")
+        REJECTED = "rejected", _("Rejected")
 
     judge = models.ForeignKey(JudgeProfile, on_delete=models.CASCADE, related_name="documents")
     document_type = models.CharField(
@@ -125,16 +126,16 @@ class JudgeAvailability(BaseModel):
 
     class Meta:
         ordering = ["start_at"]
-        verbose_name_plural = "judge availability"
+        verbose_name_plural = _("judge availability")
 
     def __str__(self) -> str:
         return f"{self.judge} {self.start_at:%Y-%m-%d %H:%M}–{self.end_at:%H:%M}"
 
 
 class DeclarationType(models.TextChoices):
-    SEASON = "season", "Season-wide"
-    TEAM = "team", "Specific Team"
-    INSTITUTION = "institution", "Specific Institution"
+    SEASON = "season", _("Season-wide")
+    TEAM = "team", _("Specific Team")
+    INSTITUTION = "institution", _("Specific Institution")
 
 
 class ConflictDeclaration(BaseModel):

@@ -1,29 +1,28 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Members — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Members" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mb-6 flex items-center justify-between">
-  <h1 class="text-2xl font-semibold tracking-tight">Team members</h1>
+  <h1 class="text-2xl font-semibold tracking-tight">{% translate "Team members" %}</h1>
   {% if can_edit %}
     <a href="{% url 'teams:member-add' %}"
        class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
               hover:bg-slate-800">
-      Add member
+      {% translate "Add member" %}
     </a>
   {% endif %}
 </div>
 
 <p class="mb-4 text-sm text-slate-500">
-  A team must have between {{ min_members }} and {{ max_members }} active members.
-  Currently: {{ members|length }}.
+  {% blocktranslate with min=min_members max=max_members count_now=members|length %}A team must have between {{ min }} and {{ max }} active members. Currently: {{ count_now }}.{% endblocktranslate %}
 </p>
 
 {% if not can_edit %}
   <div class="mb-4 rounded-md border border-slate-300 bg-slate-50 px-4 py-3 text-sm
               text-slate-600">
-    The member list cannot be edited while the application is in
-    "{{ team.get_status_display }}" status.
+    {% blocktranslate with status=team.get_status_display %}The member list cannot be edited while the application is in "{{ status }}" status.{% endblocktranslate %}
   </div>
 {% endif %}
 
@@ -33,10 +32,10 @@
       <thead class="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide
                      text-slate-500">
         <tr>
-          <th class="px-4 py-2">Name</th>
-          <th class="px-4 py-2">Email</th>
-          <th class="px-4 py-2">Study level</th>
-          <th class="px-4 py-2">Documents</th>
+          <th class="px-4 py-2">{% translate "Name" %}</th>
+          <th class="px-4 py-2">{% translate "Email" %}</th>
+          <th class="px-4 py-2">{% translate "Study level" %}</th>
+          <th class="px-4 py-2">{% translate "Documents" %}</th>
           {% if can_edit %}<th class="px-4 py-2"></th>{% endif %}
         </tr>
       </thead>
@@ -50,13 +49,13 @@
               {% if member.student_document %}
                 <a href="{% url 'team_files:member-document' member.pk 'student' %}"
                    class="text-slate-700 underline hover:text-slate-900">
-                  Student doc
+                  {% translate "Student doc" %}
                 </a>
               {% endif %}
               {% if member.translated_document %}
                 <a href="{% url 'team_files:member-document' member.pk 'translated' %}"
                    class="ml-2 text-slate-700 underline hover:text-slate-900">
-                  Translation
+                  {% translate "Translation" %}
                 </a>
               {% endif %}
             </td>
@@ -64,13 +63,13 @@
               <td class="whitespace-nowrap px-4 py-2 text-right">
                 <a href="{% url 'teams:member-edit' member.pk %}"
                    class="text-slate-700 underline hover:text-slate-900">
-                  Edit
+                  {% translate "Edit" %}
                 </a>
                 <form method="post" action="{% url 'teams:member-remove' member.pk %}"
                       class="inline">
                   {% csrf_token %}
                   <button type="submit" class="ml-2 text-red-600 underline hover:text-red-800">
-                    Remove
+                    {% translate "Remove" %}
                   </button>
                 </form>
               </td>
@@ -81,12 +80,12 @@
     </table>
   </div>
 {% else %}
-  <p class="text-slate-500">No members added yet.</p>
+  <p class="text-slate-500">{% translate "No members added yet." %}</p>
 {% endif %}
 
 <p class="mt-6">
   <a href="{% url 'teams:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
-    Back to dashboard
+    {% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

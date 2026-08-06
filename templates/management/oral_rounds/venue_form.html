@@ -1,15 +1,16 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}{% if venue.pk %}Edit venue{% else %}Add venue{% endif %} — Management{% endblock %}
+{% block title %}{% if venue.pk %}{% translate "Edit venue" %}{% else %}{% translate "Add venue" %}{% endif %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
   <a href="{% url 'rounds_mgmt:venues' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
      class="text-sm text-slate-500 hover:underline">
-    &larr; Venues
+    &larr; {% translate "Venues" %}
   </a>
   <h1 class="mt-2 text-2xl font-bold tracking-tight">
-    {% if venue.pk %}Edit venue{% else %}Add venue{% endif %}
+    {% if venue.pk %}{% translate "Edit venue" %}{% else %}{% translate "Add venue" %}{% endif %}
   </h1>
 </div>
 
@@ -22,7 +23,7 @@
     {% include "management/includes/form_fields.html" with form=form %}
     <button type="submit"
             class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-      Save
+      {% translate "Save" %}
     </button>
   </form>
 </div>

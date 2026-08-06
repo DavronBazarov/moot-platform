@@ -1,14 +1,15 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}Merge Institutions — Management{% endblock %}
+{% block title %}{% translate "Merge Institutions" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
-  <a href="{% url 'institutions_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; Institutions</a>
-  <h1 class="mt-2 text-2xl font-bold tracking-tight">Merge duplicate institutions</h1>
+  <a href="{% url 'institutions_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "Institutions" %}</a>
+  <h1 class="mt-2 text-2xl font-bold tracking-tight">{% translate "Merge duplicate institutions" %}</h1>
   <p class="mt-1 text-sm text-slate-500">
-    All teams belonging to the duplicate are repointed to the primary institution, then the
-    duplicate is deleted. This cannot be undone.
+    {% blocktranslate %}All teams belonging to the duplicate are repointed to the primary institution, then the
+    duplicate is deleted. This cannot be undone.{% endblocktranslate %}
   </p>
 </div>
 
@@ -16,14 +17,14 @@
   {% csrf_token %}
   <div>
     <label class="mb-1 block text-sm font-medium text-slate-700" for="id_duplicate">
-      Duplicate (will be deleted)
+      {% translate "Duplicate (will be deleted)" %}
     </label>
     <select id="id_duplicate" name="duplicate" required
             class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">Select institution…</option>
+      <option value="">{% translate "Select institution…" %}</option>
       {% for institution in institutions %}
         <option value="{{ institution.pk }}">
-          {{ institution.name }} ({{ institution.team_count }} teams)
+          {% blocktranslate count counter=institution.team_count with name=institution.name %}{{ name }} ({{ counter }} team){% plural %}{{ name }} ({{ counter }} teams){% endblocktranslate %}
         </option>
       {% endfor %}
     </select>
@@ -31,14 +32,14 @@
 
   <div>
     <label class="mb-1 block text-sm font-medium text-slate-700" for="id_primary">
-      Primary (kept)
+      {% translate "Primary (kept)" %}
     </label>
     <select id="id_primary" name="primary" required
             class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">Select institution…</option>
+      <option value="">{% translate "Select institution…" %}</option>
       {% for institution in institutions %}
         <option value="{{ institution.pk }}">
-          {{ institution.name }} ({{ institution.team_count }} teams)
+          {% blocktranslate count counter=institution.team_count with name=institution.name %}{{ name }} ({{ counter }} team){% plural %}{{ name }} ({{ counter }} teams){% endblocktranslate %}
         </option>
       {% endfor %}
     </select>
@@ -47,9 +48,9 @@
   <div class="flex items-center gap-3 pt-2">
     <button type="submit"
             class="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500">
-      Merge
+      {% translate "Merge" %}
     </button>
-    <a href="{% url 'institutions_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">Cancel</a>
+    <a href="{% url 'institutions_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">{% translate "Cancel" %}</a>
   </div>
 </form>
 {% endblock %}

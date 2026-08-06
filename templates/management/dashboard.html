@@ -1,65 +1,66 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}Dashboard — Management{% endblock %}
+{% block title %}{% translate "Dashboard" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
-  <h1 class="text-2xl font-bold tracking-tight">Dashboard</h1>
+  <h1 class="text-2xl font-bold tracking-tight">{% translate "Dashboard" %}</h1>
   {% if current_season %}
     <p class="mt-1 text-sm text-slate-500">
-      Current season: <span class="font-medium text-slate-700">{{ current_season.name }}</span>
+      {% translate "Current season:" %} <span class="font-medium text-slate-700">{{ current_season.name }}</span>
       ({{ current_season.get_status_display }})
     </p>
   {% else %}
-    <p class="mt-1 text-sm text-slate-500">No season is marked as current yet.</p>
+    <p class="mt-1 text-sm text-slate-500">{% translate "No season is marked as current yet." %}</p>
   {% endif %}
 </div>
 
 <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
   <div class="rounded-md border border-slate-200 bg-white p-5">
-    <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Seasons</p>
+    <p class="text-xs font-medium uppercase tracking-wide text-slate-400">{% translate "Seasons" %}</p>
     <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ season_count }}</p>
   </div>
   <div class="rounded-md border border-slate-200 bg-white p-5">
-    <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Published news</p>
+    <p class="text-xs font-medium uppercase tracking-wide text-slate-400">{% translate "Published news" %}</p>
     <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ published_news_count }}</p>
   </div>
   <div class="rounded-md border border-slate-200 bg-white p-5">
-    <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Active sponsors</p>
+    <p class="text-xs font-medium uppercase tracking-wide text-slate-400">{% translate "Active sponsors" %}</p>
     <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ active_sponsor_count }}</p>
   </div>
   <div class="rounded-md border border-slate-200 bg-white p-5">
-    <p class="text-xs font-medium uppercase tracking-wide text-slate-400">Public documents</p>
+    <p class="text-xs font-medium uppercase tracking-wide text-slate-400">{% translate "Public documents" %}</p>
     <p class="mt-2 text-3xl font-bold tracking-tight text-slate-900">{{ public_document_count }}</p>
   </div>
 </div>
 
 <div class="mt-6 rounded-md border border-slate-200 bg-white p-6">
-  <h2 class="mb-4 text-lg font-semibold">Quick links</h2>
+  <h2 class="mb-4 text-lg font-semibold">{% translate "Quick links" %}</h2>
   <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
     <a href="{% url 'competitions:season_create' %}"
        class="rounded-md border border-slate-300 px-4 py-2 text-center text-sm font-medium text-slate-700 hover:bg-slate-50">
-      New season
+      {% translate "New season" %}
     </a>
     <a href="{% url 'content_mgmt:news_create' %}"
        class="rounded-md border border-slate-300 px-4 py-2 text-center text-sm font-medium text-slate-700 hover:bg-slate-50">
-      New news post
+      {% translate "New news post" %}
     </a>
     <a href="{% url 'content_mgmt:documents_create' %}"
        class="rounded-md border border-slate-300 px-4 py-2 text-center text-sm font-medium text-slate-700 hover:bg-slate-50">
-      New document
+      {% translate "New document" %}
     </a>
     <a href="{% url 'content_mgmt:media_create' %}"
        class="rounded-md border border-slate-300 px-4 py-2 text-center text-sm font-medium text-slate-700 hover:bg-slate-50">
-      New media item
+      {% translate "New media item" %}
     </a>
     <a href="{% url 'content_mgmt:sponsors_create' %}"
        class="rounded-md border border-slate-300 px-4 py-2 text-center text-sm font-medium text-slate-700 hover:bg-slate-50">
-      New sponsor
+      {% translate "New sponsor" %}
     </a>
     <a href="{% url 'content_mgmt:opportunities_create' %}"
        class="rounded-md border border-slate-300 px-4 py-2 text-center text-sm font-medium text-slate-700 hover:bg-slate-50">
-      New opportunity
+      {% translate "New opportunity" %}
     </a>
   </div>
 </div>

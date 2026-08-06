@@ -10,6 +10,7 @@ from django.db import transaction
 from django.template import Context, Template
 from django.urls import reverse
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.audit.services import log_action
 from apps.certificates.models import Certificate, CertificateTemplate
@@ -111,7 +112,7 @@ def generate_certificate(
 ) -> Certificate:
     """FR-CER-002,003: bitta sertifikat generatsiyasi (idempotent emas — har chaqiruv yangi)."""
     if not recipient_name.strip():
-        raise ValidationError("Recipient name is required.")
+        raise ValidationError(_("Recipient name is required."))
     with transaction.atomic():
         serial = _next_serial(season)
         verification_code = secrets.token_hex(16)
@@ -155,7 +156,7 @@ def generate_certificate(
 def revoke_certificate(certificate: Certificate, actor, reason: str, request=None) -> Certificate:
     """FR-CER-005: bekor qilish — 'revoked' holatda saqlanadi."""
     if not reason.strip():
-        raise ValidationError("Reason is required to revoke a certificate.")
+        raise ValidationError(_("Reason is required to revoke a certificate."))
     certificate.revoked_at = timezone.now()
     certificate.revoke_reason = reason
     certificate.save(update_fields=["revoked_at", "revoke_reason", "updated_at"])

@@ -1,98 +1,99 @@
+{% load i18n %}
 <nav class="space-y-6 rounded-md border border-slate-200 bg-white p-4 text-sm">
   <div>
     <a href="{% url 'common:management-dashboard' %}"
        class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-      Dashboard
+      {% translate "Dashboard" %}
     </a>
   </div>
 
   <div>
-    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Competition</p>
+    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{% translate "Competition" %}</p>
     <div class="mt-1 space-y-1">
       <a href="{% url 'competitions:season_list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Seasons
+        {% translate "Seasons" %}
       </a>
     </div>
   </div>
 
   <div>
-    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Content</p>
+    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{% translate "Content" %}</p>
     <div class="mt-1 space-y-1">
       <a href="{% url 'content_mgmt:news_list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        News
+        {% translate "News" %}
       </a>
       <a href="{% url 'content_mgmt:documents_list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Documents
+        {% translate "Documents" %}
       </a>
       <a href="{% url 'content_mgmt:media_list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Media
+        {% translate "Media" %}
       </a>
       <a href="{% url 'content_mgmt:sponsors_list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Sponsors
+        {% translate "Sponsors" %}
       </a>
       <a href="{% url 'content_mgmt:opportunities_list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Opportunities
+        {% translate "Opportunities" %}
       </a>
       <a href="{% url 'cases_mgmt:list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Case / Fabula
+        {% translate "Case / Fabula" %}
       </a>
       <a href="{% url 'cases_mgmt:batches' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Clarifications
+        {% translate "Clarifications" %}
       </a>
     </div>
   </div>
 
   <div>
-    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Coming soon</p>
+    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{% translate "Coming soon" %}</p>
     <div class="mt-1 space-y-1">
       <a href="{% url 'teams_mgmt:list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Teams
+        {% translate "Teams" %}
       </a>
       <a href="{% url 'institutions_mgmt:list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Institutions
+        {% translate "Institutions" %}
       </a>
       <a href="{% url 'judges_mgmt:list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Judges
+        {% translate "Judges" %}
       </a>
       <a href="{% url 'memorandums_mgmt:list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Memorandums
+        {% translate "Memorandums" %}
       </a>
       <a href="{% url 'wev_mgmt:list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Written Evaluations
+        {% translate "Written Evaluations" %}
       </a>
       <a href="{% url 'rounds_mgmt:stages' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Oral Rounds
+        {% translate "Oral Rounds" %}
       </a>
       <a href="{% url 'appeals_mgmt:list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Appeals
+        {% translate "Appeals" %}
       </a>
       <a href="{% url 'results_mgmt:dashboard' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Results
+        {% translate "Results" %}
       </a>
       <a href="{% url 'certs_mgmt:list' %}"
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        Certificates
+        {% translate "Certificates" %}
       </a>
-      <a href="{% url 'reports:hub' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">Reports</a>
-      <a href="{% url 'reports:statistics' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">Statistics</a>
-      <a href="{% url 'notifications_mgmt:emails_list' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">Email Log</a>
-      <a href="{% url 'audit_mgmt:list' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">Audit</a>
+      <a href="{% url 'reports:hub' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">{% translate "Reports" %}</a>
+      <a href="{% url 'reports:statistics' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">{% translate "Statistics" %}</a>
+      <a href="{% url 'notifications_mgmt:emails_list' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">{% translate "Email Log" %}</a>
+      <a href="{% url 'audit_mgmt:list' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">{% translate "Audit" %}</a>
     </div>
   </div>
 </nav>

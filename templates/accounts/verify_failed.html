@@ -1,20 +1,21 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Verification failed — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Verification failed" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-md text-center">
   <h1 class="mb-4 text-2xl font-semibold tracking-tight text-red-700">
-    Verification link invalid
+    {% translate "Verification link invalid" %}
   </h1>
   <p class="text-slate-600">
-    This email verification link is invalid or has expired. Please sign in and request a new
-    verification email, or contact the organizers if the problem persists.
+    {% blocktranslate trimmed %}This email verification link is invalid or has expired. Please sign in and request a new
+    verification email, or contact the organizers if the problem persists.{% endblocktranslate %}
   </p>
   <a href="{% url 'accounts:login' %}"
      class="mt-6 inline-block rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
             hover:bg-slate-800">
-    Back to sign in
+    {% translate "Back to sign in" %}
   </a>
 </div>
 {% endblock %}

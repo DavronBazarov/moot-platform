@@ -1,19 +1,20 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}Written evaluation scores — Management{% endblock %}
+{% block title %}{% translate "Written evaluation scores" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-  <h1 class="text-2xl font-bold tracking-tight">Written evaluation scores</h1>
-  <a href="{% url 'wev_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; Written Evaluations</a>
+  <h1 class="text-2xl font-bold tracking-tight">{% translate "Written evaluation scores" %}</h1>
+  <a href="{% url 'wev_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; {% translate "Written Evaluations" %}</a>
 </div>
 
 <form method="get" class="mb-6 flex flex-wrap items-end gap-3">
   <div>
-    <label class="mb-1 block text-xs font-medium text-slate-500">Season</label>
+    <label class="mb-1 block text-xs font-medium text-slate-500">{% translate "Season" %}</label>
     <select name="season" onchange="this.form.submit()"
             class="rounded-md border border-slate-300 px-3 py-2 text-sm">
-      <option value="">Current</option>
+      <option value="">{% translate "Current" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
           {{ season }}
@@ -27,14 +28,14 @@
   <table class="w-full text-sm">
     <thead>
       <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
-        <th class="px-4 py-3 font-medium">Team</th>
-        <th class="px-4 py-3 font-medium">Side</th>
-        <th class="px-4 py-3 font-medium">Judge 1</th>
-        <th class="px-4 py-3 font-medium">Judge 2</th>
-        <th class="px-4 py-3 font-medium">Average</th>
-        <th class="px-4 py-3 font-medium">Penalty</th>
-        <th class="px-4 py-3 font-medium">Final</th>
-        <th class="px-4 py-3 font-medium">Completeness</th>
+        <th class="px-4 py-3 font-medium">{% translate "Team" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Side" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Judge 1" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Judge 2" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Average" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Penalty" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Final" %}</th>
+        <th class="px-4 py-3 font-medium">{% translate "Completeness" %}</th>
       </tr>
     </thead>
     <tbody>
@@ -53,18 +54,18 @@
           <td class="px-4 py-3">
             {% if row.score.complete %}
               <span class="inline-flex items-center rounded-full border border-emerald-300 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700">
-                Complete
+                {% translate "Complete" %}
               </span>
             {% else %}
               <span class="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
-                {{ row.score.count }} of 2
+                {% blocktranslate with count=row.score.count %}{{ count }} of 2{% endblocktranslate %}
               </span>
             {% endif %}
           </td>
         </tr>
       {% empty %}
         <tr>
-          <td colspan="8" class="px-4 py-6 text-center text-slate-400">No submitted memorandums yet.</td>
+          <td colspan="8" class="px-4 py-6 text-center text-slate-400">{% translate "No submitted memorandums yet." %}</td>
         </tr>
       {% endfor %}
     </tbody>

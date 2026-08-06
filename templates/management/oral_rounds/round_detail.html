@@ -1,21 +1,22 @@
 {% extends "management/base.html" %}
+{% load i18n %}
 
-{% block title %}{{ round.stage.name }} R{{ round.round_number }} — Management{% endblock %}
+{% block title %}{{ round.stage.name }} R{{ round.round_number }} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 <div class="mb-6">
   <a href="{% url 'rounds_mgmt:rounds' %}?stage={{ round.stage_id }}" class="text-sm text-slate-500 hover:underline">
-    &larr; Rounds
+    &larr; {% translate "Rounds" %}
   </a>
   <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
-    <h1 class="text-2xl font-bold tracking-tight">{{ round.stage.name }} — Round {{ round.round_number }}</h1>
+    <h1 class="text-2xl font-bold tracking-tight">{{ round.stage.name }} — {% blocktranslate with n=round.round_number %}Round {{ n }}{% endblocktranslate %}</h1>
     <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
       {{ round.get_status_display }}
     </span>
   </div>
   <p class="mt-1 text-sm text-slate-500">
     <span class="font-mono">{{ round.claimant_team.anonymous_code }}</span> — {{ round.claimant_team.name }}
-    <span class="mx-2 text-slate-300">vs</span>
+    <span class="mx-2 text-slate-300">{% translate "vs" %}</span>
     <span class="font-mono">{{ round.respondent_team.anonymous_code }}</span> — {{ round.respondent_team.name }}
   </p>
 </div>
@@ -24,14 +25,14 @@
   <div class="space-y-6 lg:col-span-2">
 
     <section class="rounded-md border border-slate-200 bg-white p-5">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Schedule</h2>
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{% translate "Schedule" %}</h2>
       <form method="post" action="{% url 'rounds_mgmt:round-schedule' round.pk %}" class="grid gap-3 sm:grid-cols-3">
         {% csrf_token %}
         {% include "management/includes/form_fields.html" with form=schedule_form %}
         <div class="sm:col-span-3">
           <button type="submit"
                   class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-            Save schedule
+            {% translate "Save schedule" %}
           </button>
         </div>
       </form>
@@ -39,12 +40,12 @@
 
     <section class="rounded-md border border-slate-200 bg-white p-5">
       <div class="mb-4 flex items-center justify-between">
-        <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Judges (FR-RND-006)</h2>
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{% translate "Judges" %} (FR-RND-006)</h2>
         <form method="post" action="{% url 'rounds_mgmt:round-assign-judges' round.pk %}">
           {% csrf_token %}
           <button type="submit"
                   class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-            Assign judges
+            {% translate "Assign judges" %}
           </button>
         </form>
       </div>
@@ -55,39 +56,39 @@
               {{ round_judge.judge.user.email }}
               {% if round_judge.is_presiding %}
                 <span class="ml-2 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
-                  Presiding
+                  {% translate "Presiding" %}
                 </span>
               {% endif %}
             </span>
             <form method="post" action="{% url 'rounds_mgmt:round-judge-remove' round_judge.pk %}">
               {% csrf_token %}
-              <button type="submit" class="text-xs text-red-600 hover:underline">Remove</button>
+              <button type="submit" class="text-xs text-red-600 hover:underline">{% translate "Remove" %}</button>
             </form>
           </li>
         {% empty %}
-          <li class="py-2 text-slate-400">No judges assigned yet.</li>
+          <li class="py-2 text-slate-400">{% translate "No judges assigned yet." %}</li>
         {% endfor %}
       </ul>
     </section>
 
     <section class="rounded-md border border-slate-200 bg-white p-5">
       <div class="mb-4 flex items-center justify-between">
-        <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Timers (FR-TIM)</h2>
+        <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">{% translate "Timers" %} (FR-TIM)</h2>
         <form method="post" action="{% url 'rounds_mgmt:round-create-timers' round.pk %}">
           {% csrf_token %}
           <button type="submit"
                   class="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-            Create timers
+            {% translate "Create timers" %}
           </button>
         </form>
       </div>
       <table class="w-full text-sm">
         <thead>
           <tr class="border-b border-slate-200 text-left text-slate-500">
-            <th class="py-2 font-medium">Segment</th>
-            <th class="py-2 font-medium">Allocated</th>
-            <th class="py-2 font-medium">Status</th>
-            <th class="py-2 font-medium">Elapsed</th>
+            <th class="py-2 font-medium">{% translate "Segment" %}</th>
+            <th class="py-2 font-medium">{% translate "Allocated" %}</th>
+            <th class="py-2 font-medium">{% translate "Status" %}</th>
+            <th class="py-2 font-medium">{% translate "Elapsed" %}</th>
           </tr>
         </thead>
         <tbody>
@@ -100,7 +101,7 @@
             </tr>
           {% empty %}
             <tr>
-              <td colspan="4" class="py-4 text-center text-slate-400">Timers not created yet.</td>
+              <td colspan="4" class="py-4 text-center text-slate-400">{% translate "Timers not created yet." %}</td>
             </tr>
           {% endfor %}
         </tbody>
@@ -108,16 +109,15 @@
     </section>
 
     <section class="rounded-md border border-slate-200 bg-white p-5">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Operator link (&sect;6.6)</h2>
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{% translate "Operator link" %} (&sect;6.6)</h2>
       <p class="mb-3 text-xs text-slate-500">
-        Issues a one-time, time-limited link to the timer operator page. The raw link is shown
-        once in the confirmation banner above — copy it immediately, it cannot be retrieved again.
+        {% translate "Issues a one-time, time-limited link to the timer operator page. The raw link is shown once in the confirmation banner above — copy it immediately, it cannot be retrieved again." %}
       </p>
       <form method="post" action="{% url 'rounds_mgmt:round-operator-link' round.pk %}">
         {% csrf_token %}
         <button type="submit"
                 class="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
-          Issue operator link
+          {% translate "Issue operator link" %}
         </button>
       </form>
     </section>
@@ -126,25 +126,25 @@
 
   <div class="space-y-4">
     <section class="rounded-md border border-slate-200 bg-white p-5">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Scores (FR-OEV-003,004)</h2>
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">{% translate "Scores" %} (FR-OEV-003,004)</h2>
       <dl class="space-y-2 text-sm">
         <div class="flex justify-between">
-          <dt class="text-slate-500">{{ round.claimant_team.anonymous_code }} average</dt>
+          <dt class="text-slate-500">{% blocktranslate with code=round.claimant_team.anonymous_code %}{{ code }} average{% endblocktranslate %}</dt>
           <dd class="font-semibold">{{ claimant_average|default:"—" }}</dd>
         </div>
         <div class="flex justify-between">
-          <dt class="text-slate-500">{{ round.respondent_team.anonymous_code }} average</dt>
+          <dt class="text-slate-500">{% blocktranslate with code=round.respondent_team.anonymous_code %}{{ code }} average{% endblocktranslate %}</dt>
           <dd class="font-semibold">{{ respondent_average|default:"—" }}</dd>
         </div>
         <div class="flex justify-between border-t border-slate-100 pt-2">
-          <dt class="text-slate-500">Suggested winner</dt>
+          <dt class="text-slate-500">{% translate "Suggested winner" %}</dt>
           <dd class="font-semibold">
-            {% if suggested_winner %}{{ suggested_winner.anonymous_code }}{% else %}— tie / pending —{% endif %}
+            {% if suggested_winner %}{{ suggested_winner.anonymous_code }}{% else %}{% translate "— tie / pending —" %}{% endif %}
           </dd>
         </div>
         {% if round.winner_team %}
           <div class="flex justify-between border-t border-slate-100 pt-2">
-            <dt class="text-slate-500">Finalized winner</dt>
+            <dt class="text-slate-500">{% translate "Finalized winner" %}</dt>
             <dd class="font-semibold text-emerald-700">{{ round.winner_team.anonymous_code }}</dd>
           </div>
         {% endif %}
@@ -156,7 +156,7 @@
           {% include "management/includes/form_fields.html" with form=finalize_form %}
           <button type="submit"
                   class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-            Finalize round
+            {% translate "Finalize round" %}
           </button>
         </form>
       {% endif %}

@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.http import JsonResponse
@@ -11,9 +12,16 @@ def healthz(request):
     return JsonResponse({"status": "ok"})
 
 
+# Tildan mustaqil manzillar (prefikssiz)
 urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("healthz/", healthz, name="healthz"),
+    path("i18n/", include("django.conf.urls.i18n")),
+]
+
+# Qolgan hammasi til prefiksi bilan: asosiy til (uz) prefikssiz — "/",
+# boshqalari "/ru/...", "/en/..."
+urlpatterns += i18n_patterns(
     path("", HomeView.as_view(), name="home"),
     path("accounts/", include("apps.accounts.urls")),
     path("", include("apps.competitions.urls")),
@@ -47,7 +55,8 @@ urlpatterns = [
     path("", include("apps.notifications.management_urls")),
     path("", include("apps.audit.management_urls")),
     path("", include("apps.common.report_urls")),
-]
+    prefix_default_language=False,
+)
 
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

@@ -6,7 +6,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 # WeasyPrint (pango/cairo) va healthcheck uchun tizim kutubxonalari
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpango-1.0-0 libpangocairo-1.0-0 libgdk-pixbuf-2.0-0 \
-    shared-mime-info fonts-dejavu-core curl \
+    shared-mime-info fonts-dejavu-core curl gettext \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app

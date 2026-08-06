@@ -1,9 +1,10 @@
 {% extends "base.html" %}
+{% load i18n %}
 
-{% block title %}Memorandums — International Digital Law Moot{% endblock %}
+{% block title %}{% translate "Memorandums" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-6 text-2xl font-semibold tracking-tight">Memorandums</h1>
+<h1 class="mb-6 text-2xl font-semibold tracking-tight">{% translate "Memorandums" %}</h1>
 
 <div class="grid gap-6 md:grid-cols-2">
   {% for card in cards %}
@@ -18,17 +19,17 @@
       {# -- Deadline (TZ §16.8: always shown with timezone) -------------------- #}
       <p class="mt-3 text-sm text-slate-600">
         {% if card.deadline %}
-          Deadline:
+          {% translate "Deadline:" %}
           <span class="font-medium text-slate-900">
             {{ card.deadline.ends_at|date:"Y-m-d H:i" }} (Asia/Tashkent)
           </span>
           {% if card.is_past %}
-            <span class="text-red-600">— deadline passed</span>
+            <span class="text-red-600">{% translate "— deadline passed" %}</span>
           {% else %}
-            <span class="text-slate-500">— {{ card.hours_left|floatformat:1 }}h left</span>
+            <span class="text-slate-500">{% blocktranslate with hours=card.hours_left|floatformat:1 %}— {{ hours }}h left{% endblocktranslate %}</span>
           {% endif %}
         {% else %}
-          No deadline configured for this side yet.
+          {% translate "No deadline configured for this side yet." %}
         {% endif %}
       </p>
 
@@ -36,10 +37,10 @@
         {# -- Active version -------------------------------------------------- #}
         <div class="mt-4 rounded-md border border-slate-200 bg-slate-50 p-4 text-sm">
           <p class="font-medium text-slate-900">
-            Active version {{ card.active_version.version_number }}
+            {% blocktranslate with version=card.active_version.version_number %}Active version {{ version }}{% endblocktranslate %}
           </p>
           <p class="mt-1 text-slate-500">
-            Uploaded {{ card.active_version.uploaded_at|date:"Y-m-d H:i" }} (Asia/Tashkent)
+            {% blocktranslate with uploaded_at=card.active_version.uploaded_at|date:"Y-m-d H:i" %}Uploaded {{ uploaded_at }} (Asia/Tashkent){% endblocktranslate %}
           </p>
           <div class="mt-2 flex flex-wrap gap-3">
             <a href="{% url 'memorandum_files:version-file' card.active_version.pk 'pdf' %}"
@@ -52,33 +53,31 @@
             </a>
           </div>
           <p class="mt-2">
-            Scan status:
+            {% translate "Scan status:" %}
             <span class="rounded-full border px-2 py-0.5 text-xs font-medium {{ card.scan_badge_class }}">
               {{ card.scan_status_label }}
             </span>
           </p>
         </div>
       {% elif card.memorandum %}
+        {% url 'memorandums:versions' card.side as versions_url %}
         <p class="mt-4 text-sm text-slate-500">
-          A version was uploaded but has not passed the scan yet — it is not active.
-          See the <a href="{% url 'memorandums:versions' card.side %}" class="underline">version
-          history</a> for status.
+          {% blocktranslate with v_url=versions_url %}A version was uploaded but has not passed the scan yet — it is not active. See the <a href="{{ v_url }}" class="underline">version history</a> for status.{% endblocktranslate %}
         </p>
       {% else %}
-        <p class="mt-4 text-sm text-slate-500">No version uploaded yet.</p>
+        <p class="mt-4 text-sm text-slate-500">{% translate "No version uploaded yet." %}</p>
       {% endif %}
 
       {% if card.memorandum.late_minutes %}
         <div class="mt-3 rounded-md border border-orange-300 bg-orange-50 px-3 py-2 text-sm
                     text-orange-800">
-          Submitted {{ card.memorandum.late_minutes }} minutes late — penalty
-          {{ card.memorandum.penalty_points }} points.
+          {% blocktranslate with minutes=card.memorandum.late_minutes points=card.memorandum.penalty_points %}Submitted {{ minutes }} minutes late — penalty {{ points }} points.{% endblocktranslate %}
         </div>
       {% endif %}
 
       {% if card.memorandum and card.anonymity_label %}
         <p class="mt-3 text-sm text-slate-600">
-          Anonymity check:
+          {% translate "Anonymity check:" %}
           <span class="rounded-full border px-2 py-0.5 text-xs font-medium {{ card.anonymity_badge_class }}">
             {{ card.anonymity_label }}
           </span>
@@ -88,18 +87,18 @@
       <div class="mt-6 flex flex-wrap gap-3 text-sm">
         <a href="{% url 'memorandums:upload' card.side %}"
            class="rounded-md bg-slate-900 px-3 py-1.5 font-medium text-white hover:bg-slate-800">
-          Upload new version
+          {% translate "Upload new version" %}
         </a>
         {% if card.memorandum %}
           <a href="{% url 'memorandums:versions' card.side %}"
              class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-            Version history
+            {% translate "Version history" %}
           </a>
         {% endif %}
         <a href="{% url 'memorandums:ai-declaration' card.side %}"
            class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
-          AI declaration
-          {% if not card.has_ai_declaration %}<span class="text-orange-600">(not filed)</span>{% endif %}
+          {% translate "AI declaration" %}
+          {% if not card.has_ai_declaration %}<span class="text-orange-600">{% translate "(not filed)" %}</span>{% endif %}
         </a>
       </div>
     </div>
@@ -108,7 +107,7 @@
 
 <p class="mt-6">
   <a href="{% url 'teams:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
-    Back to dashboard
+    {% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

@@ -24,6 +24,7 @@ from django.db.models import Avg, QuerySet
 from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
+from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import ListView
 
@@ -59,9 +60,9 @@ def _error_text(exc: Exception) -> str:
 def _form_error_text(form) -> str:
     parts = []
     for field, errors in form.errors.items():
-        label = "General" if field == "__all__" else field
+        label = _("General") if field == "__all__" else field
         parts.append(f"{label}: {' '.join(errors)}")
-    return " ".join(parts) or "Invalid input."
+    return " ".join(parts) or _("Invalid input.")
 
 
 def _resolve_season(request: HttpRequest) -> Season | None:
@@ -162,7 +163,7 @@ class CalculateResultsView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest) -> HttpResponseRedirect:
         season = _resolve_season(request)
         if season is None:
-            messages.error(request, "Select a season first.")
+            messages.error(request, _("Select a season first."))
             return redirect(_dashboard_url(None))
         try:
             ranked = services.calculate_season_results(season, actor=request.user, request=request)
@@ -170,9 +171,11 @@ class CalculateResultsView(ManagementRoleMixin, View):
             messages.error(request, _error_text(exc))
         else:
             incomplete = sum(1 for result in ranked if result.final_score is None)
-            report = f"Calculated results for {len(ranked)} team(s)."
+            report = _("Calculated results for %(count)s team(s).") % {"count": len(ranked)}
             if incomplete:
-                report += f" {incomplete} team(s) have incomplete scores (final score pending)."
+                report += _(" %(count)s team(s) have incomplete scores (final score pending).") % {
+                    "count": incomplete
+                }
             messages.success(request, report)
         return redirect(_dashboard_url(season))
 
@@ -183,13 +186,16 @@ class ResultsStatusAdvanceView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest) -> HttpResponseRedirect:
         season = _resolve_season(request)
         if season is None:
-            messages.error(request, "Select a season first.")
+            messages.error(request, _("Select a season first."))
             return redirect(_dashboard_url(None))
         target_status = request.POST.get("target_status", "").strip()
         if target_status == ResultStatus.PUBLISHED and request.POST.get("confirm_publish") != "on":
             messages.error(
                 request,
-                "Confirm that publishing becomes public and teams are emailed before continuing.",
+                _(
+                    "Confirm that publishing becomes public and teams are emailed "
+                    "before continuing."
+                ),
             )
             return redirect(_dashboard_url(season))
         try:
@@ -199,7 +205,11 @@ class ResultsStatusAdvanceView(ManagementRoleMixin, View):
         except ValidationError as exc:
             messages.error(request, _error_text(exc))
         else:
-            messages.success(request, f"{count} result(s) moved to {target_status}.")
+            messages.success(
+                request,
+                _("%(count)s result(s) moved to %(status)s.")
+                % {"count": count, "status": target_status},
+            )
         return redirect(_dashboard_url(season))
 
 
@@ -210,7 +220,7 @@ class AwardCreateView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest) -> HttpResponseRedirect:
         season = _resolve_season(request)
         if season is None:
-            messages.error(request, "Select a season first.")
+            messages.error(request, _("Select a season first."))
             return redirect(_dashboard_url(None))
         form = AwardForm(request.POST, season=season)
         if not form.is_valid():
@@ -220,7 +230,7 @@ class AwardCreateView(ManagementRoleMixin, View):
         award.season = season
         award.approved_by = request.user
         award.save()
-        messages.success(request, f'Award "{award.title}" created.')
+        messages.success(request, _('Award "%(title)s" created.') % {"title": award.title})
         return redirect(_dashboard_url(season))
 
 
@@ -232,7 +242,7 @@ class AwardUpdateView(ManagementRoleMixin, View):
             messages.error(request, _form_error_text(form))
             return redirect(f"{_dashboard_url(award.season)}&edit={pk}")
         form.save()
-        messages.success(request, f'Award "{award.title}" updated.')
+        messages.success(request, _('Award "%(title)s" updated.') % {"title": award.title})
         return redirect(_dashboard_url(award.season))
 
 
@@ -241,5 +251,5 @@ class AwardDeleteView(ManagementRoleMixin, View):
         award = get_object_or_404(Award, pk=pk)
         season, title = award.season, award.title
         award.delete()
-        messages.success(request, f'Award "{title}" deleted.')
+        messages.success(request, _('Award "%(title)s" deleted.') % {"title": title})
         return redirect(_dashboard_url(season))

@@ -10,6 +10,7 @@ from django.core.exceptions import ValidationError
 from django.db import transaction
 from django.db.models import Sum
 from django.utils import timezone
+from django.utils.translation import gettext as _
 
 from apps.appeals.models import Penalty
 from apps.audit.services import log_action
@@ -105,7 +106,7 @@ def calculate_team_result(team: Team) -> TeamSeasonResult:
         )
         final_score = max(Decimal("0"), final_score)
 
-    result, _ = TeamSeasonResult.objects.update_or_create(
+    result, __ = TeamSeasonResult.objects.update_or_create(
         season=team.season,
         team=team,
         defaults={
@@ -181,13 +182,16 @@ def set_results_status(season, new_status: str, actor, request=None) -> int:
     ]
     results = TeamSeasonResult.objects.filter(season=season)
     if not results.exists():
-        raise ValidationError("No calculated results for this season.")
+        raise ValidationError(_("No calculated results for this season."))
     current_statuses = set(results.values_list("status", flat=True))
     if len(current_statuses) != 1:
-        raise ValidationError("Results are in mixed states — recalculate first.")
+        raise ValidationError(_("Results are in mixed states — recalculate first."))
     current = current_statuses.pop()
     if order.index(new_status) != order.index(current) + 1:
-        raise ValidationError(f"Cannot move results from {current} to {new_status}.")
+        raise ValidationError(
+            _("Cannot move results from %(current)s to %(new)s.")
+            % {"current": current, "new": new_status}
+        )
 
     now = timezone.now()
     updates = {"status": new_status, "updated_at": now}
@@ -209,7 +213,8 @@ def set_results_status(season, new_status: str, actor, request=None) -> int:
         ):
             notify_user(
                 result.team.representative_user,
-                "Results published — International Digital Law Moot",
-                f"The final results have been published. Your team ranked #{result.rank}.",
+                _("Results published — International Digital Law Moot"),
+                _("The final results have been published. Your team ranked #%(rank)s.")
+                % {"rank": result.rank},
             )
     return count
