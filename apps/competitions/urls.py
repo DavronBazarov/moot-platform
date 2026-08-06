@@ -1,6 +1,7 @@
 from django.urls import path
 
 from apps.competitions.views import (
+    ArchiveSeasonView,
     DeadlineCreateView,
     DeadlineUpdateView,
     SeasonCreateView,
@@ -16,6 +17,11 @@ urlpatterns = [
     path("management/seasons/create/", SeasonCreateView.as_view(), name="season_create"),
     path("management/seasons/<uuid:pk>/", SeasonDetailView.as_view(), name="season_detail"),
     path("management/seasons/<uuid:pk>/edit/", SeasonUpdateView.as_view(), name="season_edit"),
+    path(
+        "management/seasons/<uuid:pk>/archive/",
+        ArchiveSeasonView.as_view(),
+        name="season_archive",
+    ),
     path(
         "management/seasons/<uuid:season_pk>/deadlines/add/",
         DeadlineCreateView.as_view(),

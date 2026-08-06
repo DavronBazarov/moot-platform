@@ -1,13 +1,16 @@
+from django.contrib import messages
 from django.db.models import Count
+from django.http import HttpRequest, HttpResponseRedirect
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse
+from django.views import View
 from django.views.generic import CreateView, DetailView, ListView, UpdateView
 
 from apps.accounts.models import Roles
 from apps.common.permissions import RoleRequiredMixin
 from apps.competitions.forms import SeasonDeadlineForm, SeasonForm
 from apps.competitions.models import Season, SeasonDeadline
-from apps.competitions.services import create_season_with_defaults
+from apps.competitions.services import archive_season, create_season_with_defaults
 
 MANAGEMENT_ROLES = (Roles.ADMIN, Roles.SUPERADMIN)
 
@@ -47,6 +50,24 @@ class SeasonCreateView(RoleRequiredMixin, CreateView):
 
     def get_success_url(self) -> str:
         return reverse("competitions:season_detail", kwargs={"pk": self.object.pk})
+
+
+class ArchiveSeasonView(RoleRequiredMixin, View):
+    """TZ §19, PLAN task 90: mavsumni arxivlash — POST only, natija read-only bo'ladi.
+
+    Delegates the state change + audit logging to `services.archive_season`;
+    this view only enforces the role check and redirects back to the detail
+    page with a confirmation message (TZ §18.2 — permission always checked
+    server-side).
+    """
+
+    allowed_roles = MANAGEMENT_ROLES
+
+    def post(self, request: HttpRequest, pk) -> HttpResponseRedirect:
+        season = get_object_or_404(Season, pk=pk)
+        archive_season(season, actor=request.user, request=request)
+        messages.success(request, f'Season "{season.name}" has been archived and is now read-only.')
+        return redirect(reverse("competitions:season_detail", kwargs={"pk": season.pk}))
 
 
 class SeasonUpdateView(RoleRequiredMixin, UpdateView):

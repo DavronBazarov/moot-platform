@@ -127,13 +127,13 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 - [x] **83.** Sertifikat bekor qilish + qayta generatsiya, `revoked` holat (FR-CER-005)
 
 ### F10 — Bildirishnoma, audit, hisobotlar (84–90)
-- [ ] **84.** `Notification` + kabinet ichki ro'yxati (unread/read) (FR-NOT-002)
-- [ ] **85.** `EmailLog` + barcha email triggerlarini yagona notification servisiga yig'ish (FR-NOT-001, Celery)
-- [ ] **86.** Deadline eslatmalari — Celery beat rejalashtirilgan tasklar (§22)
-- [ ] **87.** Barcha majburiy audit amallarini `AuditLog`ga ulash + o'zgarmaslik (FR-AUD-002,003)
-- [ ] **88.** Admin hisobotlar: ekran jadvali + XLSX eksport (openpyxl) (§23)
-- [ ] **89.** Mavsumlararo statistika sahifasi
-- [ ] **90.** Mavsum arxivlash — read-only rejim (§19)
+- [x] **84.** `Notification` + kabinet ichki ro'yxati (unread/read) (FR-NOT-002)
+- [x] **85.** `EmailLog` + barcha email triggerlarini yagona notification servisiga yig'ish (FR-NOT-001, Celery)
+- [x] **86.** Deadline eslatmalari — Celery beat rejalashtirilgan tasklar (§22)
+- [x] **87.** Barcha majburiy audit amallarini `AuditLog`ga ulash + o'zgarmaslik (FR-AUD-002,003)
+- [x] **88.** Admin hisobotlar: ekran jadvali + XLSX eksport (openpyxl) (§23)
+- [x] **89.** Mavsumlararo statistika sahifasi
+- [x] **90.** Mavsum arxivlash — read-only rejim (§19)
 
 ### F11 — Sifat, xavfsizlik, production (91–100)
 - [ ] **91.** Unit testlar: shifr, jarima formulasi, o'rtachalar, 30/70, tie-break, sertifikat raqami (§24.1)

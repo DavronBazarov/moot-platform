@@ -1,0 +1,100 @@
+{% extends "management/base.html" %}
+
+{% block title %}Email log — Management{% endblock %}
+
+{% block management_content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold tracking-tight">Email log</h1>
+</div>
+
+<form method="get" class="mb-6 flex flex-wrap items-end gap-3">
+  <div class="flex-1 min-w-[16rem] max-w-sm">
+    <label class="mb-1 block text-xs font-medium text-slate-500">Search</label>
+    <input type="search" name="q" value="{{ q }}" placeholder="Recipient or subject…"
+           class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
+  </div>
+  <div>
+    <label class="mb-1 block text-xs font-medium text-slate-500">Status</label>
+    <select name="status" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+      <option value="">All</option>
+      {% for value, label in status_choices %}
+        <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit"
+          class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+    Filter
+  </button>
+</form>
+
+<div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
+        <th class="px-4 py-3 font-medium">Recipient</th>
+        <th class="px-4 py-3 font-medium">Subject</th>
+        <th class="px-4 py-3 font-medium">Status</th>
+        <th class="px-4 py-3 font-medium">Attempts</th>
+        <th class="px-4 py-3 font-medium">Sent at</th>
+        <th class="px-4 py-3 font-medium">Error</th>
+        <th class="px-4 py-3 font-medium"></th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for email_log in email_logs %}
+        <tr class="border-b border-slate-200 last:border-0">
+          <td class="px-4 py-3">{{ email_log.recipient }}</td>
+          <td class="px-4 py-3">{{ email_log.subject|truncatechars:60 }}</td>
+          <td class="px-4 py-3">
+            <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium
+              {% if email_log.status == 'sent' %}border-green-300 bg-green-50 text-green-800
+              {% elif email_log.status == 'failed' %}border-red-300 bg-red-50 text-red-800
+              {% else %}border-slate-300 bg-slate-100 text-slate-700{% endif %}">
+              {{ email_log.get_status_display }}
+            </span>
+          </td>
+          <td class="px-4 py-3">{{ email_log.attempts }}</td>
+          <td class="px-4 py-3">{{ email_log.sent_at|default:"—" }}</td>
+          <td class="px-4 py-3 text-slate-500">{{ email_log.error|truncatechars:80|default:"—" }}</td>
+          <td class="px-4 py-3 text-right">
+            {% if email_log.status == "failed" %}
+              <form method="post" action="{% url 'notifications_mgmt:emails_retry' email_log.pk %}">
+                {% csrf_token %}
+                <button type="submit" class="text-xs font-medium text-slate-600 hover:underline">Retry</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="7" class="px-4 py-6 text-center text-slate-400">No email log entries found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if is_paginated %}
+  <div class="mt-4 flex items-center justify-between text-sm text-slate-500">
+    <div>
+      Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+      ({{ page_obj.paginator.count }} total)
+    </div>
+    <div class="flex items-center gap-2">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_status %}&amp;status={{ selected_status }}{% endif %}"
+           class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50">
+          Previous
+        </a>
+      {% endif %}
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_status %}&amp;status={{ selected_status }}{% endif %}"
+           class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50">
+          Next
+        </a>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

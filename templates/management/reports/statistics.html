@@ -1,0 +1,49 @@
+{% extends "management/base.html" %}
+
+{% block title %}Statistics — Management{% endblock %}
+
+{% block management_content %}
+<div class="mb-6">
+  <a href="{% url 'reports:hub' %}" class="text-sm text-slate-500 hover:underline">&larr; Reports</a>
+  <h1 class="mt-2 text-2xl font-bold tracking-tight">Cross-season statistics</h1>
+  <p class="mt-1 text-sm text-slate-500">Read-only overview — one row per season (TZ §23).</p>
+</div>
+
+<div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
+        <th class="px-4 py-3 font-medium">Season</th>
+        <th class="px-4 py-3 font-medium">Teams</th>
+        <th class="px-4 py-3 font-medium">Countries</th>
+        <th class="px-4 py-3 font-medium">Institutions</th>
+        <th class="px-4 py-3 font-medium">Memoranda submitted</th>
+        <th class="px-4 py-3 font-medium">Judges approved</th>
+        <th class="px-4 py-3 font-medium">Rounds finalized</th>
+        <th class="px-4 py-3 font-medium">Certificates issued</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+        <tr class="border-b border-slate-200 last:border-0 align-top">
+          <td class="px-4 py-3 font-medium">{{ row.season }}</td>
+          <td class="px-4 py-3">
+            {{ row.teams_total }}
+            <div class="text-xs text-slate-400">{{ row.team_status_breakdown }}</div>
+          </td>
+          <td class="px-4 py-3">{{ row.countries_count }}</td>
+          <td class="px-4 py-3">{{ row.institutions_count }}</td>
+          <td class="px-4 py-3">{{ row.memorandum_submitted_count }}</td>
+          <td class="px-4 py-3">{{ row.judges_approved }}</td>
+          <td class="px-4 py-3">{{ row.rounds_finalized }}</td>
+          <td class="px-4 py-3">{{ row.certificates_issued }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="8" class="px-4 py-6 text-center text-slate-400">No seasons yet.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

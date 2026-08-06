@@ -43,6 +43,10 @@ urlpatterns = [
     path("", include("apps.appeals.management_urls")),
     path("", include("apps.results.management_urls")),
     path("", include("apps.certificates.management_urls")),
+    path("", include("apps.notifications.urls")),
+    path("", include("apps.notifications.management_urls")),
+    path("", include("apps.audit.management_urls")),
+    path("", include("apps.common.report_urls")),
 ]
 
 if settings.DEBUG:
