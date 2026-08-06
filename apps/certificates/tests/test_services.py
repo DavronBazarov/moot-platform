@@ -88,7 +88,5 @@ def test_public_verify_page(season, admin, client):
     assert b"Valid certificate" in response.content
     assert b"Publicly Verifiable" in response.content
 
-    download = client.get(
-        reverse("certificates:download", args=[certificate.verification_code])
-    )
+    download = client.get(reverse("certificates:download", args=[certificate.verification_code]))
     assert download.status_code == 200

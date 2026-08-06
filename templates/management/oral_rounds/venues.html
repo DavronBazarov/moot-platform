@@ -1,0 +1,73 @@
+{% extends "management/base.html" %}
+
+{% block title %}Venues — Management{% endblock %}
+
+{% block management_content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold tracking-tight">Venues</h1>
+  <div class="flex items-center gap-4 text-sm">
+    <a href="{% url 'rounds_mgmt:stages' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
+       class="text-slate-500 hover:underline">
+      &larr; Stages
+    </a>
+    <a href="{% url 'rounds_mgmt:venue-add' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
+       class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+      Add venue
+    </a>
+  </div>
+</div>
+
+<form method="get" class="mb-6 flex flex-wrap items-end gap-3">
+  <div>
+    <label class="mb-1 block text-xs font-medium text-slate-500">Season</label>
+    <select name="season" onchange="this.form.submit()"
+            class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+      <option value="">Current</option>
+      {% for season in seasons %}
+        <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
+          {{ season }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+</form>
+
+<div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
+        <th class="px-4 py-3 font-medium">Name</th>
+        <th class="px-4 py-3 font-medium">Room</th>
+        <th class="px-4 py-3 font-medium">Type</th>
+        <th class="px-4 py-3 font-medium">Meeting link</th>
+        <th class="px-4 py-3 font-medium">Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for venue in venues %}
+        <tr class="border-b border-slate-200 last:border-0">
+          <td class="px-4 py-3 text-slate-900">{{ venue.name }}</td>
+          <td class="px-4 py-3">{{ venue.room|default:"—" }}</td>
+          <td class="px-4 py-3">{{ venue.get_type_display }}</td>
+          <td class="px-4 py-3">
+            {% if venue.meeting_url %}
+              <a href="{{ venue.meeting_url }}" class="text-slate-600 hover:underline" target="_blank" rel="noopener">
+                Link
+              </a>
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            <a href="{% url 'rounds_mgmt:venue-edit' venue.pk %}" class="text-slate-600 hover:underline">Edit</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="5" class="px-4 py-6 text-center text-slate-400">No venues yet.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

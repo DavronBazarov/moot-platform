@@ -143,6 +143,18 @@ CELERY_RESULT_BACKEND = REDIS_URL
 CELERY_TASK_ALWAYS_EAGER = False
 CELERY_TIMEZONE = TIME_ZONE
 
+# TZ §22: rejalashtirilgan fon vazifalari (Celery Beat)
+CELERY_BEAT_SCHEDULE = {
+    "publish-scheduled-news": {
+        "task": "apps.content.tasks.publish_scheduled_news",
+        "schedule": 300.0,  # har 5 daqiqada
+    },
+    "remind-written-deadlines": {
+        "task": "apps.written_evaluations.tasks.remind_written_deadlines",
+        "schedule": 60.0 * 60 * 6,  # har 6 soatda
+    },
+}
+
 CACHES = {
     "default": {
         "BACKEND": "django.core.cache.backends.redis.RedisCache",

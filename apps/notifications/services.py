@@ -1,18 +1,38 @@
-"""Minimal email yuborish xizmati (F10 da EmailLog/Notification bilan kengayadi).
+"""Yagona bildirishnoma xizmati (TZ FR-NOT-001..003).
 
-TZ FR-NOT-001: holat o'zgarishlarida email. Xato email yuborilmasa jarayonni
-to'xtatmasligi kerak — shuning uchun fail_silently ishlatiladi.
+Har bir muhim hodisa: (1) kabinet ichida Notification yozuvi, (2) EmailLog +
+Celery orqali email. Email xatosi asosiy jarayonni to'xtatmaydi.
 """
 
-from django.conf import settings
-from django.core.mail import send_mail
+from apps.notifications.models import EmailLog, Notification
 
 
-def notify_user(user, subject: str, body: str) -> None:
-    send_mail(
-        subject=subject,
+def notify_user(
+    user,
+    subject: str,
+    body: str,
+    url: str = "",
+    notification_type: str = "general",
+) -> None:
+    Notification.objects.create(
+        user=user,
+        type=notification_type,
+        title=subject,
         message=body,
-        from_email=settings.DEFAULT_FROM_EMAIL,
-        recipient_list=[user.email],
-        fail_silently=True,
+        url=url,
     )
+    email_log = EmailLog.objects.create(
+        recipient=user.email,
+        subject=subject,
+        body=body,
+    )
+    from apps.notifications.tasks import send_email_task
+
+    try:
+        send_email_task.delay(str(email_log.pk))
+    except Exception:  # broker yotgan bo'lsa ham jarayon davom etadi
+        pass
+
+
+def unread_count(user) -> int:
+    return Notification.objects.filter(user=user, read_at=None).count()

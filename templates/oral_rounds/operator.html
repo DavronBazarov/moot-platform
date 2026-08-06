@@ -1,0 +1,206 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# TZ §6.6: the operator sees ONLY the timer. This page intentionally does #}
+  {# NOT extend base.html — no site nav, no links to any other page. #}
+  <title>
+    {% if denied %}Timer — access denied{% else %}
+      Timer — {{ oral_round.stage.name }} R{{ oral_round.round_number }}
+    {% endif %}
+  </title>
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 antialiased">
+{% if denied %}
+  <main class="flex min-h-screen items-center justify-center p-6">
+    <div class="max-w-sm rounded-lg border border-red-800 bg-red-950/40 px-6 py-5 text-center">
+      <p class="text-lg font-semibold text-red-300">Access denied</p>
+      <p class="mt-2 text-sm text-red-200">
+        This timer link is invalid or has expired. Ask the organizers for a new link.
+      </p>
+    </div>
+  </main>
+{% else %}
+  <main id="operator-root" class="mx-auto max-w-5xl px-4 py-10"
+        data-state-url="{% url 'oral_rounds:operator-state' oral_round.pk token %}"
+        data-action-url="{% url 'oral_rounds:operator-action' oral_round.pk token %}">
+    <header class="mb-8 text-center">
+      <p class="text-xs font-medium uppercase tracking-widest text-slate-400">
+        {{ oral_round.stage.name }} &middot; Round {{ oral_round.round_number }}
+      </p>
+      <h1 class="mt-2 font-mono text-3xl font-semibold tracking-tight">
+        {{ oral_round.claimant_team.anonymous_code }}
+        <span class="mx-2 text-slate-500">vs</span>
+        {{ oral_round.respondent_team.anonymous_code }}
+      </h1>
+    </header>
+
+    <p id="operator-error"
+       class="mb-6 hidden rounded-md border border-red-800 bg-red-950/40 px-4 py-3 text-center
+              text-sm text-red-300"></p>
+
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      {% for row in segments %}
+        <div class="segment-card rounded-xl border border-slate-800 bg-slate-900 p-6 shadow-lg"
+             data-segment="{{ row.segment }}" data-status="{{ row.status }}">
+          <p class="text-xs font-medium uppercase tracking-widest text-slate-400">
+            {{ row.segment_label }}
+          </p>
+          <p class="segment-remaining mt-3 font-mono text-6xl font-bold tabular-nums text-white">
+            {{ row.remaining_display }}
+          </p>
+          <p class="mt-2 text-xs text-slate-500">
+            Status: <span class="segment-status font-medium text-slate-300">{{ row.status }}</span>
+            &middot; Allocated {{ row.allocated_display }}
+          </p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <button type="button" data-action="start"
+                    class="timer-action-btn rounded-md bg-emerald-700 px-3 py-1.5 text-sm
+                           font-medium text-white hover:bg-emerald-600">
+              Start
+            </button>
+            <button type="button" data-action="pause"
+                    class="timer-action-btn rounded-md bg-amber-700 px-3 py-1.5 text-sm
+                           font-medium text-white hover:bg-amber-600">
+              Pause
+            </button>
+            <button type="button" data-action="resume"
+                    class="timer-action-btn rounded-md bg-sky-700 px-3 py-1.5 text-sm
+                           font-medium text-white hover:bg-sky-600">
+              Resume
+            </button>
+            <button type="button" data-action="finish"
+                    class="timer-action-btn rounded-md bg-slate-700 px-3 py-1.5 text-sm
+                           font-medium text-white hover:bg-slate-600">
+              Finish
+            </button>
+            <button type="button" data-action="reset"
+                    class="timer-action-btn reset-btn rounded-md border border-red-800 px-3 py-1.5
+                           text-sm font-medium text-red-300 hover:bg-red-950">
+              Reset
+            </button>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var root = document.getElementById("operator-root");
+      if (!root) {
+        return;
+      }
+      var stateUrl = root.dataset.stateUrl;
+      var actionUrl = root.dataset.actionUrl;
+      var errorBox = document.getElementById("operator-error");
+      var cards = {};
+      document.querySelectorAll(".segment-card").forEach(function (card) {
+        cards[card.dataset.segment] = card;
+      });
+
+      // segment -> { remaining, status, syncedAt } — always reset from the
+      // server on every poll/action response (FR-TIM-003); the interval below
+      // only interpolates the seconds *between* polls for a smooth display.
+      var state = {};
+
+      function formatTime(totalSeconds) {
+        var s = Math.max(0, Math.round(totalSeconds));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return m + ":" + (r < 10 ? "0" : "") + r;
+      }
+
+      function showError(message) {
+        if (!errorBox) return;
+        errorBox.textContent = message;
+        errorBox.classList.remove("hidden");
+      }
+
+      function hideError() {
+        if (!errorBox) return;
+        errorBox.classList.add("hidden");
+      }
+
+      function applyState(data) {
+        var now = Date.now();
+        (data.segments || []).forEach(function (seg) {
+          state[seg.segment] = { remaining: seg.remaining, status: seg.status, syncedAt: now };
+          var card = cards[seg.segment];
+          if (!card) return;
+          card.dataset.status = seg.status;
+          var remainingEl = card.querySelector(".segment-remaining");
+          var statusEl = card.querySelector(".segment-status");
+          if (remainingEl) remainingEl.textContent = formatTime(seg.remaining);
+          if (statusEl) statusEl.textContent = seg.status;
+        });
+        hideError();
+      }
+
+      function tick() {
+        var now = Date.now();
+        Object.keys(state).forEach(function (segment) {
+          var s = state[segment];
+          var card = cards[segment];
+          if (!card) return;
+          var display = s.remaining;
+          if (s.status === "running") {
+            display = Math.max(0, s.remaining - (now - s.syncedAt) / 1000);
+          }
+          var remainingEl = card.querySelector(".segment-remaining");
+          if (remainingEl) remainingEl.textContent = formatTime(display);
+        });
+      }
+
+      function refresh() {
+        fetch(stateUrl, { credentials: "same-origin" })
+          .then(function (r) { return r.json(); })
+          .then(applyState)
+          .catch(function () { showError("Connection lost — retrying…"); });
+      }
+
+      function sendAction(segment, action) {
+        if (action === "reset" &&
+            !window.confirm("Reset this segment's timer? All progress will be lost.")) {
+          return;
+        }
+        fetch(actionUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ segment: segment, action: action })
+        })
+          .then(function (r) {
+            return r.json().then(function (data) { return { ok: r.ok, data: data }; });
+          })
+          .then(function (result) {
+            if (!result.ok) {
+              showError((result.data && result.data.error) || "Action failed.");
+              return;
+            }
+            applyState(result.data);
+          })
+          .catch(function () { showError("Connection lost — try again."); });
+      }
+
+      document.querySelectorAll(".timer-action-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var card = btn.closest(".segment-card");
+          if (!card) return;
+          sendAction(card.dataset.segment, btn.dataset.action);
+        });
+      });
+
+      refresh();
+      // FR-TIM-004: short-interval polling (no WebSocket required for MVP).
+      setInterval(refresh, 2000);
+      // Client-side interpolation only, always resynced by the poll above.
+      setInterval(tick, 250);
+    })();
+  </script>
+{% endif %}
+</body>
+</html>
