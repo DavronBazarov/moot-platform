@@ -16,12 +16,17 @@ def healthz(request):
 urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("healthz/", healthz, name="healthz"),
-    path("i18n/", include("django.conf.urls.i18n")),
 ]
 
 # Qolgan hammasi til prefiksi bilan: asosiy til (uz) prefikssiz — "/",
 # boshqalari "/ru/...", "/en/..."
 urlpatterns += i18n_patterns(
+    # `set_language` ATAYLAB shu yerda: u `translate_url` bilan joriy manzilni
+    # yangi tilga o'giradi, buning uchun esa manzilni tanib olishi kerak.
+    # Prefikssiz `/i18n/setlang/` ga POST kelganda faol til har doim asosiy til
+    # bo'lib qoladi va `/ru/case/` kabi manzil tanilmay, foydalanuvchi eski
+    # tildagi sahifada qolib ketardi.
+    path("i18n/", include("django.conf.urls.i18n")),
     path("", HomeView.as_view(), name="home"),
     path("accounts/", include("apps.accounts.urls")),
     path("", include("apps.competitions.urls")),
