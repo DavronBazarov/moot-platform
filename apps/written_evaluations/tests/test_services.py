@@ -230,3 +230,49 @@ def test_two_judge_average_with_penalty_floor(season, admin, monkeypatch):
     memorandum.save(update_fields=["penalty_points"])
     result = services.memorandum_written_score(memorandum)
     assert result["final"] == Decimal("0")  # manfiy bo'lmaydi (FR-WEV-006)
+
+
+def test_assign_judges_is_idempotent_after_evaluations_are_submitted(season, admin, monkeypatch):
+    """Regressiya: admin "Hakamlarni taqsimlash" tugmasini ikkinchi marta bosishi.
+
+    Baholar topshirilgach biriktirma COMPLETED bo'ladi. Ilgari hisoblagich faqat
+    ASSIGNED ni sanagani uchun memorandum yana "bo'sh" ko'rinardi va o'sha
+    hakamlarga qayta biriktirishga urinib, (memorandum, judge) yagonalik
+    cheklovini buzardi.
+    """
+    _, memorandum = make_team_with_memo(season, 1, monkeypatch)
+    for i in range(4):
+        make_judge(f"idem{i}@e.com")
+
+    first = services.assign_judges(season, actor=admin)
+    assert first["assigned"] == 2
+
+    for assignment in memorandum.assignments.all():
+        services.save_evaluation(
+            assignment, actor=assignment.judge.user, scores=GOOD_SCORES, comments="ok", submit=True
+        )
+    assert memorandum.assignments.filter(status=AssignmentStatus.COMPLETED).count() == 2
+
+    second = services.assign_judges(season, actor=admin)
+    assert second["assigned"] == 0, "bajarilgan memorandum qayta taqsimlanmasligi kerak"
+    assert memorandum.assignments.count() == 2
+
+
+def test_completed_work_counts_towards_judge_workload(season, admin, monkeypatch):
+    """`max_written_assignments` — mavsum bo'yicha chegara, ochiq ishlar soni emas."""
+    _, first_memo = make_team_with_memo(season, 1, monkeypatch)
+    make_team_with_memo(season, 2, monkeypatch)
+    make_judge("cap-a@e.com", max_written=1)
+    make_judge("cap-b@e.com", max_written=1)
+
+    report = services.assign_judges(season, actor=admin)
+    assert report["assigned"] == 2  # ikkala hakam ham limitini to'ldirdi
+
+    for assignment in first_memo.assignments.all():
+        services.save_evaluation(
+            assignment, actor=assignment.judge.user, scores=GOOD_SCORES, comments="ok", submit=True
+        )
+
+    again = services.assign_judges(season, actor=admin)
+    assert again["assigned"] == 0
+    assert any("eligible judges" in message for message in again["skipped"])

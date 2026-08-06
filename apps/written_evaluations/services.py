@@ -27,10 +27,15 @@ JUDGES_PER_MEMORANDUM = 2  # TZ FR-ASG-001
 
 
 def _active_assignment_counts(season) -> dict:
+    """Hakamning mavsumdagi yuklamasi.
+
+    Bajarilgan ish ham yuklamaga kiradi: `max_written_assignments` — mavsum
+    bo'yicha chegara, joriy ochiq ishlar soni emas. Faqat REASSIGNED yozuvlar
+    hisobga olinmaydi — u biriktirma boshqa hakamga o'tkazilgan.
+    """
     rows = (
-        WrittenAssignment.objects.filter(
-            memorandum__season=season, status=AssignmentStatus.ASSIGNED
-        )
+        WrittenAssignment.objects.filter(memorandum__season=season)
+        .exclude(status=AssignmentStatus.REASSIGNED)
         .values("judge_id")
         .annotate(n=Count("id"))
     )
@@ -69,8 +74,10 @@ def assign_judges(season, actor, request=None) -> dict:
         .exclude(active_version=None)
         .select_related("team__institution")
         .annotate(
+            # Topshirilgan baho ham "band" o'rin: aks holda baholar tugagach
+            # memorandum yana bo'sh ko'rinib, qayta taqsimlanardi.
             active_assignments=Count(
-                "assignments", filter=Q(assignments__status=AssignmentStatus.ASSIGNED)
+                "assignments", filter=~Q(assignments__status=AssignmentStatus.REASSIGNED)
             )
         )
     )
@@ -85,11 +92,9 @@ def assign_judges(season, actor, request=None) -> dict:
         needed = JUDGES_PER_MEMORANDUM - memorandum.active_assignments
         if needed <= 0:
             continue
-        existing_judges = set(
-            memorandum.assignments.filter(status=AssignmentStatus.ASSIGNED).values_list(
-                "judge_id", flat=True
-            )
-        )
+        # `uniq_assignment_memorandum_judge` (memorandum, judge) bo'yicha yagona —
+        # shuning uchun HAR QANDAY holatdagi yozuv hisobga olinadi, REASSIGNED ham.
+        existing_judges = set(memorandum.assignments.values_list("judge_id", flat=True))
         # teng taqsimot: eng kam yuklamali hakamlar birinchi; tenglikda tasodifiy
         candidates = sorted(judges, key=lambda j: (counts.get(j.pk, 0), secrets.randbelow(1000)))
         picked = []
