@@ -12,7 +12,6 @@ from apps.cases.models import (
     CaseFile,
     Clarification,
     ClarificationBatch,
-    ClarificationQuestion,
     QuestionStatus,
 )
 from apps.competitions.models import DeadlineType, SeasonDeadline

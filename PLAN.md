@@ -73,12 +73,12 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 - [x] **39.** Ariza holatlari bo'yicha email xabarnomalar (jamoa+hakam)
 
 ### F5 — Fabula va izohlar (40–45)
-- [ ] **40.** `CaseFile` versiyalar + e'lon + yakuniy versiya (FR-CLA-001,005)
-- [ ] **41.** `ClarificationQuestion` yuborish + holatlar + maxfiylik (FR-CLA-002,003)
-- [ ] **42.** `Clarification`+`Batch` — barcha jamoalarga **bir vaqtda** e'lon (FR-CLA-004)
-- [ ] **43.** Ochiq Case/Clarifications sahifalari
-- [ ] **44.** Jamoa kabinetida savollar tarixi
-- [ ] **45.** Yangi hujjat/izoh e'loni emaillari
+- [x] **40.** `CaseFile` versiyalar + e'lon + yakuniy versiya (FR-CLA-001,005)
+- [x] **41.** `ClarificationQuestion` yuborish + holatlar + maxfiylik (FR-CLA-002,003)
+- [x] **42.** `Clarification`+`Batch` — barcha jamoalarga **bir vaqtda** e'lon (FR-CLA-004)
+- [x] **43.** Ochiq Case/Clarifications sahifalari
+- [x] **44.** Jamoa kabinetida savollar tarixi
+- [x] **45.** Yangi hujjat/izoh e'loni emaillari
 
 ### F6 — Memorandum va fayl xavfsizligi (46–55) [46 birinchi, qolgani parallel]
 - [ ] **46.** Private storage + permission-tekshiruvchi download view (hech qachon ochiq `/media/`) (§14.4, §18.4)

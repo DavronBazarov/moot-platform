@@ -13,31 +13,20 @@ from __future__ import annotations
 
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.urls import include, path, reverse
+from django.urls import reverse
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
-from apps.content.views import HomeView
 from apps.judges import services as judge_services
 from apps.judges.models import JudgeDocument, JudgeProfile, JudgeStatus
 
 # Mirrors config/urls.py (owned by another agent/integration step, not yet wired
 # with the two new `include()`s below) so full-page GETs render base.html/sidebar
 # correctly under test, without this module touching config/urls.py itself.
-urlpatterns = [
-    path("", HomeView.as_view(), name="home"),
-    path("accounts/", include("apps.accounts.urls")),
-    path("", include("apps.competitions.urls")),
-    path("", include("apps.content.urls")),
-    path("", include("apps.common.urls")),
-    path("", include("apps.content.management_urls")),
-    path("", include("apps.teams.management_urls")),
-    path("", include("apps.institutions.management_urls")),
-    path("", include("apps.judges.file_urls")),
-    path("", include("apps.judges.management_urls")),
-]
 
-pytestmark = [pytest.mark.django_db, pytest.mark.urls(__name__)]
+pytestmark = [
+    pytest.mark.django_db,
+]
 
 PASSWORD = "correct-horse-battery"
 

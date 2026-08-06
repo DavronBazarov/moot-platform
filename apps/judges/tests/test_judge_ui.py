@@ -11,7 +11,7 @@ at this module itself.
 import pytest
 from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.urls import include, path, reverse
+from django.urls import reverse
 
 from apps.accounts.models import Roles, User
 from apps.competitions.models import SeasonStatus
@@ -25,11 +25,10 @@ from apps.judges.models import (
     JudgeStatus,
 )
 from apps.teams.models import Team, TeamStatus
-from config.urls import urlpatterns as _project_urlpatterns
 
-urlpatterns = [*_project_urlpatterns, path("", include("apps.judges.urls"))]
-
-pytestmark = [pytest.mark.django_db, pytest.mark.urls(__name__)]
+pytestmark = [
+    pytest.mark.django_db,
+]
 
 PASSWORD = "correct-horse-battery"
 

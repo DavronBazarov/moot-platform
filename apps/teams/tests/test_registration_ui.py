@@ -9,18 +9,17 @@ pytest-django's `urls` marker, pointing at this module itself.
 
 import pytest
 from django.core import mail
-from django.urls import include, path, reverse
+from django.urls import reverse
 
 from apps.accounts.models import Roles, User
 from apps.competitions.models import SeasonStatus
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.teams.models import Coach, Team, TeamMember, TeamStatus
-from config.urls import urlpatterns as _project_urlpatterns
 
-urlpatterns = [*_project_urlpatterns, path("", include("apps.teams.urls"))]
-
-pytestmark = [pytest.mark.django_db, pytest.mark.urls(__name__)]
+pytestmark = [
+    pytest.mark.django_db,
+]
 
 PASSWORD = "correct-horse-battery"
 

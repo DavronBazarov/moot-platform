@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Clarifications — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-3xl font-bold tracking-tight">Official Clarifications</h1>
+  <p class="mt-2 text-slate-600">
+    {% if season %}
+      Clarifications published for {{ season.name }}, in the order they were released. All
+      teams receive each batch at the same time.
+    {% else %}
+      No competition season is currently configured.
+    {% endif %}
+  </p>
+</div>
+
+{% if batch_groups %}
+  <div class="space-y-10">
+    {% for group in batch_groups %}
+      <section>
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-semibold tracking-tight">{{ group.batch.title }}</h2>
+          <span class="text-xs text-slate-400">
+            Published {{ group.batch.published_at|date:"d M Y" }}
+          </span>
+        </div>
+
+        {% if group.batch.file %}
+          <a href="{{ group.batch.file.url }}"
+             class="mb-4 inline-block rounded-md border border-slate-300 px-3 py-1.5 text-sm
+                    font-medium text-slate-700 hover:bg-slate-100">
+            Download batch file
+          </a>
+        {% endif %}
+
+        {% if group.clarifications %}
+          <ol class="space-y-4">
+            {% for clarification in group.clarifications %}
+              <li class="rounded-md border border-slate-200 bg-white p-4">
+                <p class="text-xs font-semibold uppercase tracking-wide text-slate-400">
+                  Question {{ forloop.counter }}
+                </p>
+                <p class="mt-1 font-medium text-slate-900">{{ clarification.public_question }}</p>
+                <p class="mt-2 text-sm text-slate-600">{{ clarification.answer }}</p>
+              </li>
+            {% endfor %}
+          </ol>
+        {% endif %}
+      </section>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
+    No clarifications have been published yet.
+  </p>
+{% endif %}
+{% endblock %}

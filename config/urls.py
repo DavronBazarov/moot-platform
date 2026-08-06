@@ -22,11 +22,13 @@ urlpatterns = [
     path("", include("apps.content.management_urls")),
     path("", include("apps.teams.urls")),
     path("", include("apps.judges.urls")),
+    path("", include("apps.cases.urls")),
     path("", include("apps.teams.file_urls")),
     path("", include("apps.judges.file_urls")),
     path("", include("apps.teams.management_urls")),
     path("", include("apps.institutions.management_urls")),
     path("", include("apps.judges.management_urls")),
+    path("", include("apps.cases.management_urls")),
 ]
 
 if settings.DEBUG:

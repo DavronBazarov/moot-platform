@@ -1,0 +1,94 @@
+{% extends "management/base.html" %}
+
+{% block title %}Clarification Questions — Management{% endblock %}
+
+{% block management_content %}
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-2xl font-bold tracking-tight">Clarification questions</h1>
+  <a href="{% url 'cases_mgmt:batches' %}"
+     class="rounded-md border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+    Clarification batches
+  </a>
+</div>
+
+<form method="get" class="mb-6 flex flex-wrap items-end gap-3">
+  <div>
+    <label class="mb-1 block text-xs font-medium text-slate-500">Status</label>
+    <select name="status" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+      <option value="">All</option>
+      {% for value, label in status_choices %}
+        <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="mb-1 block text-xs font-medium text-slate-500">Season</label>
+    <select name="season" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+      <option value="">All</option>
+      {% for season in seasons %}
+        <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
+          {{ season }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit" class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+    Filter
+  </button>
+</form>
+
+<div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
+        <th class="px-4 py-3 font-medium">Team</th>
+        <th class="px-4 py-3 font-medium">Question</th>
+        <th class="px-4 py-3 font-medium">Status</th>
+        <th class="px-4 py-3 font-medium">Submitted at</th>
+        <th class="px-4 py-3 font-medium">Admin note</th>
+        <th class="px-4 py-3 font-medium">Update status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for question in questions %}
+        <tr class="border-b border-slate-200 last:border-0 align-top">
+          <td class="px-4 py-3 font-mono text-xs">
+            {{ question.team.anonymous_code|default:question.team.name }}
+          </td>
+          <td class="px-4 py-3">{{ question.question|truncatechars:100 }}</td>
+          <td class="px-4 py-3">
+            <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              {{ question.get_status_display }}
+            </span>
+          </td>
+          <td class="px-4 py-3">{{ question.submitted_at }}</td>
+          <td class="px-4 py-3">{{ question.admin_note|default:"—" }}</td>
+          <td class="px-4 py-3">
+            <form method="post" action="{% url 'cases_mgmt:question-status' question.pk %}" class="flex flex-col gap-2">
+              {% csrf_token %}
+              <input type="hidden" name="filter_status" value="{{ selected_status }}">
+              <input type="hidden" name="filter_season" value="{{ selected_season }}">
+              <select name="status" class="rounded-md border border-slate-300 px-2 py-1 text-xs">
+                {% for value, label in status_choices %}
+                  <option value="{{ value }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+              <textarea name="note" rows="2" placeholder="Admin note (optional)"
+                        class="rounded-md border border-slate-300 px-2 py-1 text-xs"></textarea>
+              <button type="submit" class="self-start rounded-md bg-slate-900 px-3 py-1.5 text-xs font-medium text-white hover:bg-slate-700">
+                Apply
+              </button>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="6" class="px-4 py-6 text-center text-slate-400">No questions found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% include "management/includes/pagination.html" %}
+{% endblock %}
