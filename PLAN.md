@@ -136,16 +136,16 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 - [x] **90.** Mavsum arxivlash — read-only rejim (§19)
 
 ### F11 — Sifat, xavfsizlik, production (91–100)
-- [ ] **91.** Unit testlar: shifr, jarima formulasi, o'rtachalar, 30/70, tie-break, sertifikat raqami (§24.1)
-- [ ] **92.** Permission testlari — 9 ta majburiy holat (§24.3)
-- [ ] **93.** Biznes testlari — 9 ta qoida (§24.4)
-- [ ] **94.** Integration + to'liq E2E senariy testi (§24.2, §24.5)
-- [ ] **95.** **Xavfsizlik auditi (Opus panel)**: anonimlik leak, fayl himoyasi, XSS/CSRF/IDOR, permission bypass
-- [ ] **96.** CSP + security headers + HTTPS konfiguratsiya + rate limiting yakuniy tekshiruv (§18)
-- [ ] **97.** Production compose: Nginx+Gunicorn+backup skriptlari (kunlik pg_dump, 30 kun) (§20)
-- [ ] **98.** Monitoring: loglar, healthcheck, disk/SSL kuzatuvi (Sentry ixtiyoriy) (§21)
-- [ ] **99.** LAN deploy `:8350` + seed data + demo mavsum
-- [ ] **100.** Hujjatlar: README, deploy/backup yo'riqnoma, admin/hakam/jamoa qo'llanmalari + 25 ta qabul mezoni checklist (§25, §30)
+- [x] **91.** Unit testlar: shifr, jarima formulasi, o'rtachalar, 30/70, tie-break, sertifikat raqami (§24.1)
+- [x] **92.** Permission testlari — 9 ta majburiy holat (§24.3)
+- [x] **93.** Biznes testlari — 9 ta qoida (§24.4)
+- [x] **94.** Integration + to'liq E2E senariy testi (§24.2, §24.5)
+- [x] **95.** **Xavfsizlik auditi (Opus panel)**: anonimlik leak, fayl himoyasi, XSS/CSRF/IDOR, permission bypass
+- [x] **96.** CSP + security headers + HTTPS konfiguratsiya + rate limiting yakuniy tekshiruv (§18)
+- [x] **97.** Production compose: Nginx+Gunicorn+backup skriptlari (kunlik pg_dump, 30 kun) (§20)
+- [x] **98.** Monitoring: loglar, healthcheck, disk/SSL kuzatuvi (Sentry ixtiyoriy) (§21)
+- [x] **99.** LAN deploy `:8350` + seed data + demo mavsum
+- [x] **100.** Hujjatlar: README, deploy/backup yo'riqnoma, admin/hakam/jamoa qo'llanmalari + 25 ta qabul mezoni checklist (§25, §30)
 
 ## Verifikatsiya
 

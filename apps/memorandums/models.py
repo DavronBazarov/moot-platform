@@ -3,6 +3,7 @@ from django.db import models
 
 from apps.common.models import BaseModel
 from apps.common.storages import private_storage
+from apps.common.validators import document_validator
 from apps.competitions.models import Season
 from apps.teams.models import Team
 
@@ -119,7 +120,11 @@ class AIDeclaration(BaseModel):
     purpose = models.CharField(max_length=255, blank=True)
     usage_description = models.TextField(blank=True)
     declaration_file = models.FileField(
-        storage=private_storage, upload_to="ai_declarations/%Y/", null=True, blank=True
+        storage=private_storage,
+        upload_to="ai_declarations/%Y/",
+        null=True,
+        blank=True,
+        validators=[document_validator],
     )
     confirmed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
     confirmed_at = models.DateTimeField(null=True, blank=True)

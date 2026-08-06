@@ -12,3 +12,6 @@ CELERY_TASK_EAGER_PROPAGATES = True
 CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
 
 AXES_ENABLED = False
+
+# Lokal/test: ClamAV konteynerисиz ishlash uchun skan o'tkazib yuboriladi
+CLAMAV_FAIL_OPEN = True

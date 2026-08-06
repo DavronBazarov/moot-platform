@@ -34,6 +34,14 @@ make migrate                  # apply database migrations
 docker compose run --rm web python manage.py createsuperuser
 ```
 
+To quickly get a working season to click around in, use the demo-seed management command instead
+of (or in addition to) `createsuperuser` — it idempotently creates a demo season with a full set of
+deadlines and one admin user:
+
+```bash
+docker compose run --rm web python manage.py seed_demo --admin-email admin@idlmoot.local --admin-password <password>
+```
+
 The app is then available at **http://localhost:8350** (or `http://192.168.100.250:8350` on the
 LAN) and outgoing dev email can be inspected at the Mailpit UI on **http://localhost:8351**.
 

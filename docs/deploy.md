@@ -107,6 +107,25 @@ Private files (memoranda, judge documents, certificates before generation, etc.)
 served by Nginx — `private_media` is mounted only into `web`/`worker`, not into `nginx`, and access
 always goes through a permission-checking Django view (see `apps/*/file_urls.py` / `file_views.py`).
 
+### Rate limiting
+
+Beyond django-axes' login lockout (TZ §18.7, `AXES_FAILURE_LIMIT=5`, 15-minute cooloff), a small
+custom `apps.common.middleware.RateLimitMiddleware` (in `MIDDLEWARE`, backed by the `REDIS_URL`
+cache) throttles other sensitive endpoints per client IP:
+
+| Path prefix | Method | Limit |
+|---|---|---|
+| `/register/` | POST | 10 / hour |
+| `/accounts/password-reset/` | POST | 5 / hour |
+| `/team/questions/` | POST | 20 / hour |
+| `/team/memorandums/` | POST | 30 / hour |
+| `/team/appeals/` | POST | 10 / hour |
+| `/certificates/verify/` | GET | 60 / 10 min |
+
+A client that exceeds a limit gets a plain `429 Too Many Requests`. If the cache backend is
+unreachable, the middleware fails open (does not block) rather than taking the site down — so this
+is a best-effort throttle, not a hard guarantee, and depends on Redis being up.
+
 ### LAN development stack (`docker-compose.yml`)
 
 The dev compose file (`make up`) runs `web` with `runserver` bound to container port 8000, published
@@ -115,6 +134,10 @@ to host `:8350`; Mailpit's web UI is published on `:8351`. A `tailwind` service 
 (`docker compose --profile scan up -d`) since it is heavy and not needed for most dev work — when
 disabled, `CLAMAV_ENABLED` defaults to `False` and the scan task short-circuits to `"clean"` (see
 `apps/memorandums/tasks.py::_clamav_scan`).
+
+For quick manual testing, `python manage.py seed_demo` (see the README quickstart) creates an
+idempotent demo season with a full deadline set and one admin user — useful right after `make up` +
+`make migrate` instead of building everything by hand through the admin panel.
 
 ### CI overview
 

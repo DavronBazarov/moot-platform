@@ -2,6 +2,7 @@ from django.conf import settings
 from django.db import models
 
 from apps.common.models import BaseModel
+from apps.common.validators import public_document_validator
 from apps.competitions.models import Season
 
 
@@ -23,7 +24,7 @@ class OfficialDocument(BaseModel):
     type = models.CharField(max_length=30, choices=DocumentType.choices, default=DocumentType.OTHER)
     description = models.TextField(blank=True)
     version = models.CharField(max_length=50, blank=True)
-    file = models.FileField(upload_to="documents/%Y/")
+    file = models.FileField(upload_to="documents/%Y/", validators=[public_document_validator])
     published_at = models.DateTimeField(null=True, blank=True)
     is_public = models.BooleanField(default=True)
 
@@ -80,7 +81,12 @@ class MediaItem(BaseModel):
     )
     type = models.CharField(max_length=20, choices=MediaType.choices, default=MediaType.PHOTO)
     title = models.CharField(max_length=255)
-    file = models.FileField(upload_to="media_items/%Y/", null=True, blank=True)
+    file = models.FileField(
+        upload_to="media_items/%Y/",
+        null=True,
+        blank=True,
+        validators=[public_document_validator],
+    )
     external_url = models.URLField(blank=True)
     thumbnail = models.ImageField(upload_to="media_items/thumbs/%Y/", null=True, blank=True)
     published_at = models.DateTimeField(null=True, blank=True)
@@ -148,7 +154,12 @@ class Opportunity(BaseModel):
     related_award = models.CharField(max_length=255, blank=True)
     deadline = models.DateField(null=True, blank=True)
     external_url = models.URLField(blank=True)
-    file = models.FileField(upload_to="opportunities/", null=True, blank=True)
+    file = models.FileField(
+        upload_to="opportunities/",
+        null=True,
+        blank=True,
+        validators=[public_document_validator],
+    )
     is_active = models.BooleanField(default=True)
     published_at = models.DateTimeField(null=True, blank=True)
 

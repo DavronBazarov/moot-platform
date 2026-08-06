@@ -36,6 +36,13 @@ from apps.written_evaluations.models import AssignmentStatus, WrittenEvaluation
 from apps.written_evaluations.services import memorandum_written_score
 
 
+def _formula_safe(value):
+    """XAVFSIZLIK: '=' bilan boshlanadigan matn Excel'da formula sifatida bajariladi."""
+    if isinstance(value, str) and value[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + value
+    return _formula_safe(value)
+
+
 def _excel_safe(value: Any) -> Any:
     """Excel/openpyxl rejects timezone-aware datetimes outright; Django's are
     always tz-aware (`USE_TZ=True`, default `Asia/Tashkent` per TZ §13), so

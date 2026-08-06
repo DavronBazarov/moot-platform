@@ -10,7 +10,7 @@ from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404
 
 from apps.accounts.models import Roles
-from apps.memorandums.models import MemorandumVersion
+from apps.memorandums.models import MemorandumVersion, ScanStatus
 
 FILE_FIELDS = {"pdf": "pdf_file", "editable": "editable_file"}
 
@@ -26,6 +26,10 @@ def version_file(request, pk, kind: str):
     is_owner = team.representative_user_id == user.pk
     is_admin = user.is_superuser or user.role in (Roles.ADMIN, Roles.SUPERADMIN)
     if not (is_owner or is_admin):
+        raise PermissionDenied
+    # XAVFSIZLIK (TZ §18.4): skandan o'tmagan/infektsiyalangan fayl uzatilmaydi —
+    # aks holda admin triaj paytida zararli faylni o'z kompyuterida ochib yuboradi.
+    if version.malware_scan_status != ScanStatus.CLEAN:
         raise PermissionDenied
     file_field = getattr(version, field_name)
     if not file_field:

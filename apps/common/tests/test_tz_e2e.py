@@ -41,17 +41,17 @@ WRITTEN_SCORES = {
     "structure_score": "4",
     "formatting_score": "6",
 }  # 26
-ORAL_HIGH = {
-    k: "13"
-    for k in (
+ORAL_HIGH = dict.fromkeys(
+    (
         "legal_knowledge_score",
         "answers_score",
         "advocacy_score",
         "rebuttal_score",
         "etiquette_score",
-    )
-}  # 65
-ORAL_LOW = {k: "10" for k in ORAL_HIGH}  # 50
+    ),
+    "13",
+)  # 65
+ORAL_LOW = dict.fromkeys(ORAL_HIGH, "10")  # 50
 
 
 def test_full_season_scenario(client, monkeypatch):

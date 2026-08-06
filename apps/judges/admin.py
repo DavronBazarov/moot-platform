@@ -27,6 +27,7 @@ class JudgeDocumentInline(admin.TabularInline):
     model = JudgeDocument
     extra = 0
     readonly_fields = ["verification_status"]
+    exclude = ["file"]  # maxfiy storage — admin formasida ko'rsatilmaydi (§18.4)
 
 
 @admin.register(JudgeProfile)
@@ -47,6 +48,7 @@ class JudgeExpertiseAdmin(admin.ModelAdmin):
 
 @admin.register(JudgeDocument)
 class JudgeDocumentAdmin(admin.ModelAdmin):
+    exclude = ["file"]
     list_display = ["judge", "document_type", "verification_status", "created_at"]
     list_filter = ["document_type", "verification_status"]
     search_fields = ["judge__user__email"]

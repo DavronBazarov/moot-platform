@@ -2,6 +2,7 @@ from django.conf import settings
 from django.db import models
 
 from apps.common.models import BaseModel
+from apps.common.validators import public_document_validator
 from apps.competitions.models import Season
 from apps.teams.models import Team
 
@@ -14,7 +15,7 @@ class CaseFile(BaseModel):
     version = models.CharField(max_length=50, default="1.0")
     language = models.CharField(max_length=10, default="en")
     description = models.TextField(blank=True)
-    file = models.FileField(upload_to="case_files/%Y/")
+    file = models.FileField(upload_to="case_files/%Y/", validators=[public_document_validator])
     is_final = models.BooleanField(default=False)
     published_at = models.DateTimeField(null=True, blank=True)
 
@@ -65,7 +66,12 @@ class ClarificationBatch(BaseModel):
         Season, on_delete=models.CASCADE, related_name="clarification_batches"
     )
     title = models.CharField(max_length=255)
-    file = models.FileField(upload_to="clarifications/%Y/", null=True, blank=True)
+    file = models.FileField(
+        upload_to="clarifications/%Y/",
+        null=True,
+        blank=True,
+        validators=[public_document_validator],
+    )
     status = models.CharField(max_length=20, choices=Status.choices, default=Status.DRAFT)
     published_at = models.DateTimeField(null=True, blank=True)
     published_by = models.ForeignKey(

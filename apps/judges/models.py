@@ -3,6 +3,7 @@ from django.db import models
 
 from apps.common.models import BaseModel
 from apps.common.storages import private_storage
+from apps.common.validators import document_validator
 from apps.competitions.models import Season
 from apps.institutions.models import Institution
 from apps.teams.models import Team
@@ -97,7 +98,11 @@ class JudgeDocument(BaseModel):
     document_type = models.CharField(
         max_length=20, choices=DocumentType.choices, default=DocumentType.CV
     )
-    file = models.FileField(storage=private_storage, upload_to="judge_documents/%Y/")
+    file = models.FileField(
+        storage=private_storage,
+        upload_to="judge_documents/%Y/",
+        validators=[document_validator],
+    )
     verification_status = models.CharField(
         max_length=20, choices=VerificationStatus.choices, default=VerificationStatus.PENDING
     )

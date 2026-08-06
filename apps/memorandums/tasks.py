@@ -8,9 +8,17 @@ from django.conf import settings
 
 
 def _clamav_scan(file_field) -> str:
-    """ClamAV orqali skan. O'chiq bo'lsa (dev) 'clean' qaytaradi."""
+    """ClamAV orqali skan.
+
+    XAVFSIZLIK: production'da o'chiq bo'lsa FAIL-CLOSED — 'error' qaytariladi,
+    ya'ni fayl faol versiyaga aylanmaydi va hakamga berilmaydi. Faqat DEBUG
+    rejimida (lokal ishlab chiqish) skansiz 'clean' deb hisoblanadi.
+    """
     if not getattr(settings, "CLAMAV_ENABLED", False):
-        return "clean"
+        # Faqat lokal/test muhitida skansiz "clean"; production'da FAIL-CLOSED
+        if getattr(settings, "CLAMAV_FAIL_OPEN", False):
+            return "clean"
+        return "error"
     import clamd
 
     scanner = clamd.ClamdNetworkSocket(

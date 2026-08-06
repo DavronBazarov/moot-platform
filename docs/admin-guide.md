@@ -200,6 +200,12 @@ See also: `docs/business-formulas.md` for the exact math behind penalties/scores
 - **`/management/certificates/templates/`** — manage `CertificateTemplate` HTML (with a live
   **`/management/certificates/templates/preview/`**); if none exists, generation falls back to the
   built-in default template.
+- **Delivery is manual, not automatic**: generating a certificate (single or bulk) does not send any
+  email to the recipient — `generate_certificate`/`bulk_generate_certificates` only create the
+  `Certificate` row and PDF. The certificate list page links each row to
+  `/certificates/download/<verification_code>/`; an administrator downloads it from there and
+  distributes it (email attachment, printout, ceremony, etc.). Keep this in mind when planning the
+  certificate-issuance step at the end of a season — it needs a manual follow-up, not just a click.
 
 ## 12. Reports and statistics
 

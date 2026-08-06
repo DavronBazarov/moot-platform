@@ -73,12 +73,25 @@ def _qr_data_uri(url: str) -> str:
     return "data:image/png;base64," + base64.b64encode(buffer.getvalue()).decode()
 
 
+def _blocked_url_fetcher(url: str):
+    """XAVFSIZLIK: shablon ichidan tashqi/lokal resurs o'qishni taqiqlaydi.
+
+    Aks holda admin `<img src="file:///app/.env">` yozib SECRET_KEY ni PDF ichida
+    o'qib olishi mumkin edi (LFI → sessiya soxtalashtirish).
+    """
+    import weasyprint
+
+    if not url.startswith("data:"):
+        raise ValueError(f"External resources are not allowed in certificate templates: {url}")
+    return weasyprint.default_url_fetcher(url)
+
+
 def render_certificate_pdf(context: dict, template: CertificateTemplate | None = None) -> bytes:
     from weasyprint import HTML
 
     html_source = template.html_template if template else DEFAULT_TEMPLATE_HTML
     html = Template(html_source).render(Context(context))
-    return HTML(string=html).write_pdf()
+    return HTML(string=html, url_fetcher=_blocked_url_fetcher).write_pdf()
 
 
 def generate_certificate(

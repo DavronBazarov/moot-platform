@@ -3,6 +3,7 @@ from django.db import models
 
 from apps.common.models import BaseModel
 from apps.common.storages import private_storage
+from apps.common.validators import document_validator
 from apps.competitions.models import Season
 from apps.memorandums.models import Memorandum
 from apps.oral_rounds.models import OralRound
@@ -52,7 +53,11 @@ class Appeal(BaseModel):
 
 class AppealEvidence(BaseModel):
     appeal = models.ForeignKey(Appeal, on_delete=models.CASCADE, related_name="evidence")
-    file = models.FileField(storage=private_storage, upload_to="appeals/%Y/")
+    file = models.FileField(
+        storage=private_storage,
+        upload_to="appeals/%Y/",
+        validators=[document_validator],
+    )
     description = models.CharField(max_length=255, blank=True)
 
     class Meta:

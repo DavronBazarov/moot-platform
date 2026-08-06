@@ -135,6 +135,8 @@ EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=False)
 DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@idlmoot.local")
 
 CLAMAV_ENABLED = env.bool("CLAMAV_ENABLED", default=False)
+# Skaner o'chiq bo'lsa fayl "clean" deb hisoblansinmi? Faqat dev/test uchun True.
+CLAMAV_FAIL_OPEN = False
 CLAMAV_HOST = env("CLAMAV_HOST", default="clamav")
 CLAMAV_PORT = env.int("CLAMAV_PORT", default=3310)
 

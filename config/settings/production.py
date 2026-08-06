@@ -10,6 +10,17 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 
 SESSION_COOKIE_SECURE = True
 CSRF_COOKIE_SECURE = True
+SECURE_HSTS_PRELOAD = True
+SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+SESSION_COOKIE_AGE = 60 * 60 * 12  # 12 soat
+
+# Nginx X-Real-IP ni $remote_addr bilan QAYTA yozadi (spoof qilib bo'lmaydi),
+# shuning uchun audit va axes uchun ishonchli manba (§18.7, FR-AUD-001).
+AXES_IPWARE_META_PRECEDENCE_ORDER = ("HTTP_X_REAL_IP",)
+AXES_IPWARE_PROXY_COUNT = 1
+
+# ClamAV production'da MAJBURIY — yoqilmasa fayl skanlanmaydi va faol bo'lmaydi
+CLAMAV_ENABLED = env.bool("CLAMAV_ENABLED", default=True)
 
 STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},

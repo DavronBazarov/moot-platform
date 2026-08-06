@@ -25,7 +25,9 @@ def log_action(
     ip_address = None
     user_agent = ""
     if request is not None:
-        ip_address = request.META.get("REMOTE_ADDR")
+        # Proksi orqasida REMOTE_ADDR — nginx konteyneri IP'si; X-Real-IP nginx
+        # tomonidan qayta yoziladi, shuning uchun ishonchli (§18.7).
+        ip_address = request.META.get("HTTP_X_REAL_IP") or request.META.get("REMOTE_ADDR")
         user_agent = request.META.get("HTTP_USER_AGENT", "")[:1000]
 
     return AuditLog.objects.create(

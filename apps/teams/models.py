@@ -3,6 +3,7 @@ from django.db import models
 
 from apps.common.models import BaseModel
 from apps.common.storages import private_storage
+from apps.common.validators import document_validator
 from apps.competitions.models import Season
 from apps.institutions.models import Institution
 
@@ -93,10 +94,18 @@ class TeamMember(BaseModel):
     )
     course = models.PositiveSmallIntegerField(null=True, blank=True)
     student_document = models.FileField(
-        storage=private_storage, upload_to="team_documents/%Y/", null=True, blank=True
+        storage=private_storage,
+        upload_to="team_documents/%Y/",
+        null=True,
+        blank=True,
+        validators=[document_validator],
     )
     translated_document = models.FileField(
-        storage=private_storage, upload_to="team_documents/%Y/", null=True, blank=True
+        storage=private_storage,
+        upload_to="team_documents/%Y/",
+        null=True,
+        blank=True,
+        validators=[document_validator],
     )
     is_active = models.BooleanField(default=True)
 
@@ -138,7 +147,11 @@ class TeamChangeRequest(BaseModel):
     requested_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     description = models.TextField()
     document = models.FileField(
-        storage=private_storage, upload_to="change_requests/%Y/", null=True, blank=True
+        storage=private_storage,
+        upload_to="change_requests/%Y/",
+        null=True,
+        blank=True,
+        validators=[document_validator],
     )
     status = models.CharField(
         max_length=20, choices=ChangeRequestStatus.choices, default=ChangeRequestStatus.SUBMITTED
