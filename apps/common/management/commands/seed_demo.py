@@ -76,9 +76,7 @@ class Command(BaseCommand):
             )
             user.mark_email_verified()
             shown = password if options["admin_password"] is None else "(sizniki)"
-            self.stdout.write(
-                self.style.SUCCESS(f"Admin user created: {email} / parol: {shown}")
-            )
+            self.stdout.write(self.style.SUCCESS(f"Admin user created: {email} / parol: {shown}"))
         else:
             self.stdout.write(f"Admin user already exists: {email}")
 

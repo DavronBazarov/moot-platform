@@ -9,6 +9,7 @@ from django.core.exceptions import PermissionDenied
 from django.http import FileResponse, Http404
 from django.shortcuts import get_object_or_404
 
+from apps.memorandums.models import AnonymityStatus
 from apps.written_evaluations.models import AssignmentStatus, WrittenAssignment
 
 
@@ -23,6 +24,10 @@ def assigned_memorandum_pdf(request, assignment_id):
     if assignment.judge.user_id != request.user.pk:
         raise PermissionDenied
     if assignment.status not in (AssignmentStatus.ASSIGNED, AssignmentStatus.COMPLETED):
+        raise PermissionDenied
+    # XAVFSIZLIK (TZ §18.3): anonimlik tekshiruvidan o'tmagan fayl hakamga BERILMAYDI —
+    # metadata skani jamoa/OTM/a'zo nomini topgan bo'lsa, admin ko'rib chiqmaguncha yopiq.
+    if assignment.memorandum.anonymity_status != AnonymityStatus.PASSED:
         raise PermissionDenied
     version = assignment.memorandum.active_version
     if version is None or not version.pdf_file:

@@ -41,9 +41,16 @@ WRITTEN_SCORES = {
     "structure_score": "4",
     "formatting_score": "6",
 }  # 26
-ORAL_HIGH = {k: "13" for k in (
-    "legal_knowledge_score", "answers_score", "advocacy_score", "rebuttal_score", "etiquette_score"
-)}  # 65
+ORAL_HIGH = {
+    k: "13"
+    for k in (
+        "legal_knowledge_score",
+        "answers_score",
+        "advocacy_score",
+        "rebuttal_score",
+        "etiquette_score",
+    )
+}  # 65
 ORAL_LOW = {k: "10" for k in ORAL_HIGH}  # 50
 
 
@@ -103,8 +110,11 @@ def test_full_season_scenario(client, monkeypatch):
     case_services.set_question_status(question, QuestionStatus.ACCEPTED, actor=admin)
     batch = ClarificationBatch.objects.create(season=season, title="Clarifications 1")
     Clarification.objects.create(
-        season=season, batch=batch, question=question,
-        public_question="What law applies? (anonymized)", answer="The fictional code.",
+        season=season,
+        batch=batch,
+        question=question,
+        public_question="What law applies? (anonymized)",
+        answer="The fictional code.",
         display_order=1,
     )
     case_services.publish_batch(batch, actor=admin)
@@ -125,9 +135,7 @@ def test_full_season_scenario(client, monkeypatch):
     # 9. Admin hakamlarni avtomatik taqsimlaydi
     judges = []
     for i in range(4):
-        user = User.objects.create_user(
-            email=f"judge{i}@e.com", password="x", role=Roles.JUDGE
-        )
+        user = User.objects.create_user(email=f"judge{i}@e.com", password="x", role=Roles.JUDGE)
         judges.append(JudgeProfile.objects.create(user=user, status=JudgeStatus.APPROVED))
     report = wev_services.assign_judges(season, actor=admin)
     assert report["assigned"] == 8 and not report["skipped"]  # 4 memo × 2 hakam
@@ -156,12 +164,18 @@ def test_full_season_scenario(client, monkeypatch):
 
     # 12. Og'zaki baholar kiritiladi (A yuqori, B past)
     for round_judge in oral_round.judges.select_related("judge"):
-        for team, scores in ((oral_round.claimant_team, ORAL_HIGH), (oral_round.respondent_team, ORAL_LOW)):
+        for team, scores in (
+            (oral_round.claimant_team, ORAL_HIGH),
+            (oral_round.respondent_team, ORAL_LOW),
+        ):
             high_for_a = scores if team == team_a else (ORAL_LOW if scores == ORAL_HIGH else scores)
             round_services.submit_oral_evaluation(
-                oral_round, round_judge.judge, team,
+                oral_round,
+                round_judge.judge,
+                team,
                 ORAL_HIGH if team == team_a else ORAL_LOW,
-                "", actor=round_judge.judge.user,
+                "",
+                actor=round_judge.judge.user,
             )
     round_services.finalize_round(oral_round, actor=admin)
     oral_round.refresh_from_db()
@@ -191,9 +205,7 @@ def test_full_season_scenario(client, monkeypatch):
         award_title="Competition Champion",
         actor=admin,
     )
-    verify = client.get(
-        reverse("certificates:verify"), {"code": certificate.verification_code}
-    )
+    verify = client.get(reverse("certificates:verify"), {"code": certificate.verification_code})
     assert b"Valid certificate" in verify.content
 
     # Bonus: mavsum arxivlanadi va read-only bo'ladi

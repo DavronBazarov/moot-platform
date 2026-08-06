@@ -47,8 +47,21 @@ DEFAULT_TEMPLATE_HTML = """
 
 
 def _next_serial(season) -> str:
-    count = Certificate.objects.filter(season=season).count() + 1
-    return f"IDL-{season.year}-C{count:05d}"
+    """Keyingi seriya raqami. Poyga holatida takrorlanmasligi uchun eng katta
+    mavjud raqamdan hisoblanadi; yakuniy himoya — unique constraint + retry."""
+    last = (
+        Certificate.objects.filter(season=season)
+        .order_by("-serial_number")
+        .values_list("serial_number", flat=True)
+        .first()
+    )
+    next_number = 1
+    if last:
+        try:
+            next_number = int(last.rsplit("C", 1)[-1]) + 1
+        except ValueError:
+            next_number = Certificate.objects.filter(season=season).count() + 1
+    return f"IDL-{season.year}-C{next_number:05d}"
 
 
 def _qr_data_uri(url: str) -> str:
@@ -144,7 +157,11 @@ def revoke_certificate(certificate: Certificate, actor, reason: str, request=Non
 
 
 def verify_certificate(code_or_serial: str) -> Certificate | None:
-    """FR-CER-004: raqam yoki verification code orqali tekshirish."""
+    """FR-CER-004: tekshirish sahifasi uchun — raqam yoki QR kodi bo'yicha.
+
+    Sahifa faqat minimal ma'lumot ko'rsatadi; PDF yuklab olish uchun
+    `get_certificate_by_code` ishlatiladi (seriya raqami taxmin qilinadi).
+    """
     value = code_or_serial.strip()
     if not value:
         return None
@@ -152,3 +169,16 @@ def verify_certificate(code_or_serial: str) -> Certificate | None:
         Certificate.objects.filter(verification_code=value).first()
         or Certificate.objects.filter(serial_number__iexact=value).first()
     )
+
+
+def get_certificate_by_code(code: str) -> Certificate | None:
+    """Faqat taxmin qilib bo'lmaydigan `verification_code` bo'yicha (fayl uzatish uchun).
+
+    XAVFSIZLIK: seriya raqami ketma-ket (IDL-YYYY-CNNNNN) — u bilan yuklab olishga
+    ruxsat berilsa, PDFlarni sanab chiqib ism↔shifr bog'lanishini oshkor qilish
+    mumkin bo'lardi (TZ §18.3 anonimlik buzilishi).
+    """
+    value = code.strip()
+    if not value:
+        return None
+    return Certificate.objects.filter(verification_code=value).first()

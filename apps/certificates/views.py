@@ -3,7 +3,7 @@
 from django.http import FileResponse, Http404
 from django.shortcuts import render
 
-from apps.certificates.services import verify_certificate
+from apps.certificates.services import get_certificate_by_code, verify_certificate
 
 
 def verify(request):
@@ -17,7 +17,8 @@ def verify(request):
 
 
 def download(request, code: str):
-    certificate = verify_certificate(code)
+    # Faqat QR/verification kodi qabul qilinadi — seriya raqami bilan emas (§18.3)
+    certificate = get_certificate_by_code(code)
     if certificate is None or not certificate.is_valid or not certificate.pdf_file:
         raise Http404
     return FileResponse(

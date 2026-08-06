@@ -13,7 +13,7 @@ from apps.competitions.models import DeadlineType
 from apps.competitions.selectors import get_season_deadline
 from apps.judges.models import JudgeProfile, JudgeStatus
 from apps.judges.services import has_conflict_with_team
-from apps.memorandums.models import Memorandum, MemorandumStatus
+from apps.memorandums.models import AnonymityStatus, Memorandum, MemorandumStatus
 from apps.notifications.services import notify_user
 from apps.written_evaluations.models import (
     CRITERIA_MAX,
@@ -50,8 +50,21 @@ def assign_judges(season, actor, request=None) -> dict:
     deadline = get_season_deadline(season, DeadlineType.WRITTEN_EVALUATION)
     deadline_at = deadline.ends_at if deadline else None
 
-    memoranda = (
+    # XAVFSIZLIK (TZ §18.3): anonimlik tekshiruvidan o'tmagan (FLAGGED/PENDING)
+    # memorandumlar taqsimlanmaydi — avval admin ko'rib chiqadi.
+    blocked = list(
         Memorandum.objects.filter(season=season, status=MemorandumStatus.SUBMITTED)
+        .exclude(active_version=None)
+        .exclude(anonymity_status=AnonymityStatus.PASSED)
+        .values_list("team__anonymous_code", "side", "anonymity_status")
+    )
+
+    memoranda = (
+        Memorandum.objects.filter(
+            season=season,
+            status=MemorandumStatus.SUBMITTED,
+            anonymity_status=AnonymityStatus.PASSED,
+        )
         .exclude(active_version=None)
         .select_related("team__institution")
         .annotate(
@@ -61,7 +74,11 @@ def assign_judges(season, actor, request=None) -> dict:
         )
     )
 
-    assigned, skipped = 0, []
+    assigned = 0
+    skipped = [
+        f"{code}/{side}: anonymity check not passed ({status}) — review before assigning"
+        for code, side, status in blocked
+    ]
     for memorandum in memoranda:
         needed = JUDGES_PER_MEMORANDUM - memorandum.active_assignments
         if needed <= 0:

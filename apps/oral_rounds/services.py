@@ -1,6 +1,7 @@
 """Og'zaki raundlar: pairing, hakamlar, server-side taymer, baholash (TZ FR-RND/TIM/OEV)."""
 
 import hashlib
+import hmac
 import secrets
 from datetime import timedelta
 from decimal import Decimal
@@ -252,14 +253,15 @@ def issue_operator_token(oral_round: OralRound, actor, hours: int = 8, request=N
 
 
 def verify_operator_token(oral_round: OralRound, raw: str) -> bool:
+    """Token tekshiruvi: muddat MAJBURIY, taqqoslash constant-time (§6.6)."""
     if not oral_round.operator_token_hash or not raw:
         return False
-    if (
-        oral_round.operator_token_expires_at
-        and oral_round.operator_token_expires_at < timezone.now()
-    ):
+    expires_at = oral_round.operator_token_expires_at
+    if not expires_at or expires_at < timezone.now():
         return False
-    return hashlib.sha256(raw.encode()).hexdigest() == oral_round.operator_token_hash
+    return hmac.compare_digest(
+        hashlib.sha256(raw.encode()).hexdigest(), oral_round.operator_token_hash
+    )
 
 
 def elapsed_seconds(timer: TimerSession) -> int:

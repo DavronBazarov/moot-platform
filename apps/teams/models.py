@@ -65,7 +65,12 @@ class Team(BaseModel):
         ]
 
     def __str__(self) -> str:
-        return f"{self.name} ({self.season.year})"
+        """XAVFSIZLIK (TZ §18.3): standart ko'rinish — SHIFR, nom emas.
+
+        Shablonda tasodifiy `{{ team }}` yozilsa ham hakamga jamoa nomi chiqmaydi.
+        Haqiqiy nom kerak bo'lganda (admin sahifalari) `team.name` aniq yoziladi.
+        """
+        return self.anonymous_code or f"Team {str(self.pk)[:8]}"
 
 
 class StudyLevel(models.TextChoices):

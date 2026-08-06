@@ -88,6 +88,10 @@ class DeadlineCreateView(RoleRequiredMixin, CreateView):
     context_object_name = "deadline"
 
     def dispatch(self, request, *args, **kwargs):
+        # Ruxsat tekshiruvi obyektni izlashdan OLDIN — mavjudlik oshkor bo'lmasligi uchun
+        user = request.user
+        if not user.is_authenticated or not (user.is_superuser or user.role in MANAGEMENT_ROLES):
+            return super().dispatch(request, *args, **kwargs)
         self.season = get_object_or_404(Season, pk=kwargs["season_pk"])
         return super().dispatch(request, *args, **kwargs)
 

@@ -26,8 +26,10 @@ class RateLimitMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
-        limits = POST_LIMITS if request.method == "POST" else (
-            GET_LIMITS if request.method == "GET" else {}
+        limits = (
+            POST_LIMITS
+            if request.method == "POST"
+            else (GET_LIMITS if request.method == "GET" else {})
         )
         for prefix, (max_requests, window) in limits.items():
             if request.path.startswith(prefix):

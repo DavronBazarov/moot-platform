@@ -80,9 +80,7 @@ def test_1_team_cannot_access_other_team_documents(client, season):
     team_a, team_b = make_team(season, 1), make_team(season, 2)
     member_b = team_b.members.first()
     client.force_login(team_a.representative_user)
-    response = client.get(
-        reverse("team_files:member-document", args=[member_b.pk, "student"])
-    )
+    response = client.get(reverse("team_files:member-document", args=[member_b.pk, "student"]))
     assert response.status_code == 403
 
 
@@ -92,9 +90,7 @@ def test_2_team_cannot_download_other_team_memorandum(client, season, monkeypatc
     memo_b = upload_memo(team_b, monkeypatch)
     client.force_login(team_a.representative_user)
     response = client.get(
-        reverse(
-            "memorandum_files:version-file", args=[memo_b.active_version.pk, "pdf"]
-        )
+        reverse("memorandum_files:version-file", args=[memo_b.active_version.pk, "pdf"])
     )
     assert response.status_code == 403
 
@@ -136,10 +132,7 @@ def test_4_unassigned_judge_cannot_fetch_memorandum(client, season, monkeypatch)
         == 403
     )
     assert (
-        client.get(
-            reverse("written_evaluations:evaluate", args=[assignment.pk])
-        ).status_code
-        == 404
+        client.get(reverse("written_evaluations:evaluate", args=[assignment.pk])).status_code == 404
     )
 
 
@@ -152,9 +145,7 @@ def test_5_judge_cannot_see_other_judges_evaluation(client, season, monkeypatch)
     wev_services.assign_judges(season, actor=admin)
     a1, a2 = list(WrittenAssignment.objects.all())
     client.force_login(a1.judge.user)
-    assert client.get(
-        reverse("written_evaluations:evaluate", args=[a2.pk])
-    ).status_code == 404
+    assert client.get(reverse("written_evaluations:evaluate", args=[a2.pk])).status_code == 404
 
 
 # 6. Submit qilingan bahoni hakam o'zgartira olmaydi
@@ -172,9 +163,7 @@ def test_6_submitted_evaluation_locked(client, season, monkeypatch):
         "structure_score": "4",
         "formatting_score": "6",
     }
-    wev_services.save_evaluation(
-        assignment, scores, "", actor=assignment.judge.user, submit=True
-    )
+    wev_services.save_evaluation(assignment, scores, "", actor=assignment.judge.user, submit=True)
     client.force_login(assignment.judge.user)
     response = client.post(
         reverse("written_evaluations:evaluate", args=[assignment.pk]),
