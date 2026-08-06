@@ -4,7 +4,11 @@ Har bir muhim hodisa: (1) kabinet ichida Notification yozuvi, (2) EmailLog +
 Celery orqali email. Email xatosi asosiy jarayonni to'xtatmaydi.
 """
 
+import logging
+
 from apps.notifications.models import EmailLog, Notification
+
+logger = logging.getLogger(__name__)
 
 
 def notify_user(
@@ -30,8 +34,8 @@ def notify_user(
 
     try:
         send_email_task.delay(str(email_log.pk))
-    except Exception:  # broker yotgan bo'lsa ham jarayon davom etadi
-        pass
+    except Exception:  # broker yotgan bo'lsa ham jarayon to'xtamaydi
+        logger.exception("Could not queue email %s", email_log.pk)
 
 
 def unread_count(user) -> int:
