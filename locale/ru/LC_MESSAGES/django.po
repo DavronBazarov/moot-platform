@@ -2017,10 +2017,9 @@ msgid "Forgot your password?"
 msgstr "Забыли пароль?"
 
 #: templates/accounts/login.html:64
-#, fuzzy
 #| msgid "No reports registered."
 msgid "Not registered yet?"
-msgstr "Отчёты не зарегистрированы."
+msgstr "Ещё не зарегистрированы?"
 
 #: templates/accounts/password_reset_complete.html:4
 #: templates/accounts/password_reset_complete.html:11
@@ -2349,10 +2348,9 @@ msgid "Rules"
 msgstr "Правила"
 
 #: templates/base.html:113
-#, fuzzy
 #| msgid "Valid certificate"
 msgid "Verify a certificate"
-msgstr "Сертификат действителен"
+msgstr "Проверить сертификат"
 
 #: templates/cases/case.html:4 templates/cases/case.html:8
 msgid "Case (Fabula)"
@@ -2758,20 +2756,18 @@ msgstr ""
 "университетом."
 
 #: templates/home.html:41
-#, fuzzy
 #| msgid "Anonymous code updated."
 msgid "Anonymous evaluation"
-msgstr "Шифр обновлён."
+msgstr "Анонимная оценка"
 
 #: templates/home.html:42
 msgid "Server-side round timer"
 msgstr "Серверный таймер раунда"
 
 #: templates/home.html:43
-#, fuzzy
 #| msgid "Valid certificate"
 msgid "Verifiable certificates"
-msgstr "Сертификат действителен"
+msgstr "Проверяемые сертификаты"
 
 #: templates/home.html:50
 msgid "Key Upcoming Deadlines"
@@ -2786,10 +2782,9 @@ msgid "View full calendar"
 msgstr "Смотреть полный календарь"
 
 #: templates/home.html:80
-#, fuzzy
 #| msgid "No clarifications have been published yet."
 msgid "No upcoming deadlines have been published yet."
-msgstr "Разъяснения пока не опубликованы."
+msgstr "Ближайшие сроки пока не опубликованы."
 
 #: templates/home.html:89
 msgid "Latest News"
@@ -3091,7 +3086,7 @@ msgid "Judge profile"
 msgstr "Профиль судьи"
 
 #: templates/judges/profile_form.html:15
-#, fuzzy, python-format
+#, python-format
 #| msgid ""
 #| "Your profile can no longer be edited while your application is in\n"
 #| "      \"%(status)s\" status. Contact the Organizing Committee if you need\n"
@@ -3486,10 +3481,9 @@ msgid "Open sidebar"
 msgstr "Открыть боковое меню"
 
 #: templates/management/base.html:30
-#, fuzzy
 #| msgid "Case published"
 msgid "Open public site"
-msgstr "Фабула опубликована"
+msgstr "Открыть публичный сайт"
 
 #: templates/management/cases/batch_detail.html:7
 #: templates/management/cases/batch_form.html:7
@@ -3631,7 +3625,6 @@ msgid "New case file"
 msgstr "Новый файл фабулы"
 
 #: templates/management/cases/case_form.html:16
-#, fuzzy
 #| msgid ""
 #| "A final version has already been published for at least one season. Publishing another\n"
 #| "    \"final\" version does not automatically withdraw the previous one — check the season carefully."
@@ -4106,16 +4099,14 @@ msgid "Page %(number)s of %(total_pages)s (%(total)s total)"
 msgstr "Страница %(number)s из %(total_pages)s (всего %(total)s)"
 
 #: templates/management/includes/sidebar.html:7
-#, fuzzy
 #| msgid "Side"
 msgid "Sidebar"
-msgstr "Сторона"
+msgstr "Боковое меню"
 
 #: templates/management/includes/sidebar.html:26
-#, fuzzy
 #| msgid "Participant"
 msgid "Participants"
-msgstr "Участник"
+msgstr "Участники"
 
 #: templates/management/includes/sidebar.html:31
 #: templates/management/institutions/list.html:41
@@ -4138,10 +4129,9 @@ msgid "Judges"
 msgstr "Судьи"
 
 #: templates/management/includes/sidebar.html:33
-#, fuzzy
 #| msgid "Conflict of interest declarations"
 msgid "Conflicts of interest"
-msgstr "Декларации о конфликте интересов"
+msgstr "Конфликты интересов"
 
 #: templates/management/includes/sidebar.html:34
 #: templates/management/institutions/list.html:4
@@ -4160,10 +4150,9 @@ msgid "Case / Fabula"
 msgstr "Фабула"
 
 #: templates/management/includes/sidebar.html:51
-#, fuzzy
 #| msgid "Question"
 msgid "Questions"
-msgstr "Вопрос"
+msgstr "Вопросы"
 
 #: templates/management/includes/sidebar.html:60
 #: templates/management/written_evaluations/assignment.html:51
@@ -4184,10 +4173,9 @@ msgid "Memorandums"
 msgstr "Меморандумы"
 
 #: templates/management/includes/sidebar.html:66
-#, fuzzy
 #| msgid "Written evaluation"
 msgid "Written evaluations"
-msgstr "Письменная оценка"
+msgstr "Письменные оценки"
 
 #: templates/management/includes/sidebar.html:67
 #: templates/oral_rounds/judge_rounds.html:4
@@ -4204,10 +4192,9 @@ msgid "Content"
 msgstr "Контент"
 
 #: templates/management/includes/sidebar.html:110
-#, fuzzy
 #| msgid "Oral weight"
 msgid "Oversight"
-msgstr "Вес устной части"
+msgstr "Контроль"
 
 #: templates/management/includes/sidebar.html:115
 #: templates/management/reports/hub.html:4
@@ -4440,7 +4427,6 @@ msgid "Outage mode: extend deadline for all"
 msgstr "Режим сбоя: продлить срок для всех"
 
 #: templates/management/memorandums/deadline_extension.html:9
-#, fuzzy
 #| msgid ""
 #| "FR-MEM-009 — use only for a confirmed technical outage. This immediately moves the\n"
 #| "    selected deadline for every team in the season, not just one."
@@ -4452,7 +4438,6 @@ msgstr ""
 "    сдвигает выбранный срок для каждой команды сезона, а не для одной."
 
 #: templates/management/memorandums/deadline_extension.html:17
-#, fuzzy
 #| msgid ""
 #| "Warning: submitting this form emails <strong>every approved team</strong> in the selected\n"
 #| "  season simultaneously to notify them of the new deadline. This action is logged and cannot\n"
@@ -5530,7 +5515,7 @@ msgid "Save declaration"
 msgstr "Сохранить декларацию"
 
 #: templates/memorandums/not_approved.html:11
-#, fuzzy, python-format
+#, python-format
 #| msgid ""
 #| "Memorandum submission opens once your team application is approved. Your "
 #| "team is currently in \"%(status)s\" status — check your <a "
@@ -5544,7 +5529,7 @@ msgid ""
 msgstr ""
 "Отправка меморандума открывается после утверждения заявки вашей команды. "
 "Ваша команда сейчас в статусе «%(status)s» — подробности см. в <a "
-"href=\"%(v_url)s\" class=\"underline hover:text-slate-900\">панели "
+"href=\"%(v_url)s\" class=\"underline hover:text-gray-900\">панели "
 "управления</a>."
 
 #: templates/memorandums/overview.html:22
@@ -5944,7 +5929,7 @@ msgstr ""
 " юристов из разных вузов."
 
 #: templates/public/about.html:31
-#, fuzzy, python-format
+#, python-format
 #| msgid ""
 #| "For the full set of rules, see the <a href=\"%(rules_url)s\" class=\"font-"
 #| "medium text-slate-900 hover:underline\">Rules and Regulations</a> page. For "
@@ -5957,9 +5942,9 @@ msgid ""
 "text-primary-700 hover:underline\">Calendar</a>."
 msgstr ""
 "Полный свод правил см. на странице <a href=\"%(rules_url)s\" class=\"font-"
-"medium text-slate-900 hover:underline\">Правила и регламент</a>. Ключевые "
+"medium text-primary-700 hover:underline\">Правила и регламент</a>. Ключевые "
 "даты — в разделе <a href=\"%(calendar_url)s\" class=\"font-medium text-"
-"slate-900 hover:underline\">Календарь</a>."
+"primary-700 hover:underline\">Календарь</a>."
 
 #: templates/public/calendar.html:11
 #, python-format

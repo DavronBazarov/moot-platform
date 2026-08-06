@@ -48,7 +48,18 @@ def check_language(language: str) -> list[str]:
                 )
     empty = [e for e in po if e.msgid and not (e.msgstr or e.msgstr_plural)]
     if empty:
-        problems.append(f"[{language}] {len(empty)} ta tarjimasiz yozuv")
+        listed = ", ".join(repr(e.msgid[:40]) for e in empty[:5])
+        problems.append(f"[{language}] {len(empty)} ta tarjimasiz yozuv: {listed}")
+
+    # `msgmerge` yangi matnni o'xshashiga taxminan moslab "fuzzy" deb belgilaydi.
+    # Bunday yozuvni gettext ISHLATMAYDI — sahifada ingliz matni chiqadi, va
+    # taxminiy moslik ko'pincha butunlay boshqa ma'noni beradi. Jimgina o'tmasin.
+    fuzzy = [e for e in po if e.msgid and "fuzzy" in e.flags]
+    if fuzzy:
+        listed = ", ".join(repr(e.msgid[:40]) for e in fuzzy[:5])
+        problems.append(
+            f"[{language}] {len(fuzzy)} ta fuzzy yozuv (gettext ularni ishlatmaydi): {listed}"
+        )
     return problems
 
 
