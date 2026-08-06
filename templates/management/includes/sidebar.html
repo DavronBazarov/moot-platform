@@ -45,7 +45,14 @@
   <div>
     <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Coming soon</p>
     <div class="mt-1 space-y-1">
-      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Teams</span>
+      <a href="{% url 'teams_mgmt:list' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        Teams
+      </a>
+      <a href="{% url 'institutions_mgmt:list' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        Institutions
+      </a>
       <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Judges</span>
       <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Memorandums</span>
       <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Evaluations</span>

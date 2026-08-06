@@ -1,0 +1,47 @@
+{% extends "management/base.html" %}
+
+{% block title %}Institutions — Management{% endblock %}
+
+{% block management_content %}
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-2xl font-bold tracking-tight">Institutions</h1>
+  <a href="{% url 'institutions_mgmt:merge' %}"
+     class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+    Merge duplicates
+  </a>
+</div>
+
+<form method="get" class="mb-6 max-w-sm">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search by name, city, country…"
+         class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
+</form>
+
+<div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
+        <th class="px-4 py-3 font-medium">Name</th>
+        <th class="px-4 py-3 font-medium">Country</th>
+        <th class="px-4 py-3 font-medium">City</th>
+        <th class="px-4 py-3 font-medium">Teams</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for institution in institutions %}
+        <tr class="border-b border-slate-200 last:border-0">
+          <td class="px-4 py-3 text-slate-900">{{ institution.name }}</td>
+          <td class="px-4 py-3">{{ institution.country|default:"—" }}</td>
+          <td class="px-4 py-3">{{ institution.city|default:"—" }}</td>
+          <td class="px-4 py-3">{{ institution.team_count }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="4" class="px-4 py-6 text-center text-slate-400">No institutions yet.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% include "management/includes/pagination.html" %}
+{% endblock %}

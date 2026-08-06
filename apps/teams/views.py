@@ -1,0 +1,474 @@
+"""HTTP views for the team-facing registration UI (TZ FR-TEAM-001..009, §15.2).
+
+Business logic (status transitions, validation) lives in `apps.teams.services` —
+views only orchestrate requests/responses and call into it. Read-only aggregation
+lives in `apps.teams.selectors`.
+"""
+
+from typing import Any
+
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import IntegrityError, transaction
+from django.http import Http404, HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+from django.views import View
+from django.views.generic import CreateView, FormView, TemplateView, UpdateView
+
+from apps.accounts.models import Roles
+from apps.accounts.services import send_verification_email
+from apps.competitions.models import SeasonStatus
+from apps.competitions.selectors import get_current_season
+from apps.teams import services
+from apps.teams.forms import (
+    ChangeRequestForm,
+    CoachForm,
+    MemberForm,
+    RepresentativeSignupForm,
+    TeamForm,
+)
+from apps.teams.models import Team, TeamChangeRequest, TeamMember, TeamStatus
+from apps.teams.selectors import get_team_for
+from apps.teams.services import MAX_MEMBERS, MIN_MEMBERS
+
+EDITABLE_STATUSES = (TeamStatus.DRAFT, TeamStatus.NEEDS_CORRECTION)
+
+STATUS_BADGE_CLASSES = {
+    TeamStatus.DRAFT: "border-slate-300 bg-slate-50 text-slate-700",
+    TeamStatus.SUBMITTED: "border-blue-300 bg-blue-50 text-blue-800",
+    TeamStatus.UNDER_REVIEW: "border-amber-300 bg-amber-50 text-amber-800",
+    TeamStatus.NEEDS_CORRECTION: "border-orange-300 bg-orange-50 text-orange-800",
+    TeamStatus.APPROVED: "border-green-300 bg-green-50 text-green-800",
+    TeamStatus.REJECTED: "border-red-300 bg-red-50 text-red-800",
+    TeamStatus.WITHDRAWN: "border-slate-300 bg-slate-100 text-slate-600",
+    TeamStatus.DISQUALIFIED: "border-red-300 bg-red-100 text-red-900",
+}
+DEFAULT_BADGE_CLASS = "border-slate-300 bg-slate-50 text-slate-700"
+
+
+# -- Public sign-up -----------------------------------------------------------
+
+
+class RepresentativeSignupView(FormView):
+    """Public sign-up for a team representative (FR-TEAM-001, FR-AUTH-002)."""
+
+    template_name = "teams/signup.html"
+    form_class = RepresentativeSignupForm
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        season = get_current_season()
+        context["season"] = season
+        # Registration-window enforcement happens at submission time, not sign-up;
+        # this is an informational banner only.
+        context["registration_closed_notice"] = (
+            season is None or season.status != SeasonStatus.REGISTRATION_OPEN
+        )
+        return context
+
+    def form_valid(self, form: RepresentativeSignupForm) -> HttpResponse:
+        user = form.save()
+        send_verification_email(user, self.request)
+        return render(self.request, "teams/signup_done.html", {"user": user})
+
+
+# -- Cabinet access control -----------------------------------------------------
+
+
+class RepresentativeRequiredMixin(LoginRequiredMixin):
+    """CBV mixin: only verified team representatives may access `/team/*` views.
+
+    - Anonymous users are redirected to login (standard `LoginRequiredMixin`).
+    - Authenticated users with a role other than `Roles.TEAM` get a 403 (permission
+      checks always happen server-side — TZ security invariant #3).
+    - Authenticated `TEAM` users whose email is not verified see a dedicated page
+      instead of a 403, since this is an expected, self-resolving state.
+    """
+
+    def _representative_guard(self, request: HttpRequest) -> HttpResponse | None:
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
+        if request.user.role != Roles.TEAM:
+            raise PermissionDenied
+        if not request.user.email_verified:
+            return render(request, "teams/verify_required.html", status=403)
+        return None
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._representative_guard(request)
+        if guard is not None:
+            return guard
+        return super().dispatch(request, *args, **kwargs)
+
+
+# -- Dashboard ------------------------------------------------------------------
+
+
+def _build_checklist(team: Team, active_members: list[TeamMember]) -> list[dict[str, Any]]:
+    member_count = len(active_members)
+    has_coach = hasattr(team, "coach")
+    docs_ok = member_count > 0 and all(m.student_document for m in active_members)
+    return [
+        {"label": "Team info completed", "done": bool(team.institution_id and team.contact_email)},
+        {
+            "label": f"Members ({MIN_MEMBERS}–{MAX_MEMBERS})",
+            "done": MIN_MEMBERS <= member_count <= MAX_MEMBERS,
+        },
+        {"label": "Coach added", "done": has_coach},
+        {"label": "Member documents uploaded", "done": docs_ok},
+        {"label": "Application submitted", "done": team.status != TeamStatus.DRAFT},
+    ]
+
+
+class TeamDashboardView(RepresentativeRequiredMixin, TemplateView):
+    """The team cabinet hub (TZ §15.2)."""
+
+    template_name = "teams/dashboard.html"
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        season = get_current_season()
+        team = get_team_for(self.request.user, season) if season else None
+        context["season"] = season
+        context["team"] = team
+        if team is not None:
+            active_members = [m for m in team.members.all() if m.is_active]
+            context["checklist"] = _build_checklist(team, active_members)
+            context["status_badge_class"] = STATUS_BADGE_CLASSES.get(
+                team.status, DEFAULT_BADGE_CLASS
+            )
+            context["status_label"] = team.get_status_display()
+            context["can_edit"] = team.status in EDITABLE_STATUSES
+        return context
+
+
+# -- Team profile (create / edit) -----------------------------------------------
+
+
+class TeamCreateView(RepresentativeRequiredMixin, CreateView):
+    """`/team/apply/` — one application per representative per season."""
+
+    model = Team
+    form_class = TeamForm
+    template_name = "teams/team_form.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._representative_guard(request)
+        if guard is not None:
+            return guard
+        self.season = get_current_season()
+        if self.season is not None and get_team_for(request.user, self.season) is not None:
+            messages.info(request, "You already have a team application for this season.")
+            return redirect("teams:dashboard")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["is_create"] = True
+        context["season"] = self.season
+        return context
+
+    def form_valid(self, form: TeamForm) -> HttpResponse:
+        if self.season is None:
+            form.add_error(None, "No active season is open for registration right now.")
+            return self.form_invalid(form)
+        form.instance.representative_user = self.request.user
+        form.instance.season = self.season
+        try:
+            with transaction.atomic():
+                self.object = form.save()
+        except IntegrityError:
+            form.add_error(None, "You already have a team application for this season.")
+            return self.form_invalid(form)
+        messages.success(self.request, "Application created. Add your team members next.")
+        return redirect("teams:dashboard")
+
+
+class TeamUpdateView(RepresentativeRequiredMixin, UpdateView):
+    """`/team/edit/` — only while the application is editable (FR-TEAM-007)."""
+
+    model = Team
+    form_class = TeamForm
+    template_name = "teams/team_form.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._representative_guard(request)
+        if guard is not None:
+            return guard
+        season = get_current_season()
+        self.team = get_team_for(request.user, season) if season else None
+        if self.team is None:
+            messages.info(request, "Create your team application first.")
+            return redirect("teams:apply")
+        if self.team.status not in EDITABLE_STATUSES:
+            messages.info(request, "This application can no longer be edited.")
+            return redirect("teams:dashboard")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_object(self, queryset: Any = None) -> Team:
+        return self.team
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["is_create"] = False
+        return context
+
+    def get_success_url(self) -> str:
+        messages.success(self.request, "Application updated.")
+        return reverse("teams:dashboard")
+
+
+# -- Members ----------------------------------------------------------------
+
+
+class MembersListView(RepresentativeRequiredMixin, TemplateView):
+    """`/team/members/` — list, with add/edit/deactivate entry points."""
+
+    template_name = "teams/members_list.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._representative_guard(request)
+        if guard is not None:
+            return guard
+        season = get_current_season()
+        self.team = get_team_for(request.user, season) if season else None
+        if self.team is None:
+            messages.info(request, "Create your team application first.")
+            return redirect("teams:apply")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["team"] = self.team
+        context["members"] = [m for m in self.team.members.all() if m.is_active]
+        context["can_edit"] = self.team.status in EDITABLE_STATUSES
+        context["min_members"] = MIN_MEMBERS
+        context["max_members"] = MAX_MEMBERS
+        return context
+
+
+class MemberCreateView(RepresentativeRequiredMixin, CreateView):
+    """`/team/members/add/`."""
+
+    model = TeamMember
+    form_class = MemberForm
+    template_name = "teams/member_form.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._representative_guard(request)
+        if guard is not None:
+            return guard
+        season = get_current_season()
+        self.team = get_team_for(request.user, season) if season else None
+        if self.team is None:
+            messages.info(request, "Create your team application first.")
+            return redirect("teams:apply")
+        if self.team.status not in EDITABLE_STATUSES:
+            messages.info(request, "Members cannot be edited right now.")
+            return redirect("teams:members")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["team"] = self.team
+        context["is_create"] = True
+        return context
+
+    def form_valid(self, form: MemberForm) -> HttpResponse:
+        form.instance.team = self.team
+        response = super().form_valid(form)
+        messages.success(self.request, "Member added.")
+        return response
+
+    def get_success_url(self) -> str:
+        return reverse("teams:members")
+
+
+class MemberUpdateView(RepresentativeRequiredMixin, UpdateView):
+    """`/team/members/<uuid:pk>/edit/`."""
+
+    model = TeamMember
+    form_class = MemberForm
+    template_name = "teams/member_form.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._representative_guard(request)
+        if guard is not None:
+            return guard
+        season = get_current_season()
+        self.team = get_team_for(request.user, season) if season else None
+        if self.team is None:
+            raise Http404("No team application found.")
+        if self.team.status not in EDITABLE_STATUSES:
+            messages.info(request, "Members cannot be edited right now.")
+            return redirect("teams:members")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_queryset(self) -> Any:
+        # Scoped to the caller's own team — a rep cannot reach another team's member
+        # even by guessing a UUID.
+        return TeamMember.objects.filter(team=self.team)
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["team"] = self.team
+        context["is_create"] = False
+        return context
+
+    def get_success_url(self) -> str:
+        messages.success(self.request, "Member updated.")
+        return reverse("teams:members")
+
+
+class MemberDeactivateView(RepresentativeRequiredMixin, View):
+    """`POST /team/members/<uuid:pk>/remove/` — soft-deletes (`is_active=False`)."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        season = get_current_season()
+        team = get_team_for(request.user, season) if season else None
+        if team is None:
+            raise Http404("No team application found.")
+        if team.status not in EDITABLE_STATUSES:
+            messages.info(request, "Members cannot be edited right now.")
+            return redirect("teams:members")
+        member = get_object_or_404(TeamMember, pk=kwargs["pk"], team=team)
+        member.is_active = False
+        member.save(update_fields=["is_active", "updated_at"])
+        messages.success(request, "Member removed.")
+        return redirect("teams:members")
+
+
+# -- Coach ------------------------------------------------------------------
+
+
+class CoachView(RepresentativeRequiredMixin, View):
+    """`/team/coach/` — create-or-update the team's single coach (FR-TEAM-003)."""
+
+    template_name = "teams/coach_form.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._representative_guard(request)
+        if guard is not None:
+            return guard
+        season = get_current_season()
+        self.team = get_team_for(request.user, season) if season else None
+        if self.team is None:
+            messages.info(request, "Create your team application first.")
+            return redirect("teams:apply")
+        self.can_edit = self.team.status in EDITABLE_STATUSES
+        return super().dispatch(request, *args, **kwargs)
+
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        coach = getattr(self.team, "coach", None)
+        form = CoachForm(instance=coach)
+        return self._render(form)
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        if not self.can_edit:
+            messages.info(request, "The coach cannot be edited right now.")
+            return redirect("teams:dashboard")
+        coach = getattr(self.team, "coach", None)
+        form = CoachForm(request.POST, instance=coach)
+        if form.is_valid():
+            coach = form.save(commit=False)
+            coach.team = self.team
+            coach.save()
+            messages.success(request, "Coach saved.")
+            return redirect("teams:dashboard")
+        return self._render(form)
+
+    def _render(self, form: CoachForm) -> HttpResponse:
+        return render(
+            self.request,
+            self.template_name,
+            {"team": self.team, "form": form, "can_edit": self.can_edit},
+        )
+
+
+# -- Submit -------------------------------------------------------------------
+
+
+def _service_error_messages(exc: Exception) -> list[str]:
+    if isinstance(exc, ValidationError):
+        return exc.messages
+    return [str(exc)]
+
+
+class SubmitView(RepresentativeRequiredMixin, View):
+    """`POST /team/submit/` — calls `services.submit_team`, never sets status itself."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        season = get_current_season()
+        team = get_team_for(request.user, season) if season else None
+        if team is None:
+            raise Http404("No team application found.")
+        try:
+            services.submit_team(team, actor=request.user, request=request)
+        except (ValidationError, services.InvalidTransition) as exc:
+            for message in _service_error_messages(exc):
+                messages.error(request, message)
+            return redirect("teams:dashboard")
+        messages.success(request, "Application submitted")
+        return redirect("teams:dashboard")
+
+
+# -- Change requests ------------------------------------------------------------
+
+
+class ChangeRequestListView(RepresentativeRequiredMixin, TemplateView):
+    """`/team/change-requests/` — only for approved teams (FR-TEAM-009)."""
+
+    template_name = "teams/change_requests_list.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._representative_guard(request)
+        if guard is not None:
+            return guard
+        season = get_current_season()
+        self.team = get_team_for(request.user, season) if season else None
+        if self.team is None or self.team.status != TeamStatus.APPROVED:
+            messages.info(request, "Change requests are only available for approved teams.")
+            return redirect("teams:dashboard")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["team"] = self.team
+        context["change_requests"] = list(self.team.change_requests.all())
+        return context
+
+
+class ChangeRequestCreateView(RepresentativeRequiredMixin, CreateView):
+    """`/team/change-requests/new/` — only for approved teams (FR-TEAM-009)."""
+
+    model = TeamChangeRequest
+    form_class = ChangeRequestForm
+    template_name = "teams/change_request_form.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._representative_guard(request)
+        if guard is not None:
+            return guard
+        season = get_current_season()
+        self.team = get_team_for(request.user, season) if season else None
+        if self.team is None or self.team.status != TeamStatus.APPROVED:
+            messages.info(request, "Change requests are only available for approved teams.")
+            return redirect("teams:dashboard")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["team"] = self.team
+        return context
+
+    def form_valid(self, form: ChangeRequestForm) -> HttpResponse:
+        form.instance.team = self.team
+        form.instance.requested_by = self.request.user
+        response = super().form_valid(form)
+        messages.success(self.request, "Change request submitted.")
+        return response
+
+    def get_success_url(self) -> str:
+        return reverse("teams:change-requests")

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block title %}Change requests — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-2xl font-semibold tracking-tight">Change requests</h1>
+  <a href="{% url 'teams:change-request-new' %}"
+     class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
+            hover:bg-slate-800">
+    New request
+  </a>
+</div>
+
+{% if change_requests %}
+  <ul class="space-y-3">
+    {% for cr in change_requests %}
+      <li class="rounded-lg border border-slate-200 bg-white p-4">
+        <div class="flex items-center justify-between">
+          <span class="text-sm font-medium text-slate-900">{{ cr.get_status_display }}</span>
+          <span class="text-xs text-slate-500">{{ cr.created_at|date:"Y-m-d H:i" }}</span>
+        </div>
+        <p class="mt-2 text-sm text-slate-600">{{ cr.description }}</p>
+        {% if cr.document %}
+          <a href="{% url 'team_files:change-request-document' cr.pk %}"
+             class="mt-2 inline-block text-sm text-slate-700 underline hover:text-slate-900">
+            Attached document
+          </a>
+        {% endif %}
+        {% if cr.admin_comment %}
+          <p class="mt-2 text-sm text-slate-500">Admin comment: {{ cr.admin_comment }}</p>
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-slate-500">No change requests yet.</p>
+{% endif %}
+
+<p class="mt-6">
+  <a href="{% url 'teams:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
+    Back to dashboard
+  </a>
+</p>
+{% endblock %}

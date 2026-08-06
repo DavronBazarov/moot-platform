@@ -1,0 +1,27 @@
+{% comment %}
+  Renders a single bound form field with the project's Tailwind styling.
+  Expects `field` (a BoundField) in context — used via {% include %}, which
+  inherits the current context, so a plain {% for field in form %} loop works.
+{% endcomment %}
+<div>
+  {% if field.field.widget.input_type == 'checkbox' %}
+    <label class="flex items-start gap-2 text-sm text-slate-700">
+      {{ field }}
+      <span>{{ field.label }}</span>
+    </label>
+  {% else %}
+    <label for="{{ field.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">
+      {{ field.label }}
+    </label>
+    {{ field }}
+    {% if field.field.widget.input_type == 'file' and field.value %}
+      <p class="mt-1 text-xs text-slate-500">Current file: {{ field.value }}</p>
+    {% endif %}
+  {% endif %}
+  {% if field.help_text %}
+    <p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>
+  {% endif %}
+  {% for error in field.errors %}
+    <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+  {% endfor %}
+</div>

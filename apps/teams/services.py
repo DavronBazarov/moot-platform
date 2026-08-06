@@ -64,9 +64,7 @@ def validate_team_composition(team: Team) -> None:
 
 def validate_student_uniqueness(team: Team) -> None:
     """FR-TEAM-005: bir talaba bir mavsumda faqat bitta jamoada (email bo'yicha)."""
-    emails = list(
-        team.members.filter(is_active=True).values_list("email", flat=True)
-    )
+    emails = list(team.members.filter(is_active=True).values_list("email", flat=True))
     lowered = [e.lower() for e in emails]
     if len(set(lowered)) != len(lowered):
         raise ValidationError("Duplicate member emails inside the team.")
@@ -100,9 +98,7 @@ def validate_university_limit(team: Team) -> None:
         .count()
     )
     if existing >= limit:
-        raise ValidationError(
-            "This university has already reached its team limit for the season."
-        )
+        raise ValidationError("This university has already reached its team limit for the season.")
 
 
 def submit_team(team: Team, actor, request=None) -> Team:

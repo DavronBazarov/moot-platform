@@ -54,15 +54,15 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 - [x] **24.** `/management/` panel skeleti: dashboard, navigatsiya, jadval komponenti (qidiruv/filter/pagination)
 
 ### F3 — Jamoa registratsiyasi (25–33)
-- [ ] **25.** `Institution` + normalized_name + admin merge (§12.3)
-- [ ] **26.** `Team`+`TeamMember`+`Coach` modellari, unique cheklovlar (FR-TEAM-001..004)
-- [ ] **27.** Ko'p bosqichli ariza formasi (Draft) + hujjat yuklash
-- [ ] **28.** Ariza holat mashinasi: Draft→Submitted→Under Review→... (FR-TEAM-007)
-- [ ] **29.** Bir talaba–bir jamoa, bir OTM–bir jamoa (`max_teams_per_university`) validatsiya (FR-TEAM-005,006)
-- [ ] **30.** Admin ko'rib chiqish: Approve/Reject/Needs Correction + izoh (FR-TEAM-008)
-- [ ] **31.** Anonim shifr generatori `IDL-YYYY-XNNNN` — unique, audit bilan (FR-TEAM-010)
-- [ ] **32.** `TeamChangeRequest` oqimi (tasdiqdan keyingi o'zgarishlar) (FR-TEAM-009)
-- [ ] **33.** Jamoa kabineti dashboard (`/team/`)
+- [x] **25.** `Institution` + normalized_name + admin merge (§12.3)
+- [x] **26.** `Team`+`TeamMember`+`Coach` modellari, unique cheklovlar (FR-TEAM-001..004)
+- [x] **27.** Ko'p bosqichli ariza formasi (Draft) + hujjat yuklash
+- [x] **28.** Ariza holat mashinasi: Draft→Submitted→Under Review→... (FR-TEAM-007)
+- [x] **29.** Bir talaba–bir jamoa, bir OTM–bir jamoa (`max_teams_per_university`) validatsiya (FR-TEAM-005,006)
+- [x] **30.** Admin ko'rib chiqish: Approve/Reject/Needs Correction + izoh (FR-TEAM-008)
+- [x] **31.** Anonim shifr generatori `IDL-YYYY-XNNNN` — unique, audit bilan (FR-TEAM-010)
+- [x] **32.** `TeamChangeRequest` oqimi (tasdiqdan keyingi o'zgarishlar) (FR-TEAM-009)
+- [x] **33.** Jamoa kabineti dashboard (`/team/`)
 
 ### F4 — Hakam registratsiyasi (34–39) [F3 bilan qisman parallel]
 - [ ] **34.** `JudgeProfile`+`Expertise`+`Document`+`Availability` modellari (FR-JUD-001)

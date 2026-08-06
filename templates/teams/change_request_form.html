@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}New change request — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl">
+  <h1 class="mb-6 text-2xl font-semibold tracking-tight">Request a change</h1>
+
+  {% if form.non_field_errors %}
+    <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+      {% for error in form.non_field_errors %}
+        <p>{{ error }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" enctype="multipart/form-data" class="space-y-4" novalidate>
+    {% csrf_token %}
+    {% for field in form %}
+      {% include "teams/_form_field.html" %}
+    {% endfor %}
+
+    <div class="flex items-center gap-4">
+      <button type="submit"
+              class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
+                     hover:bg-slate-800">
+        Submit request
+      </button>
+      <a href="{% url 'teams:change-requests' %}"
+         class="text-sm text-slate-500 hover:text-slate-700">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

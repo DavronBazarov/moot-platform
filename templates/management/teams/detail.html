@@ -1,0 +1,251 @@
+{% extends "management/base.html" %}
+
+{% block title %}{{ team.name }} — Management{% endblock %}
+
+{% block management_content %}
+<div class="mb-6">
+  <a href="{% url 'teams_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; Teams</a>
+  <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold tracking-tight">{{ team.name }}</h1>
+    <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+      {{ team.get_status_display }}
+    </span>
+  </div>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-3">
+  <div class="space-y-6 lg:col-span-2">
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Application</h2>
+      <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+        <div><dt class="text-slate-500">Season</dt><dd>{{ team.season }}</dd></div>
+        <div><dt class="text-slate-500">Institution</dt><dd>{{ team.institution|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">Representative</dt><dd>{{ team.representative_user.email }}</dd></div>
+        <div><dt class="text-slate-500">Contact email</dt><dd>{{ team.contact_email }}</dd></div>
+        <div><dt class="text-slate-500">Phone</dt><dd>{{ team.phone|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">Consent confirmed</dt><dd>{{ team.consent_confirmed|yesno:"Yes,No" }}</dd></div>
+        <div><dt class="text-slate-500">Submitted at</dt><dd>{{ team.submitted_at|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">Approved at</dt><dd>{{ team.approved_at|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">Approved by</dt><dd>{{ team.approved_by|default:"—" }}</dd></div>
+        <div><dt class="text-slate-500">Anonymous code</dt><dd class="font-mono">{{ team.anonymous_code|default:"—" }}</dd></div>
+      </dl>
+    </section>
+
+    {% if team.admin_comment or team.rejection_reason %}
+      <section class="rounded-md border border-slate-200 bg-white p-5">
+        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Status notes</h2>
+        {% if team.admin_comment %}
+          <p class="text-sm">
+            <span class="font-medium text-slate-700">Admin comment:</span> {{ team.admin_comment }}
+          </p>
+        {% endif %}
+        {% if team.rejection_reason %}
+          <p class="mt-2 text-sm">
+            <span class="font-medium text-slate-700">Rejection reason:</span> {{ team.rejection_reason }}
+          </p>
+        {% endif %}
+      </section>
+    {% endif %}
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+        Members ({{ members|length }})
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-left text-slate-500">
+              <th class="py-2 pr-3 font-medium">Name</th>
+              <th class="py-2 pr-3 font-medium">Email</th>
+              <th class="py-2 pr-3 font-medium">Study level</th>
+              <th class="py-2 pr-3 font-medium">Course</th>
+              <th class="py-2 pr-3 font-medium">Active</th>
+              <th class="py-2 pr-3 font-medium">Documents</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for member in members %}
+              <tr class="border-b border-slate-100 last:border-0">
+                <td class="py-2 pr-3">{{ member.last_name }} {{ member.first_name }}</td>
+                <td class="py-2 pr-3">{{ member.email }}</td>
+                <td class="py-2 pr-3">{{ member.get_study_level_display }}</td>
+                <td class="py-2 pr-3">{{ member.course|default:"—" }}</td>
+                <td class="py-2 pr-3">{{ member.is_active|yesno:"Yes,No" }}</td>
+                <td class="py-2 pr-3">
+                  {% if member.student_document %}
+                    <a class="text-slate-600 hover:underline"
+                       href="{% url 'team_files:member-document' member.pk 'student' %}">Student doc</a>
+                  {% endif %}
+                  {% if member.translated_document %}
+                    <a class="ml-2 text-slate-600 hover:underline"
+                       href="{% url 'team_files:member-document' member.pk 'translated' %}">Translated doc</a>
+                  {% endif %}
+                  {% if not member.student_document and not member.translated_document %}
+                    <span class="text-slate-400">—</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="6" class="py-4 text-center text-slate-400">No members.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Coach</h2>
+      {% if coach %}
+        <dl class="grid grid-cols-2 gap-x-4 gap-y-2 text-sm">
+          <div><dt class="text-slate-500">Name</dt><dd>{{ coach.last_name }} {{ coach.first_name }}</dd></div>
+          <div><dt class="text-slate-500">Position</dt><dd>{{ coach.position|default:"—" }}</dd></div>
+          <div><dt class="text-slate-500">Institution</dt><dd>{{ coach.institution|default:"—" }}</dd></div>
+          <div><dt class="text-slate-500">Email</dt><dd>{{ coach.email|default:"—" }}</dd></div>
+          <div><dt class="text-slate-500">Phone</dt><dd>{{ coach.phone|default:"—" }}</dd></div>
+        </dl>
+      {% else %}
+        <p class="text-sm text-slate-400">No coach registered.</p>
+      {% endif %}
+    </section>
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Change requests</h2>
+      {% for cr in change_requests %}
+        <div class="mb-4 rounded-md border border-slate-100 p-3 last:mb-0">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-medium">{{ cr.requested_by.email }}</span>
+            <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-2 py-0.5 text-xs text-slate-700">
+              {{ cr.get_status_display }}
+            </span>
+          </div>
+          <p class="mt-1 text-sm text-slate-600">{{ cr.description }}</p>
+          {% if cr.document %}
+            <a class="mt-1 inline-block text-sm text-slate-600 hover:underline"
+               href="{% url 'team_files:change-request-document' cr.pk %}">Attached document</a>
+          {% endif %}
+          {% if cr.admin_comment %}
+            <p class="mt-1 text-sm text-slate-500">Admin comment: {{ cr.admin_comment }}</p>
+          {% endif %}
+          {% if cr.status == "submitted" %}
+            <form method="post" action="{% url 'teams_mgmt:cr-decide' cr.pk %}" class="mt-3 space-y-2">
+              {% csrf_token %}
+              <textarea name="admin_comment" rows="2" placeholder="Comment (optional)"
+                        class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"></textarea>
+              <div class="flex gap-2">
+                <button type="submit" name="status" value="approved"
+                        class="rounded-md bg-emerald-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-emerald-500">
+                  Approve request
+                </button>
+                <button type="submit" name="status" value="rejected"
+                        class="rounded-md bg-red-600 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-500">
+                  Reject request
+                </button>
+              </div>
+            </form>
+          {% endif %}
+        </div>
+      {% empty %}
+        <p class="text-sm text-slate-400">No change requests.</p>
+      {% endfor %}
+    </section>
+  </div>
+
+  <div class="space-y-4">
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Actions</h2>
+
+      {% if team.status == "submitted" %}
+        <form method="post" action="{% url 'teams_mgmt:start-review' team.pk %}">
+          {% csrf_token %}
+          <button type="submit"
+                  class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+            Start review
+          </button>
+        </form>
+      {% endif %}
+
+      {% if team.status == "under_review" %}
+        <form method="post" action="{% url 'teams_mgmt:approve' team.pk %}" class="mb-4">
+          {% csrf_token %}
+          <button type="submit"
+                  class="w-full rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500">
+            Approve
+          </button>
+        </form>
+
+        <form method="post" action="{% url 'teams_mgmt:needs-correction' team.pk %}" class="mb-4 space-y-2">
+          {% csrf_token %}
+          <label class="block text-xs font-medium text-slate-500">Comment for the team</label>
+          <textarea name="comment" rows="3" required
+                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"></textarea>
+          <button type="submit"
+                  class="w-full rounded-md bg-amber-500 px-4 py-2 text-sm font-medium text-white hover:bg-amber-400">
+            Needs correction
+          </button>
+        </form>
+
+        <form method="post" action="{% url 'teams_mgmt:reject' team.pk %}" class="space-y-2">
+          {% csrf_token %}
+          <label class="block text-xs font-medium text-slate-500">Rejection reason</label>
+          <textarea name="reason" rows="3" required
+                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"></textarea>
+          <button type="submit"
+                  class="w-full rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500">
+            Reject
+          </button>
+        </form>
+      {% endif %}
+
+      {% if team.status == "approved" %}
+        <form method="post" action="{% url 'teams_mgmt:disqualify' team.pk %}" class="mb-4 space-y-2">
+          {% csrf_token %}
+          <label class="block text-xs font-medium text-slate-500">Disqualification reason</label>
+          <textarea name="reason" rows="3" required
+                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"></textarea>
+          <button type="submit"
+                  class="w-full rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500">
+            Disqualify
+          </button>
+        </form>
+
+        <form method="post" action="{% url 'teams_mgmt:withdraw' team.pk %}" class="space-y-2">
+          {% csrf_token %}
+          <label class="block text-xs font-medium text-slate-500">Withdrawal reason (optional)</label>
+          <textarea name="reason" rows="2"
+                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"></textarea>
+          <button type="submit"
+                  class="w-full rounded-md bg-slate-700 px-4 py-2 text-sm font-medium text-white hover:bg-slate-600">
+            Withdraw
+          </button>
+        </form>
+      {% endif %}
+
+      {% if not actionable %}
+        <p class="text-sm text-slate-400">
+          No actions available for status "{{ team.get_status_display }}".
+        </p>
+      {% endif %}
+    </section>
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+        Anonymous code override
+      </h2>
+      <form method="post" action="{% url 'teams_mgmt:override-code' team.pk %}" class="space-y-2">
+        {% csrf_token %}
+        <label class="block text-xs font-medium text-slate-500">New code</label>
+        <input type="text" name="new_code" value="{{ team.anonymous_code }}"
+               class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm font-mono">
+        <label class="block text-xs font-medium text-slate-500">Reason</label>
+        <textarea name="reason" rows="2" required
+                  class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"></textarea>
+        <button type="submit"
+                class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+          Override code
+        </button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

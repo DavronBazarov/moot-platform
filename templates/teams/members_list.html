@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Members — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-2xl font-semibold tracking-tight">Team members</h1>
+  {% if can_edit %}
+    <a href="{% url 'teams:member-add' %}"
+       class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
+              hover:bg-slate-800">
+      Add member
+    </a>
+  {% endif %}
+</div>
+
+<p class="mb-4 text-sm text-slate-500">
+  A team must have between {{ min_members }} and {{ max_members }} active members.
+  Currently: {{ members|length }}.
+</p>
+
+{% if not can_edit %}
+  <div class="mb-4 rounded-md border border-slate-300 bg-slate-50 px-4 py-3 text-sm
+              text-slate-600">
+    The member list cannot be edited while the application is in
+    "{{ team.get_status_display }}" status.
+  </div>
+{% endif %}
+
+{% if members %}
+  <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide
+                     text-slate-500">
+        <tr>
+          <th class="px-4 py-2">Name</th>
+          <th class="px-4 py-2">Email</th>
+          <th class="px-4 py-2">Study level</th>
+          <th class="px-4 py-2">Documents</th>
+          {% if can_edit %}<th class="px-4 py-2"></th>{% endif %}
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for member in members %}
+          <tr>
+            <td class="whitespace-nowrap px-4 py-2">{{ member.last_name }} {{ member.first_name }}</td>
+            <td class="whitespace-nowrap px-4 py-2">{{ member.email }}</td>
+            <td class="whitespace-nowrap px-4 py-2">{{ member.get_study_level_display }}</td>
+            <td class="whitespace-nowrap px-4 py-2">
+              {% if member.student_document %}
+                <a href="{% url 'team_files:member-document' member.pk 'student' %}"
+                   class="text-slate-700 underline hover:text-slate-900">
+                  Student doc
+                </a>
+              {% endif %}
+              {% if member.translated_document %}
+                <a href="{% url 'team_files:member-document' member.pk 'translated' %}"
+                   class="ml-2 text-slate-700 underline hover:text-slate-900">
+                  Translation
+                </a>
+              {% endif %}
+            </td>
+            {% if can_edit %}
+              <td class="whitespace-nowrap px-4 py-2 text-right">
+                <a href="{% url 'teams:member-edit' member.pk %}"
+                   class="text-slate-700 underline hover:text-slate-900">
+                  Edit
+                </a>
+                <form method="post" action="{% url 'teams:member-remove' member.pk %}"
+                      class="inline">
+                  {% csrf_token %}
+                  <button type="submit" class="ml-2 text-red-600 underline hover:text-red-800">
+                    Remove
+                  </button>
+                </form>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-slate-500">No members added yet.</p>
+{% endif %}
+
+<p class="mt-6">
+  <a href="{% url 'teams:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
+    Back to dashboard
+  </a>
+</p>
+{% endblock %}
