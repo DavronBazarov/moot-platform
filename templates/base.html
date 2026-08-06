@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}International Digital Law Moot{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
   {% block extra_head %}{% endblock %}
@@ -11,8 +12,10 @@
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
   <header class="border-b border-slate-200 bg-white">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-      <a href="{% url 'home' %}" class="text-lg font-semibold tracking-tight">
-        International Digital Law Moot
+      <a href="{% url 'home' %}" class="flex items-center gap-3">
+        <img src="{% static 'img/logo_uz-512.png' %}" alt="Tashkent State University of Law"
+             class="h-10 w-10">
+        <span class="text-lg font-semibold tracking-tight">International Digital Law Moot</span>
       </a>
       <nav class="flex items-center gap-4 text-sm">
         {% if user.is_authenticated %}
