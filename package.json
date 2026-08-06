@@ -1,0 +1,12 @@
+{
+  "name": "moot-platform-assets",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i static/src/input.css -o static/css/app.css --minify",
+    "watch": "tailwindcss -i static/src/input.css -o static/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

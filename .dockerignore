@@ -1,0 +1,10 @@
+.git
+.env
+node_modules
+staticfiles
+media
+private_media
+.pytest_cache
+.ruff_cache
+__pycache__
+*.py[cod]

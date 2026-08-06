@@ -1,0 +1,95 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: moot
+      POSTGRES_USER: moot
+      POSTGRES_PASSWORD: moot_dev_password
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5435:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moot"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: .
+      args:
+        DEV: "true"
+    image: moot-platform-web:dev
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    env_file: .env
+    ports:
+      - "8350:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    image: moot-platform-web:dev
+    build:
+      context: .
+      args:
+        DEV: "true"
+    command: celery -A config worker -l info
+    volumes:
+      - .:/app
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  beat:
+    image: moot-platform-web:dev
+    build:
+      context: .
+      args:
+        DEV: "true"
+    command: celery -A config beat -l info
+    volumes:
+      - .:/app
+    env_file: .env
+    depends_on:
+      redis:
+        condition: service_healthy
+
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "8351:8025"
+
+  tailwind:
+    image: node:22-alpine
+    working_dir: /app
+    command: sh -c "npm install && npx @tailwindcss/cli -i static/src/input.css -o static/css/app.css --watch=always"
+    volumes:
+      - .:/app
+
+  # F6 da yoqiladi: docker compose --profile scan up -d
+  clamav:
+    image: clamav/clamav:stable
+    profiles: ["scan"]
+    volumes:
+      - clamdb:/var/lib/clamav
+
+volumes:
+  pgdata:
+  clamdb:
