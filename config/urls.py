@@ -23,6 +23,7 @@ urlpatterns = [
     path("", include("apps.teams.urls")),
     path("", include("apps.judges.urls")),
     path("", include("apps.cases.urls")),
+    path("", include("apps.certificates.urls")),
     path("", include("apps.memorandums.urls")),
     path("", include("apps.written_evaluations.urls")),
     path("", include("apps.teams.file_urls")),
