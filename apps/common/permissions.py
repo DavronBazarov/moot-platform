@@ -22,6 +22,7 @@ def role_required(*roles):
             if user.is_superuser or user.role in roles:
                 return view_func(request, *args, **kwargs)
             raise PermissionDenied
+
         return _wrapped
 
     return decorator
