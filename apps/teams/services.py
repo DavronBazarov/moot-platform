@@ -104,6 +104,9 @@ def validate_university_limit(team: Team) -> None:
 
 def submit_team(team: Team, actor, request=None) -> Team:
     """Draft/NeedsCorrection → Submitted, to'liq validatsiya bilan."""
+    from apps.competitions.services import ensure_not_archived
+
+    ensure_not_archived(team.season)
     if team.status not in (TeamStatus.DRAFT, TeamStatus.NEEDS_CORRECTION):
         raise InvalidTransition(f"Cannot submit from status {team.status}")
     validate_team_composition(team)

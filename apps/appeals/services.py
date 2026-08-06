@@ -32,6 +32,9 @@ def submit_appeal(
     request=None,
 ) -> Appeal:
     """FR-APL-001: faqat tasdiqlangan jamoa; hakam bahosiga e'tiroz emas (UI ogohlantiradi)."""
+    from apps.competitions.services import ensure_not_archived
+
+    ensure_not_archived(team.season)
     if team.status != TeamStatus.APPROVED:
         raise ValidationError("Only approved teams may submit appeals.")
     if not description.strip():

@@ -99,6 +99,9 @@ def upload_version(
     memorandum: Memorandum, pdf_file, editable_file, actor, request=None
 ) -> MemorandumVersion:
     """FR-MEM-002..004, 007, 008: yangi versiya yuklash = topshirish."""
+    from apps.competitions.services import ensure_not_archived
+
+    ensure_not_archived(memorandum.season)
     if memorandum.status == MemorandumStatus.DISQUALIFIED:
         raise SubmissionClosed("This memorandum is disqualified from the written stage.")
 

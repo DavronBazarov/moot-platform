@@ -39,6 +39,9 @@ def publish_case_file(case_file: CaseFile, actor, request=None) -> CaseFile:
 
 def submit_question(team: Team, question_text: str, request=None) -> ClarificationQuestion:
     """FR-CLA-002: faqat tasdiqlangan jamoa, muddat ichida."""
+    from apps.competitions.services import ensure_not_archived
+
+    ensure_not_archived(team.season)
     if team.status != TeamStatus.APPROVED:
         raise ValidationError("Only approved teams may submit clarification questions.")
     deadline = get_season_deadline(team.season, DeadlineType.CLARIFICATION_QUESTIONS)
