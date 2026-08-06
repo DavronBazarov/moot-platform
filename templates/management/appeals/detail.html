@@ -1,0 +1,155 @@
+{% extends "management/base.html" %}
+
+{% block title %}Appeal — {{ appeal.team.anonymous_code }} — Management{% endblock %}
+
+{% block management_content %}
+<div class="mb-6">
+  <a href="{% url 'appeals_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; Appeals</a>
+  <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold tracking-tight">
+      Appeal — {{ appeal.team.anonymous_code|default:"—" }}
+    </h1>
+    <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-3 py-1 text-xs font-medium text-slate-700">
+      {{ appeal.get_status_display }}
+    </span>
+  </div>
+  <p class="mt-1 text-sm text-slate-500">{{ appeal.team.name }}</p>
+</div>
+
+<div class="grid gap-6 lg:grid-cols-3">
+  <div class="space-y-6 lg:col-span-2">
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Appeal</h2>
+      <dl class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+        <div><dt class="text-slate-500">Season</dt><dd>{{ appeal.season }}</dd></div>
+        <div><dt class="text-slate-500">Submitted at</dt><dd>{{ appeal.submitted_at }}</dd></div>
+        {% if appeal.related_team %}
+          <div><dt class="text-slate-500">Related team</dt><dd>{{ appeal.related_team.anonymous_code }}</dd></div>
+        {% endif %}
+        {% if appeal.related_round %}
+          <div><dt class="text-slate-500">Related round</dt><dd>{{ appeal.related_round }}</dd></div>
+        {% endif %}
+      </dl>
+      <div class="mt-4">
+        <p class="text-slate-500 text-sm">Description</p>
+        <p class="mt-1 whitespace-pre-line text-sm">{{ appeal.description }}</p>
+      </div>
+      {% if appeal.requested_action %}
+        <div class="mt-4">
+          <p class="text-slate-500 text-sm">Requested action</p>
+          <p class="mt-1 whitespace-pre-line text-sm">{{ appeal.requested_action }}</p>
+        </div>
+      {% endif %}
+      {% if appeal.decision %}
+        <div class="mt-4 border-t border-slate-100 pt-4">
+          <p class="text-slate-500 text-sm">Decision</p>
+          <p class="mt-1 whitespace-pre-line text-sm">{{ appeal.decision }}</p>
+          <p class="mt-1 text-xs text-slate-400">
+            {{ appeal.decided_by|default:"—" }} &middot; {{ appeal.decided_at|default:"—" }}
+          </p>
+        </div>
+      {% endif %}
+    </section>
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+        Evidence ({{ evidence|length }})
+      </h2>
+      <ul class="divide-y divide-slate-100 text-sm">
+        {% for item in evidence %}
+          <li class="flex items-center justify-between gap-3 py-2">
+            <span>{{ item.description|default:item.file.name }}</span>
+            <a href="{% url 'appeals_mgmt:evidence-download' item.pk %}"
+               class="text-slate-600 hover:underline">Download</a>
+          </li>
+        {% empty %}
+          <li class="py-2 text-slate-400">No evidence files attached.</li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+        Penalties ({{ penalties|length }})
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-left text-slate-500">
+              <th class="py-2 pr-3 font-medium">Type</th>
+              <th class="py-2 pr-3 font-medium">Points</th>
+              <th class="py-2 pr-3 font-medium">Reason</th>
+              <th class="py-2 pr-3 font-medium">Active</th>
+              <th class="py-2 pr-3 font-medium">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for penalty in penalties %}
+              <tr class="border-b border-slate-100 last:border-0">
+                <td class="py-2 pr-3">{{ penalty.get_type_display }}</td>
+                <td class="py-2 pr-3">{{ penalty.points }}</td>
+                <td class="py-2 pr-3">{{ penalty.reason|truncatechars:60 }}</td>
+                <td class="py-2 pr-3">{{ penalty.is_active|yesno:"Yes,No" }}</td>
+                <td class="py-2 pr-3">
+                  {% if penalty.is_active %}
+                    <form method="post" action="{% url 'appeals_mgmt:penalty-deactivate' penalty.pk %}"
+                          class="flex items-center gap-2">
+                      {% csrf_token %}
+                      <input type="text" name="reason" required placeholder="Reason"
+                             class="rounded-md border border-slate-300 px-2 py-1 text-xs">
+                      <button type="submit" class="text-xs text-red-600 hover:underline">Deactivate</button>
+                    </form>
+                  {% endif %}
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="5" class="py-4 text-center text-slate-400">No penalties on this appeal.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="space-y-4">
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Decision (FR-APL-003,004)</h2>
+      {% if allowed_transitions %}
+        <form method="post" action="{% url 'appeals_mgmt:status' appeal.pk %}" class="space-y-3">
+          {% csrf_token %}
+          <div>
+            <label class="mb-1 block text-xs font-medium text-slate-500">
+              Decision (required for Satisfied / Rejected)
+            </label>
+            <textarea name="decision" rows="4"
+                      class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm"></textarea>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            {% for status, label in allowed_transitions %}
+              <button type="submit" name="new_status" value="{{ status }}"
+                      class="rounded-md bg-slate-900 px-3 py-2 text-xs font-medium text-white hover:bg-slate-700">
+                {{ label }}
+              </button>
+            {% endfor %}
+          </div>
+        </form>
+      {% else %}
+        <p class="text-sm text-slate-400">No transitions available from this status.</p>
+      {% endif %}
+    </section>
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">Apply penalty (FR-APL-004)</h2>
+      <form method="post" action="{% url 'appeals_mgmt:penalty-add' appeal.pk %}" class="space-y-3">
+        {% csrf_token %}
+        {% include "management/includes/form_fields.html" with form=penalty_form %}
+        <button type="submit"
+                class="w-full rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-500">
+          Apply penalty
+        </button>
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

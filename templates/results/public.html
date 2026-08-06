@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Results — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-3xl font-bold tracking-tight">Results</h1>
+  {% if season %}
+    <p class="mt-2 text-slate-600">{{ season.name }}</p>
+  {% endif %}
+</div>
+
+{% if results %}
+  <div class="overflow-x-auto rounded-lg border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <tr>
+          <th class="px-4 py-3">Rank</th>
+          <th class="px-4 py-3">Team</th>
+          <th class="px-4 py-3">Written %</th>
+          <th class="px-4 py-3">Oral %</th>
+          <th class="px-4 py-3">Final score</th>
+          <th class="px-4 py-3">Wins</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for result in results %}
+          <tr>
+            <td class="px-4 py-3 font-medium text-slate-900">{{ result.rank }}</td>
+            <td class="px-4 py-3">
+              <p class="font-medium text-slate-900">{{ result.team.name }}</p>
+              {% if result.team.institution %}
+                <p class="text-xs text-slate-500">{{ result.team.institution.name }}</p>
+              {% endif %}
+            </td>
+            <td class="px-4 py-3 text-slate-700">
+              {{ result.written_percent|default:"—" }}
+            </td>
+            <td class="px-4 py-3 text-slate-700">
+              {{ result.oral_percent|default:"—" }}
+            </td>
+            <td class="px-4 py-3 font-semibold text-slate-900">
+              {{ result.final_score|default:"—" }}
+            </td>
+            <td class="px-4 py-3 text-slate-700">{{ result.wins }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if awards %}
+    <div class="mt-10">
+      <h2 class="mb-4 text-xl font-semibold tracking-tight">Awards</h2>
+      <ul class="grid gap-4 md:grid-cols-2">
+        {% for award in awards %}
+          <li class="rounded-lg border border-slate-200 bg-white p-4">
+            <p class="font-semibold text-slate-900">{{ award.title }}</p>
+            <p class="mt-1 text-sm text-slate-600">
+              {% if award.team %}
+                {{ award.team.name }}
+              {% elif award.team_member %}
+                {{ award.team_member.first_name }} {{ award.team_member.last_name }}
+              {% else %}
+                —
+              {% endif %}
+            </p>
+          </li>
+        {% endfor %}
+      </ul>
+    </div>
+  {% endif %}
+{% else %}
+  <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
+    Results have not been published yet.
+  </p>
+{% endif %}
+{% endblock %}

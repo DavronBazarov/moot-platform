@@ -1,0 +1,226 @@
+{% extends "management/base.html" %}
+
+{% block title %}Results — Management{% endblock %}
+
+{% block management_content %}
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+  <h1 class="text-2xl font-bold tracking-tight">Results</h1>
+  <form method="post" action="{% url 'results_mgmt:calculate' %}">
+    {% csrf_token %}
+    <input type="hidden" name="season" value="{{ selected_season }}">
+    <button type="submit"
+            class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+      Calculate results
+    </button>
+  </form>
+</div>
+
+<form method="get" class="mb-6 flex flex-wrap items-end gap-3">
+  <div>
+    <label class="mb-1 block text-xs font-medium text-slate-500">Season</label>
+    <select name="season" onchange="this.form.submit()"
+            class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+      <option value="">Current</option>
+      {% for season in seasons %}
+        <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
+          {{ season }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+</form>
+
+{% if current_status %}
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-md border border-slate-200 bg-white p-4">
+    <div class="text-sm">
+      <span class="text-slate-500">Workflow status:</span>
+      <span class="font-semibold">{{ current_status_label }}</span>
+      {% if mixed_status %}
+        <span class="ml-2 text-xs text-amber-600">Mixed states — recalculate before advancing.</span>
+      {% endif %}
+    </div>
+    {% if next_status %}
+      <form method="post" action="{% url 'results_mgmt:advance' %}" class="flex items-center gap-3">
+        {% csrf_token %}
+        <input type="hidden" name="season" value="{{ selected_season }}">
+        <input type="hidden" name="target_status" value="{{ next_status }}">
+        {% if next_status == "published" %}
+          <label class="flex items-center gap-2 text-xs text-slate-600">
+            <input type="checkbox" name="confirm_publish" required>
+            I understand this becomes public + teams emailed
+          </label>
+        {% endif %}
+        <button type="submit"
+                class="rounded-md bg-emerald-600 px-4 py-2 text-sm font-medium text-white hover:bg-emerald-500">
+          Advance to {{ next_status_label }}
+        </button>
+      </form>
+    {% else %}
+      <span class="text-xs text-slate-400">Final stage reached.</span>
+    {% endif %}
+  </div>
+{% endif %}
+
+<div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
+        <th class="px-4 py-3 font-medium">Rank</th>
+        <th class="px-4 py-3 font-medium">Team</th>
+        <th class="px-4 py-3 font-medium">Written %</th>
+        <th class="px-4 py-3 font-medium">Oral %</th>
+        <th class="px-4 py-3 font-medium">Penalties</th>
+        <th class="px-4 py-3 font-medium">Final</th>
+        <th class="px-4 py-3 font-medium">Wins</th>
+        <th class="px-4 py-3 font-medium">Tie-break</th>
+        <th class="px-4 py-3 font-medium">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for result in results %}
+        <tr class="border-b border-slate-200 last:border-0">
+          <td class="px-4 py-3 font-semibold">{{ result.rank|default:"—" }}</td>
+          <td class="px-4 py-3">
+            <span class="font-mono text-xs">{{ result.team.anonymous_code|default:"—" }}</span>
+            <div class="text-xs text-slate-400">{{ result.team.name }}</div>
+          </td>
+          <td class="px-4 py-3">{{ result.written_percent|default:"—" }}</td>
+          <td class="px-4 py-3">{{ result.oral_percent|default:"—" }}</td>
+          <td class="px-4 py-3">{{ result.penalty_points }}</td>
+          <td class="px-4 py-3 font-semibold">{{ result.final_score|default:"—" }}</td>
+          <td class="px-4 py-3">{{ result.wins }}</td>
+          <td class="px-4 py-3">
+            {% if result.tie_broken_by %}
+              <span class="inline-flex items-center rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
+                {{ result.tie_broken_by }}
+              </span>
+            {% else %}
+              —
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              {{ result.get_status_display }}
+            </span>
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="9" class="px-4 py-6 text-center text-slate-400">
+            No results calculated for this season yet.
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="mt-8 grid gap-6 lg:grid-cols-3">
+  <div class="space-y-6 lg:col-span-2">
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+        Awards (FR-RES-007)
+      </h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="border-b border-slate-200 text-left text-slate-500">
+              <th class="py-2 pr-3 font-medium">Type</th>
+              <th class="py-2 pr-3 font-medium">Title</th>
+              <th class="py-2 pr-3 font-medium">Team</th>
+              <th class="py-2 pr-3 font-medium">Member</th>
+              <th class="py-2 pr-3 font-medium">Published</th>
+              <th class="py-2 pr-3 font-medium">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for award in awards %}
+              <tr class="border-b border-slate-100 last:border-0">
+                <td class="py-2 pr-3">{{ award.get_type_display }}</td>
+                <td class="py-2 pr-3">{{ award.title }}</td>
+                <td class="py-2 pr-3">{{ award.team.anonymous_code|default:"—" }}</td>
+                <td class="py-2 pr-3">{{ award.team_member|default:"—" }}</td>
+                <td class="py-2 pr-3">{{ award.is_published|yesno:"Yes,No" }}</td>
+                <td class="py-2 pr-3">
+                  <a href="?season={{ selected_season }}&edit={{ award.pk }}"
+                     class="text-slate-600 hover:underline">Edit</a>
+                  <form method="post" action="{% url 'results_mgmt:award-delete' award.pk %}" class="inline">
+                    {% csrf_token %}
+                    <button type="submit" class="ml-2 text-xs text-red-600 hover:underline">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="6" class="py-4 text-center text-slate-400">No awards yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+        Best memorandum — hint (highest written raw score)
+      </h2>
+      <p class="mb-3 text-xs text-slate-400">Suggestion only — the award above still requires a manual pick.</p>
+      <table class="w-full text-sm">
+        <tbody>
+          {% for result in memorandum_hint %}
+            <tr class="border-b border-slate-100 last:border-0">
+              <td class="py-1.5 font-mono text-xs">{{ result.team.anonymous_code }}</td>
+              <td class="py-1.5 text-slate-500">{{ result.team.name }}</td>
+              <td class="py-1.5 text-right font-semibold">{{ result.written_raw }}</td>
+            </tr>
+          {% empty %}
+            <tr><td class="py-2 text-slate-400">No written scores yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-slate-500">
+        Best speaker — hint (highest average SpeakerEvaluation score)
+      </h2>
+      <p class="mb-3 text-xs text-slate-400">Suggestion only — the award above still requires a manual pick.</p>
+      <table class="w-full text-sm">
+        <tbody>
+          {% for row in speaker_hint %}
+            <tr class="border-b border-slate-100 last:border-0">
+              <td class="py-1.5 font-mono text-xs">{{ row.team_member__team__anonymous_code }}</td>
+              <td class="py-1.5 text-slate-500">{{ row.team_member__first_name }} {{ row.team_member__last_name }}</td>
+              <td class="py-1.5 text-right font-semibold">{{ row.avg_score|floatformat:2 }}</td>
+            </tr>
+          {% empty %}
+            <tr><td class="py-2 text-slate-400">No eligible speaker evaluations yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <div>
+    <section class="rounded-md border border-slate-200 bg-white p-5">
+      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+        {% if editing_award %}Edit award{% else %}New award{% endif %}
+      </h2>
+      <form method="post"
+            action="{% if editing_award %}{% url 'results_mgmt:award-edit' editing_award.pk %}{% else %}{% url 'results_mgmt:award-add' %}{% endif %}"
+            class="space-y-3">
+        {% csrf_token %}
+        <input type="hidden" name="season" value="{{ selected_season }}">
+        {% include "management/includes/form_fields.html" with form=award_form %}
+        <button type="submit"
+                class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+          {% if editing_award %}Save changes{% else %}Create award{% endif %}
+        </button>
+        {% if editing_award %}
+          <a href="?season={{ selected_season }}" class="block text-center text-xs text-slate-500 hover:underline">
+            Cancel
+          </a>
+        {% endif %}
+      </form>
+    </section>
+  </div>
+</div>
+{% endblock %}

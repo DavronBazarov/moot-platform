@@ -24,6 +24,8 @@ urlpatterns = [
     path("", include("apps.judges.urls")),
     path("", include("apps.cases.urls")),
     path("", include("apps.certificates.urls")),
+    path("", include("apps.appeals.urls")),
+    path("", include("apps.results.urls")),
     path("", include("apps.memorandums.urls")),
     path("", include("apps.written_evaluations.urls")),
     path("", include("apps.oral_rounds.urls")),
@@ -38,6 +40,9 @@ urlpatterns = [
     path("", include("apps.memorandums.management_urls")),
     path("", include("apps.written_evaluations.management_urls")),
     path("", include("apps.oral_rounds.management_urls")),
+    path("", include("apps.appeals.management_urls")),
+    path("", include("apps.results.management_urls")),
+    path("", include("apps.certificates.management_urls")),
 ]
 
 if settings.DEBUG:

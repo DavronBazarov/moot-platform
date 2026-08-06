@@ -77,9 +77,18 @@
          class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
         Oral Rounds
       </a>
-      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Appeals</span>
-      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Results</span>
-      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Certificates</span>
+      <a href="{% url 'appeals_mgmt:list' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        Appeals
+      </a>
+      <a href="{% url 'results_mgmt:dashboard' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        Results
+      </a>
+      <a href="{% url 'certs_mgmt:list' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        Certificates
+      </a>
       <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Reports</span>
       <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Audit</span>
     </div>
