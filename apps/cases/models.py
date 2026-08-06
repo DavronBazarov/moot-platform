@@ -1,0 +1,110 @@
+from django.conf import settings
+from django.db import models
+
+from apps.common.models import BaseModel
+from apps.competitions.models import Season
+from apps.teams.models import Team
+
+
+class CaseFile(BaseModel):
+    """TZ FR-CLA-001, 005: Fabula fayli (versiyalar bilan; yakuniysi is_final)."""
+
+    season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="case_files")
+    title = models.CharField(max_length=255)
+    version = models.CharField(max_length=50, default="1.0")
+    language = models.CharField(max_length=10, default="en")
+    description = models.TextField(blank=True)
+    file = models.FileField(upload_to="case_files/%Y/")
+    is_final = models.BooleanField(default=False)
+    published_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-published_at", "-created_at"]
+
+    def __str__(self) -> str:
+        return f"{self.title} v{self.version}"
+
+
+class QuestionStatus(models.TextChoices):
+    """TZ FR-CLA-002: savol holatlari."""
+
+    SUBMITTED = "submitted", "Submitted"
+    UNDER_REVIEW = "under_review", "Under Review"
+    ACCEPTED = "accepted", "Accepted"
+    REJECTED = "rejected", "Rejected"
+    INCLUDED = "included", "Included in Clarifications"
+
+
+class ClarificationQuestion(BaseModel):
+    """TZ FR-CLA-002,003: jamoa savoli — boshqa jamoalarga KO'RINMAYDI."""
+
+    season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="questions")
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="questions")
+    question = models.TextField()
+    status = models.CharField(
+        max_length=20, choices=QuestionStatus.choices, default=QuestionStatus.SUBMITTED
+    )
+    submitted_at = models.DateTimeField(auto_now_add=True)
+    admin_note = models.TextField(blank=True)
+
+    class Meta:
+        ordering = ["-submitted_at"]
+
+    def __str__(self) -> str:
+        return f"Question from {self.team.anonymous_code or self.team.name}"
+
+
+class ClarificationBatch(BaseModel):
+    """TZ FR-CLA-004: izohlar to'plami — barcha jamoalarga bir vaqtda e'lon qilinadi."""
+
+    class Status(models.TextChoices):
+        DRAFT = "draft", "Draft"
+        PUBLISHED = "published", "Published"
+
+    season = models.ForeignKey(
+        Season, on_delete=models.CASCADE, related_name="clarification_batches"
+    )
+    title = models.CharField(max_length=255)
+    file = models.FileField(upload_to="clarifications/%Y/", null=True, blank=True)
+    status = models.CharField(max_length=20, choices=Status.choices, default=Status.DRAFT)
+    published_at = models.DateTimeField(null=True, blank=True)
+    published_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL
+    )
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name_plural = "clarification batches"
+
+    def __str__(self) -> str:
+        return self.title
+
+
+class Clarification(BaseModel):
+    """TZ FR-CLA-004: rasmiy izoh (savol-javob ko'rinishida, anonimlashtirilgan)."""
+
+    season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="clarifications")
+    batch = models.ForeignKey(
+        ClarificationBatch,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="clarifications",
+    )
+    question = models.ForeignKey(
+        ClarificationQuestion,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="clarifications",
+    )
+    public_question = models.TextField()
+    answer = models.TextField()
+    display_order = models.PositiveIntegerField(default=0)
+    published_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["display_order", "created_at"]
+
+    def __str__(self) -> str:
+        return f"Clarification #{self.display_order}"
