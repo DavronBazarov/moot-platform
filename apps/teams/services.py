@@ -11,6 +11,7 @@ from django.db import IntegrityError, transaction
 from django.utils import timezone
 
 from apps.audit.services import log_action
+from apps.notifications.services import notify_user
 from apps.teams.models import Team, TeamStatus
 
 MIN_MEMBERS = 2
@@ -122,6 +123,12 @@ def submit_team(team: Team, actor, request=None) -> Team:
         after={"status": team.status},
         request=request,
     )
+    notify_user(
+        team.representative_user,
+        "Application received — International Digital Law Moot",
+        f'Your team application "{team.name}" has been received and will be reviewed by the '
+        "Organizing Committee.",
+    )
     return team
 
 
@@ -132,13 +139,25 @@ def start_review(team: Team, actor, request=None) -> Team:
 def return_for_correction(team: Team, actor, comment: str, request=None) -> Team:
     team.admin_comment = comment
     team.save(update_fields=["admin_comment", "updated_at"])
-    return _transition(team, TeamStatus.NEEDS_CORRECTION, actor, reason=comment, request=request)
+    team = _transition(team, TeamStatus.NEEDS_CORRECTION, actor, reason=comment, request=request)
+    notify_user(
+        team.representative_user,
+        "Application needs correction — International Digital Law Moot",
+        f'Your team application "{team.name}" was returned for correction:\n\n{comment}',
+    )
+    return team
 
 
 def reject_team(team: Team, actor, reason: str, request=None) -> Team:
     team.rejection_reason = reason
     team.save(update_fields=["rejection_reason", "updated_at"])
-    return _transition(team, TeamStatus.REJECTED, actor, reason=reason, request=request)
+    team = _transition(team, TeamStatus.REJECTED, actor, reason=reason, request=request)
+    notify_user(
+        team.representative_user,
+        "Application decision — International Digital Law Moot",
+        f'We are sorry to inform you that your team application "{team.name}" was not approved.',
+    )
+    return team
 
 
 def withdraw_team(team: Team, actor, reason: str = "", request=None) -> Team:
@@ -158,6 +177,12 @@ def approve_team(team: Team, actor, request=None) -> Team:
         team.save(update_fields=["approved_at", "approved_by", "updated_at"])
         if not team.anonymous_code:
             assign_anonymous_code(team, actor=actor, request=request)
+    notify_user(
+        team.representative_user,
+        "Application approved — International Digital Law Moot",
+        f'Congratulations! Your team "{team.name}" has been approved. '
+        f"Your anonymous code is {team.anonymous_code}. Use it on all submitted documents.",
+    )
     return team
 
 
