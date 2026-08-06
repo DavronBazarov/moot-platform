@@ -67,6 +67,7 @@ Detailed guides live under [`docs/`](docs/):
 - [`docs/admin-guide.md`](docs/admin-guide.md) — full season lifecycle walkthrough for organizers
 - [`docs/judge-guide.md`](docs/judge-guide.md) — judge registration, written and oral evaluation
 - [`docs/team-guide.md`](docs/team-guide.md) — team registration, memoranda, schedule, results
+- [`docs/design-system.md`](docs/design-system.md) — tokens, layouts and copy-paste component patterns; read before writing any template
 - [`docs/i18n.md`](docs/i18n.md) — the uz/ru/en setup, translation workflow, and the pitfalls to avoid
 - [`docs/url-map.md`](docs/url-map.md) — URL prefixes, purpose, and required role, by app
 - [`docs/business-formulas.md`](docs/business-formulas.md) — penalty, scoring, 30/70, tie-break formulas with worked examples
