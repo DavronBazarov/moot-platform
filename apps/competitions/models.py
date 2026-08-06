@@ -1,0 +1,110 @@
+from decimal import Decimal
+
+from django.db import models, transaction
+
+from apps.common.models import BaseModel
+
+
+class SeasonStatus(models.TextChoices):
+    """TZ FR-SEA-002: mavsum holat mashinasi (8 holat)."""
+
+    DRAFT = "draft", "Draft"
+    REGISTRATION_OPEN = "registration_open", "Registration Open"
+    REGISTRATION_CLOSED = "registration_closed", "Registration Closed"
+    WRITTEN_STAGE = "written_stage", "Written Stage"
+    ORAL_STAGE = "oral_stage", "Oral Stage"
+    RESULTS_PENDING = "results_pending", "Results Pending"
+    PUBLISHED = "published", "Published"
+    ARCHIVED = "archived", "Archived"
+
+
+class Season(BaseModel):
+    """TZ FR-SEA-001,002,004: bir tanlov mavsumi va uning holati."""
+
+    name = models.CharField(max_length=255)
+    year = models.PositiveIntegerField()
+    slug = models.SlugField(max_length=255, unique=True)
+    description = models.TextField(blank=True)
+    timezone = models.CharField(max_length=50, default="Asia/Tashkent")
+    language = models.CharField(max_length=10, default="en")
+    status = models.CharField(
+        max_length=30, choices=SeasonStatus.choices, default=SeasonStatus.DRAFT
+    )
+    starts_at = models.DateTimeField(null=True, blank=True)
+    ends_at = models.DateTimeField(null=True, blank=True)
+    is_current = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-year"]
+
+    def __str__(self) -> str:
+        return self.name
+
+    def save(self, *args, **kwargs) -> None:
+        """Bitta `is_current=True` mavsum invariantini saqlaydi (atomik)."""
+        if self.is_current:
+            with transaction.atomic():
+                Season.objects.exclude(pk=self.pk).filter(is_current=True).update(is_current=False)
+                super().save(*args, **kwargs)
+        else:
+            super().save(*args, **kwargs)
+
+
+class DeadlineType(models.TextChoices):
+    """TZ FR-SEA-003: mavsum muddatlari turlari."""
+
+    TEAM_REGISTRATION = "team_registration", "Team Registration"
+    JUDGE_REGISTRATION = "judge_registration", "Judge Registration"
+    CASE_RELEASE = "case_release", "Case Release"
+    CLARIFICATION_QUESTIONS = "clarification_questions", "Clarification Questions"
+    CLARIFICATIONS_RELEASE = "clarifications_release", "Clarifications Release"
+    CLAIMANT_MEMORANDUM = "claimant_memorandum", "Claimant Memorandum"
+    RESPONDENT_MEMORANDUM = "respondent_memorandum", "Respondent Memorandum"
+    WRITTEN_EVALUATION = "written_evaluation", "Written Evaluation"
+    ORAL_ROUNDS = "oral_rounds", "Oral Rounds"
+    APPEALS = "appeals", "Appeals"
+    RESULTS_PUBLICATION = "results_publication", "Results Publication"
+
+
+class SeasonDeadline(BaseModel):
+    """TZ FR-SEA-003: mavsumga bog'liq muddat (deadline)."""
+
+    season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="deadlines")
+    type = models.CharField(max_length=30, choices=DeadlineType.choices)
+    starts_at = models.DateTimeField(null=True, blank=True)
+    ends_at = models.DateTimeField()
+    is_hard_deadline = models.BooleanField(default=True)
+    description = models.TextField(blank=True)
+
+    class Meta:
+        unique_together = ("season", "type")
+        ordering = ["ends_at"]
+
+    def __str__(self) -> str:
+        return f"{self.season} — {self.get_type_display()}"
+
+
+def default_tie_break_config() -> list[str]:
+    """TZ FR-RES-005: standart tie-break zanjiri tartibi."""
+    return ["oral", "written", "wins", "judges_decision", "admin_decision"]
+
+
+def default_late_penalty_config() -> dict[str, int]:
+    """TZ BR-PEN-001..004: standart kechikish jarimasi sozlamalari."""
+    return {"first_hour_points": 1, "per_hour_points": 2, "max_hours": 24}
+
+
+class SeasonScoringConfig(BaseModel):
+    """TZ §10.18-19, FR-RES-001..005: mavsumga xos bal hisoblash sozlamalari."""
+
+    season = models.OneToOneField(Season, on_delete=models.CASCADE, related_name="scoring_config")
+    written_weight = models.DecimalField(max_digits=5, decimal_places=2, default=Decimal("30"))
+    oral_weight = models.DecimalField(max_digits=5, decimal_places=2, default=Decimal("70"))
+    written_max_score = models.DecimalField(max_digits=5, decimal_places=2, default=Decimal("30"))
+    oral_max_score = models.DecimalField(max_digits=5, decimal_places=2, default=Decimal("75"))
+    decimal_step = models.DecimalField(max_digits=3, decimal_places=2, default=Decimal("0.5"))
+    tie_break_config = models.JSONField(default=default_tie_break_config)
+    late_penalty_config = models.JSONField(default=default_late_penalty_config)
+
+    def __str__(self) -> str:
+        return f"Scoring config — {self.season}"

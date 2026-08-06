@@ -20,3 +20,5 @@ private_media/
 htmlcov/
 
 .DS_Store
+
+celerybeat-schedule*

@@ -34,14 +34,14 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 - [x] **8.** `role_required` permission mixinlari + `AuditLog` modeli va yozish servisi (FR-AUD-001)
 
 ### F1 — Auth va mavsumlar (9–16) [9–13 ∥ 14–16]
-- [ ] **9.** Email+parol login/logout, xavfsiz session cookie (FR-AUTH-001,004)
-- [ ] **10.** Email tasdiqlash havolasi (FR-AUTH-002)
-- [ ] **11.** Parol tiklash oqimi, bir martalik token (FR-AUTH-003)
-- [ ] **12.** django-axes + rate limiting: login/reset/registration (FR-AUTH-006, §18.7)
-- [ ] **13.** Foydalanuvchini bloklash (admin/superadmin) (FR-AUTH-005)
-- [ ] **14.** `Season` modeli + 8 holat + `is_current` (FR-SEA-001,002)
-- [ ] **15.** `SeasonDeadline` + `SeasonScoringConfig` + management CRUD (FR-SEA-003)
-- [ ] **16.** Timezone-aware sanalar, `Asia/Tashkent` default, lokal ko'rsatish (FR-SEA-004)
+- [x] **9.** Email+parol login/logout, xavfsiz session cookie (FR-AUTH-001,004)
+- [x] **10.** Email tasdiqlash havolasi (FR-AUTH-002)
+- [x] **11.** Parol tiklash oqimi, bir martalik token (FR-AUTH-003)
+- [x] **12.** django-axes + rate limiting: login/reset/registration (FR-AUTH-006, §18.7)
+- [x] **13.** Foydalanuvchini bloklash (admin/superadmin) (FR-AUTH-005)
+- [x] **14.** `Season` modeli + 8 holat + `is_current` (FR-SEA-001,002)
+- [x] **15.** `SeasonDeadline` + `SeasonScoringConfig` + management CRUD (FR-SEA-003)
+- [x] **16.** Timezone-aware sanalar, `Asia/Tashkent` default, lokal ko'rsatish (FR-SEA-004)
 
 ### F2 — Ochiq portal (17–24) [hammasi parallel]
 - [ ] **17.** Bosh sahifa: mavsum holati, muddatlar, yangiliklar, CTA (FR-PUB-001)

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-md">
+  <h1 class="mb-6 text-2xl font-semibold tracking-tight">Sign in</h1>
+
+  {% if form.non_field_errors %}
+    <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+      {% for error in form.non_field_errors %}
+        <p>{{ error }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <form method="post" class="space-y-4" novalidate>
+    {% csrf_token %}
+
+    <div>
+      <label for="{{ form.username.id_for_label }}"
+             class="mb-1 block text-sm font-medium text-slate-700">
+        {{ form.username.label }}
+      </label>
+      {{ form.username }}
+      {% for error in form.username.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    <div>
+      <label for="{{ form.password.id_for_label }}"
+             class="mb-1 block text-sm font-medium text-slate-700">
+        {{ form.password.label }}
+      </label>
+      {{ form.password }}
+      {% for error in form.password.errors %}
+        <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+      {% endfor %}
+    </div>
+
+    {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+
+    <button type="submit"
+            class="w-full rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
+                   hover:bg-slate-800">
+      Sign in
+    </button>
+  </form>
+
+  <p class="mt-4 text-sm text-slate-500">
+    <a href="{% url 'accounts:password-reset' %}"
+       class="text-slate-700 underline hover:text-slate-900">
+      Forgot your password?
+    </a>
+  </p>
+</div>
+{% endblock %}
