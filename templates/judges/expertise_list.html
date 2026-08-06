@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Expertise — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<h1 class="mb-6 text-2xl font-semibold tracking-tight">Areas of expertise</h1>
+
+{% if not can_edit %}
+  <div class="mb-4 rounded-md border border-slate-300 bg-slate-50 px-4 py-3 text-sm
+              text-slate-600">
+    Expertise areas cannot be edited while your application is in
+    "{{ profile.get_status_display }}" status.
+  </div>
+{% endif %}
+
+{% if expertises %}
+  <div class="mb-6 overflow-x-auto rounded-lg border border-slate-200 bg-white">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-left text-xs font-medium uppercase tracking-wide
+                     text-slate-500">
+        <tr>
+          <th class="px-4 py-2">Area</th>
+          <th class="px-4 py-2">Note</th>
+          {% if can_edit %}<th class="px-4 py-2"></th>{% endif %}
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for expertise in expertises %}
+          <tr>
+            <td class="whitespace-nowrap px-4 py-2">{{ expertise.get_area_display }}</td>
+            <td class="px-4 py-2">{{ expertise.note|default:"—" }}</td>
+            {% if can_edit %}
+              <td class="whitespace-nowrap px-4 py-2 text-right">
+                <form method="post"
+                      action="{% url 'judges:expertise-delete' expertise.pk %}" class="inline">
+                  {% csrf_token %}
+                  <button type="submit" class="text-red-600 underline hover:text-red-800">
+                    Remove
+                  </button>
+                </form>
+              </td>
+            {% endif %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="mb-6 text-slate-500">No expertise areas added yet.</p>
+{% endif %}
+
+{% if can_edit %}
+  <div class="max-w-lg rounded-lg border border-slate-200 bg-white p-6">
+    <h3 class="mb-4 text-sm font-semibold uppercase tracking-wide text-slate-500">
+      Add expertise area
+    </h3>
+    {% if form.non_field_errors %}
+      <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <form method="post" class="space-y-4" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        {% include "judges/_form_field.html" %}
+      {% endfor %}
+      <button type="submit"
+              class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
+                     hover:bg-slate-800">
+        Add
+      </button>
+    </form>
+  </div>
+{% endif %}
+
+<p class="mt-6">
+  <a href="{% url 'judges:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
+    Back to dashboard
+  </a>
+</p>
+{% endblock %}

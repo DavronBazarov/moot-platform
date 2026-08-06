@@ -65,12 +65,12 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 - [x] **33.** Jamoa kabineti dashboard (`/team/`)
 
 ### F4 — Hakam registratsiyasi (34–39) [F3 bilan qisman parallel]
-- [ ] **34.** `JudgeProfile`+`Expertise`+`Document`+`Availability` modellari (FR-JUD-001)
-- [ ] **35.** Hakam ariza formasi + holatlar (FR-JUD-002)
-- [ ] **36.** Admin tasdiqlash + yuklama limitlari (max ish/raund) (FR-JUD-003)
-- [ ] **37.** `ConflictDeclaration` + raqamli tasdiqlash UI (FR-JUD-004)
-- [ ] **38.** Hakam kabineti dashboard (`/judge/`)
-- [ ] **39.** Ariza holatlari bo'yicha email xabarnomalar (jamoa+hakam)
+- [x] **34.** `JudgeProfile`+`Expertise`+`Document`+`Availability` modellari (FR-JUD-001)
+- [x] **35.** Hakam ariza formasi + holatlar (FR-JUD-002)
+- [x] **36.** Admin tasdiqlash + yuklama limitlari (max ish/raund) (FR-JUD-003)
+- [x] **37.** `ConflictDeclaration` + raqamli tasdiqlash UI (FR-JUD-004)
+- [x] **38.** Hakam kabineti dashboard (`/judge/`)
+- [x] **39.** Ariza holatlari bo'yicha email xabarnomalar (jamoa+hakam)
 
 ### F5 — Fabula va izohlar (40–45)
 - [ ] **40.** `CaseFile` versiyalar + e'lon + yakuniy versiya (FR-CLA-001,005)

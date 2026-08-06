@@ -1,0 +1,77 @@
+{% extends "management/base.html" %}
+
+{% block title %}Conflict declarations — Management{% endblock %}
+
+{% block management_content %}
+<div class="mb-6">
+  <a href="{% url 'judges_mgmt:list' %}" class="text-sm text-slate-500 hover:underline">&larr; Judges</a>
+  <div class="mt-2 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold tracking-tight">Conflict declarations</h1>
+    <span class="text-sm text-slate-500">{{ season|default:"No current season" }}</span>
+  </div>
+</div>
+
+<form method="get" class="mb-6 flex flex-wrap items-end gap-3">
+  <div>
+    <label class="mb-1 block text-xs font-medium text-slate-500">Filter</label>
+    <select name="has_conflict" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+      <option value="">All declarations</option>
+      <option value="1" {% if selected_has_conflict == "1" %}selected{% endif %}>
+        Has conflict only
+      </option>
+    </select>
+  </div>
+  <button type="submit"
+          class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+    Filter
+  </button>
+</form>
+
+<div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
+        <th class="px-4 py-3 font-medium">Judge</th>
+        <th class="px-4 py-3 font-medium">Type</th>
+        <th class="px-4 py-3 font-medium">Target</th>
+        <th class="px-4 py-3 font-medium">Conflict</th>
+        <th class="px-4 py-3 font-medium">Confirmed at</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for declaration in declarations %}
+        <tr class="border-b border-slate-200 last:border-0">
+          <td class="px-4 py-3">
+            <a href="{% url 'judges_mgmt:detail' declaration.judge_id %}" class="text-slate-900 hover:underline">
+              {{ declaration.judge.user.email }}
+            </a>
+          </td>
+          <td class="px-4 py-3">{{ declaration.get_declaration_type_display }}</td>
+          <td class="px-4 py-3">
+            {% if declaration.team %}
+              {{ declaration.team.name }} ({{ declaration.team.anonymous_code|default:"—" }})
+            {% elif declaration.institution %}
+              {{ declaration.institution.name }}
+            {% else %}
+              All (season-wide)
+            {% endif %}
+          </td>
+          <td class="px-4 py-3">
+            <span class="inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium
+              {% if declaration.has_conflict %}border-red-300 bg-red-50 text-red-700{% else %}border-slate-300 bg-slate-100 text-slate-700{% endif %}">
+              {{ declaration.has_conflict|yesno:"Yes,No" }}
+            </span>
+          </td>
+          <td class="px-4 py-3">{{ declaration.confirmed_at|default:"—" }}</td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="5" class="px-4 py-6 text-center text-slate-400">No declarations found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% include "management/includes/pagination.html" %}
+{% endblock %}

@@ -1,0 +1,435 @@
+"""HTTP views for the judge-facing cabinet UI (TZ FR-JUD-001..004, §15.3).
+
+Business logic (status transitions, conflict confirmation) lives in
+`apps.judges.services` — views only orchestrate requests/responses and call
+into it. Read-only aggregation lives in `apps.judges.selectors`.
+"""
+
+from typing import Any
+
+from django.contrib import messages
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import IntegrityError, transaction
+from django.http import HttpRequest, HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views import View
+from django.views.generic import FormView, TemplateView
+
+from apps.accounts.models import Roles
+from apps.accounts.services import send_verification_email
+from apps.competitions.selectors import get_current_season
+from apps.judges import services
+from apps.judges.forms import (
+    ConflictDeclarationForm,
+    JudgeAvailabilityForm,
+    JudgeDocumentForm,
+    JudgeExpertiseForm,
+    JudgeProfileForm,
+    JudgeSignupForm,
+)
+from apps.judges.models import (
+    ConflictDeclaration,
+    JudgeAvailability,
+    JudgeDocument,
+    JudgeExpertise,
+    JudgeProfile,
+    JudgeStatus,
+)
+
+EDITABLE_STATUSES = (JudgeStatus.DRAFT,)
+
+STATUS_BADGE_CLASSES = {
+    JudgeStatus.DRAFT: "border-slate-300 bg-slate-50 text-slate-700",
+    JudgeStatus.SUBMITTED: "border-blue-300 bg-blue-50 text-blue-800",
+    JudgeStatus.UNDER_REVIEW: "border-amber-300 bg-amber-50 text-amber-800",
+    JudgeStatus.APPROVED: "border-green-300 bg-green-50 text-green-800",
+    JudgeStatus.REJECTED: "border-red-300 bg-red-50 text-red-800",
+    JudgeStatus.SUSPENDED: "border-orange-300 bg-orange-50 text-orange-800",
+}
+DEFAULT_BADGE_CLASS = "border-slate-300 bg-slate-50 text-slate-700"
+
+
+# -- Public sign-up -----------------------------------------------------------
+
+
+class JudgeSignupView(FormView):
+    """Public sign-up for a judge (FR-JUD-001, FR-AUTH-002)."""
+
+    template_name = "judges/signup.html"
+    form_class = JudgeSignupForm
+
+    def form_valid(self, form: JudgeSignupForm) -> HttpResponse:
+        user = form.save()
+        JudgeProfile.objects.create(user=user)
+        send_verification_email(user, self.request)
+        return render(self.request, "judges/signup_done.html", {"user": user})
+
+
+# -- Cabinet access control -----------------------------------------------------
+
+
+class JudgeRequiredMixin(LoginRequiredMixin):
+    """CBV mixin: only verified judges may access `/judge/*` views.
+
+    - Anonymous users are redirected to login (standard `LoginRequiredMixin`).
+    - Authenticated users with a role other than `Roles.JUDGE` get a 403 (permission
+      checks always happen server-side — TZ security invariant #3).
+    - Authenticated `JUDGE` users whose email is not verified see a dedicated page
+      instead of a 403, since this is an expected, self-resolving state.
+    - On success, `self.profile` is set to the caller's `JudgeProfile`, created on
+      the fly if it is somehow missing (it is normally created at sign-up time).
+    """
+
+    def _judge_guard(self, request: HttpRequest) -> HttpResponse | None:
+        if not request.user.is_authenticated:
+            return self.handle_no_permission()
+        if request.user.role != Roles.JUDGE:
+            raise PermissionDenied
+        if not request.user.email_verified:
+            return render(request, "judges/verify_required.html", status=403)
+        self.profile, _ = JudgeProfile.objects.get_or_create(user=request.user)
+        return None
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._judge_guard(request)
+        if guard is not None:
+            return guard
+        return super().dispatch(request, *args, **kwargs)
+
+
+# -- Dashboard ------------------------------------------------------------------
+
+
+def _build_checklist(profile: JudgeProfile) -> list[dict[str, Any]]:
+    profile_filled = bool(
+        profile.organization and profile.country and profile.years_of_experience is not None
+    )
+    return [
+        {"label": "Profile completed", "done": profile_filled},
+        {"label": "At least one expertise area", "done": profile.expertises.exists()},
+        {"label": "At least one document uploaded", "done": profile.documents.exists()},
+        {"label": "Application submitted", "done": profile.status != JudgeStatus.DRAFT},
+    ]
+
+
+class DashboardView(JudgeRequiredMixin, TemplateView):
+    """The judge cabinet hub (TZ §15.3)."""
+
+    template_name = "judges/dashboard.html"
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        profile = self.profile
+        season = get_current_season()
+        context["profile"] = profile
+        context["season"] = season
+        context["status_badge_class"] = STATUS_BADGE_CLASSES.get(
+            profile.status, DEFAULT_BADGE_CLASS
+        )
+        context["status_label"] = profile.get_status_display()
+        context["can_edit"] = profile.status in EDITABLE_STATUSES
+        context["checklist"] = _build_checklist(profile)
+        context["pending_conflicts_count"] = (
+            ConflictDeclaration.objects.filter(
+                judge=profile, season=season, confirmed_at__isnull=True
+            ).count()
+            if season is not None
+            else 0
+        )
+        return context
+
+
+# -- Profile ----------------------------------------------------------------
+
+
+class ProfileView(JudgeRequiredMixin, View):
+    """`/judge/profile/` — editable only in draft status (FR-JUD-001)."""
+
+    template_name = "judges/profile_form.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._judge_guard(request)
+        if guard is not None:
+            return guard
+        self.can_edit = self.profile.status in EDITABLE_STATUSES
+        return super().dispatch(request, *args, **kwargs)
+
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        form = JudgeProfileForm(instance=self.profile)
+        return self._render(form)
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        if not self.can_edit:
+            messages.info(request, "Your profile can no longer be edited.")
+            return redirect("judges:profile")
+        form = JudgeProfileForm(request.POST, instance=self.profile)
+        if form.is_valid():
+            form.save()
+            messages.success(request, "Profile saved.")
+            return redirect("judges:dashboard")
+        return self._render(form)
+
+    def _render(self, form: JudgeProfileForm) -> HttpResponse:
+        return render(
+            self.request,
+            self.template_name,
+            {"profile": self.profile, "form": form, "can_edit": self.can_edit},
+        )
+
+
+# -- Expertise ----------------------------------------------------------------
+
+
+class ExpertiseView(JudgeRequiredMixin, View):
+    """`/judge/expertise/` — list + add; block when not draft (FR-JUD-001)."""
+
+    template_name = "judges/expertise_list.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._judge_guard(request)
+        if guard is not None:
+            return guard
+        self.can_edit = self.profile.status in EDITABLE_STATUSES
+        return super().dispatch(request, *args, **kwargs)
+
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        form = JudgeExpertiseForm()
+        return self._render(form)
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        if not self.can_edit:
+            messages.info(request, "Expertise areas cannot be edited right now.")
+            return redirect("judges:expertise")
+        form = JudgeExpertiseForm(request.POST)
+        if form.is_valid():
+            expertise = form.save(commit=False)
+            expertise.judge = self.profile
+            try:
+                with transaction.atomic():
+                    expertise.save()
+            except IntegrityError:  # uniq_judge_expertise — surfaced as a form error
+                form.add_error("area", "This expertise area has already been added.")
+                return self._render(form)
+            messages.success(request, "Expertise added.")
+            return redirect("judges:expertise")
+        return self._render(form)
+
+    def _render(self, form: JudgeExpertiseForm) -> HttpResponse:
+        return render(
+            self.request,
+            self.template_name,
+            {
+                "profile": self.profile,
+                "form": form,
+                "can_edit": self.can_edit,
+                "expertises": list(self.profile.expertises.all()),
+            },
+        )
+
+
+class ExpertiseDeleteView(JudgeRequiredMixin, View):
+    """`POST /judge/expertise/<uuid:pk>/delete/`."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        if self.profile.status not in EDITABLE_STATUSES:
+            messages.info(request, "Expertise areas cannot be edited right now.")
+            return redirect("judges:expertise")
+        expertise = get_object_or_404(JudgeExpertise, pk=kwargs["pk"], judge=self.profile)
+        expertise.delete()
+        messages.success(request, "Expertise removed.")
+        return redirect("judges:expertise")
+
+
+# -- Documents ----------------------------------------------------------------
+
+
+class DocumentsView(JudgeRequiredMixin, View):
+    """`/judge/documents/` — list + upload; block modifications when not draft."""
+
+    template_name = "judges/documents_list.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._judge_guard(request)
+        if guard is not None:
+            return guard
+        self.can_edit = self.profile.status in EDITABLE_STATUSES
+        return super().dispatch(request, *args, **kwargs)
+
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        form = JudgeDocumentForm()
+        return self._render(form)
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        if not self.can_edit:
+            messages.info(request, "Documents cannot be edited right now.")
+            return redirect("judges:documents")
+        form = JudgeDocumentForm(request.POST, request.FILES)
+        if form.is_valid():
+            document = form.save(commit=False)
+            document.judge = self.profile
+            document.save()
+            messages.success(request, "Document uploaded.")
+            return redirect("judges:documents")
+        return self._render(form)
+
+    def _render(self, form: JudgeDocumentForm) -> HttpResponse:
+        return render(
+            self.request,
+            self.template_name,
+            {
+                "profile": self.profile,
+                "form": form,
+                "can_edit": self.can_edit,
+                "documents": list(self.profile.documents.all()),
+            },
+        )
+
+
+class DocumentDeleteView(JudgeRequiredMixin, View):
+    """`POST /judge/documents/<uuid:pk>/delete/`."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        if self.profile.status not in EDITABLE_STATUSES:
+            messages.info(request, "Documents cannot be edited right now.")
+            return redirect("judges:documents")
+        document = get_object_or_404(JudgeDocument, pk=kwargs["pk"], judge=self.profile)
+        document.delete()
+        messages.success(request, "Document removed.")
+        return redirect("judges:documents")
+
+
+# -- Availability ---------------------------------------------------------------
+
+
+class AvailabilityView(JudgeRequiredMixin, View):
+    """`/judge/availability/` — allowed in any status; judges keep it current
+    all season (FR-JUD-003).
+    """
+
+    template_name = "judges/availability_list.html"
+
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        form = JudgeAvailabilityForm()
+        return self._render(form)
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        form = JudgeAvailabilityForm(request.POST)
+        if form.is_valid():
+            availability = form.save(commit=False)
+            availability.judge = self.profile
+            availability.save()
+            messages.success(request, "Availability added.")
+            return redirect("judges:availability")
+        return self._render(form)
+
+    def _render(self, form: JudgeAvailabilityForm) -> HttpResponse:
+        return render(
+            self.request,
+            self.template_name,
+            {
+                "profile": self.profile,
+                "form": form,
+                "availability": list(self.profile.availability.all()),
+            },
+        )
+
+
+class AvailabilityDeleteView(JudgeRequiredMixin, View):
+    """`POST /judge/availability/<uuid:pk>/delete/`."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        availability = get_object_or_404(JudgeAvailability, pk=kwargs["pk"], judge=self.profile)
+        availability.delete()
+        messages.success(request, "Availability removed.")
+        return redirect("judges:availability")
+
+
+# -- Submit -------------------------------------------------------------------
+
+
+def _service_error_messages(exc: Exception) -> list[str]:
+    if isinstance(exc, ValidationError):
+        return exc.messages
+    return [str(exc)]
+
+
+class SubmitView(JudgeRequiredMixin, View):
+    """`POST /judge/submit/` — calls `services.submit_application`, never sets
+    status itself.
+    """
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        try:
+            services.submit_application(self.profile, actor=request.user, request=request)
+        except (ValidationError, services.InvalidTransition) as exc:
+            for message in _service_error_messages(exc):
+                messages.error(request, message)
+            return redirect("judges:dashboard")
+        messages.success(request, "Application submitted.")
+        return redirect("judges:dashboard")
+
+
+# -- Conflict declarations -------------------------------------------------------
+
+
+class ConflictsView(JudgeRequiredMixin, View):
+    """`/judge/conflicts/` — list + create declarations for the current season
+    (FR-JUD-004). Confirmation is a separate POST endpoint.
+    """
+
+    template_name = "judges/conflicts_list.html"
+
+    def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        guard = self._judge_guard(request)
+        if guard is not None:
+            return guard
+        self.season = get_current_season()
+        return super().dispatch(request, *args, **kwargs)
+
+    def get(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        form = ConflictDeclarationForm(season=self.season)
+        return self._render(form)
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        if self.season is None:
+            messages.error(request, "No active season is configured right now.")
+            return redirect("judges:conflicts")
+        form = ConflictDeclarationForm(request.POST, season=self.season)
+        if form.is_valid():
+            declaration = form.save(commit=False)
+            declaration.judge = self.profile
+            declaration.season = self.season
+            declaration.save()
+            messages.success(request, "Declaration created.")
+            return redirect("judges:conflicts")
+        return self._render(form)
+
+    def _render(self, form: ConflictDeclarationForm) -> HttpResponse:
+        declarations: list[ConflictDeclaration] = []
+        if self.season is not None:
+            declarations = list(
+                ConflictDeclaration.objects.filter(
+                    judge=self.profile, season=self.season
+                ).select_related("team", "institution")
+            )
+        return render(
+            self.request,
+            self.template_name,
+            {
+                "profile": self.profile,
+                "form": form,
+                "season": self.season,
+                "declarations": declarations,
+            },
+        )
+
+
+class ConflictConfirmView(JudgeRequiredMixin, View):
+    """`POST /judge/conflicts/<uuid:pk>/confirm/` — calls `services.confirm_declaration`."""
+
+    def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
+        declaration = get_object_or_404(ConflictDeclaration, pk=kwargs["pk"], judge=self.profile)
+        services.confirm_declaration(declaration, actor=request.user, request=request)
+        messages.success(request, "Declaration confirmed.")
+        return redirect("judges:conflicts")

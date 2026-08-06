@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Judge profile — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl">
+  <h1 class="mb-6 text-2xl font-semibold tracking-tight">Judge profile</h1>
+
+  {% if not can_edit %}
+    <div class="mb-4 rounded-md border border-slate-300 bg-slate-50 px-4 py-3 text-sm
+                text-slate-600">
+      Your profile can no longer be edited while your application is in
+      "{{ profile.get_status_display }}" status. Contact the Organizing Committee if you need
+      to make a change.
+    </div>
+
+    <dl class="space-y-3 rounded-lg border border-slate-200 bg-white p-6 text-sm">
+      <div><dt class="font-medium text-slate-500">Phone</dt><dd>{{ profile.phone|default:"—" }}</dd></div>
+      <div>
+        <dt class="font-medium text-slate-500">Organization</dt>
+        <dd>{{ profile.organization|default:"—" }}</dd>
+      </div>
+      <div><dt class="font-medium text-slate-500">Position</dt><dd>{{ profile.position|default:"—" }}</dd></div>
+      <div><dt class="font-medium text-slate-500">Country</dt><dd>{{ profile.country|default:"—" }}</dd></div>
+      <div>
+        <dt class="font-medium text-slate-500">Years of experience</dt>
+        <dd>{{ profile.years_of_experience|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="font-medium text-slate-500">Languages</dt>
+        <dd>{{ profile.languages|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="font-medium text-slate-500">Biography</dt>
+        <dd class="whitespace-pre-line">{{ profile.biography|default:"—" }}</dd>
+      </div>
+    </dl>
+  {% else %}
+    {% if form.non_field_errors %}
+      <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form method="post" class="space-y-4" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        {% include "judges/_form_field.html" %}
+      {% endfor %}
+
+      <button type="submit"
+              class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
+                     hover:bg-slate-800">
+        Save
+      </button>
+    </form>
+  {% endif %}
+
+  <p class="mt-6">
+    <a href="{% url 'judges:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
+      Back to dashboard
+    </a>
+  </p>
+</div>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends "management/base.html" %}
+
+{% block title %}Judges — Management{% endblock %}
+
+{% block management_content %}
+<div class="mb-6 flex items-center justify-between">
+  <h1 class="text-2xl font-bold tracking-tight">Judges</h1>
+  <a href="{% url 'judges_mgmt:conflicts' %}" class="text-sm text-slate-500 hover:underline">
+    Conflict declarations &rarr;
+  </a>
+</div>
+
+<form method="get" class="mb-6 flex flex-wrap items-end gap-3">
+  <div class="max-w-sm flex-1">
+    <label class="mb-1 block text-xs font-medium text-slate-500">Search</label>
+    <input type="search" name="q" value="{{ q }}"
+           placeholder="Email, organization, country…"
+           class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
+  </div>
+  <div>
+    <label class="mb-1 block text-xs font-medium text-slate-500">Status</label>
+    <select name="status" class="rounded-md border border-slate-300 px-3 py-2 text-sm">
+      <option value="">All</option>
+      {% for value, label in status_choices %}
+        <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>
+          {{ label }}
+        </option>
+      {% endfor %}
+    </select>
+  </div>
+  <button type="submit"
+          class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
+    Filter
+  </button>
+</form>
+
+<div class="overflow-x-auto rounded-md border border-slate-200 bg-white">
+  <table class="w-full text-sm">
+    <thead>
+      <tr class="border-b border-slate-200 bg-slate-50 text-left text-slate-500">
+        <th class="px-4 py-3 font-medium">Email</th>
+        <th class="px-4 py-3 font-medium">Name</th>
+        <th class="px-4 py-3 font-medium">Organization</th>
+        <th class="px-4 py-3 font-medium">Country</th>
+        <th class="px-4 py-3 font-medium">Expertise</th>
+        <th class="px-4 py-3 font-medium">Status</th>
+        <th class="px-4 py-3 font-medium">Documents</th>
+        <th class="px-4 py-3 font-medium">Workload</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for judge in judges %}
+        <tr class="border-b border-slate-200 last:border-0">
+          <td class="px-4 py-3">
+            <a href="{% url 'judges_mgmt:detail' judge.pk %}" class="text-slate-900 hover:underline">
+              {{ judge.user.email }}
+            </a>
+          </td>
+          <td class="px-4 py-3">{{ judge.user.first_name }} {{ judge.user.last_name }}</td>
+          <td class="px-4 py-3">{{ judge.organization|default:"—" }}</td>
+          <td class="px-4 py-3">{{ judge.country|default:"—" }}</td>
+          <td class="px-4 py-3">
+            {% for expertise in judge.expertises.all %}
+              {{ expertise.get_area_display }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+              <span class="text-slate-400">—</span>
+            {% endfor %}
+          </td>
+          <td class="px-4 py-3">
+            <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              {{ judge.get_status_display }}
+            </span>
+          </td>
+          <td class="px-4 py-3">{{ judge.documents_count }}</td>
+          <td class="px-4 py-3">
+            {{ judge.max_written_assignments }} written / {{ judge.max_oral_rounds }} oral
+          </td>
+        </tr>
+      {% empty %}
+        <tr>
+          <td colspan="8" class="px-4 py-6 text-center text-slate-400">No judges found.</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% include "management/includes/pagination.html" %}
+{% endblock %}

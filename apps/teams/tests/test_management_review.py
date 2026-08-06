@@ -33,6 +33,8 @@ urlpatterns = [
     path("", include("apps.teams.file_urls")),
     path("", include("apps.teams.management_urls")),
     path("", include("apps.institutions.management_urls")),
+    path("", include("apps.judges.management_urls")),
+    path("", include("apps.judges.file_urls")),
 ]
 
 pytestmark = [pytest.mark.django_db, pytest.mark.urls(__name__)]

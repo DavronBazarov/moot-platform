@@ -32,9 +32,7 @@ class JudgeProfile(BaseModel):
     years_of_experience = models.PositiveSmallIntegerField(null=True, blank=True)
     biography = models.TextField(blank=True)
     languages = models.CharField(max_length=255, blank=True)
-    status = models.CharField(
-        max_length=20, choices=JudgeStatus.choices, default=JudgeStatus.DRAFT
-    )
+    status = models.CharField(max_length=20, choices=JudgeStatus.choices, default=JudgeStatus.DRAFT)
     submitted_at = models.DateTimeField(null=True, blank=True)
     approved_at = models.DateTimeField(null=True, blank=True)
     approved_by = models.ForeignKey(

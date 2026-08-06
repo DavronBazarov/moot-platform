@@ -139,13 +139,15 @@ def confirm_declaration(declaration: ConflictDeclaration, actor, request=None):
 
 def has_conflict_with_team(judge: JudgeProfile, team) -> bool:
     """Taqsimlash algoritmi uchun (F7): hakam-jamoa conflict tekshiruvi."""
-    return ConflictDeclaration.objects.filter(
-        judge=judge,
-        season=team.season,
-        has_conflict=True,
-    ).filter(
-        models_q_team_or_institution(team)
-    ).exists()
+    return (
+        ConflictDeclaration.objects.filter(
+            judge=judge,
+            season=team.season,
+            has_conflict=True,
+        )
+        .filter(models_q_team_or_institution(team))
+        .exists()
+    )
 
 
 def models_q_team_or_institution(team):
