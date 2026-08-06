@@ -20,6 +20,7 @@ from django.forms import (
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
+from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
 from apps.institutions.models import Institution
 from apps.judges.models import (
     ConflictDeclaration,
@@ -30,16 +31,6 @@ from apps.judges.models import (
 )
 from apps.teams.models import Team, TeamStatus
 
-INPUT_CLASSES = (
-    "w-full rounded-md border border-slate-300 px-3 py-2 text-sm "
-    "focus:border-slate-500 focus:outline-none"
-)
-CHECKBOX_CLASSES = "mt-0.5 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-500"
-FILE_INPUT_CLASSES = (
-    "block w-full text-sm text-slate-600 "
-    "file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 "
-    "file:text-sm file:font-medium hover:file:bg-slate-200"
-)
 DOCUMENT_ACCEPT = ".pdf,.doc,.docx"
 DATETIME_LOCAL_FORMATS = ["%Y-%m-%dT%H:%M", "%Y-%m-%dT%H:%M:%S"]
 

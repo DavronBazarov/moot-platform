@@ -1,0 +1,30 @@
+{% load i18n ui %}
+{% comment %}
+Admin sahifasining sarlavha bloki.
+Parametrlar: title (majburiy) · subtitle · parent_url + parent_label (breadcrumb bo'g'ini).
+Amallar (tugmalar) sarlavhadan keyin alohida `flex` blokda beriladi.
+{% endcomment %}
+<div class="mb-6">
+  <nav class="mb-4 flex" aria-label="{% translate 'Breadcrumb' %}">
+    <ol class="inline-flex items-center space-x-1 text-sm font-medium md:space-x-2">
+      <li class="inline-flex items-center">
+        <a href="{% url 'common:management-dashboard' %}"
+           class="inline-flex items-center text-gray-500 hover:text-primary-700">
+          {% icon "home" "mr-2 h-4 w-4" %}{% translate "Dashboard" %}
+        </a>
+      </li>
+      {% if parent_url %}
+        <li class="flex items-center">
+          {% icon "chevron-right" "h-5 w-5 text-gray-400" %}
+          <a href="{{ parent_url }}" class="ml-1 text-gray-500 hover:text-primary-700 md:ml-2">{{ parent_label }}</a>
+        </li>
+      {% endif %}
+      <li class="flex items-center">
+        {% icon "chevron-right" "h-5 w-5 text-gray-400" %}
+        <span class="ml-1 text-gray-400 md:ml-2" aria-current="page">{{ title }}</span>
+      </li>
+    </ol>
+  </nav>
+  <h1 class="text-xl font-semibold text-gray-900 sm:text-2xl">{{ title }}</h1>
+  {% if subtitle %}<p class="mt-1 text-sm text-gray-500">{{ subtitle }}</p>{% endif %}
+</div>

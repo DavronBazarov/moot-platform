@@ -14,12 +14,8 @@ from django.db.models import QuerySet
 from django.forms import CharField, Form, ModelChoiceField, Select, Textarea
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.form_styles import INPUT_CLASSES
 from apps.oral_rounds.models import OralRound
-
-INPUT_CLASSES = (
-    "w-full rounded-md border border-slate-300 px-3 py-2 text-sm "
-    "focus:border-slate-500 focus:outline-none"
-)
 
 
 def _style(fields) -> None:

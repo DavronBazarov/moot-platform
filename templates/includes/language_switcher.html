@@ -1,12 +1,12 @@
 {% load i18n %}{% get_current_language as CURRENT_LANGUAGE %}{% get_available_languages as AVAILABLE_LANGUAGES %}
 <form action="{% url 'set_language' %}" method="post"
-      class="flex items-center rounded-md border border-slate-200 p-0.5">
+      class="flex items-center rounded-lg border border-gray-200 bg-gray-50 p-0.5">
   {% csrf_token %}
   <input type="hidden" name="next" value="{{ request.get_full_path }}">
   {% for code, label in AVAILABLE_LANGUAGES %}
     <button type="submit" name="language" value="{{ code }}" title="{{ label }}"
-            class="rounded px-2 py-1 text-xs font-semibold uppercase transition
-                   {% if code == CURRENT_LANGUAGE %}bg-slate-900 text-white{% else %}text-slate-500 hover:bg-slate-100{% endif %}">
+            class="rounded-md px-2 py-1 text-xs font-semibold uppercase transition
+                   {% if code == CURRENT_LANGUAGE %}bg-white text-primary-800 shadow-sm{% else %}text-gray-500 hover:text-gray-900{% endif %}">
       {{ code }}
     </button>
   {% endfor %}

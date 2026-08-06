@@ -1,104 +1,113 @@
 {% extends "base.html" %}
-{% load i18n static %}
+{% load i18n static ui %}
 
 {% block content %}
 
-{# -- Hero ------------------------------------------------------------- #}
-<section class="py-16 text-center">
-  <img src="{% static 'img/logo_uz-512.png' %}" alt="Tashkent State University of Law"
-       class="mx-auto mb-8 h-28 w-28">
-  <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
-    International Digital Law Moot
-  </h1>
-  <p class="mx-auto mt-4 max-w-2xl text-slate-600">
-    {% blocktranslate trimmed %}Official electronic platform of the international moot competition in digital law,
-    organized by Tashkent State University of Law.{% endblocktranslate %}
-  </p>
-
-  {% if current_season %}
-    <p class="mt-6">
-      <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100
-                   px-3 py-1 text-sm font-medium text-slate-700">
+{# ── Hero ─────────────────────────────────────────────────────────────── #}
+<section class="grid items-center gap-10 py-12 lg:grid-cols-2 lg:gap-16 lg:py-20">
+  <div>
+    {% if current_season %}
+      <span class="inline-flex items-center gap-2 rounded-full border border-primary-200 bg-primary-50
+                   px-3 py-1 text-sm font-medium text-primary-800">
+        <span class="h-2 w-2 rounded-full bg-primary-600"></span>
         {{ current_season.name }} &middot; {{ current_season.get_status_display }}
       </span>
-    </p>
-  {% endif %}
+    {% endif %}
 
-  <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-    <a href="{% url 'teams:signup' %}"
-       class="rounded-md bg-slate-900 px-5 py-2.5 text-sm font-medium text-white
-              hover:bg-slate-700">
-      {% translate "Team Registration" %}
-    </a>
-    <a href="{% url 'judges:signup' %}"
-       class="rounded-md border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700
-              hover:bg-slate-100">
-      {% translate "Judge Registration" %}
-    </a>
+    <h1 class="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-5xl xl:text-6xl">
+      International Digital Law Moot
+    </h1>
+
+    <p class="mt-5 max-w-xl text-lg text-gray-500">
+      {% blocktranslate trimmed %}Official electronic platform of the international moot competition in digital law,
+      organized by Tashkent State University of Law.{% endblocktranslate %}
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a href="{% url 'teams:signup' %}"
+         class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-6 py-3 text-base font-medium
+                text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+        {% icon "user-group" %}{% translate "Team Registration" %}
+      </a>
+      <a href="{% url 'judges:signup' %}"
+         class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-6 py-3
+                text-base font-medium text-gray-900 hover:bg-gray-100 focus:outline-none
+                focus:ring-4 focus:ring-gray-200">
+        {% icon "scale" %}{% translate "Judge Registration" %}
+      </a>
+    </div>
+
+    <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-500">
+      <span class="inline-flex items-center gap-2">{% icon "shield-check" "h-4 w-4 text-gray-400" %}{% translate "Anonymous evaluation" %}</span>
+      <span class="inline-flex items-center gap-2">{% icon "clock" "h-4 w-4 text-gray-400" %}{% translate "Server-side round timer" %}</span>
+      <span class="inline-flex items-center gap-2">{% icon "badge-check" "h-4 w-4 text-gray-400" %}{% translate "Verifiable certificates" %}</span>
+    </div>
+  </div>
+
+  {# Muddatlar kartochkasi — o'ng ustun #}
+  <div class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+    <div class="flex items-center justify-between">
+      <h2 class="text-lg font-semibold text-gray-900">{% translate "Key Upcoming Deadlines" %}</h2>
+      {% icon "calendar" "h-6 w-6 text-gray-300" %}
+    </div>
+
+    {% if upcoming_deadlines %}
+      <ul class="mt-5 divide-y divide-gray-100">
+        {% for deadline in upcoming_deadlines|slice:":4" %}
+          <li class="flex items-start gap-4 py-4">
+            <span class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg
+                         {% if deadline.is_hard_deadline %}bg-red-50 text-red-600{% else %}bg-primary-50 text-primary-700{% endif %}">
+              {% icon "clock" %}
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm font-medium text-gray-900">{{ deadline.get_type_display }}</p>
+              <p class="mt-0.5 text-sm text-gray-500">
+                {{ deadline.ends_at|date:"D, d M Y H:i" }}
+                {% if current_season %}({{ current_season.timezone }}){% endif %}
+              </p>
+            </div>
+            {% if deadline.is_hard_deadline %}
+              <span class="{% badge_class 'red' %}">{% translate "Hard deadline" %}</span>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+      <a href="{% url 'content:calendar' %}"
+         class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:underline">
+        {% translate "View full calendar" %}{% icon "arrow-right" "h-4 w-4" %}
+      </a>
+    {% else %}
+      <p class="mt-5 text-sm text-gray-500">{% translate "No upcoming deadlines have been published yet." %}</p>
+    {% endif %}
   </div>
 </section>
 
-{# -- Upcoming deadlines ------------------------------------------------- #}
-{% if upcoming_deadlines %}
-  <section class="border-t border-slate-200 py-12">
-    <h2 class="text-xl font-semibold tracking-tight">{% translate "Key Upcoming Deadlines" %}</h2>
-    <div class="mt-6 grid gap-4 sm:grid-cols-3">
-      {% for deadline in upcoming_deadlines|slice:":3" %}
-        <div class="rounded-md border border-slate-200 bg-white p-5">
-          <p class="text-sm font-medium text-slate-900">{{ deadline.get_type_display }}</p>
-          <p class="mt-1 text-sm text-slate-600">
-            {{ deadline.ends_at|date:"D, d M Y H:i" }}
-            {% if current_season %}({{ current_season.timezone }}){% endif %}
-          </p>
-          {% if deadline.is_hard_deadline %}
-            <p class="mt-2 text-xs font-medium uppercase tracking-wide text-slate-400">
-              {% translate "Hard deadline" %}
-            </p>
-          {% endif %}
-        </div>
-      {% endfor %}
-    </div>
-    {% url 'content:calendar' as calendar_url %}
-    {% if calendar_url %}
-      <a href="{{ calendar_url }}" class="mt-6 inline-block text-sm font-medium text-slate-900 hover:underline">
-        {% translate "View full calendar" %} &rarr;
-      </a>
-    {% endif %}
-  </section>
-{% endif %}
-
-{# -- Latest news --------------------------------------------------------- #}
+{# ── So'nggi yangiliklar ──────────────────────────────────────────────── #}
 {% if latest_news %}
-  <section class="border-t border-slate-200 py-12">
+  <section class="border-t border-gray-200 py-12">
     <div class="flex items-center justify-between">
-      <h2 class="text-xl font-semibold tracking-tight">{% translate "Latest News" %}</h2>
-      {% url 'content:news_list' as news_list_url %}
-      {% if news_list_url %}
-        <a href="{{ news_list_url }}" class="text-sm font-medium text-slate-900 hover:underline">
-          {% translate "All news" %} &rarr;
-        </a>
-      {% endif %}
+      <h2 class="text-2xl font-bold tracking-tight text-gray-900">{% translate "Latest News" %}</h2>
+      <a href="{% url 'content:news_list' %}"
+         class="inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:underline">
+        {% translate "All news" %}{% icon "arrow-right" "h-4 w-4" %}
+      </a>
     </div>
-    <div class="mt-6 grid gap-6 md:grid-cols-3">
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
       {% for news in latest_news %}
-        <article class="flex flex-col overflow-hidden rounded-md border border-slate-200 bg-white">
+        <article class="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm
+                        transition hover:shadow-md">
           {% if news.cover_image %}
-            <img src="{{ news.cover_image.url }}" alt="{{ news.title }}" class="h-36 w-full object-cover">
+            <img src="{{ news.cover_image.url }}" alt="{{ news.title }}" class="h-40 w-full object-cover">
           {% endif %}
           <div class="flex flex-1 flex-col p-5">
-            <p class="text-xs font-medium uppercase tracking-wide text-slate-400">
+            <p class="text-xs font-medium uppercase tracking-wide text-gray-400">
               {{ news.published_at|date:"D, d M Y" }}
             </p>
-            <h3 class="mt-2 font-semibold">
-              {% url 'content:news_detail' news.slug as news_detail_url %}
-              {% if news_detail_url %}
-                <a href="{{ news_detail_url }}" class="hover:underline">{{ news.title }}</a>
-              {% else %}
-                {{ news.title }}
-              {% endif %}
+            <h3 class="mt-2 text-lg font-semibold text-gray-900">
+              <a href="{% url 'content:news_detail' news.slug %}" class="hover:text-primary-700">{{ news.title }}</a>
             </h3>
             {% if news.excerpt %}
-              <p class="mt-2 flex-1 text-sm text-slate-600">{{ news.excerpt }}</p>
+              <p class="mt-2 flex-1 text-sm text-gray-500">{{ news.excerpt }}</p>
             {% endif %}
           </div>
         </article>
@@ -107,39 +116,40 @@
   </section>
 {% endif %}
 
-{# -- Sponsors -------------------------------------------------------- #}
+{# ── Homiylar ─────────────────────────────────────────────────────────── #}
 {% if sponsors %}
-  <section class="border-t border-slate-200 py-12">
+  <section class="border-t border-gray-200 py-12">
     <div class="flex items-center justify-between">
-      <h2 class="text-xl font-semibold tracking-tight">{% translate "Sponsors & Partners" %}</h2>
-      {% url 'content:sponsors' as sponsors_url %}
-      {% if sponsors_url %}
-        <a href="{{ sponsors_url }}" class="text-sm font-medium text-slate-900 hover:underline">
-          {% translate "All sponsors" %} &rarr;
-        </a>
-      {% endif %}
+      <h2 class="text-2xl font-bold tracking-tight text-gray-900">{% translate "Sponsors & Partners" %}</h2>
+      <a href="{% url 'content:sponsors' %}"
+         class="inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:underline">
+        {% translate "All sponsors" %}{% icon "arrow-right" "h-4 w-4" %}
+      </a>
     </div>
-    <div class="mt-6 flex flex-wrap items-center justify-center gap-8">
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-10">
       {% for sponsor in sponsors %}
         <div class="flex flex-col items-center gap-2">
-          <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}" class="h-12 w-auto object-contain grayscale">
-          <span class="text-xs text-slate-500">{{ sponsor.name }}</span>
+          <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}"
+               class="h-12 w-auto object-contain grayscale transition hover:grayscale-0">
+          <span class="text-xs text-gray-500">{{ sponsor.name }}</span>
         </div>
       {% endfor %}
     </div>
   </section>
 {% endif %}
 
-{# -- Contact ------------------------------------------------------------ #}
-<section class="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
-  <p>
-    {% translate "Questions about the competition?" %}
-    <a href="mailto:moot@tsul.uz" class="font-medium text-slate-700 hover:underline">moot@tsul.uz</a>
-    {% url 'content:contact' as contact_url %}
-    {% if contact_url %}
-      &middot; <a href="{{ contact_url }}" class="font-medium text-slate-700 hover:underline">{% translate "Contact page" %}</a>
-    {% endif %}
-  </p>
+{# ── Aloqa ────────────────────────────────────────────────────────────── #}
+<section class="border-t border-gray-200 py-10">
+  <div class="rounded-lg bg-white p-6 text-center shadow-sm">
+    <p class="text-sm text-gray-500">
+      {% translate "Questions about the competition?" %}
+      <a href="mailto:moot@tsul.uz" class="font-medium text-primary-700 hover:underline">moot@tsul.uz</a>
+      &middot;
+      <a href="{% url 'content:contact' %}" class="font-medium text-primary-700 hover:underline">
+        {% translate "Contact page" %}
+      </a>
+    </p>
+  </div>
 </section>
 
 {% endblock %}

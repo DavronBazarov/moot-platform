@@ -1,21 +1,20 @@
 from django import forms
 
+from apps.common.form_styles import CHECKBOX_CLASSES, INPUT_CLASSES
 from apps.competitions.models import Season, SeasonDeadline
-
-TAILWIND_INPUT_CLASSES = "w-full rounded-md border border-slate-300 px-3 py-2 text-sm"
 
 DATETIME_LOCAL_ATTRS = {"type": "datetime-local"}
 
 
 class TailwindFormMixin:
-    """Barcha (checkbox bo'lmagan) inputlarga Tailwind klasslarini qo'shadi."""
+    """Barcha inputlarga umumiy forma uslubini qo'yadi (apps.common.form_styles)."""
 
     def _apply_tailwind_widgets(self) -> None:
         for field in self.fields.values():
-            if isinstance(field.widget, forms.CheckboxInput):
-                continue
+            is_checkbox = isinstance(field.widget, forms.CheckboxInput)
+            classes = CHECKBOX_CLASSES if is_checkbox else INPUT_CLASSES
             existing = field.widget.attrs.get("class", "")
-            field.widget.attrs["class"] = f"{existing} {TAILWIND_INPUT_CLASSES}".strip()
+            field.widget.attrs["class"] = f"{existing} {classes}".strip()
 
 
 class SeasonForm(TailwindFormMixin, forms.ModelForm):

@@ -1,11 +1,20 @@
+{% load i18n ui %}
 {% if messages %}
-  <div class="mb-6 space-y-2">
+  <div class="mb-6 space-y-3">
     {% for message in messages %}
-      <div class="rounded-md border px-4 py-3 text-sm
-        {% if message.tags == 'error' %}border-red-300 bg-red-50 text-red-800
-        {% elif message.tags == 'success' %}border-green-300 bg-green-50 text-green-800
-        {% else %}border-slate-300 bg-white text-slate-700{% endif %}">
-        {{ message }}
+      <div class="flex items-start gap-3 rounded-lg border p-4 text-sm
+        {% if message.tags == 'error' %}border-red-200 bg-red-50 text-red-800
+        {% elif message.tags == 'success' %}border-green-200 bg-green-50 text-green-800
+        {% elif message.tags == 'warning' %}border-amber-200 bg-amber-50 text-amber-800
+        {% else %}border-primary-200 bg-primary-50 text-primary-800{% endif %}"
+        role="alert">
+        <span class="mt-px flex-shrink-0">
+          {% if message.tags == 'error' %}{% icon "x-circle" %}
+          {% elif message.tags == 'success' %}{% icon "check-circle" %}
+          {% elif message.tags == 'warning' %}{% icon "exclamation" %}
+          {% else %}{% icon "information-circle" %}{% endif %}
+        </span>
+        <div class="flex-1 font-medium">{{ message }}</div>
       </div>
     {% endfor %}
   </div>

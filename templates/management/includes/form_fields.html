@@ -1,27 +1,32 @@
+{% load i18n ui %}
 {% if form.non_field_errors %}
-  <div class="rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
-    {{ form.non_field_errors }}
+  <div class="flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+       role="alert">
+    <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+    <div class="flex-1 font-medium">{{ form.non_field_errors }}</div>
   </div>
 {% endif %}
 
 {% for field in form %}
   <div>
     {% if field.field.widget.input_type == "checkbox" %}
-      <label class="flex items-center gap-2 text-sm font-medium text-slate-700">
-        {{ field }}
-        {{ field.label }}
-      </label>
+      <div class="flex items-start gap-2">
+        <div class="flex h-5 items-center">{{ field }}</div>
+        <label for="{{ field.id_for_label }}" class="text-sm font-medium text-gray-900">
+          {{ field.label }}
+        </label>
+      </div>
     {% else %}
-      <label for="{{ field.id_for_label }}" class="mb-1 block text-sm font-medium text-slate-700">
+      <label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium text-gray-900">
         {{ field.label }}
       </label>
       {{ field }}
     {% endif %}
     {% if field.help_text %}
-      <p class="mt-1 text-xs text-slate-400">{{ field.help_text }}</p>
+      <p class="mt-1 text-xs text-gray-500">{{ field.help_text }}</p>
     {% endif %}
     {% for error in field.errors %}
-      <p class="mt-1 text-xs text-red-600">{{ error }}</p>
+      <p class="mt-1 text-xs font-medium text-red-600">{{ error }}</p>
     {% endfor %}
   </div>
 {% endfor %}

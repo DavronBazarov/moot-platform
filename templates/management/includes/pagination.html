@@ -1,20 +1,22 @@
-{% load i18n %}
+{% load i18n ui %}
 {% if is_paginated %}
-  <div class="mt-4 flex items-center justify-between text-sm text-slate-500">
-    <div>
+  <div class="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
+    <span class="text-sm text-gray-500">
       {% blocktranslate with number=page_obj.number total_pages=page_obj.paginator.num_pages total=page_obj.paginator.count %}Page {{ number }} of {{ total_pages }} ({{ total }} total){% endblocktranslate %}
-    </div>
-    <div class="flex items-center gap-2">
+    </span>
+    <div class="flex items-center gap-1">
       {% if page_obj.has_previous %}
         <a href="?page={{ page_obj.previous_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}"
-           class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50">
-          {% translate "Previous" %}
+           class="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-2
+                  text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-primary-700">
+          {% icon "chevron-left" "h-4 w-4" %}{% translate "Previous" %}
         </a>
       {% endif %}
       {% if page_obj.has_next %}
         <a href="?page={{ page_obj.next_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}"
-           class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-50">
-          {% translate "Next" %}
+           class="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-2
+                  text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-primary-700">
+          {% translate "Next" %}{% icon "chevron-right" "h-4 w-4" %}
         </a>
       {% endif %}
     </div>

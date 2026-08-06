@@ -10,13 +10,8 @@ from typing import Any
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.form_styles import CHECKBOX_CLASSES, INPUT_CLASSES
 from apps.written_evaluations.models import CRITERIA_MAX
-
-INPUT_CLASSES = (
-    "w-full rounded-md border border-slate-300 px-3 py-2 text-sm "
-    "focus:border-slate-500 focus:outline-none"
-)
-CHECKBOX_CLASSES = "mt-0.5 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-500"
 
 CRITERION_LABELS = {
     "legal_analysis_score": _("Legal analysis"),

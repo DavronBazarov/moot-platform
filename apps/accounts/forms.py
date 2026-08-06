@@ -4,10 +4,7 @@ from django.contrib.auth.forms import AuthenticationForm, PasswordResetForm, Set
 from django.forms import CharField, EmailField, EmailInput, PasswordInput
 from django.utils.translation import gettext_lazy as _
 
-INPUT_CLASSES = (
-    "w-full rounded-md border border-slate-300 px-3 py-2 text-sm "
-    "focus:border-slate-500 focus:outline-none"
-)
+from apps.common.form_styles import INPUT_CLASSES
 
 
 class EmailAuthenticationForm(AuthenticationForm):

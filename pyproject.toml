@@ -10,6 +10,8 @@ ignore = ["S101"]
 [tool.ruff.lint.per-file-ignores]
 "config/settings/*" = ["F403", "F405"]
 "apps/*/tests/*" = ["S105", "S106"]
+# Generatsiya qilingan ikonka registri — SVG yo'llari uzun, formatlanmaydi
+"apps/common/templatetags/icons.py" = ["E501"]
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.test"

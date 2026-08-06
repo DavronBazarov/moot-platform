@@ -1,13 +1,24 @@
-{% load i18n %}
+{% load i18n ui %}
 {% translate "Search…" as default_search_placeholder %}
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-  <form method="get" class="flex-1 max-w-sm">
-    <input type="search" name="q" value="{{ q }}"
-           placeholder="{{ search_placeholder|default:default_search_placeholder }}"
-           class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm">
+  <form method="get" class="max-w-sm flex-1">
+    <label for="toolbar-search" class="sr-only">{% translate "Search" %}</label>
+    <div class="relative">
+      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+        {% icon "search" "h-4 w-4 text-gray-400" %}
+      </div>
+      <input type="search" name="q" id="toolbar-search" value="{{ q }}"
+             placeholder="{{ search_placeholder|default:default_search_placeholder }}"
+             class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 pl-10 text-sm
+                    text-gray-900 focus:border-primary-500 focus:ring-primary-500">
+    </div>
   </form>
-  <a href="{{ create_url }}"
-     class="whitespace-nowrap rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white hover:bg-slate-700">
-    {{ create_label }}
-  </a>
+  {% if create_url %}
+    <a href="{{ create_url }}"
+       class="inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-primary-700 px-4 py-2.5
+              text-sm font-medium text-white hover:bg-primary-800 focus:outline-none
+              focus:ring-4 focus:ring-primary-300">
+      {% icon "plus" "h-4 w-4" %}{{ create_label }}
+    </a>
+  {% endif %}
 </div>

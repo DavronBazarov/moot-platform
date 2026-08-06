@@ -17,18 +17,8 @@ from django.forms import (
 )
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
 from apps.memorandums.models import AIDeclaration
-
-INPUT_CLASSES = (
-    "w-full rounded-md border border-slate-300 px-3 py-2 text-sm "
-    "focus:border-slate-500 focus:outline-none"
-)
-CHECKBOX_CLASSES = "mt-0.5 h-4 w-4 rounded border-slate-300 text-slate-900 focus:ring-slate-500"
-FILE_INPUT_CLASSES = (
-    "block w-full text-sm text-slate-600 "
-    "file:mr-3 file:rounded-md file:border-0 file:bg-slate-100 file:px-3 file:py-1.5 "
-    "file:text-sm file:font-medium hover:file:bg-slate-200"
-)
 
 
 def _style(fields) -> None:

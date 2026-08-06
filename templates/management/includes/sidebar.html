@@ -1,99 +1,124 @@
-{% load i18n %}
-<nav class="space-y-6 rounded-md border border-slate-200 bg-white p-4 text-sm">
-  <div>
-    <a href="{% url 'common:management-dashboard' %}"
-       class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-      {% translate "Dashboard" %}
-    </a>
-  </div>
+{% load i18n ui %}
+{% comment %}
+Admin panelning chap menyusi. Guruhlar yig'iladi/yoyiladi (Flowbite collapse);
+joriy sahifa qaysi guruhda bo'lsa, o'sha guruh ochiq holda ochiladi.
+Faol holat `request.path` bo'yicha aniqlanadi — til prefiksi (/ru/...) ham to'g'ri ishlaydi.
+{% endcomment %}
+<aside id="admin-sidebar" aria-label="{% translate 'Sidebar' %}"
+       class="fixed left-0 top-0 z-40 h-screen w-64 -translate-x-full border-r border-gray-200
+              bg-white pt-16 transition-transform lg:translate-x-0">
+  <div class="h-full overflow-y-auto px-3 pb-4 pt-5">
+    <ul class="space-y-2 text-sm">
 
-  <div>
-    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{% translate "Competition" %}</p>
-    <div class="mt-1 space-y-1">
-      <a href="{% url 'competitions:season_list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Seasons" %}
-      </a>
-    </div>
-  </div>
+      <li>
+        <a href="{% url 'common:management-dashboard' %}"
+           class="nav-item group {% if request.path|slice:'-12:' == '/management/' %}nav-item-active{% endif %}">
+          {% icon "view-grid" "nav-icon" %}
+          <span class="ml-3">{% translate "Dashboard" %}</span>
+        </a>
+      </li>
 
-  <div>
-    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{% translate "Content" %}</p>
-    <div class="mt-1 space-y-1">
-      <a href="{% url 'content_mgmt:news_list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "News" %}
-      </a>
-      <a href="{% url 'content_mgmt:documents_list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Documents" %}
-      </a>
-      <a href="{% url 'content_mgmt:media_list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Media" %}
-      </a>
-      <a href="{% url 'content_mgmt:sponsors_list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Sponsors" %}
-      </a>
-      <a href="{% url 'content_mgmt:opportunities_list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Opportunities" %}
-      </a>
-      <a href="{% url 'cases_mgmt:list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Case / Fabula" %}
-      </a>
-      <a href="{% url 'cases_mgmt:batches' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Clarifications" %}
-      </a>
-    </div>
-  </div>
+      {# ── Ishtirokchilar ────────────────────────────────────────────── #}
+      <li>
+        <button type="button" data-collapse-toggle="grp-participants"
+                class="nav-item group w-full">
+          {% icon "user-group" "nav-icon" %}
+          <span class="ml-3 flex-1 text-left">{% translate "Participants" %}</span>
+          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+        </button>
+        <ul id="grp-participants" class="space-y-1 py-2
+            {% if '/management/teams' not in request.path and '/management/judges' not in request.path and '/management/institutions' not in request.path %}hidden{% endif %}">
+          <li><a href="{% url 'teams_mgmt:list' %}" class="nav-item pl-11 {% if '/management/teams' in request.path %}nav-item-active{% endif %}">{% translate "Teams" %}</a></li>
+          <li><a href="{% url 'judges_mgmt:list' %}" class="nav-item pl-11 {% if '/management/judges/' in request.path and 'conflicts' not in request.path %}nav-item-active{% endif %}">{% translate "Judges" %}</a></li>
+          <li><a href="{% url 'judges_mgmt:conflicts' %}" class="nav-item pl-11 {% if 'conflicts' in request.path %}nav-item-active{% endif %}">{% translate "Conflicts of interest" %}</a></li>
+          <li><a href="{% url 'institutions_mgmt:list' %}" class="nav-item pl-11 {% if '/management/institutions' in request.path %}nav-item-active{% endif %}">{% translate "Institutions" %}</a></li>
+        </ul>
+      </li>
 
-  <div>
-    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">{% translate "Coming soon" %}</p>
-    <div class="mt-1 space-y-1">
-      <a href="{% url 'teams_mgmt:list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Teams" %}
-      </a>
-      <a href="{% url 'institutions_mgmt:list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Institutions" %}
-      </a>
-      <a href="{% url 'judges_mgmt:list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Judges" %}
-      </a>
-      <a href="{% url 'memorandums_mgmt:list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Memorandums" %}
-      </a>
-      <a href="{% url 'wev_mgmt:list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Written Evaluations" %}
-      </a>
-      <a href="{% url 'rounds_mgmt:stages' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Oral Rounds" %}
-      </a>
-      <a href="{% url 'appeals_mgmt:list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Appeals" %}
-      </a>
-      <a href="{% url 'results_mgmt:dashboard' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Results" %}
-      </a>
-      <a href="{% url 'certs_mgmt:list' %}"
-         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
-        {% translate "Certificates" %}
-      </a>
-      <a href="{% url 'reports:hub' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">{% translate "Reports" %}</a>
-      <a href="{% url 'reports:statistics' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">{% translate "Statistics" %}</a>
-      <a href="{% url 'notifications_mgmt:emails_list' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">{% translate "Email Log" %}</a>
-      <a href="{% url 'audit_mgmt:list' %}" class="block rounded-md px-3 py-2 text-slate-700 hover:bg-slate-100">{% translate "Audit" %}</a>
-    </div>
+      {# ── Musobaqa ──────────────────────────────────────────────────── #}
+      <li>
+        <button type="button" data-collapse-toggle="grp-competition"
+                class="nav-item group w-full">
+          {% icon "collection" "nav-icon" %}
+          <span class="ml-3 flex-1 text-left">{% translate "Competition" %}</span>
+          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+        </button>
+        <ul id="grp-competition" class="space-y-1 py-2
+            {% if '/management/seasons' not in request.path and '/management/cases' not in request.path %}hidden{% endif %}">
+          <li><a href="{% url 'competitions:season_list' %}" class="nav-item pl-11 {% if '/management/seasons' in request.path %}nav-item-active{% endif %}">{% translate "Seasons" %}</a></li>
+          <li><a href="{% url 'cases_mgmt:list' %}" class="nav-item pl-11 {% if '/management/cases/' in request.path and 'batches' not in request.path and 'questions' not in request.path %}nav-item-active{% endif %}">{% translate "Case / Fabula" %}</a></li>
+          <li><a href="{% url 'cases_mgmt:batches' %}" class="nav-item pl-11 {% if 'batches' in request.path %}nav-item-active{% endif %}">{% translate "Clarifications" %}</a></li>
+          <li><a href="{% url 'cases_mgmt:questions' %}" class="nav-item pl-11 {% if 'questions' in request.path %}nav-item-active{% endif %}">{% translate "Questions" %}</a></li>
+        </ul>
+      </li>
+
+      {# ── Baholash ──────────────────────────────────────────────────── #}
+      <li>
+        <button type="button" data-collapse-toggle="grp-evaluation"
+                class="nav-item group w-full">
+          {% icon "clipboard-list" "nav-icon" %}
+          <span class="ml-3 flex-1 text-left">{% translate "Evaluation" %}</span>
+          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+        </button>
+        <ul id="grp-evaluation" class="space-y-1 py-2
+            {% if '/management/memorandums' not in request.path and '/management/written-evaluations' not in request.path and '/management/rounds' not in request.path and '/management/appeals' not in request.path %}hidden{% endif %}">
+          <li><a href="{% url 'memorandums_mgmt:list' %}" class="nav-item pl-11 {% if '/management/memorandums' in request.path %}nav-item-active{% endif %}">{% translate "Memorandums" %}</a></li>
+          <li><a href="{% url 'wev_mgmt:list' %}" class="nav-item pl-11 {% if '/management/written-evaluations' in request.path %}nav-item-active{% endif %}">{% translate "Written evaluations" %}</a></li>
+          <li><a href="{% url 'rounds_mgmt:stages' %}" class="nav-item pl-11 {% if '/management/rounds' in request.path %}nav-item-active{% endif %}">{% translate "Oral rounds" %}</a></li>
+          <li><a href="{% url 'appeals_mgmt:list' %}" class="nav-item pl-11 {% if '/management/appeals' in request.path %}nav-item-active{% endif %}">{% translate "Appeals" %}</a></li>
+        </ul>
+      </li>
+
+      {# ── Yakun ─────────────────────────────────────────────────────── #}
+      <li>
+        <button type="button" data-collapse-toggle="grp-outcome"
+                class="nav-item group w-full">
+          {% icon "badge-check" "nav-icon" %}
+          <span class="ml-3 flex-1 text-left">{% translate "Outcome" %}</span>
+          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+        </button>
+        <ul id="grp-outcome" class="space-y-1 py-2
+            {% if '/management/results' not in request.path and '/management/certificates' not in request.path %}hidden{% endif %}">
+          <li><a href="{% url 'results_mgmt:dashboard' %}" class="nav-item pl-11 {% if '/management/results' in request.path %}nav-item-active{% endif %}">{% translate "Results" %}</a></li>
+          <li><a href="{% url 'certs_mgmt:list' %}" class="nav-item pl-11 {% if '/management/certificates' in request.path %}nav-item-active{% endif %}">{% translate "Certificates" %}</a></li>
+        </ul>
+      </li>
+
+      {# ── Kontent ───────────────────────────────────────────────────── #}
+      <li>
+        <button type="button" data-collapse-toggle="grp-content"
+                class="nav-item group w-full">
+          {% icon "newspaper" "nav-icon" %}
+          <span class="ml-3 flex-1 text-left">{% translate "Content" %}</span>
+          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+        </button>
+        <ul id="grp-content" class="space-y-1 py-2
+            {% if '/management/news' not in request.path and '/management/documents' not in request.path and '/management/media' not in request.path and '/management/sponsors' not in request.path and '/management/opportunities' not in request.path %}hidden{% endif %}">
+          <li><a href="{% url 'content_mgmt:news_list' %}" class="nav-item pl-11 {% if '/management/news' in request.path %}nav-item-active{% endif %}">{% translate "News" %}</a></li>
+          <li><a href="{% url 'content_mgmt:documents_list' %}" class="nav-item pl-11 {% if '/management/documents' in request.path %}nav-item-active{% endif %}">{% translate "Documents" %}</a></li>
+          <li><a href="{% url 'content_mgmt:media_list' %}" class="nav-item pl-11 {% if '/management/media' in request.path %}nav-item-active{% endif %}">{% translate "Media" %}</a></li>
+          <li><a href="{% url 'content_mgmt:sponsors_list' %}" class="nav-item pl-11 {% if '/management/sponsors' in request.path %}nav-item-active{% endif %}">{% translate "Sponsors" %}</a></li>
+          <li><a href="{% url 'content_mgmt:opportunities_list' %}" class="nav-item pl-11 {% if '/management/opportunities' in request.path %}nav-item-active{% endif %}">{% translate "Opportunities" %}</a></li>
+        </ul>
+      </li>
+
+      {# ── Nazorat ───────────────────────────────────────────────────── #}
+      <li>
+        <button type="button" data-collapse-toggle="grp-oversight"
+                class="nav-item group w-full">
+          {% icon "shield-check" "nav-icon" %}
+          <span class="ml-3 flex-1 text-left">{% translate "Oversight" %}</span>
+          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+        </button>
+        <ul id="grp-oversight" class="space-y-1 py-2
+            {% if '/management/reports' not in request.path and '/management/emails' not in request.path and '/management/audit' not in request.path %}hidden{% endif %}">
+          <li><a href="{% url 'reports:hub' %}" class="nav-item pl-11 {% if '/management/reports/' in request.path and 'statistics' not in request.path %}nav-item-active{% endif %}">{% translate "Reports" %}</a></li>
+          <li><a href="{% url 'reports:statistics' %}" class="nav-item pl-11 {% if 'statistics' in request.path %}nav-item-active{% endif %}">{% translate "Statistics" %}</a></li>
+          <li><a href="{% url 'notifications_mgmt:emails_list' %}" class="nav-item pl-11 {% if '/management/emails' in request.path %}nav-item-active{% endif %}">{% translate "Email log" %}</a></li>
+          <li><a href="{% url 'audit_mgmt:list' %}" class="nav-item pl-11 {% if '/management/audit' in request.path %}nav-item-active{% endif %}">{% translate "Audit log" %}</a></li>
+        </ul>
+      </li>
+
+    </ul>
   </div>
-</nav>
+</aside>
