@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Rules and Regulations — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-3xl font-bold tracking-tight">Rules and Regulations</h1>
+  <p class="mt-2 text-slate-600">
+    The regulation, competition rules and evaluation criteria governing the competition.
+  </p>
+</div>
+
+{% if documents %}
+  <div class="overflow-hidden rounded-md border border-slate-200 bg-white">
+    <ul class="divide-y divide-slate-200">
+      {% for document in documents %}
+        <li class="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
+          <div>
+            <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100
+                         px-2.5 py-0.5 text-xs font-medium text-slate-700">
+              {{ document.get_type_display }}
+            </span>
+            <p class="mt-1 font-medium text-slate-900">{{ document.title }}</p>
+            {% if document.description %}
+              <p class="mt-1 text-sm text-slate-500">{{ document.description }}</p>
+            {% endif %}
+            <p class="mt-1 text-xs text-slate-400">
+              {% if document.version %}Version {{ document.version }} &middot; {% endif %}
+              {% if document.published_at %}
+                Published {{ document.published_at|date:"d M Y" }}
+              {% else %}
+                Publication date not set
+              {% endif %}
+            </p>
+          </div>
+          <a href="{{ document.file.url }}"
+             class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium
+                    text-slate-700 hover:bg-slate-100">
+            Download
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+{% else %}
+  <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
+    No rules documents published yet.
+  </p>
+{% endif %}
+{% endblock %}

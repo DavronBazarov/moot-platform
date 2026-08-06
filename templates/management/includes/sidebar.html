@@ -1,0 +1,60 @@
+<nav class="space-y-6 rounded-md border border-slate-200 bg-white p-4 text-sm">
+  <div>
+    <a href="{% url 'common:management-dashboard' %}"
+       class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+      Dashboard
+    </a>
+  </div>
+
+  <div>
+    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Competition</p>
+    <div class="mt-1 space-y-1">
+      <a href="{% url 'competitions:season_list' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        Seasons
+      </a>
+    </div>
+  </div>
+
+  <div>
+    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Content</p>
+    <div class="mt-1 space-y-1">
+      <a href="{% url 'content_mgmt:news_list' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        News
+      </a>
+      <a href="{% url 'content_mgmt:documents_list' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        Documents
+      </a>
+      <a href="{% url 'content_mgmt:media_list' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        Media
+      </a>
+      <a href="{% url 'content_mgmt:sponsors_list' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        Sponsors
+      </a>
+      <a href="{% url 'content_mgmt:opportunities_list' %}"
+         class="block rounded-md px-3 py-2 font-medium text-slate-700 hover:bg-slate-100">
+        Opportunities
+      </a>
+    </div>
+  </div>
+
+  <div>
+    <p class="px-3 text-xs font-semibold uppercase tracking-wide text-slate-400">Coming soon</p>
+    <div class="mt-1 space-y-1">
+      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Teams</span>
+      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Judges</span>
+      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Memorandums</span>
+      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Evaluations</span>
+      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Rounds</span>
+      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Appeals</span>
+      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Results</span>
+      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Certificates</span>
+      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Reports</span>
+      <span class="block cursor-not-allowed rounded-md px-3 py-2 text-slate-400">Audit</span>
+    </div>
+  </div>
+</nav>

@@ -1,8 +1,8 @@
-{% extends "base.html" %}
+{% extends "management/base.html" %}
 
 {% block title %}{% if season %}Edit Season{% else %}New Season{% endif %} — Management{% endblock %}
 
-{% block content %}
+{% block management_content %}
 <div class="mb-6">
   <a href="{% url 'competitions:season_list' %}" class="text-sm text-slate-500 hover:underline">&larr; Seasons</a>
   <h1 class="mt-2 text-2xl font-bold tracking-tight">

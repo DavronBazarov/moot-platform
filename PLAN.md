@@ -44,14 +44,14 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 - [x] **16.** Timezone-aware sanalar, `Asia/Tashkent` default, lokal ko'rsatish (FR-SEA-004)
 
 ### F2 — Ochiq portal (17–24) [hammasi parallel]
-- [ ] **17.** Bosh sahifa: mavsum holati, muddatlar, yangiliklar, CTA (FR-PUB-001)
-- [ ] **18.** `OfficialDocument` + ochiq hujjatlar sahifasi (FR-PUB-002)
-- [ ] **19.** `NewsPost` CRUD + rejalashtirilgan e'lon (Celery beat) (FR-PUB-003)
-- [ ] **20.** `MediaItem` galereya (foto/video/translyatsiya) (FR-PUB-004)
-- [ ] **21.** `Sponsor` boshqaruvi + ko'rsatish tartibi (FR-PUB-005)
-- [ ] **22.** `Opportunity` axborot sahifasi (FR-PUB-006)
-- [ ] **23.** Statik sahifalar: About, Rules, Calendar, Contact
-- [ ] **24.** `/management/` panel skeleti: dashboard, navigatsiya, jadval komponenti (qidiruv/filter/pagination)
+- [x] **17.** Bosh sahifa: mavsum holati, muddatlar, yangiliklar, CTA (FR-PUB-001)
+- [x] **18.** `OfficialDocument` + ochiq hujjatlar sahifasi (FR-PUB-002)
+- [x] **19.** `NewsPost` CRUD + rejalashtirilgan e'lon (Celery beat) (FR-PUB-003)
+- [x] **20.** `MediaItem` galereya (foto/video/translyatsiya) (FR-PUB-004)
+- [x] **21.** `Sponsor` boshqaruvi + ko'rsatish tartibi (FR-PUB-005)
+- [x] **22.** `Opportunity` axborot sahifasi (FR-PUB-006)
+- [x] **23.** Statik sahifalar: About, Rules, Calendar, Contact
+- [x] **24.** `/management/` panel skeleti: dashboard, navigatsiya, jadval komponenti (qidiruv/filter/pagination)
 
 ### F3 — Jamoa registratsiyasi (25–33)
 - [ ] **25.** `Institution` + normalized_name + admin merge (§12.3)

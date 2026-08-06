@@ -17,6 +17,14 @@
              class="h-10 w-10">
         <span class="text-lg font-semibold tracking-tight">International Digital Law Moot</span>
       </a>
+      <nav class="hidden items-center gap-5 text-sm text-slate-600 md:flex">
+        <a href="{% url 'content:about' %}" class="hover:text-slate-900">About</a>
+        <a href="{% url 'content:news_list' %}" class="hover:text-slate-900">News</a>
+        <a href="{% url 'content:calendar' %}" class="hover:text-slate-900">Calendar</a>
+        <a href="{% url 'content:documents' %}" class="hover:text-slate-900">Documents</a>
+        <a href="{% url 'content:opportunities' %}" class="hover:text-slate-900">Opportunities</a>
+        <a href="{% url 'content:contact' %}" class="hover:text-slate-900">Contact</a>
+      </nav>
       <nav class="flex items-center gap-4 text-sm">
         {% if user.is_authenticated %}
           <span class="text-slate-500">{{ user.email }}</span>

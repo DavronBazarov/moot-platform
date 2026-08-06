@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Official Documents — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mb-8">
+  <h1 class="text-3xl font-bold tracking-tight">Official Documents</h1>
+  <p class="mt-2 text-slate-600">Regulations, rules, evaluation criteria and other official files.</p>
+</div>
+
+{% if document_groups %}
+  <div class="space-y-10">
+    {% for label, documents in document_groups %}
+      <section>
+        <h2 class="mb-4 text-xl font-semibold tracking-tight">{{ label }}</h2>
+        <div class="overflow-hidden rounded-md border border-slate-200 bg-white">
+          <ul class="divide-y divide-slate-200">
+            {% for document in documents %}
+              <li class="flex flex-wrap items-center justify-between gap-2 px-5 py-4">
+                <div>
+                  <p class="font-medium text-slate-900">{{ document.title }}</p>
+                  {% if document.description %}
+                    <p class="mt-1 text-sm text-slate-500">{{ document.description }}</p>
+                  {% endif %}
+                  <p class="mt-1 text-xs text-slate-400">
+                    {% if document.version %}Version {{ document.version }} &middot; {% endif %}
+                    {% if document.published_at %}
+                      Published {{ document.published_at|date:"d M Y" }}
+                    {% else %}
+                      Publication date not set
+                    {% endif %}
+                  </p>
+                </div>
+                <a href="{{ document.file.url }}"
+                   class="shrink-0 rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium
+                          text-slate-700 hover:bg-slate-100">
+                  Download
+                </a>
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="rounded-md border border-slate-200 bg-white px-4 py-6 text-center text-slate-400">
+    No public documents available yet.
+  </p>
+{% endif %}
+{% endblock %}

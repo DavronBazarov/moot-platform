@@ -1,0 +1,39 @@
+from django.db.models import QuerySet
+from django.utils import timezone
+
+from apps.content.models import (
+    MediaItem,
+    NewsPost,
+    NewsStatus,
+    OfficialDocument,
+    Opportunity,
+    Sponsor,
+)
+
+
+def published_news(limit: int | None = None) -> QuerySet[NewsPost]:
+    """TZ FR-PUB-003: e'lon qilingan (published, vaqti kelgan) yangiliklar."""
+    queryset = NewsPost.objects.filter(
+        status=NewsStatus.PUBLISHED, published_at__lte=timezone.now()
+    ).order_by("-published_at")
+    return queryset[:limit] if limit is not None else queryset
+
+
+def public_documents() -> QuerySet[OfficialDocument]:
+    """TZ FR-PUB-002: ommaga ochiq rasmiy hujjatlar."""
+    return OfficialDocument.objects.filter(is_public=True)
+
+
+def active_sponsors() -> QuerySet[Sponsor]:
+    """TZ FR-PUB-005: faol homiy/hamkorlar, ko'rsatish tartibida (Meta.ordering)."""
+    return Sponsor.objects.filter(is_active=True)
+
+
+def active_opportunities() -> QuerySet[Opportunity]:
+    """TZ FR-PUB-006: faol imkoniyatlar (grant, stipendiya, stajirovka va h.k.)."""
+    return Opportunity.objects.filter(is_active=True)
+
+
+def published_media() -> QuerySet[MediaItem]:
+    """TZ FR-PUB-004: e'lon qilingan (published_at kelgan) media elementlari."""
+    return MediaItem.objects.filter(published_at__lte=timezone.now())

@@ -2,6 +2,8 @@
 {% load static %}
 
 {% block content %}
+
+{# -- Hero ------------------------------------------------------------- #}
 <section class="py-16 text-center">
   <img src="{% static 'img/logo_uz-512.png' %}" alt="Tashkent State University of Law"
        class="mx-auto mb-8 h-28 w-28">
@@ -12,6 +14,134 @@
     Official electronic platform of the international moot competition in digital law,
     organized by Tashkent State University of Law.
   </p>
-  <p class="mt-8 text-sm text-slate-400">Platform under construction — season pages coming soon.</p>
+
+  {% if current_season %}
+    <p class="mt-6">
+      <span class="inline-flex items-center rounded-full border border-slate-300 bg-slate-100
+                   px-3 py-1 text-sm font-medium text-slate-700">
+        {{ current_season.name }} &middot; {{ current_season.get_status_display }}
+      </span>
+    </p>
+  {% endif %}
+
+  <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+    <a href="#" aria-disabled="true" role="link" tabindex="-1"
+       title="Registration opens soon"
+       class="cursor-not-allowed rounded-md bg-slate-900 px-5 py-2.5 text-sm font-medium
+              text-white opacity-50">
+      Team Registration
+    </a>
+    <a href="#" aria-disabled="true" role="link" tabindex="-1"
+       title="Registration opens soon"
+       class="cursor-not-allowed rounded-md border border-slate-300 px-5 py-2.5 text-sm font-medium
+              text-slate-700 opacity-50">
+      Judge Registration
+    </a>
+  </div>
 </section>
+
+{# -- Upcoming deadlines ------------------------------------------------- #}
+{% if upcoming_deadlines %}
+  <section class="border-t border-slate-200 py-12">
+    <h2 class="text-xl font-semibold tracking-tight">Key Upcoming Deadlines</h2>
+    <div class="mt-6 grid gap-4 sm:grid-cols-3">
+      {% for deadline in upcoming_deadlines|slice:":3" %}
+        <div class="rounded-md border border-slate-200 bg-white p-5">
+          <p class="text-sm font-medium text-slate-900">{{ deadline.get_type_display }}</p>
+          <p class="mt-1 text-sm text-slate-600">
+            {{ deadline.ends_at|date:"D, d M Y H:i" }}
+            {% if current_season %}({{ current_season.timezone }}){% endif %}
+          </p>
+          {% if deadline.is_hard_deadline %}
+            <p class="mt-2 text-xs font-medium uppercase tracking-wide text-slate-400">
+              Hard deadline
+            </p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    {% url 'content:calendar' as calendar_url %}
+    {% if calendar_url %}
+      <a href="{{ calendar_url }}" class="mt-6 inline-block text-sm font-medium text-slate-900 hover:underline">
+        View full calendar &rarr;
+      </a>
+    {% endif %}
+  </section>
+{% endif %}
+
+{# -- Latest news --------------------------------------------------------- #}
+{% if latest_news %}
+  <section class="border-t border-slate-200 py-12">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-semibold tracking-tight">Latest News</h2>
+      {% url 'content:news_list' as news_list_url %}
+      {% if news_list_url %}
+        <a href="{{ news_list_url }}" class="text-sm font-medium text-slate-900 hover:underline">
+          All news &rarr;
+        </a>
+      {% endif %}
+    </div>
+    <div class="mt-6 grid gap-6 md:grid-cols-3">
+      {% for news in latest_news %}
+        <article class="flex flex-col overflow-hidden rounded-md border border-slate-200 bg-white">
+          {% if news.cover_image %}
+            <img src="{{ news.cover_image.url }}" alt="{{ news.title }}" class="h-36 w-full object-cover">
+          {% endif %}
+          <div class="flex flex-1 flex-col p-5">
+            <p class="text-xs font-medium uppercase tracking-wide text-slate-400">
+              {{ news.published_at|date:"D, d M Y" }}
+            </p>
+            <h3 class="mt-2 font-semibold">
+              {% url 'content:news_detail' news.slug as news_detail_url %}
+              {% if news_detail_url %}
+                <a href="{{ news_detail_url }}" class="hover:underline">{{ news.title }}</a>
+              {% else %}
+                {{ news.title }}
+              {% endif %}
+            </h3>
+            {% if news.excerpt %}
+              <p class="mt-2 flex-1 text-sm text-slate-600">{{ news.excerpt }}</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{# -- Sponsors -------------------------------------------------------- #}
+{% if sponsors %}
+  <section class="border-t border-slate-200 py-12">
+    <div class="flex items-center justify-between">
+      <h2 class="text-xl font-semibold tracking-tight">Sponsors &amp; Partners</h2>
+      {% url 'content:sponsors' as sponsors_url %}
+      {% if sponsors_url %}
+        <a href="{{ sponsors_url }}" class="text-sm font-medium text-slate-900 hover:underline">
+          All sponsors &rarr;
+        </a>
+      {% endif %}
+    </div>
+    <div class="mt-6 flex flex-wrap items-center justify-center gap-8">
+      {% for sponsor in sponsors %}
+        <div class="flex flex-col items-center gap-2">
+          <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}" class="h-12 w-auto object-contain grayscale">
+          <span class="text-xs text-slate-500">{{ sponsor.name }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+{# -- Contact ------------------------------------------------------------ #}
+<section class="border-t border-slate-200 py-8 text-center text-sm text-slate-500">
+  <p>
+    Questions about the competition?
+    <a href="mailto:moot@tsul.uz" class="font-medium text-slate-700 hover:underline">moot@tsul.uz</a>
+    {% url 'content:contact' as contact_url %}
+    {% if contact_url %}
+      &middot; <a href="{{ contact_url }}" class="font-medium text-slate-700 hover:underline">Contact page</a>
+    {% endif %}
+  </p>
+</section>
+
 {% endblock %}
