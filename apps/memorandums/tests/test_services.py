@@ -88,9 +88,7 @@ def test_upload_on_time(team, admin, monkeypatch):
     monkeypatch.setattr(tasks, "_check_docx_metadata", lambda f, w: [])
     set_deadline(team.season, 60)
     memorandum = services.get_or_create_memorandum(team, Side.CLAIMANT)
-    version = services.upload_version(
-        memorandum, pdf(), docx(), actor=team.representative_user
-    )
+    version = services.upload_version(memorandum, pdf(), docx(), actor=team.representative_user)
     memorandum.refresh_from_db()
     assert memorandum.status == MemorandumStatus.SUBMITTED
     assert memorandum.late_minutes == 0
@@ -195,9 +193,7 @@ def test_late_exception_allows_submission(team, admin):
     team.refresh_from_db()
     assert not team.written_stage_disqualified
 
-    version = services.upload_version(
-        memorandum, pdf(), docx(), actor=team.representative_user
-    )
+    version = services.upload_version(memorandum, pdf(), docx(), actor=team.representative_user)
     assert version.version_number == 1
     memorandum.refresh_from_db()
     assert memorandum.status == MemorandumStatus.SUBMITTED

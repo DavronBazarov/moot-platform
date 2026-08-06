@@ -81,16 +81,16 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 - [x] **45.** Yangi hujjat/izoh e'loni emaillari
 
 ### F6 — Memorandum va fayl xavfsizligi (46–55) [46 birinchi, qolgani parallel]
-- [ ] **46.** Private storage + permission-tekshiruvchi download view (hech qachon ochiq `/media/`) (§14.4, §18.4)
-- [ ] **47.** `Memorandum`+`MemorandumVersion` modellari, unique `season+team+side` (§12.8)
-- [ ] **48.** Yuklash UI: PDF+DOCX, progress, versiyalash, faol versiya (FR-MEM-002,003)
-- [ ] **49.** ClamAV skan Celery task + `malware_scan_status` oqimi
-- [ ] **50.** Fayl nomi + PDF/DOCX metadata anonimlik tekshiruvi (pypdf/python-docx) (FR-MEM-005)
-- [ ] **51.** `AIDeclaration` forma (FR-MEM-006)
-- [ ] **52.** Topshirish tasdig'i: raqam, vaqt, email (FR-MEM-004,007)
-- [ ] **53.** Kechikish jarimasi servisi — TZ formulasi, mavsum sozlamasidan (BR-PEN-001..004)
-- [ ] **54.** 24 soat qoidasi: bloklash + `Written Stage Disqualified` + admin istisno (FR-MEM-008)
-- [ ] **55.** Umumiy nosozlik rejimi: ommaviy deadline uzaytirish + audit + e'lon (FR-MEM-009)
+- [x] **46.** Private storage + permission-tekshiruvchi download view (hech qachon ochiq `/media/`) (§14.4, §18.4)
+- [x] **47.** `Memorandum`+`MemorandumVersion` modellari, unique `season+team+side` (§12.8)
+- [x] **48.** Yuklash UI: PDF+DOCX, progress, versiyalash, faol versiya (FR-MEM-002,003)
+- [x] **49.** ClamAV skan Celery task + `malware_scan_status` oqimi
+- [x] **50.** Fayl nomi + PDF/DOCX metadata anonimlik tekshiruvi (pypdf/python-docx) (FR-MEM-005)
+- [x] **51.** `AIDeclaration` forma (FR-MEM-006)
+- [x] **52.** Topshirish tasdig'i: raqam, vaqt, email (FR-MEM-004,007)
+- [x] **53.** Kechikish jarimasi servisi — TZ formulasi, mavsum sozlamasidan (BR-PEN-001..004)
+- [x] **54.** 24 soat qoidasi: bloklash + `Written Stage Disqualified` + admin istisno (FR-MEM-008)
+- [x] **55.** Umumiy nosozlik rejimi: ommaviy deadline uzaytirish + audit + e'lon (FR-MEM-009)
 
 ### F7 — Taqsimlash va yozma baholash (56–63)
 - [ ] **56.** `WrittenAssignment` + "Assign judges" algoritmi: 2 hakam, yuklama, conflict, teng taqsimot (FR-ASG-001,002)

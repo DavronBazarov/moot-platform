@@ -26,9 +26,7 @@ def _forbidden_words(memorandum) -> list[str]:
     words = [w.lower() for w in re.split(r"\W+", memorandum.team.name) if len(w) > 3]
     if memorandum.team.institution:
         words += [
-            w.lower()
-            for w in re.split(r"\W+", memorandum.team.institution.name)
-            if len(w) > 3
+            w.lower() for w in re.split(r"\W+", memorandum.team.institution.name) if len(w) > 3
         ]
     members = memorandum.team.members.filter(is_active=True)
     for member in members:
@@ -81,9 +79,9 @@ def scan_version(version_id: str) -> str:
         ScanStatus,
     )
 
-    version = MemorandumVersion.objects.select_related(
-        "memorandum__team__institution"
-    ).get(pk=version_id)
+    version = MemorandumVersion.objects.select_related("memorandum__team__institution").get(
+        pk=version_id
+    )
     memorandum = version.memorandum
 
     scan_status = _clamav_scan(version.pdf_file)
@@ -105,8 +103,6 @@ def scan_version(version_id: str) -> str:
         version.is_active = True
         version.save(update_fields=["is_active", "updated_at"])
         memorandum.active_version = version
-        memorandum.anonymity_status = (
-            AnonymityStatus.FLAGGED if issues else AnonymityStatus.PASSED
-        )
+        memorandum.anonymity_status = AnonymityStatus.FLAGGED if issues else AnonymityStatus.PASSED
         memorandum.save(update_fields=["active_version", "anonymity_status", "updated_at"])
     return scan_status

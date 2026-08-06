@@ -38,9 +38,7 @@ class SubmissionClosed(Exception):
 def get_or_create_memorandum(team: Team, side: str) -> Memorandum:
     if team.status != TeamStatus.APPROVED:
         raise ValidationError("Only approved teams may submit memoranda.")
-    memorandum, _ = Memorandum.objects.get_or_create(
-        season=team.season, team=team, side=side
-    )
+    memorandum, _ = Memorandum.objects.get_or_create(season=team.season, team=team, side=side)
     return memorandum
 
 
@@ -82,18 +80,14 @@ def _validate_filenames(memorandum: Memorandum, pdf_name: str, editable_name: st
     forbidden_words = [w.lower() for w in re.split(r"\W+", memorandum.team.name) if len(w) > 3]
     if memorandum.team.institution:
         forbidden_words += [
-            w.lower()
-            for w in re.split(r"\W+", memorandum.team.institution.name)
-            if len(w) > 3
+            w.lower() for w in re.split(r"\W+", memorandum.team.institution.name) if len(w) > 3
         ]
     for name, allowed_exts in ((pdf_name, ALLOWED_PDF_EXT), (editable_name, ALLOWED_EDITABLE_EXT)):
         lower = name.lower()
         if not any(lower.endswith(ext) for ext in allowed_exts):
             raise ValidationError(f"File type not allowed: {name}")
         if code.lower() not in lower:
-            raise ValidationError(
-                f"File name must contain your anonymous code {code}: {name}"
-            )
+            raise ValidationError(f"File name must contain your anonymous code {code}: {name}")
         for word in forbidden_words:
             if word in lower:
                 raise ValidationError(
@@ -120,9 +114,7 @@ def upload_version(
     late_minutes = 0
     if deadline and now > deadline.ends_at:
         late_minutes = int((now - deadline.ends_at).total_seconds() // 60)
-        max_hours = int(
-            memorandum.season.scoring_config.late_penalty_config.get("max_hours", 24)
-        )
+        max_hours = int(memorandum.season.scoring_config.late_penalty_config.get("max_hours", 24))
         if late_minutes > max_hours * 60 and not memorandum.late_exception_granted:
             _disqualify(memorandum, actor, late_minutes, request=request)
             raise SubmissionClosed(
@@ -225,7 +217,9 @@ def grant_late_exception(memorandum: Memorandum, actor, reason: str, request=Non
     memorandum.late_exception_reason = reason
     if memorandum.status == MemorandumStatus.DISQUALIFIED:
         memorandum.status = (
-            MemorandumStatus.SUBMITTED if memorandum.submitted_at else MemorandumStatus.NOT_SUBMITTED
+            MemorandumStatus.SUBMITTED
+            if memorandum.submitted_at
+            else MemorandumStatus.NOT_SUBMITTED
         )
         memorandum.team.written_stage_disqualified = False
         memorandum.team.save(update_fields=["written_stage_disqualified", "updated_at"])

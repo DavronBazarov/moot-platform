@@ -20,9 +20,7 @@ def version_file(request, pk, kind: str):
     field_name = FILE_FIELDS.get(kind)
     if field_name is None:
         raise Http404
-    version = get_object_or_404(
-        MemorandumVersion.objects.select_related("memorandum__team"), pk=pk
-    )
+    version = get_object_or_404(MemorandumVersion.objects.select_related("memorandum__team"), pk=pk)
     user = request.user
     team = version.memorandum.team
     is_owner = team.representative_user_id == user.pk
@@ -32,7 +30,5 @@ def version_file(request, pk, kind: str):
     file_field = getattr(version, field_name)
     if not file_field:
         raise Http404
-    original = (
-        version.original_pdf_name if kind == "pdf" else version.original_editable_name
-    )
+    original = version.original_pdf_name if kind == "pdf" else version.original_editable_name
     return FileResponse(file_field.open("rb"), as_attachment=True, filename=original)

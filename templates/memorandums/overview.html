@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Memorandums — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<h1 class="mb-6 text-2xl font-semibold tracking-tight">Memorandums</h1>
+
+<div class="grid gap-6 md:grid-cols-2">
+  {% for card in cards %}
+    <div class="rounded-lg border border-slate-200 bg-white p-6">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-lg font-semibold text-slate-900">{{ card.side_label }}</h2>
+        <span class="rounded-full border px-3 py-1 text-xs font-medium {{ card.status_badge_class }}">
+          {{ card.status_label }}
+        </span>
+      </div>
+
+      {# -- Deadline (TZ §16.8: always shown with timezone) -------------------- #}
+      <p class="mt-3 text-sm text-slate-600">
+        {% if card.deadline %}
+          Deadline:
+          <span class="font-medium text-slate-900">
+            {{ card.deadline.ends_at|date:"Y-m-d H:i" }} (Asia/Tashkent)
+          </span>
+          {% if card.is_past %}
+            <span class="text-red-600">— deadline passed</span>
+          {% else %}
+            <span class="text-slate-500">— {{ card.hours_left|floatformat:1 }}h left</span>
+          {% endif %}
+        {% else %}
+          No deadline configured for this side yet.
+        {% endif %}
+      </p>
+
+      {% if card.memorandum and card.active_version %}
+        {# -- Active version -------------------------------------------------- #}
+        <div class="mt-4 rounded-md border border-slate-200 bg-slate-50 p-4 text-sm">
+          <p class="font-medium text-slate-900">
+            Active version {{ card.active_version.version_number }}
+          </p>
+          <p class="mt-1 text-slate-500">
+            Uploaded {{ card.active_version.uploaded_at|date:"Y-m-d H:i" }} (Asia/Tashkent)
+          </p>
+          <div class="mt-2 flex flex-wrap gap-3">
+            <a href="{% url 'memorandum_files:version-file' card.active_version.pk 'pdf' %}"
+               class="text-slate-700 underline hover:text-slate-900">
+              {{ card.active_version.original_pdf_name }}
+            </a>
+            <a href="{% url 'memorandum_files:version-file' card.active_version.pk 'editable' %}"
+               class="text-slate-700 underline hover:text-slate-900">
+              {{ card.active_version.original_editable_name }}
+            </a>
+          </div>
+          <p class="mt-2">
+            Scan status:
+            <span class="rounded-full border px-2 py-0.5 text-xs font-medium {{ card.scan_badge_class }}">
+              {{ card.scan_status_label }}
+            </span>
+          </p>
+        </div>
+      {% elif card.memorandum %}
+        <p class="mt-4 text-sm text-slate-500">
+          A version was uploaded but has not passed the scan yet — it is not active.
+          See the <a href="{% url 'memorandums:versions' card.side %}" class="underline">version
+          history</a> for status.
+        </p>
+      {% else %}
+        <p class="mt-4 text-sm text-slate-500">No version uploaded yet.</p>
+      {% endif %}
+
+      {% if card.memorandum.late_minutes %}
+        <div class="mt-3 rounded-md border border-orange-300 bg-orange-50 px-3 py-2 text-sm
+                    text-orange-800">
+          Submitted {{ card.memorandum.late_minutes }} minutes late — penalty
+          {{ card.memorandum.penalty_points }} points.
+        </div>
+      {% endif %}
+
+      {% if card.memorandum and card.anonymity_label %}
+        <p class="mt-3 text-sm text-slate-600">
+          Anonymity check:
+          <span class="rounded-full border px-2 py-0.5 text-xs font-medium {{ card.anonymity_badge_class }}">
+            {{ card.anonymity_label }}
+          </span>
+        </p>
+      {% endif %}
+
+      <div class="mt-6 flex flex-wrap gap-3 text-sm">
+        <a href="{% url 'memorandums:upload' card.side %}"
+           class="rounded-md bg-slate-900 px-3 py-1.5 font-medium text-white hover:bg-slate-800">
+          Upload new version
+        </a>
+        {% if card.memorandum %}
+          <a href="{% url 'memorandums:versions' card.side %}"
+             class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
+            Version history
+          </a>
+        {% endif %}
+        <a href="{% url 'memorandums:ai-declaration' card.side %}"
+           class="rounded-md border border-slate-300 px-3 py-1.5 hover:bg-slate-100">
+          AI declaration
+          {% if not card.has_ai_declaration %}<span class="text-orange-600">(not filed)</span>{% endif %}
+        </a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<p class="mt-6">
+  <a href="{% url 'teams:dashboard' %}" class="text-sm text-slate-500 hover:text-slate-700">
+    Back to dashboard
+  </a>
+</p>
+{% endblock %}

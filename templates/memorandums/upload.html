@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Upload {{ side_label }} memorandum — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl">
+  <h1 class="mb-6 text-2xl font-semibold tracking-tight">Upload {{ side_label }} memorandum</h1>
+
+  {% if closed_message %}
+    {# SubmissionClosed (FR-MEM-008): more than the grace period past deadline — no form. #}
+    <div class="rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+      {{ closed_message }}
+    </div>
+    <p class="mt-6">
+      <a href="{% url 'memorandums:overview' %}" class="text-sm text-slate-500 hover:text-slate-700">
+        Back to memorandums
+      </a>
+    </p>
+  {% else %}
+    <p class="mb-4 text-sm text-slate-500">
+      Both the PDF and the editable file must include your team's anonymous code
+      in the filename, and must not reveal your team or institution name.
+    </p>
+
+    {% if form.non_field_errors %}
+      <div class="mb-4 rounded-md border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800">
+        {% for error in form.non_field_errors %}
+          <p>{{ error }}</p>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <form id="upload-form" method="post" enctype="multipart/form-data"
+          action="{% url 'memorandums:upload' side %}" class="space-y-4" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        {% include "teams/_form_field.html" %}
+      {% endfor %}
+
+      {# TZ §16.7: client-side upload progress bar; hidden until a JS upload starts. #}
+      <div id="upload-progress" class="hidden">
+        <div class="h-2 w-full overflow-hidden rounded bg-slate-200">
+          <div id="upload-progress-bar" class="h-2 w-0 bg-slate-900 transition-all"></div>
+        </div>
+        <p id="upload-progress-text" class="mt-1 text-xs text-slate-500">0%</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button type="submit" id="upload-submit"
+                class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white
+                       hover:bg-slate-800">
+          Upload
+        </button>
+        <a href="{% url 'memorandums:overview' %}" class="text-sm text-slate-500 hover:text-slate-700">
+          Cancel
+        </a>
+      </div>
+    </form>
+  {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% if not closed_message %}
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("upload-form");
+  if (!form || !window.XMLHttpRequest || !window.FormData) {
+    // No JS / no XHR support: the form above posts normally, no progress bar.
+    return;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    var progressWrap = document.getElementById("upload-progress");
+    var progressBar = document.getElementById("upload-progress-bar");
+    var progressText = document.getElementById("upload-progress-text");
+    var submitBtn = document.getElementById("upload-submit");
+
+    progressWrap.classList.remove("hidden");
+    progressBar.style.width = "0%";
+    progressText.textContent = "0%";
+    submitBtn.disabled = true;
+
+    var xhr = new XMLHttpRequest();
+    xhr.open("POST", form.getAttribute("action"), true);
+    xhr.setRequestHeader("X-Requested-With", "XMLHttpRequest");
+
+    xhr.upload.addEventListener("progress", function (event) {
+      if (event.lengthComputable) {
+        var pct = Math.round((event.loaded / event.total) * 100);
+        progressBar.style.width = pct + "%";
+        progressText.textContent = pct + "%";
+      }
+    });
+
+    xhr.onload = function () {
+      // The server always returns a full rendered page — success redirects to
+      // the overview (with a flash message baked in), validation failure or a
+      // closed submission re-renders this page. Swap the document either way
+      // so the result looks identical to a normal form POST.
+      document.open();
+      document.write(xhr.responseText);
+      document.close();
+      if (xhr.responseURL) {
+        window.history.replaceState(null, "", xhr.responseURL);
+      }
+    };
+
+    xhr.onerror = function () {
+      submitBtn.disabled = false;
+      progressText.textContent = "Upload failed — check your connection and try again.";
+    };
+
+    xhr.send(new FormData(form));
+  });
+})();
+</script>
+{% endif %}
+{% endblock %}

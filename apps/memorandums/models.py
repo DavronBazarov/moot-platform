@@ -77,9 +77,7 @@ class ScanStatus(models.TextChoices):
 class MemorandumVersion(BaseModel):
     """TZ FR-MEM-003,004: har bir yuklash alohida versiya; oldingilari o'chirilmaydi."""
 
-    memorandum = models.ForeignKey(
-        Memorandum, on_delete=models.CASCADE, related_name="versions"
-    )
+    memorandum = models.ForeignKey(Memorandum, on_delete=models.CASCADE, related_name="versions")
     version_number = models.PositiveIntegerField()
     pdf_file = models.FileField(storage=private_storage, upload_to="memorandums/%Y/")
     editable_file = models.FileField(storage=private_storage, upload_to="memorandums/%Y/")
@@ -93,9 +91,7 @@ class MemorandumVersion(BaseModel):
         max_length=20, choices=ScanStatus.choices, default=ScanStatus.PENDING
     )
     metadata_check_result = models.JSONField(default=dict, blank=True)
-    uploaded_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL
-    )
+    uploaded_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
     upload_started_at = models.DateTimeField(null=True, blank=True)
     uploaded_at = models.DateTimeField(auto_now_add=True)
     is_active = models.BooleanField(default=False)
@@ -125,9 +121,7 @@ class AIDeclaration(BaseModel):
     declaration_file = models.FileField(
         storage=private_storage, upload_to="ai_declarations/%Y/", null=True, blank=True
     )
-    confirmed_by = models.ForeignKey(
-        settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL
-    )
+    confirmed_by = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, on_delete=models.SET_NULL)
     confirmed_at = models.DateTimeField(null=True, blank=True)
 
     def __str__(self) -> str:

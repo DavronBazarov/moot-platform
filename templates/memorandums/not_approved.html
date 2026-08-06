@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Memorandums — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mx-auto max-w-md text-center">
+  <h1 class="mb-4 text-2xl font-semibold tracking-tight">Memorandums</h1>
+  <p class="text-slate-600">
+    Memorandum submission opens once your team application is approved. Your team is
+    currently in "{{ team.get_status_display }}" status — check your
+    <a href="{% url 'teams:dashboard' %}" class="underline hover:text-slate-900">dashboard</a>
+    for details.
+  </p>
+</div>
+{% endblock %}
