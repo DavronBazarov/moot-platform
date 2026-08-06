@@ -20,6 +20,7 @@ urlpatterns = [
     path("", include("apps.content.urls")),
     path("", include("apps.common.urls")),
     path("", include("apps.content.management_urls")),
+    path("", include("apps.teams.file_urls")),
 ]
 
 if settings.DEBUG:

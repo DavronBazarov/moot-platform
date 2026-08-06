@@ -1,0 +1,155 @@
+from django.conf import settings
+from django.db import models
+
+from apps.common.models import BaseModel
+from apps.common.storages import private_storage
+from apps.competitions.models import Season
+from apps.institutions.models import Institution
+
+
+class TeamStatus(models.TextChoices):
+    """TZ FR-TEAM-007: jamoa arizasi holatlari."""
+
+    DRAFT = "draft", "Draft"
+    SUBMITTED = "submitted", "Submitted"
+    UNDER_REVIEW = "under_review", "Under Review"
+    NEEDS_CORRECTION = "needs_correction", "Needs Correction"
+    APPROVED = "approved", "Approved"
+    REJECTED = "rejected", "Rejected"
+    WITHDRAWN = "withdrawn", "Withdrawn"
+    DISQUALIFIED = "disqualified", "Disqualified"
+
+
+class Team(BaseModel):
+    """TZ §12.4: jamoa arizasi va profili."""
+
+    season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="teams")
+    institution = models.ForeignKey(
+        Institution, null=True, blank=True, on_delete=models.SET_NULL, related_name="teams"
+    )
+    name = models.CharField(max_length=255)
+    representative_user = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="teams"
+    )
+    contact_email = models.EmailField()
+    phone = models.CharField(max_length=50, blank=True)
+    status = models.CharField(max_length=30, choices=TeamStatus.choices, default=TeamStatus.DRAFT)
+    anonymous_code = models.CharField(max_length=20, blank=True, default="")
+    submitted_at = models.DateTimeField(null=True, blank=True)
+    approved_at = models.DateTimeField(null=True, blank=True)
+    approved_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="approved_teams",
+    )
+    rejection_reason = models.TextField(blank=True)
+    admin_comment = models.TextField(blank=True)
+    written_stage_disqualified = models.BooleanField(default=False)
+    consent_confirmed = models.BooleanField(default=False)
+
+    class Meta:
+        ordering = ["-created_at"]
+        constraints = [
+            # Bitta mas'ul vakil — bitta mavsumda bitta jamoa (TZ §6.2)
+            models.UniqueConstraint(
+                fields=["season", "representative_user"], name="uniq_representative_per_season"
+            ),
+            # Shifr mavsum ichida takrorlanmaydi (FR-TEAM-010)
+            models.UniqueConstraint(
+                fields=["season", "anonymous_code"],
+                name="uniq_anonymous_code_per_season",
+                condition=~models.Q(anonymous_code=""),
+            ),
+        ]
+
+    def __str__(self) -> str:
+        return f"{self.name} ({self.season.year})"
+
+
+class StudyLevel(models.TextChoices):
+    BACHELOR = "bachelor", "Bachelor"
+    MASTER = "master", "Master"
+    OTHER = "other", "Other"
+
+
+class TeamMember(BaseModel):
+    """TZ FR-TEAM-004: jamoa a'zosi (talaba). Hujjatlar — maxfiy storage'da."""
+
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="members")
+    first_name = models.CharField(max_length=150)
+    last_name = models.CharField(max_length=150)
+    middle_name = models.CharField(max_length=150, blank=True)
+    birth_date = models.DateField(null=True, blank=True)
+    email = models.EmailField()
+    study_level = models.CharField(
+        max_length=20, choices=StudyLevel.choices, default=StudyLevel.BACHELOR
+    )
+    course = models.PositiveSmallIntegerField(null=True, blank=True)
+    student_document = models.FileField(
+        storage=private_storage, upload_to="team_documents/%Y/", null=True, blank=True
+    )
+    translated_document = models.FileField(
+        storage=private_storage, upload_to="team_documents/%Y/", null=True, blank=True
+    )
+    is_active = models.BooleanField(default=True)
+
+    class Meta:
+        ordering = ["last_name", "first_name"]
+
+    def __str__(self) -> str:
+        return f"{self.last_name} {self.first_name}"
+
+
+class Coach(BaseModel):
+    """TZ FR-TEAM-003 (Nizom ustun): jamoaga ko'pi bilan 1 murabbiy — OneToOne."""
+
+    team = models.OneToOneField(Team, on_delete=models.CASCADE, related_name="coach")
+    first_name = models.CharField(max_length=150)
+    last_name = models.CharField(max_length=150)
+    position = models.CharField(max_length=255, blank=True)
+    institution = models.CharField(max_length=255, blank=True)
+    email = models.EmailField(blank=True)
+    phone = models.CharField(max_length=50, blank=True)
+
+    class Meta:
+        verbose_name_plural = "coaches"
+
+    def __str__(self) -> str:
+        return f"{self.last_name} {self.first_name}"
+
+
+class ChangeRequestStatus(models.TextChoices):
+    SUBMITTED = "submitted", "Submitted"
+    APPROVED = "approved", "Approved"
+    REJECTED = "rejected", "Rejected"
+
+
+class TeamChangeRequest(BaseModel):
+    """TZ FR-TEAM-009: tasdiqdan keyingi tarkib o'zgarishi so'rovi."""
+
+    team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="change_requests")
+    requested_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    description = models.TextField()
+    document = models.FileField(
+        storage=private_storage, upload_to="change_requests/%Y/", null=True, blank=True
+    )
+    status = models.CharField(
+        max_length=20, choices=ChangeRequestStatus.choices, default=ChangeRequestStatus.SUBMITTED
+    )
+    admin_comment = models.TextField(blank=True)
+    decided_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="decided_change_requests",
+    )
+    decided_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+
+    def __str__(self) -> str:
+        return f"Change request — {self.team}"

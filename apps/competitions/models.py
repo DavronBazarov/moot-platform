@@ -33,6 +33,8 @@ class Season(BaseModel):
     starts_at = models.DateTimeField(null=True, blank=True)
     ends_at = models.DateTimeField(null=True, blank=True)
     is_current = models.BooleanField(default=False)
+    # TZ §12.2: mavsumga xos sozlamalar (masalan, max_teams_per_university=1)
+    settings = models.JSONField(default=dict, blank=True)
 
     class Meta:
         ordering = ["-year"]
