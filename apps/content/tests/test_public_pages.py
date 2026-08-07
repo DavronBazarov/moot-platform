@@ -21,9 +21,9 @@ pytestmark = pytest.mark.django_db
 
 def _make_news(**overrides) -> NewsPost:
     fields = {
-        "title": "Test News",
+        "title_uz": "Test News",
         "slug": "test-news",
-        "body": "Body text",
+        "body_uz": "Body text",
         "status": NewsStatus.PUBLISHED,
         "published_at": timezone.now() - timedelta(days=1),
     }
@@ -33,7 +33,7 @@ def _make_news(**overrides) -> NewsPost:
 
 def _make_document(**overrides) -> OfficialDocument:
     fields = {
-        "title": "Competition Regulation",
+        "title_uz": "Competition Regulation",
         "type": DocumentType.REGULATION,
         "file": "documents/regulation.pdf",
         "is_public": True,
@@ -44,7 +44,7 @@ def _make_document(**overrides) -> OfficialDocument:
 
 def _make_opportunity(**overrides) -> Opportunity:
     fields = {
-        "title": "Summer Internship",
+        "title_uz": "Summer Internship",
         "category": OpportunityCategory.INTERNSHIP,
         "is_active": True,
     }
@@ -64,8 +64,10 @@ def test_home_page_renders_for_anonymous_user(client):
 
 
 def test_news_list_shows_only_published(client):
-    published = _make_news(title="Published Story", slug="published-story")
-    _make_news(title="Draft Story", slug="draft-story", status=NewsStatus.DRAFT, published_at=None)
+    published = _make_news(title_uz="Published Story", slug="published-story")
+    _make_news(
+        title_uz="Draft Story", slug="draft-story", status=NewsStatus.DRAFT, published_at=None
+    )
 
     response = client.get(reverse("content:news_list"))
 
@@ -76,7 +78,7 @@ def test_news_list_shows_only_published(client):
 
 
 def test_news_detail_returns_200_for_published(client):
-    news = _make_news(title="Published Story", slug="published-story")
+    news = _make_news(title_uz="Published Story", slug="published-story")
 
     response = client.get(reverse("content:news_detail", kwargs={"slug": news.slug}))
 
@@ -86,7 +88,7 @@ def test_news_detail_returns_200_for_published(client):
 
 def test_news_detail_returns_404_for_draft(client):
     news = _make_news(
-        title="Draft Story", slug="draft-story", status=NewsStatus.DRAFT, published_at=None
+        title_uz="Draft Story", slug="draft-story", status=NewsStatus.DRAFT, published_at=None
     )
 
     response = client.get(reverse("content:news_detail", kwargs={"slug": news.slug}))
@@ -109,8 +111,8 @@ def test_documents_page_renders(client):
 
 
 def test_opportunities_page_renders_active_only(client):
-    active = _make_opportunity(title="Active Grant", is_active=True)
-    _make_opportunity(title="Inactive Grant", is_active=False)
+    active = _make_opportunity(title_uz="Active Grant", is_active=True)
+    _make_opportunity(title_uz="Inactive Grant", is_active=False)
 
     response = client.get(reverse("content:opportunities"))
 
@@ -125,13 +127,13 @@ def test_opportunities_page_renders_active_only(client):
 
 def test_publish_scheduled_news_flips_status_when_due():
     due = _make_news(
-        title="Due Story",
+        title_uz="Due Story",
         slug="due-story",
         status=NewsStatus.SCHEDULED,
         published_at=timezone.now() - timedelta(minutes=1),
     )
     not_due = _make_news(
-        title="Future Story",
+        title_uz="Future Story",
         slug="future-story",
         status=NewsStatus.SCHEDULED,
         published_at=timezone.now() + timedelta(days=1),

@@ -1,0 +1,84 @@
+{% load i18n ui %}
+{% comment %}
+Uch tilli forma: tilga bog'liq bo'lmagan maydonlar yuqorida, qolgani til
+tablarida. `form.common_fields` va `form.language_tabs` — `TranslatedModelFormMixin`
+(apps/content/management_forms.py) beradigan guruhlar.
+
+Tab'lar Flowbite'niki: `data-tabs-toggle` ↔ panel `id`, tugmada `role="tab"` va
+`data-tabs-target`, panelda `role="tabpanel"` hamda boshlang'ich `hidden` sinfi.
+Faol tabni Flowbite `aria-selected="true"` bo'yicha tanlaydi — shu sabab
+`?lang=ru` bilan kelingan formada rus tabi darhol ochiladi (`active_lang` view'dan).
+
+Yorliqdagi nuqta o'sha tilda matn bor-yo'qligini ko'rsatadi: kulrang = bo'sh.
+O'zbek tili majburiy, `ru`/`en` bo'sh qolsa forma baribir o'tadi.
+{% endcomment %}
+
+{% if form.non_field_errors %}
+  <div class="alert alert-error" role="alert">
+    <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+    <div class="flex-1">{{ form.non_field_errors }}</div>
+  </div>
+{% endif %}
+
+{% for field in form.common_fields %}
+  <div>
+    {% if field.field.widget.input_type == "checkbox" %}
+      <div class="flex items-start gap-2.5">
+        <div class="flex h-5 items-center">{{ field }}</div>
+        <label for="{{ field.id_for_label }}" class="text-sm font-semibold text-gray-900">
+          {{ field.label }}
+        </label>
+      </div>
+    {% else %}
+      <label for="{{ field.id_for_label }}" class="label">{{ field.label }}</label>
+      {{ field }}
+    {% endif %}
+    {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+  </div>
+{% endfor %}
+
+<div class="border-b border-gray-200">
+  <ul class="-mb-px flex flex-wrap gap-1" role="tablist"
+      data-tabs-toggle="#lang-tab-panels"
+      data-tabs-active-classes="lang-tab-active"
+      data-tabs-inactive-classes="lang-tab-idle">
+    {% for tab in form.language_tabs %}
+      <li role="presentation">
+        <button type="button" id="lang-tab-{{ tab.code }}"
+                class="lang-tab {% if tab.code == active_lang %}lang-tab-active{% else %}lang-tab-idle{% endif %}"
+                data-tabs-target="#lang-panel-{{ tab.code }}" role="tab"
+                aria-controls="lang-panel-{{ tab.code }}"
+                aria-selected="{% if tab.code == active_lang %}true{% else %}false{% endif %}">
+          {{ tab.label }}
+          {% if tab.is_required %}
+            <span class="text-red-500" title="{% translate 'Required' %}">*</span>
+          {% else %}
+            <span class="lang-tab-dot {% if tab.is_filled %}lang-tab-dot-filled{% endif %}"
+                  aria-hidden="true"></span>
+          {% endif %}
+          {% if tab.has_errors %}{% icon "exclamation" "h-4 w-4 text-red-500" %}{% endif %}
+        </button>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<div id="lang-tab-panels">
+  {% for tab in form.language_tabs %}
+    {# Faol panel `hidden` sinfisiz chiziladi: JS ishlamay qolsa ham
+       kamida bitta til ko'rinib turadi (Flowbite qolganini o'zi boshqaradi). #}
+    <div class="{% if tab.code != active_lang %}hidden {% endif %}space-y-5"
+         id="lang-panel-{{ tab.code }}" role="tabpanel"
+         aria-labelledby="lang-tab-{{ tab.code }}">
+      {% for field in tab.fields %}
+        <div>
+          <label for="{{ field.id_for_label }}" class="label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+          {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</div>

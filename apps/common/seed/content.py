@@ -200,13 +200,64 @@ def _seed_news(season: Season, admin: User, now) -> int:
     year = season.year
     posts = [
         {
-            "title": f"IDL Moot {year}: Case Fabula Released",
+            "title_uz": f"IDL Moot {year}: Ish fabulasi e'lon qilindi",
+            "title_ru": f"IDL Moot {year}: опубликована фабула дела",
+            "title_en": f"IDL Moot {year}: Case Fabula Released",
             "slug": f"case-fabula-released-{year}",
-            "excerpt": (
+            "excerpt_uz": (
+                "Ushbu mavsum uchun rasmiy ish fabulasi Hujjatlar sahifasida yuklab olish "
+                "uchun joylashtirildi. Jamoalar yozma murojaatlarni tayyorlashni "
+                "boshlashlari mumkin."
+            ),
+            "excerpt_ru": (
+                "Официальная фабула дела этого сезона доступна для скачивания на странице "
+                "«Документы». Команды могут приступать к подготовке письменных "
+                "меморандумов."
+            ),
+            "excerpt_en": (
                 "The official case fabula for this season is now available for download "
                 "on the Documents page. Teams may begin preparing written submissions."
             ),
-            "body": (
+            "body_uz": (
+                f"Xalqaro Raqamli Huquq bo'yicha Moot sud musobaqasi ({year}) Tashkiliy "
+                "qo'mitasi ushbu mavsumning ish fabulasi e'lon qilinganini xursandchilik "
+                "bilan ma'lum qiladi. Nizo bulutli xizmatlar provayderi va milliy shaxsiy "
+                "ma'lumotlarni himoya qilish organi o'rtasidagi transchegaraviy "
+                "ma'lumotlar uzatish majburiyatlariga tegishli bo'lib, raqamli "
+                "suverenitet huquqi, platforma javobgarligi va xalqaro arbitraj "
+                "tartib-taomillari bo'yicha savollarni ko'taradi.\n\n"
+                "Fabula, ish materiallari va ilova qilingan dalillar bilan birga "
+                "Hujjatlar sahifasida **«Ish materiallari»** bo'limida joylashtirildi. "
+                "Ro'yxatdan o'tgan jamoalar Taqvim sahifasida ko'rsatilgan muddatgacha "
+                "aniqlashtiruvchi savollar yuborishlari mumkin. Barcha aniqlashtiruvchi "
+                "savollar va Tashkiliy qo'mitaning javoblari ochiq e'lon qilinadi — "
+                "shunday qilib hech bir jamoa noqulay ahvolga tushmaydi.\n\n"
+                "## Jamoalar hozir nima qilishi kerak\n"
+                "- Hujjatlar sahifasidan fabula va ilova qilingan dalillarni yuklab olish\n"
+                "- Jamoa hisobi orqali aniqlashtiruvchi savollarni ro'yxatdan o'tkazish\n"
+                "- Da'vogar va javobgar advokatlari o'rtasida rollarni taqsimlashni "
+                "boshlash"
+            ),
+            "body_ru": (
+                f"Организационный комитет Международного муткорта по цифровому праву "
+                f"IDL Moot {year} с удовольствием объявляет о публикации фабулы дела "
+                "этого сезона. Спор касается обязательств по трансграничной передаче "
+                "данных между провайдером облачных услуг и национальным органом по "
+                "защите персональных данных, поднимая вопросы права цифрового "
+                "суверенитета, ответственности платформ и порядка международного "
+                "арбитража.\n\n"
+                "Фабула вместе с материалами дела и приложенными доказательствами "
+                "опубликована на странице «Документы» в разделе **«Материалы дела»**. "
+                "Зарегистрированные команды могут направлять уточняющие вопросы до "
+                "срока, указанного на странице «Календарь». Все уточняющие вопросы и "
+                "ответы Оргкомитета будут опубликованы в открытом доступе, чтобы ни "
+                "одна команда не оказалась в невыгодном положении.\n\n"
+                "## Что делать командам сейчас\n"
+                "- Скачать фабулу и приложенные доказательства со страницы «Документы»\n"
+                "- Отправить уточняющие вопросы через личный кабинет команды\n"
+                "- Начать распределение ролей между адвокатами Истца и Ответчика"
+            ),
+            "body_en": (
                 f"The Organizing Committee of the International Digital Law Moot {year} is "
                 "pleased to announce the release of this season's case fabula. The dispute "
                 "concerns cross-border data transfer obligations between a cloud services "
@@ -214,22 +265,63 @@ def _seed_news(season: Season, admin: User, now) -> int:
                 "digital sovereignty law, platform liability and international arbitration "
                 "procedure.\n\n"
                 "The fabula, together with the record and annexed exhibits, is published on "
-                'the Documents page under "Case Materials". Registered teams may submit '
+                "the Documents page under **Case Materials**. Registered teams may submit "
                 "clarification questions before the deadline listed on the Calendar page. "
                 "All clarifications and the Organizing Committee's answers will be published "
-                "publicly so that no team is disadvantaged."
+                "publicly so that no team is disadvantaged.\n\n"
+                "## What teams should do now\n"
+                "- Download the fabula and annexed exhibits from the Documents page\n"
+                "- Register clarification questions through the team account\n"
+                "- Begin allocating roles between Claimant and Respondent counsel"
             ),
             "status": NewsStatus.PUBLISHED,
             "published_at": now - timedelta(days=75),
         },
         {
-            "title": "Team Registration Now Open",
+            "title_uz": "Jamoalarni ro'yxatga olish boshlandi",
+            "title_ru": "Открыта регистрация команд",
+            "title_en": "Team Registration Now Open",
             "slug": f"team-registration-open-{year}",
-            "excerpt": (
+            "excerpt_uz": (
+                "Endi universitetlar to'rt nafargacha talabadan iborat jamoalarni "
+                "ro'yxatdan o'tkazishlari mumkin. Ro'yxatga olish Taqvim sahifasida "
+                "e'lon qilingan muddatda yakunlanadi."
+            ),
+            "excerpt_ru": (
+                "Университеты теперь могут регистрировать команды до четырёх студентов. "
+                "Регистрация завершается в срок, указанный на странице «Календарь»."
+            ),
+            "excerpt_en": (
                 "Universities may now register teams of up to four students. Registration "
                 "closes according to the deadline published on the Calendar page."
             ),
-            "body": (
+            "body_uz": (
+                "Ushbu mavsum uchun jamoalarni ro'yxatga olish boshlandi. Har bir "
+                "ishtirokchi universitet ikki nafardan to'rt nafargacha talabadan "
+                "iborat bitta jamoa, xohlasa, ikkitagacha murabbiyni ham ro'yxatdan "
+                "o'tkazishi mumkin. Ro'yxatga olish muassasangiz uchun yaratilgan "
+                "jamoa vakili hisobi orqali amalga oshiriladi.\n\n"
+                "Iltimos, arizani yuborishdan oldin Nizom va Ariza shakli namunasi "
+                "bilan tanishib chiqing — to'liq bo'lmagan arizalar tuzatish uchun "
+                "qaytariladi va o'z vaqtida qayta yuborilmasa, ro'yxatga olish "
+                "muddatidan chetda qolishi mumkin.\n\n"
+                "**Eslatma:** ushbu mavsumda har bir universitetdan faqat bitta jamoa "
+                "qabul qilinadi, jamoaning barcha a'zolari ro'yxatdan o'tkazayotgan "
+                "muassasada bevosita talaba bo'lishi shart."
+            ),
+            "body_ru": (
+                "Открыта регистрация команд на этот сезон. Каждый университет-участник "
+                "может зарегистрировать одну команду из двух–четырёх студентов и, по "
+                "желанию, до двух тренеров. Регистрация проводится через личный кабинет "
+                "представителя команды, созданный для вашего учебного заведения.\n\n"
+                "Перед подачей заявки, пожалуйста, ознакомьтесь с Регламентом и образцом "
+                "Формы заявки — неполные заявки возвращаются на доработку и, если не "
+                "будут поданы повторно вовремя, могут не попасть в окно регистрации.\n\n"
+                "**Напоминание:** в этом сезоне от одного университета принимается "
+                "только одна команда, и все участники команды должны быть действующими "
+                "студентами регистрирующего учебного заведения."
+            ),
+            "body_en": (
                 "Team registration for this season is now open. Each participating "
                 "university may register one team of two to four students plus, "
                 "optionally, up to two coaches. Registration is completed through the "
@@ -237,19 +329,68 @@ def _seed_news(season: Season, admin: User, now) -> int:
                 "Please review the Regulation and the Application Form sample before "
                 "submitting your registration — incomplete applications will be returned "
                 "for correction and may miss the registration window if not resubmitted "
-                "in time."
+                "in time.\n\n"
+                "**Reminder:** only one team per university is accepted this season, and "
+                "every team member must be currently enrolled as a student at the "
+                "registering institution."
             ),
             "status": NewsStatus.PUBLISHED,
             "published_at": now - timedelta(days=68),
         },
         {
-            "title": "Call for Judges: Join the IDL Moot Bench",
+            "title_uz": "Hakamlar tanlovi: IDL Moot hakamlar hay'atiga qo'shiling",
+            "title_ru": "Набор судей: присоединяйтесь к коллегии IDL Moot",
+            "title_en": "Call for Judges: Join the IDL Moot Bench",
             "slug": f"call-for-judges-{year}",
-            "excerpt": (
+            "excerpt_uz": (
+                "Amaliyotchi yuristlar, olimlar va arbitrlar yozma va og'zaki "
+                "bosqichlar uchun hakam sifatida ariza topshirishga taklif etiladi."
+            ),
+            "excerpt_ru": (
+                "Практикующие юристы, преподаватели и арбитры приглашаются подать "
+                "заявку на роль судьи письменного и устного этапов."
+            ),
+            "excerpt_en": (
                 "Practicing lawyers, academics and arbitrators are invited to apply as "
                 "judges for the written and oral rounds."
             ),
-            "body": (
+            "body_uz": (
+                "Tashkiliy qo'mita texnologiya huquqi, shaxsiy ma'lumotlarni himoya "
+                "qilish yoki xalqaro nizolarni hal qilish sohasida ixtisoslashgan "
+                "tajribali amaliyotchilar, olimlar va arbitrlarni ushbu mavsumda "
+                "hakam sifatida ishlashga taklif qiladi.\n\n"
+                "Hakamlar yozma memorandumlarni baholash, og'zaki raund "
+                "komissiyalari yoki ikkalasida ham ishtirok etish uchun ro'yxatdan "
+                "o'tishi mumkin. Barcha hakam tayinlovlari manfaatlar to'qnashuvi "
+                "bo'yicha tekshiriladi, baholash esa Nizomda talab qilingan darajada "
+                "anonim bo'lib qoladi. Qiziqqan nomzodlar hakamlarni ro'yxatga olish "
+                "shakli orqali ariza topshirishlari kerak; qisqacha CV yuklash talab "
+                "qilinadi.\n\n"
+                "## Nima uchun IDL Moot'da hakamlik qilish kerak\n"
+                "- Rivojlanayotgan raqamli huquq masalalari bilan bevosita tanishish\n"
+                "- Ko'pgina yurisdiksiyalarda malaka oshirish (CPD) sifatida hisoblanishi\n"
+                "- Raqamli huquq sohasidagi kelajak avlod amaliyotchilariga ustozlik "
+                "qilish imkoniyati"
+            ),
+            "body_ru": (
+                "Организационный комитет приглашает опытных практикующих юристов, "
+                "преподавателей и арбитров, специализирующихся на технологическом "
+                "праве, защите персональных данных или разрешении международных "
+                "споров, выступить судьями в этом сезоне.\n\n"
+                "Судьи могут записаться на оценку письменных меморандумов, работу в "
+                "коллегиях устных раундов или на оба направления сразу. Все "
+                "назначения судей проверяются на конфликт интересов, а оценивание "
+                "остаётся анонимным в объёме, установленном Регламентом. "
+                "Заинтересованным кандидатам необходимо подать заявку через форму "
+                "регистрации судей; потребуется загрузить краткое резюме.\n\n"
+                "## Почему стоит судить IDL Moot\n"
+                "- Прямое знакомство с актуальными вопросами цифрового права\n"
+                "- Участие засчитывается как повышение квалификации в большинстве "
+                "юрисдикций\n"
+                "- Возможность стать наставником для нового поколения специалистов по "
+                "цифровому праву"
+            ),
+            "body_en": (
                 "The Organizing Committee is inviting experienced practitioners, "
                 "academics and arbitrators specializing in technology, data protection "
                 "or international dispute resolution to serve as judges this season.\n\n"
@@ -257,19 +398,52 @@ def _seed_news(season: Season, admin: User, now) -> int:
                 "panels, or both. All judge assignments are conflict-checked and "
                 "evaluations remain anonymous to the extent required by the Regulation. "
                 "Interested candidates should apply through the judge registration form; "
-                "a short CV upload is required."
+                "a short CV upload is required.\n\n"
+                "## Why judge IDL Moot\n"
+                "- Direct exposure to emerging digital law questions\n"
+                "- CPD-eligible participation in most jurisdictions\n"
+                "- A chance to mentor the next generation of digital law practitioners"
             ),
             "status": NewsStatus.PUBLISHED,
             "published_at": now - timedelta(days=45),
         },
         {
-            "title": "Clarification Questions Deadline Extended by 48 Hours",
+            "title_uz": "Aniqlashtiruvchi savollar muddati 48 soatga uzaytirildi",
+            "title_ru": "Срок подачи уточняющих вопросов продлён на 48 часов",
+            "title_en": "Clarification Questions Deadline Extended by 48 Hours",
             "slug": f"clarification-deadline-extended-{year}",
-            "excerpt": (
+            "excerpt_uz": (
+                "Bir qator ro'yxatdan o'tgan jamoalarning so'roviga ko'ra, "
+                "aniqlashtiruvchi savollar berish muddati uzaytirildi."
+            ),
+            "excerpt_ru": (
+                "По просьбе нескольких зарегистрированных команд срок подачи "
+                "уточняющих вопросов был продлён."
+            ),
+            "excerpt_en": (
                 "In response to requests from several registered teams, the clarification "
                 "questions window has been extended."
             ),
-            "body": (
+            "body_uz": (
+                "Bir qator ro'yxatdan o'tgan jamoalarning so'roviga ko'ra, Tashkiliy "
+                "qo'mita ish fabulasi bo'yicha aniqlashtiruvchi savollarni yuborish "
+                "muddatini 48 soatga uzaytirdi. Yangilangan muddat Taqvim sahifasida "
+                "ko'rsatilgan.\n\n"
+                "Boshqa uzaytirishlar rejalashtirilmagan. Qabul qilingan barcha "
+                "aniqlashtiruvchi savollarga javoblar birlashtirilib, qaysi jamoa "
+                "savol yuborganidan qat'i nazar, barcha jamoalar foydalanishi uchun "
+                "Hujjatlar sahifasida e'lon qilinadi."
+            ),
+            "body_ru": (
+                "По просьбе нескольких зарегистрированных команд Организационный "
+                "комитет продлил срок подачи уточняющих вопросов по фабуле дела на "
+                "48 часов. Обновлённый срок указан на странице «Календарь».\n\n"
+                "Дальнейшие продления не планируются. Ответы на все принятые "
+                "уточняющие вопросы будут сведены воедино и опубликованы на странице "
+                "«Документы» для ознакомления всеми командами — независимо от того, "
+                "какая команда задала исходный вопрос."
+            ),
+            "body_en": (
                 "Following requests from several registered teams, the Organizing "
                 "Committee has extended the deadline for submitting clarification "
                 "questions on the case fabula by 48 hours. The updated deadline is "
@@ -283,13 +457,47 @@ def _seed_news(season: Season, admin: User, now) -> int:
             "published_at": now - timedelta(days=21),
         },
         {
-            "title": "Oral Rounds Schedule Published",
+            "title_uz": "Og'zaki raundlar jadvali e'lon qilindi",
+            "title_ru": "Опубликовано расписание устных раундов",
+            "title_en": "Oral Rounds Schedule Published",
             "slug": f"oral-rounds-schedule-published-{year}",
-            "excerpt": (
+            "excerpt_uz": (
+                "Dastlabki, chorak final, yarim final va final og'zaki raundlari "
+                "uchun turnir jadvali va vaqt oralig'i e'lon qilindi."
+            ),
+            "excerpt_ru": (
+                "Опубликованы турнирная сетка и временные слоты предварительного, "
+                "четвертьфинального, полуфинального и финального устных раундов."
+            ),
+            "excerpt_en": (
                 "The bracket and time slots for the preliminary, quarterfinal, semifinal "
                 "and final oral rounds are now available."
             ),
-            "body": (
+            "body_uz": (
+                "Og'zaki raundlar bosqichi jadvali e'lon qilindi. Dastlabki raundlar "
+                "ikki kun davomida o'tkaziladi, har bir jamoa turli raqiblarga qarshi "
+                "ham da'vogar, ham javobgar sifatida chiqadi — bu og'zaki notiqlik "
+                "mahoratini adolatli taqqoslash imkonini beradi.\n\n"
+                "Keyingi bosqichga chiqqan jamoalar chorak final, yarim final va "
+                "katta final raundlari uchun bitta bosqichli chiqarib tashlash "
+                "tizimi bo'yicha jadvallanadi. Jamoa vakillari o'zlarining aniq vaqt "
+                "oraliqlari va video-konferensiya havolalarini elektron pochta orqali "
+                "oladilar; jarayon davomida anonim jamoa kodlari ishlatiladi, shunday "
+                "qilib hakamlar jamoa qaysi universitetni vakil qilishini bilmaydi."
+            ),
+            "body_ru": (
+                "Опубликовано расписание этапа устных раундов. Предварительные "
+                "раунды пройдут в течение двух дней: каждая команда выступит и как "
+                "Истец, и как Ответчик против разных соперников, чтобы обеспечить "
+                "справедливое сравнение навыков устной защиты.\n\n"
+                "Команды, прошедшие в следующий этап, распределяются по турнирной "
+                "сетке с прямым выбыванием для четвертьфинала, полуфинала и большого "
+                "финала. Представители команд получат конкретные временные слоты и "
+                "ссылки на видеоконференцию по электронной почте; на протяжении "
+                "всего процесса используются анонимные коды команд, чтобы судьи не "
+                "знали, какой университет представляет команда."
+            ),
+            "body_en": (
                 "The schedule for the oral rounds stage is now published. Preliminary "
                 "rounds will be held over two days, with each team arguing both as "
                 "Claimant and as Respondent against different opponents to ensure a "
@@ -304,13 +512,49 @@ def _seed_news(season: Season, admin: User, now) -> int:
             "published_at": now,
         },
         {
-            "title": "Written Memorandum Submission Window Closes Next Week",
+            "title_uz": "Yozma memorandum topshirish muddati keyingi hafta yakunlanadi",
+            "title_ru": "Приём письменных меморандумов завершается на следующей неделе",
+            "title_en": "Written Memorandum Submission Window Closes Next Week",
             "slug": f"memorandum-window-closes-{year}",
-            "excerpt": (
+            "excerpt_uz": (
+                "Eslatma: da'vogar va javobgar memorandumlarini topshirish muddati "
+                "keyingi hafta tugaydi. Kechiktirilgan topshiriqlarga Nizomdagi "
+                "jarima jadvali qo'llaniladi."
+            ),
+            "excerpt_ru": (
+                "Напоминаем: меморандумы Истца и Ответчика необходимо подать до конца "
+                "следующей недели. К просроченным подачам применяется штрафная шкала "
+                "из Регламента."
+            ),
+            "excerpt_en": (
                 "A reminder that both Claimant and Respondent memoranda are due next week. "
                 "Late submissions are subject to the penalty schedule in the Regulation."
             ),
-            "body": (
+            "body_uz": (
+                "Eslatib o'tamiz: da'vogar va javobgar memorandumlarini topshirish "
+                "muddati keyingi hafta yakunlanadi. Topshiriqlar har bir jamoaning "
+                "hisobi orqali amalga oshiriladi va yozma baholovchilarga "
+                "yuborilishidan oldin avtomatik ravishda vaqt belgisi qo'yiladi "
+                "hamda anonimlashtiriladi.\n\n"
+                "Jamoalar sahifa va so'zlar hajmi chegaralarini Baholash mezonlari "
+                "hujjati bilan qayta tekshirib chiqishlari kerak — chegaradan oshib "
+                "ketgan memorandumlarga Nizomga muvofiq jarima qo'llaniladi. "
+                "Kechiktirilgan topshiriqlarga Qoidalar sahifasida e'lon qilingan "
+                "jadval bo'yicha jarima ballari qo'shiladi."
+            ),
+            "body_ru": (
+                "Напоминаем, что окно подачи меморандумов Истца и Ответчика "
+                "закрывается на следующей неделе. Подача осуществляется через "
+                "личный кабинет команды, после чего материалы автоматически "
+                "получают отметку времени и обезличиваются перед передачей "
+                "письменным экспертам.\n\n"
+                "Командам следует ещё раз сверить лимиты по объёму страниц и "
+                "количеству слов с документом «Критерии оценки» — меморандумы, "
+                "превышающие лимиты, штрафуются согласно Регламенту. За "
+                "просроченную подачу начисляются штрафные баллы по шкале, "
+                "опубликованной на странице «Правила»."
+            ),
+            "body_en": (
                 "This is a reminder that the submission window for both the Claimant "
                 "and Respondent memoranda closes next week. Submissions are made "
                 "through each team's account and are automatically time-stamped and "
@@ -324,13 +568,47 @@ def _seed_news(season: Season, admin: User, now) -> int:
             "published_at": now + timedelta(days=6),
         },
         {
-            "title": "Grand Final and Awards Ceremony — Save the Date",
+            "title_uz": "Katta final va mukofotlash marosimi — sanani belgilab qo'ying",
+            "title_ru": "Большой финал и церемония награждения — сохраните дату",
+            "title_en": "Grand Final and Awards Ceremony — Save the Date",
             "slug": f"grand-final-save-the-date-{year}",
-            "excerpt": (
+            "excerpt_uz": (
+                "Katta final va yakuniy mukofotlash marosimi ochiq translyatsiya "
+                "qilinadi; joy va translyatsiya havolasi haqida ma'lumot keyinroq "
+                "e'lon qilinadi."
+            ),
+            "excerpt_ru": (
+                "Большой финал и церемония закрытия будут транслироваться в открытом "
+                "доступе; информация о месте проведения и ссылке на трансляцию "
+                "появится позже."
+            ),
+            "excerpt_en": (
                 "The grand final and closing awards ceremony will be streamed publicly; "
                 "details on venue and livestream link to follow."
             ),
-            "body": (
+            "body_uz": (
+                "Kalendaringizga belgilab qo'ying: ushbu mavsumning katta final "
+                "og'zaki raundi va yakuniy mukofotlash marosimi yarim final raundi "
+                "yakunlangandan ko'p o'tmay bo'lib o'tadi. Katta final ochiq "
+                "translyatsiya qilinadi, shunday qilib barcha jamoalar, murabbiylar "
+                "va homiylar kuzatib borishlari mumkin.\n\n"
+                "Marosimda «Eng yaxshi jamoa», «Eng yaxshi notiq», «Eng yaxshi "
+                "memorandum» va «Eng yaxshi debyutant jamoa» nominatsiyalari "
+                "g'oliblari e'lon qilinadi, undan ko'p o'tmay barcha ishtirokchilarga "
+                "raqamli sertifikatlar taqdim etiladi."
+            ),
+            "body_ru": (
+                "Отметьте в календаре: устный раунд большого финала и церемония "
+                "закрытия этого сезона состоятся вскоре после завершения "
+                "полуфинального раунда. Большой финал будет транслироваться в "
+                "открытом доступе, чтобы за ним могли следить все команды, тренеры "
+                "и спонсоры.\n\n"
+                "На церемонии будут объявлены победители в номинациях «Лучшая "
+                "команда», «Лучший оратор», «Лучший меморандум» и «Лучшая "
+                "команда-дебютант», а вскоре после этого всем участникам будут "
+                "выданы цифровые сертификаты."
+            ),
+            "body_en": (
                 "Mark your calendars: the grand final oral round and the closing "
                 "awards ceremony for this season will take place shortly after the "
                 "semifinal round concludes. The grand final will be streamed publicly "
@@ -343,10 +621,35 @@ def _seed_news(season: Season, admin: User, now) -> int:
             "published_at": now + timedelta(days=30),
         },
         {
-            "title": "Post-Competition Survey — Draft",
+            "title_uz": "Musobaqadan keyingi so'rovnoma — qoralama",
+            "title_ru": "Опрос после соревнования — черновик",
+            "title_en": "Post-Competition Survey — Draft",
             "slug": f"post-competition-survey-draft-{year}",
-            "excerpt": "Internal draft summarizing planned participant feedback survey questions.",
-            "body": (
+            "excerpt_uz": (
+                "Ishtirokchilar fikr-mulohazasi so'rovnomasi savollarini "
+                "umumlashtiruvchi ichki qoralama."
+            ),
+            "excerpt_ru": (
+                "Внутренний черновик с перечнем планируемых вопросов опроса участников."
+            ),
+            "excerpt_en": (
+                "Internal draft summarizing planned participant feedback survey questions."
+            ),
+            "body_uz": (
+                "Qoralama xabarnoma (hali e'lon qilinmagan): yopilish marosimidan "
+                "so'ng ishtirokchilar va hakamlar ish sifati, jadval va platformadan "
+                "foydalanish qulayligi bo'yicha qisqa so'rovnomani to'ldirishga "
+                "taklif etiladi. Ushbu qoralama Tashkiliy qo'mita tomonidan e'lon "
+                "qilinishidan oldin ko'rib chiqish uchun joy egallovchi hisoblanadi."
+            ),
+            "body_ru": (
+                "Черновик уведомления (пока не опубликован): после церемонии "
+                "закрытия участникам и судьям будет предложено заполнить короткий "
+                "опрос о качестве дела, расписании и удобстве платформы. Этот "
+                "черновик — временный текст для проверки Оргкомитетом перед "
+                "публикацией."
+            ),
+            "body_en": (
                 "Draft notice (not yet published): after the closing ceremony, "
                 "participants and judges will be invited to complete a short survey "
                 "covering case quality, scheduling and platform usability. This draft "
@@ -359,6 +662,9 @@ def _seed_news(season: Season, admin: User, now) -> int:
     ]
 
     for index, fields in enumerate(posts):
+        # `slug` is globally unique — skip so a second `seed_showcase` run stays idempotent.
+        if NewsPost.objects.filter(slug=fields["slug"]).exists():
+            continue
         NewsPost.objects.create(
             season=season,
             author=admin,
@@ -371,9 +677,21 @@ def _seed_news(season: Season, admin: User, now) -> int:
 def _seed_documents(season: Season, now) -> int:
     documents = [
         {
-            "title": "IDL Moot Regulation (Nizom)",
+            "title_uz": "IDL Moot Nizomi",
+            "title_ru": "Регламент IDL Moot (Низом)",
+            "title_en": "IDL Moot Regulation (Nizom)",
             "type": DocumentType.REGULATION,
-            "description": (
+            "description_uz": (
+                "Ishtirok etish shartlari, jamoa tarkibi, ballash, jarimalar, "
+                "apellyatsiya va diskvalifikatsiya asoslarini belgilovchi asosiy "
+                "Nizom."
+            ),
+            "description_ru": (
+                "Основополагающий Регламент, определяющий условия участия, состав "
+                "команды, систему баллов, штрафы, порядок апелляций и основания для "
+                "дисквалификации."
+            ),
+            "description_en": (
                 "The founding Regulation governing eligibility, team composition, "
                 "scoring, penalties, appeals and disqualification grounds."
             ),
@@ -382,9 +700,21 @@ def _seed_documents(season: Season, now) -> int:
             "published_at": now - timedelta(days=80),
         },
         {
-            "title": "Competition Rules and Procedural Regulations",
+            "title_uz": "Musobaqa qoidalari va protsessual reglament",
+            "title_ru": "Правила соревнования и процессуальный регламент",
+            "title_en": "Competition Rules and Procedural Regulations",
             "type": DocumentType.COMPETITION_RULES,
-            "description": (
+            "description_uz": (
+                "Yozma va og'zaki bosqichlar uchun batafsil protsessual qoidalar, "
+                "jumladan topshirish formatlari, vaqt tartibi va og'zaki raundlar "
+                "davomidagi sud odob-axloq qoidalari."
+            ),
+            "description_ru": (
+                "Подробные процессуальные правила письменного и устного этапов, "
+                "включая форматы подачи материалов, регламент времени и этикет "
+                "заседания во время устных раундов."
+            ),
+            "description_en": (
                 "Detailed procedural rules for the written and oral stages, including "
                 "submission formats, timing and courtroom etiquette during oral rounds."
             ),
@@ -393,9 +723,21 @@ def _seed_documents(season: Season, now) -> int:
             "published_at": now - timedelta(days=78),
         },
         {
-            "title": "Written and Oral Evaluation Criteria",
+            "title_uz": "Yozma va og'zaki baholash mezonlari",
+            "title_ru": "Критерии оценки письменного и устного этапов",
+            "title_en": "Written and Oral Evaluation Criteria",
             "type": DocumentType.EVALUATION_CRITERIA,
-            "description": (
+            "description_uz": (
+                "Hakamlar memorandumlarni (30 ball) va og'zaki notiqlikni (75 ball) "
+                "baholashda foydalanadigan mezonlar jadvali, shu jumladan vazn "
+                "formulasi va durang holatlarini hal qilish qoidalari."
+            ),
+            "description_ru": (
+                "Шкала оценки, используемая судьями для меморандумов (30 баллов) и "
+                "устной защиты (75 баллов), включая формулу взвешивания и правила "
+                "разрешения ничьих."
+            ),
+            "description_en": (
                 "Scoring rubric used by judges for memoranda (30 points) and oral "
                 "advocacy (75 points), including the weighting formula and tie-break rules."
             ),
@@ -404,9 +746,19 @@ def _seed_documents(season: Season, now) -> int:
             "published_at": now - timedelta(days=70),
         },
         {
-            "title": "Season Calendar and Key Deadlines",
+            "title_uz": "Mavsum taqvimi va asosiy muddatlar",
+            "title_ru": "Календарь сезона и ключевые сроки",
+            "title_en": "Season Calendar and Key Deadlines",
             "type": DocumentType.CALENDAR,
-            "description": (
+            "description_uz": (
+                "Mavsum uchun ro'yxatga olish, ish fabulasini e'lon qilish, "
+                "memorandum va og'zaki raund muddatlarining to'liq taqvimi."
+            ),
+            "description_ru": (
+                "Полный календарь сезона: сроки регистрации, публикации фабулы "
+                "дела, подачи меморандумов и проведения устных раундов."
+            ),
+            "description_en": (
                 "Full calendar of registration, case release, memorandum and oral "
                 "round deadlines for the season."
             ),
@@ -415,9 +767,21 @@ def _seed_documents(season: Season, now) -> int:
             "published_at": now - timedelta(days=80),
         },
         {
-            "title": "Memorandum Submission Template",
+            "title_uz": "Memorandum topshirish shabloni",
+            "title_ru": "Шаблон подачи меморандума",
+            "title_en": "Memorandum Submission Template",
             "type": DocumentType.OTHER,
-            "description": (
+            "description_uz": (
+                "Da'vogar va javobgar memorandumlari uchun majburiy titul varag'i, "
+                "shrift, chekka va iqtibos formati. Faqat ro'yxatdan o'tgan jamoalar "
+                "uchun ochiq."
+            ),
+            "description_ru": (
+                "Обязательный формат титульного листа, шрифта, полей и цитирования "
+                "для меморандумов Истца и Ответчика. Доступно только "
+                "зарегистрированным командам."
+            ),
+            "description_en": (
                 "Required cover page, font, margin and citation format for Claimant "
                 "and Respondent memoranda. Available to registered teams only."
             ),
@@ -426,9 +790,21 @@ def _seed_documents(season: Season, now) -> int:
             "published_at": now - timedelta(days=60),
         },
         {
-            "title": "Code of Ethics for Participants and Judges",
+            "title_uz": "Ishtirokchilar va hakamlar uchun odob-axloq kodeksi",
+            "title_ru": "Кодекс этики участников и судей",
+            "title_en": "Code of Ethics for Participants and Judges",
             "type": DocumentType.OTHER,
-            "description": (
+            "description_uz": (
+                "Jamoalar, murabbiylar va hakamlar uchun majburiy xulq-atvor "
+                "standartlari, manfaatlar to'qnashuvini oshkor qilish va anonimlik "
+                "talablari."
+            ),
+            "description_ru": (
+                "Стандарты поведения, обязательства по раскрытию конфликта "
+                "интересов и требования анонимности, обязательные для команд, "
+                "тренеров и судей."
+            ),
+            "description_en": (
                 "Standards of conduct, conflict-of-interest disclosure and anonymity "
                 "obligations binding on teams, coaches and judges."
             ),
@@ -437,9 +813,19 @@ def _seed_documents(season: Season, now) -> int:
             "published_at": now - timedelta(days=75),
         },
         {
-            "title": "Team Application Form (Sample)",
+            "title_uz": "Jamoa arizasi shakli (namuna)",
+            "title_ru": "Форма заявки команды (образец)",
+            "title_en": "Team Application Form (Sample)",
             "type": DocumentType.OTHER,
-            "description": (
+            "description_uz": (
+                "Ro'yxatga olish muddatidan oldin tasdiqlangan jamoalarga namuna "
+                "sifatida taqdim etiladigan to'ldirilgan ariza shakli."
+            ),
+            "description_ru": (
+                "Заполненный образец формы заявки, предоставляемый подтверждённым "
+                "командам в качестве образца перед истечением срока регистрации."
+            ),
+            "description_en": (
                 "A filled-in sample application form shared with confirmed teams as a "
                 "reference before the registration deadline."
             ),
@@ -450,10 +836,14 @@ def _seed_documents(season: Season, now) -> int:
     ]
 
     for index, fields in enumerate(documents):
+        # No natural unique field on the model — key on (season, title_uz) so a second
+        # `seed_showcase` run stays idempotent.
+        if OfficialDocument.objects.filter(season=season, title_uz=fields["title_uz"]).exists():
+            continue
         file_name = f"{fields['type']}-{index}.pdf"
         OfficialDocument.objects.create(
             season=season,
-            file=_demo_pdf(file_name, fields["title"]),
+            file=_demo_pdf(file_name, fields["title_uz"]),
             **fields,
         )
     return len(documents)
@@ -466,42 +856,54 @@ def _seed_media(season: Season, now) -> int:
     items = [
         {
             "type": MediaType.PHOTO,
-            "title": "Opening Ceremony — IDL Moot",
+            "title_uz": "Ochilish marosimi — IDL Moot",
+            "title_ru": "Церемония открытия — IDL Moot",
+            "title_en": "Opening Ceremony — IDL Moot",
             "external_url": "https://media.idlmoot.example.org/gallery/opening-ceremony.jpg",
             "published_at": now - timedelta(days=70),
             "thumbnail": True,
         },
         {
             "type": MediaType.PHOTO,
-            "title": "Judges Panel Briefing",
+            "title_uz": "Hakamlar hay'ati uchun brifing",
+            "title_ru": "Брифинг для коллегии судей",
+            "title_en": "Judges Panel Briefing",
             "external_url": "https://media.idlmoot.example.org/gallery/judges-briefing.jpg",
             "published_at": now - timedelta(days=50),
             "thumbnail": True,
         },
         {
             "type": MediaType.VIDEO,
-            "title": "Oral Rounds Highlights — Semifinal",
+            "title_uz": "Og'zaki raund lavhalari — yarim final",
+            "title_ru": "Хайлайты устных раундов — полуфинал",
+            "title_en": "Oral Rounds Highlights — Semifinal",
             "external_url": "https://video.idlmoot.example.org/watch/semifinal-highlights",
             "published_at": now - timedelta(days=40),
             "thumbnail": True,
         },
         {
             "type": MediaType.VIDEO,
-            "title": "Case Fabula Explainer",
+            "title_uz": "Ish fabulasi tushuntirish videosi",
+            "title_ru": "Разбор фабулы дела",
+            "title_en": "Case Fabula Explainer",
             "external_url": "https://video.idlmoot.example.org/watch/case-explainer",
             "published_at": now - timedelta(days=10),
             "thumbnail": False,
         },
         {
             "type": MediaType.STREAM,
-            "title": "Grand Final Livestream",
+            "title_uz": "Katta final to'g'ridan-to'g'ri translyatsiyasi",
+            "title_ru": "Прямая трансляция большого финала",
+            "title_en": "Grand Final Livestream",
             "external_url": "https://video.idlmoot.example.org/live/grand-final",
             "published_at": now + timedelta(days=29),
             "thumbnail": False,
         },
         {
             "type": MediaType.PRESS,
-            "title": "IDL Moot Featured in Legal Tech Digest",
+            "title_uz": "IDL Moot Legal Tech Digest jurnalida yoritildi",
+            "title_ru": "IDL Moot представлен в Legal Tech Digest",
+            "title_en": "IDL Moot Featured in Legal Tech Digest",
             "external_url": "",
             "published_at": now - timedelta(days=5),
             "thumbnail": False,
@@ -510,11 +912,15 @@ def _seed_media(season: Season, now) -> int:
 
     for index, fields in enumerate(items):
         wants_thumbnail = fields.pop("thumbnail")
+        # No natural unique field on the model — key on (season, title_uz) so a second
+        # `seed_showcase` run stays idempotent.
+        if MediaItem.objects.filter(season=season, title_uz=fields["title_uz"]).exists():
+            continue
         media_item = MediaItem(season=season, **fields)
         if wants_thumbnail:
             media_item.thumbnail = _demo_png(f"media-thumb-{index}.png", index)
         if fields["type"] == MediaType.PRESS:
-            media_item.file = _demo_pdf(f"press-release-{index}.pdf", fields["title"])
+            media_item.file = _demo_pdf(f"press-release-{index}.pdf", fields["title_uz"])
         media_item.save()
     return len(items)
 
@@ -525,7 +931,9 @@ def _seed_sponsors(season: Season) -> int:
             "name": "Tashkent State University of Law",
             "level": SponsorLevel.GENERAL,
             "website": "https://tsul.example.uz",
-            "description": "Host institution and general partner of the competition.",
+            "description_uz": "Musobaqaning mezbon muassasasi va bosh hamkori.",
+            "description_ru": "Принимающее учреждение и генеральный партнёр соревнования.",
+            "description_en": "Host institution and general partner of the competition.",
             "display_order": 1,
             "is_active": True,
         },
@@ -533,7 +941,13 @@ def _seed_sponsors(season: Season) -> int:
             "name": "Silk Road Legal Partners",
             "level": SponsorLevel.GOLD,
             "website": "https://silkroadlegal.example.com",
-            "description": "International law firm sponsoring the Best Oralist award.",
+            "description_uz": (
+                "«Eng yaxshi notiq» nominatsiyasini homiylik qiluvchi xalqaro yuridik firma."
+            ),
+            "description_ru": (
+                "Международная юридическая фирма, спонсирующая номинацию «Лучший оратор»."
+            ),
+            "description_en": "International law firm sponsoring the Best Oralist award.",
             "display_order": 2,
             "is_active": True,
         },
@@ -541,7 +955,14 @@ def _seed_sponsors(season: Season) -> int:
             "name": "Central Asia Bar Association",
             "level": SponsorLevel.GOLD,
             "website": "https://cabar.example.org",
-            "description": "Regional bar association supporting judge recruitment.",
+            "description_uz": (
+                "Hakamlarni jalb qilishni qo'llab-quvvatlovchi mintaqaviy "
+                "advokatlar assotsiatsiyasi."
+            ),
+            "description_ru": (
+                "Региональная ассоциация адвокатов, содействующая привлечению судей."
+            ),
+            "description_en": "Regional bar association supporting judge recruitment.",
             "display_order": 3,
             "is_active": True,
         },
@@ -549,7 +970,13 @@ def _seed_sponsors(season: Season) -> int:
             "name": "Digital Rights Foundation",
             "level": SponsorLevel.SILVER,
             "website": "https://digitalrights.example.org",
-            "description": "NGO funding the Digital Law Research Grant for finalists.",
+            "description_uz": (
+                "Finalchilar uchun Raqamli huquq tadqiqot grantini moliyalashtiruvchi NNT."
+            ),
+            "description_ru": (
+                "НКО, финансирующая исследовательский грант по цифровому праву для финалистов."
+            ),
+            "description_en": "NGO funding the Digital Law Research Grant for finalists.",
             "display_order": 4,
             "is_active": True,
         },
@@ -557,7 +984,13 @@ def _seed_sponsors(season: Season) -> int:
             "name": "LexTech Solutions",
             "level": SponsorLevel.PARTNER,
             "website": "https://lextech.example.com",
-            "description": "Legal technology vendor providing the practice-program placement.",
+            "description_uz": (
+                "Amaliyot dasturi uchun joy beruvchi yuridik texnologiyalar kompaniyasi."
+            ),
+            "description_ru": (
+                "Поставщик юридических технологий, предоставляющий место в программе стажировки."
+            ),
+            "description_en": "Legal technology vendor providing the practice-program placement.",
             "display_order": 5,
             "is_active": True,
         },
@@ -565,13 +998,21 @@ def _seed_sponsors(season: Season) -> int:
             "name": "Former Sponsor LLC",
             "level": SponsorLevel.PARTNER,
             "website": "https://former-sponsor.example.com",
-            "description": "Sponsored a previous season; partnership not renewed this year.",
+            "description_uz": ("Oldingi mavsumni homiylik qilgan; bu yil hamkorlik yangilanmadi."),
+            "description_ru": (
+                "Спонсировала предыдущий сезон; в этом году партнёрство не продлено."
+            ),
+            "description_en": "Sponsored a previous season; partnership not renewed this year.",
             "display_order": 6,
             "is_active": False,
         },
     ]
 
     for index, fields in enumerate(sponsors):
+        # `name` is a proper noun, unique within this demo set — key on (season, name) so
+        # a second `seed_showcase` run stays idempotent.
+        if Sponsor.objects.filter(season=season, name=fields["name"]).exists():
+            continue
         Sponsor.objects.create(
             season=season,
             logo=_demo_png(f"sponsor-logo-{index}.png", index, label=fields["name"]),
@@ -583,85 +1024,199 @@ def _seed_sponsors(season: Season) -> int:
 def _seed_opportunities(season: Season, now) -> int:
     opportunities = [
         {
-            "title": "Summer Internship at Silk Road Legal Partners",
+            "title_uz": "Silk Road Legal Partners'da yozgi amaliyot",
+            "title_ru": "Летняя стажировка в Silk Road Legal Partners",
+            "title_en": "Summer Internship at Silk Road Legal Partners",
             "category": OpportunityCategory.INTERNSHIP,
-            "provider": "Silk Road Legal Partners",
-            "description": (
+            "provider_uz": "Silk Road Legal Partners",
+            "provider_ru": "Silk Road Legal Partners",
+            "provider_en": "Silk Road Legal Partners",
+            "description_uz": (
+                "Firmaning Toshkentdagi texnologiya va shaxsiy ma'lumotlarni "
+                "himoya qilish bo'limida sakkiz haftalik pullik yozgi amaliyot."
+            ),
+            "description_ru": (
+                "Оплачиваемая восьминедельная летняя стажировка в практике по "
+                "технологиям и защите данных фирмы, базирующейся в Ташкенте."
+            ),
+            "description_en": (
                 "A paid eight-week summer internship in the firm's technology and "
                 "data protection practice group, based in Tashkent."
             ),
-            "eligibility": "Open to all quarterfinalist and semifinalist team members.",
-            "related_award": "Best Oralist Award",
+            "eligibility_uz": (
+                "Chorak finalchi va yarim finalchi jamoalarning barcha a'zolari uchun ochiq."
+            ),
+            "eligibility_ru": (
+                "Открыто для всех участников команд-четвертьфиналистов и полуфиналистов."
+            ),
+            "eligibility_en": "Open to all quarterfinalist and semifinalist team members.",
+            "related_award_uz": "«Eng yaxshi notiq» mukofoti",
+            "related_award_ru": "Награда «Лучший оратор»",
+            "related_award_en": "Best Oralist Award",
             "deadline": (now + timedelta(days=120)).date(),
             "is_active": True,
             "published_at": now - timedelta(days=30),
         },
         {
-            "title": "Legal Tech Practice Program",
+            "title_uz": "Yuridik texnologiyalar amaliyot dasturi",
+            "title_ru": "Программа практики в сфере legal tech",
+            "title_en": "Legal Tech Practice Program",
             "category": OpportunityCategory.PRACTICE,
-            "provider": "LexTech Solutions",
-            "description": (
+            "provider_uz": "LexTech Solutions",
+            "provider_ru": "LexTech Solutions",
+            "provider_en": "LexTech Solutions",
+            "description_uz": (
+                "Transchegaraviy ma'lumotlar uzatish uchun muvofiqlik "
+                "vositalarini yaratuvchi mahsulot va yuridik jamoalar bilan "
+                "birga ishlaydigan uch oylik amaliyot dasturi."
+            ),
+            "description_ru": (
+                "Трёхмесячная программа практики совместно с продуктовыми и "
+                "юридическими командами, разрабатывающими инструменты "
+                "комплаенса для трансграничной передачи данных."
+            ),
+            "description_en": (
                 "A three-month practice program shadowing product and legal teams "
                 "building compliance tooling for cross-border data transfers."
             ),
-            "eligibility": "Open to all registered participants.",
-            "related_award": "",
+            "eligibility_uz": "Barcha ro'yxatdan o'tgan ishtirokchilar uchun ochiq.",
+            "eligibility_ru": "Открыто для всех зарегистрированных участников.",
+            "eligibility_en": "Open to all registered participants.",
+            "related_award_uz": "",
+            "related_award_ru": "",
+            "related_award_en": "",
             "deadline": (now + timedelta(days=100)).date(),
             "is_active": True,
             "published_at": now - timedelta(days=25),
         },
         {
-            "title": "Digital Law Research Grant",
+            "title_uz": "Raqamli huquq tadqiqot granti",
+            "title_ru": "Исследовательский грант по цифровому праву",
+            "title_en": "Digital Law Research Grant",
             "category": OpportunityCategory.GRANT,
-            "provider": "Digital Rights Foundation",
-            "description": (
+            "provider_uz": "Digital Rights Foundation",
+            "provider_ru": "Digital Rights Foundation",
+            "provider_en": "Digital Rights Foundation",
+            "description_uz": (
+                "Fakultet maslahatchisi bilan hammuallif sifatida raqamli "
+                "suverenitet yoki platforma javobgarligi bo'yicha nashr etilgan "
+                "maqolani qo'llab-quvvatlovchi tadqiqot granti."
+            ),
+            "description_ru": (
+                "Исследовательский грант на подготовку опубликованной статьи по "
+                "цифровому суверенитету или ответственности платформ в "
+                "соавторстве с научным руководителем."
+            ),
+            "description_en": (
                 "A research grant supporting a published paper on digital sovereignty "
                 "or platform liability, co-authored with a faculty advisor."
             ),
-            "eligibility": "Open to members of the top four teams.",
-            "related_award": "Top 4 Teams",
+            "eligibility_uz": "Eng yaxshi to'rtta jamoa a'zolari uchun ochiq.",
+            "eligibility_ru": "Открыто для участников четырёх лучших команд.",
+            "eligibility_en": "Open to members of the top four teams.",
+            "related_award_uz": "Eng yaxshi 4 jamoa",
+            "related_award_ru": "Топ-4 команды",
+            "related_award_en": "Top 4 Teams",
             "deadline": (now + timedelta(days=150)).date(),
             "is_active": True,
             "published_at": now - timedelta(days=20),
         },
         {
-            "title": f"Invitation to Central Asia Digital Law Conference {season.year + 1}",
+            "title_uz": (
+                f"Markaziy Osiyo Raqamli Huquq Konferensiyasi {season.year + 1} ga taklifnoma"
+            ),
+            "title_ru": (
+                f"Приглашение на конференцию по цифровому праву Центральной Азии {season.year + 1}"
+            ),
+            "title_en": f"Invitation to Central Asia Digital Law Conference {season.year + 1}",
             "category": OpportunityCategory.PARTNER_OFFER,
-            "provider": "Central Asia Bar Association",
-            "description": (
+            "provider_uz": "Central Asia Bar Association",
+            "provider_ru": "Central Asia Bar Association",
+            "provider_en": "Central Asia Bar Association",
+            "description_uz": (
+                "Kelgusi yilgi mintaqaviy raqamli huquq konferensiyasida "
+                "finalchi jamoa a'zolari uchun bepul ishtirok va ma'ruza qilish "
+                "imkoniyati."
+            ),
+            "description_ru": (
+                "Бесплатное участие и возможность выступить с докладом для "
+                "участников команд-финалистов на региональной конференции по "
+                "цифровому праву в следующем году."
+            ),
+            "description_en": (
                 "Complimentary attendance and a speaking slot for finalist team "
                 "members at next year's regional digital law conference."
             ),
-            "eligibility": "Open to semifinalist and finalist team members.",
-            "related_award": "",
+            "eligibility_uz": "Yarim finalchi va finalchi jamoa a'zolari uchun ochiq.",
+            "eligibility_ru": ("Открыто для участников команд-полуфиналистов и финалистов."),
+            "eligibility_en": "Open to semifinalist and finalist team members.",
+            "related_award_uz": "",
+            "related_award_ru": "",
+            "related_award_en": "",
             "deadline": (now + timedelta(days=200)).date(),
             "is_active": True,
             "published_at": now - timedelta(days=15),
         },
         {
-            "title": "LLM Scholarship in Technology Law",
+            "title_uz": "Texnologiya huquqi bo'yicha magistratura (LLM) stipendiyasi",
+            "title_ru": "Стипендия LLM по технологическому праву",
+            "title_en": "LLM Scholarship in Technology Law",
             "category": OpportunityCategory.SCHOLARSHIP,
-            "provider": "Tashkent State University of Law",
-            "description": (
+            "provider_uz": "Tashkent State University of Law",
+            "provider_ru": "Tashkent State University of Law",
+            "provider_en": "Tashkent State University of Law",
+            "description_uz": (
+                "Oldingi mavsum finalchisiga taqdim etiladigan texnologiya "
+                "huquqi bo'yicha LLM dasturi uchun qisman o'quv to'lovi "
+                "stipendiyasi."
+            ),
+            "description_ru": (
+                "Стипендия на частичную оплату обучения по программе LLM в "
+                "области технологического права, предлагаемая финалисту "
+                "предыдущего сезона."
+            ),
+            "description_en": (
                 "A partial-tuition scholarship for the LLM program in technology law, "
                 "offered to a previous season's finalist."
             ),
-            "eligibility": "Applications for last season's cohort — window closed.",
-            "related_award": "",
+            "eligibility_uz": "O'tgan mavsum ishtirokchilari uchun ariza — muddat yopilgan.",
+            "eligibility_ru": ("Заявки для участников прошлого сезона — приём закрыт."),
+            "eligibility_en": "Applications for last season's cohort — window closed.",
+            "related_award_uz": "",
+            "related_award_ru": "",
+            "related_award_en": "",
             "deadline": (now - timedelta(days=30)).date(),
             "is_active": False,
             "published_at": now - timedelta(days=90),
         },
         {
-            "title": "Judicial Exchange Program with European Digital Law Institute",
+            "title_uz": "Yevropa Raqamli Huquq Instituti bilan sud almashinuv dasturi",
+            "title_ru": "Программа судебного обмена с Европейским институтом цифрового права",
+            "title_en": "Judicial Exchange Program with European Digital Law Institute",
             "category": OpportunityCategory.EXCHANGE,
-            "provider": "European Digital Law Institute",
-            "description": (
+            "provider_uz": "European Digital Law Institute",
+            "provider_ru": "European Digital Law Institute",
+            "provider_en": "European Digital Law Institute",
+            "description_uz": (
+                "Talaba advokatlarni texnologiya nizolari bo'yicha ixtisoslashgan "
+                "amaliyotchi arbitrlar bilan juftlashtiruvchi ikki haftalik "
+                "kuzatuv almashinuv dasturi."
+            ),
+            "description_ru": (
+                "Двухнедельная обменная программа наблюдения, объединяющая "
+                "студентов-адвокатов с практикующими арбитрами, "
+                "специализирующимися на технологических спорах."
+            ),
+            "description_en": (
                 "A two-week observation exchange pairing student advocates with "
                 "practicing arbitrators specializing in technology disputes."
             ),
-            "eligibility": "Open to all quarterfinalist team members.",
-            "related_award": "",
+            "eligibility_uz": "Barcha chorak finalchi jamoa a'zolari uchun ochiq.",
+            "eligibility_ru": ("Открыто для всех участников команд-четвертьфиналистов."),
+            "eligibility_en": "Open to all quarterfinalist team members.",
+            "related_award_uz": "",
+            "related_award_ru": "",
+            "related_award_en": "",
             "deadline": (now + timedelta(days=180)).date(),
             "is_active": True,
             "published_at": now - timedelta(days=10),
@@ -669,6 +1224,10 @@ def _seed_opportunities(season: Season, now) -> int:
     ]
 
     for fields in opportunities:
+        # No natural unique field on the model — key on (season, title_uz) so a second
+        # `seed_showcase` run stays idempotent.
+        if Opportunity.objects.filter(season=season, title_uz=fields["title_uz"]).exists():
+            continue
         Opportunity.objects.create(season=season, **fields)
     return len(opportunities)
 

@@ -1,0 +1,60 @@
+{% extends "management/base.html" %}
+{% load i18n ui %}
+
+{% block title %}{% translate "Site pages" %} — {% translate "Management" %}{% endblock %}
+
+{% block management_content %}
+{% translate "Site pages" as page_title %}
+{% translate "A fixed set of pages: the text is editable, the addresses are not." as page_subtitle %}
+{% include "management/includes/page_header.html" with title=page_title subtitle=page_subtitle %}
+
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Page" %}</th>
+          <th scope="col">{% translate "Languages" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Updated" %}</th>
+          <th scope="col"><span class="sr-only">{% translate "Actions" %}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in page_entries %}
+          <tr>
+            <td>
+              <a href="{% url 'content_mgmt:page_edit' entry.slug %}"
+                 class="cell-strong transition hover:text-primary-600">{{ entry.label }}</a>
+              <div class="text-xs text-gray-400">{{ entry.slug }}</div>
+            </td>
+            <td>
+              <div class="flex flex-wrap items-center gap-1.5">
+                {% if entry.page.title_uz %}<span class="{% badge_class 'green' %}">UZ</span>{% else %}<span class="{% badge_class 'gray' %}">UZ</span>{% endif %}
+                {% if entry.page.title_ru %}<span class="{% badge_class 'green' %}">RU</span>{% else %}<span class="{% badge_class 'gray' %}">RU</span>{% endif %}
+                {% if entry.page.title_en %}<span class="{% badge_class 'green' %}">EN</span>{% else %}<span class="{% badge_class 'gray' %}">EN</span>{% endif %}
+              </div>
+            </td>
+            <td>
+              {% if not entry.page %}
+                <span class="{% badge_class 'amber' %}">{% translate "Not created yet" %}</span>
+              {% elif entry.page.is_published %}
+                <span class="{% badge_class 'green' %}">{% translate "Published" %}</span>
+              {% else %}
+                <span class="{% badge_class 'gray' %}">{% translate "Hidden" %}</span>
+              {% endif %}
+            </td>
+            <td>{{ entry.page.updated_at|default:"—" }}</td>
+            <td>
+              <div class="flex items-center justify-end gap-1">
+                <a href="{% url 'content_mgmt:page_edit' entry.slug %}" class="btn-icon"
+                   title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-5 w-5" %}</a>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

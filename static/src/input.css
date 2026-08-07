@@ -280,6 +280,65 @@
         @apply text-xs font-bold uppercase tracking-widest text-gray-500;
     }
 
+    /* ═══ Markdown matni ═════════════════════════════════════════════════
+       `|markdown` filtri chiqargan HTML shu o'ramga tushadi. Tailwind
+       preflight sarlavha, ro'yxat va havola uslublarini olib tashlaydi —
+       admin yozgan matn ko'rinishsiz qolmasligi uchun ular shu yerda
+       qaytariladi. Bitta joy, ya'ni butun saytdagi barcha admin matni
+       bir xil ko'rinadi.                                                   */
+    .prose-page > * + * {
+        @apply mt-4;
+    }
+    .prose-page p {
+        @apply leading-relaxed;
+    }
+    .prose-page h2 {
+        @apply mt-8 text-xl font-bold tracking-tight text-gray-900;
+    }
+    .prose-page h3 {
+        @apply mt-6 text-lg font-bold tracking-tight text-gray-900;
+    }
+    .prose-page h4 {
+        @apply mt-5 text-base font-bold text-gray-900;
+    }
+    .prose-page strong {
+        @apply font-bold text-gray-900;
+    }
+    .prose-page a {
+        @apply font-bold text-primary-600 hover:underline;
+    }
+    .prose-page ul {
+        @apply list-disc space-y-1 ps-6;
+    }
+    .prose-page ol {
+        @apply list-decimal space-y-1 ps-6;
+    }
+    .prose-page blockquote {
+        @apply border-s-4 border-primary-200 ps-4 italic text-gray-500;
+    }
+    .prose-page code {
+        @apply rounded-lg bg-gray-100 px-1.5 py-0.5 font-mono text-sm text-gray-900;
+    }
+    .prose-page pre {
+        @apply overflow-x-auto rounded-xl bg-dark-1 p-4 text-sm text-white;
+    }
+    .prose-page pre code {
+        @apply bg-transparent p-0 text-white;
+    }
+    .prose-page hr {
+        @apply border-gray-200;
+    }
+    .prose-page table {
+        @apply w-full border-collapse text-sm;
+    }
+    .prose-page th,
+    .prose-page td {
+        @apply border border-gray-200 px-3 py-2 text-left;
+    }
+    .prose-page th {
+        @apply bg-gray-50 font-bold text-gray-900;
+    }
+
     /* ═══ Jadval ═════════════════════════════════════════════════════════ */
     .table-wrap {
         @apply overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-soft;
@@ -404,5 +463,24 @@
     .nav-group-label {
         @apply flex w-full items-center rounded-full px-3 py-2.5 text-sm font-semibold
                text-gray-700 transition hover:bg-gray-100;
+    }
+
+    /* ═══ Formadagi til tablari ══════════════════════════════════════════
+       Faol/nofaol sinflar Flowbite'ga `data-tabs-active-classes` orqali
+       beriladi — u DOM'da almashtiradi, shuning uchun ikkalasi ham kerak.  */
+    .lang-tab {
+        @apply inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-bold transition;
+    }
+    .lang-tab-active {
+        @apply border-primary-500 text-primary-700;
+    }
+    .lang-tab-idle {
+        @apply border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-900;
+    }
+    .lang-tab-dot {
+        @apply h-1.5 w-1.5 rounded-full bg-gray-300;
+    }
+    .lang-tab-dot-filled {
+        @apply bg-green-500;
     }
 }

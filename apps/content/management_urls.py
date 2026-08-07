@@ -13,6 +13,10 @@ from apps.content.management_views import (
     DocumentDeleteView,
     DocumentListView,
     DocumentUpdateView,
+    FaqCreateView,
+    FaqDeleteView,
+    FaqListView,
+    FaqUpdateView,
     MediaCreateView,
     MediaDeleteView,
     MediaListView,
@@ -25,6 +29,9 @@ from apps.content.management_views import (
     OpportunityDeleteView,
     OpportunityListView,
     OpportunityUpdateView,
+    SitePageListView,
+    SitePageUpdateView,
+    SiteSettingsUpdateView,
     SponsorCreateView,
     SponsorDeleteView,
     SponsorListView,
@@ -99,4 +106,14 @@ urlpatterns = [
         OpportunityDeleteView.as_view(),
         name="opportunities_delete",
     ),
+    # Site pages — fixed set, edit only (no create/delete: the slugs are code).
+    path("management/pages/", SitePageListView.as_view(), name="pages_list"),
+    path("management/pages/<slug:slug>/edit/", SitePageUpdateView.as_view(), name="page_edit"),
+    # FAQ
+    path("management/faq/", FaqListView.as_view(), name="faq_list"),
+    path("management/faq/create/", FaqCreateView.as_view(), name="faq_create"),
+    path("management/faq/<uuid:pk>/edit/", FaqUpdateView.as_view(), name="faq_edit"),
+    path("management/faq/<uuid:pk>/delete/", FaqDeleteView.as_view(), name="faq_delete"),
+    # Site-wide settings — SUPERADMIN only (see SiteSettingsRoleMixin).
+    path("management/settings/", SiteSettingsUpdateView.as_view(), name="site_settings"),
 ]

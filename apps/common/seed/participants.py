@@ -346,6 +346,21 @@ def _phone(prefix: str, index: int) -> str:
     return f"+998 {prefix} {100 + index:03d} {10 + index:02d} {20 + index:02d}"
 
 
+def demo_people_exist(season: Season) -> bool:
+    """Whether this season already carries seeded participants.
+
+    The seeder hands out predictable ``rep<N>@idlmoot.uz`` addresses, so running it
+    twice hits the unique constraint on ``User.email`` half-way through. Callers
+    check this first and stop with a readable message instead.
+    """
+    return (
+        Team.objects.filter(
+            season=season, representative_user__email__iregex=TEAM_REP_EMAIL_PATTERN
+        ).exists()
+        or User.objects.filter(role=Roles.JUDGE, email__iregex=JUDGE_EMAIL_PATTERN).exists()
+    )
+
+
 def reset(season: Season) -> None:
     """Remove this season's demo universities/teams/judges and their user accounts.
 

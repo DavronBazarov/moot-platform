@@ -66,7 +66,9 @@ def test_admin_creates_sponsor_via_post(client, tmp_path, settings):
             "name": "Acme Legal",
             "logo": SimpleUploadedFile("logo.png", TINY_PNG, content_type="image/png"),
             "website": "https://acme.example.com",
-            "description": "",
+            "description_uz": "Musobaqaning oltin homiysi.",
+            "description_ru": "Золотой спонсор соревнования.",
+            "description_en": "Gold sponsor of the competition.",
             "level": "gold",
             "display_order": "0",
             "is_active": "on",
@@ -74,7 +76,10 @@ def test_admin_creates_sponsor_via_post(client, tmp_path, settings):
     )
 
     assert response.status_code == 302
-    assert Sponsor.objects.filter(name="Acme Legal", level="gold").exists()
+    sponsor = Sponsor.objects.get(name="Acme Legal", level="gold")
+    assert sponsor.description_uz == "Musobaqaning oltin homiysi."
+    assert sponsor.description_ru == "Золотой спонсор соревнования."
+    assert sponsor.description_en == "Gold sponsor of the competition."
 
     list_response = client.get(reverse("content_mgmt:sponsors_list"))
     assert list_response.status_code == 200

@@ -4,11 +4,13 @@ from django.db.models import QuerySet
 from django.utils import timezone
 
 from apps.content.models import (
+    FaqItem,
     MediaItem,
     NewsPost,
     NewsStatus,
     OfficialDocument,
     Opportunity,
+    SitePage,
     Sponsor,
     SponsorLevel,
 )
@@ -55,3 +57,17 @@ def active_opportunities() -> QuerySet[Opportunity]:
 def published_media() -> QuerySet[MediaItem]:
     """TZ FR-PUB-004: e'lon qilingan (published_at kelgan) media elementlari."""
     return MediaItem.objects.filter(published_at__lte=timezone.now())
+
+
+def published_site_page(slug: str) -> SitePage | None:
+    """Administrator tahrirlaydigan statik sahifa (e'lon qilingani).
+
+    `None` qaytishi mumkin — sahifa hali yaratilmagan yoki vaqtincha yopilgan
+    bo'lsa shablon o'zining zaxira matnini ko'rsatadi, 500 emas.
+    """
+    return SitePage.objects.filter(slug=slug, is_published=True).first()
+
+
+def active_faq_items() -> QuerySet[FaqItem]:
+    """Faol savol-javoblar, ko'rsatish tartibida (Meta.ordering)."""
+    return FaqItem.objects.filter(is_active=True)

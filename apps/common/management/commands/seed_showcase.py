@@ -52,6 +52,15 @@ class Command(BaseCommand):
             competition.reset(season)
             participants.reset(season)
             content.reset(season)
+        elif participants.demo_people_exist(season):
+            # Ishtirokchi seeder'i `rep<N>@idlmoot.uz` emailini qat'iy ishlatadi, ya'ni
+            # ikkinchi marta ishga tushirilsa noyoblik cheklovi buziladi. Butun buyruq
+            # tranzaksiya ichida, demak baza buzilmaydi — lekin xato yarim yo'lda va
+            # tushunarsiz chiqadi. Shuning uchun oldindan to'xtatamiz.
+            raise CommandError(
+                "Bu mavsumda demo ishtirokchilar allaqachon mavjud. "
+                "Qayta yaratish uchun `--reset` bilan ishlating."
+            )
 
         self.stdout.write("1/3 Kontent (yangiliklar, hujjatlar, media, homiylar)…")
         content_data = content.seed_content(season, admin)

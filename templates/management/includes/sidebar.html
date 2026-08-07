@@ -90,7 +90,9 @@ Faol holat `request.path` bo'yicha — til prefiksi (/ru/...) bilan ham ishlaydi
           {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
         </button>
         <ul id="grp-content" class="space-y-1 py-1
-            {% if '/management/news' not in request.path and '/management/documents' not in request.path and '/management/media' not in request.path and '/management/sponsors' not in request.path and '/management/opportunities' not in request.path %}hidden{% endif %}">
+            {% if '/management/news' not in request.path and '/management/documents' not in request.path and '/management/media' not in request.path and '/management/sponsors' not in request.path and '/management/opportunities' not in request.path and '/management/pages' not in request.path and '/management/faq' not in request.path %}hidden{% endif %}">
+          <li><a href="{% url 'content_mgmt:pages_list' %}" class="nav-sub {% if '/management/pages' in request.path %}nav-sub-active{% endif %}">{% translate "Site pages" %}</a></li>
+          <li><a href="{% url 'content_mgmt:faq_list' %}" class="nav-sub {% if '/management/faq' in request.path %}nav-sub-active{% endif %}">{% translate "Frequently Asked Questions" %}</a></li>
           <li><a href="{% url 'content_mgmt:news_list' %}" class="nav-sub {% if '/management/news' in request.path %}nav-sub-active{% endif %}">{% translate "News" %}</a></li>
           <li><a href="{% url 'content_mgmt:documents_list' %}" class="nav-sub {% if '/management/documents' in request.path %}nav-sub-active{% endif %}">{% translate "Documents" %}</a></li>
           <li><a href="{% url 'content_mgmt:media_list' %}" class="nav-sub {% if '/management/media' in request.path %}nav-sub-active{% endif %}">{% translate "Media" %}</a></li>
@@ -107,11 +109,15 @@ Faol holat `request.path` bo'yicha — til prefiksi (/ru/...) bilan ham ishlaydi
           {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
         </button>
         <ul id="grp-oversight" class="space-y-1 py-1
-            {% if '/management/reports' not in request.path and '/management/emails' not in request.path and '/management/audit' not in request.path %}hidden{% endif %}">
+            {% if '/management/reports' not in request.path and '/management/emails' not in request.path and '/management/audit' not in request.path and '/management/settings' not in request.path %}hidden{% endif %}">
           <li><a href="{% url 'reports:hub' %}" class="nav-sub {% if '/management/reports/' in request.path and 'statistics' not in request.path %}nav-sub-active{% endif %}">{% translate "Reports" %}</a></li>
           <li><a href="{% url 'reports:statistics' %}" class="nav-sub {% if 'statistics' in request.path %}nav-sub-active{% endif %}">{% translate "Statistics" %}</a></li>
           <li><a href="{% url 'notifications_mgmt:emails_list' %}" class="nav-sub {% if '/management/emails' in request.path %}nav-sub-active{% endif %}">{% translate "Email log" %}</a></li>
           <li><a href="{% url 'audit_mgmt:list' %}" class="nav-sub {% if '/management/audit' in request.path %}nav-sub-active{% endif %}">{% translate "Audit log" %}</a></li>
+          {# Sayt sozlamalari faqat superadministratorda — view ham shu chegarani serverda tekshiradi. #}
+          {% if user.is_site_admin %}
+            <li><a href="{% url 'content_mgmt:site_settings' %}" class="nav-sub {% if '/management/settings' in request.path %}nav-sub-active{% endif %}">{% translate "Site settings" %}</a></li>
+          {% endif %}
         </ul>
       </li>
 

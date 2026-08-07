@@ -1,0 +1,31 @@
+{% extends "management/base.html" %}
+{% load i18n ui %}
+
+{% block title %}{% translate "Site settings" %} — {% translate "Management" %}{% endblock %}
+
+{% block management_content %}
+{% translate "Site settings" as page_title %}
+{% translate "Organizer name, contact details and social links shown across the public site." as page_subtitle %}
+{% include "management/includes/page_header.html" with title=page_title subtitle=page_subtitle %}
+
+<div class="card max-w-3xl">
+  <div class="alert alert-info" role="status">
+    <span class="mt-px flex-shrink-0">{% icon "information-circle" %}</span>
+    <div class="flex-1">
+      {% translate "These details appear in the footer of every page. Only a superadministrator can change them." %}
+    </div>
+  </div>
+
+  <form method="post" class="mt-6 space-y-5">
+    {% csrf_token %}
+    {% include "management/includes/lang_tabs.html" %}
+
+    <div class="flex flex-wrap items-center gap-3 border-t border-gray-100 pt-5">
+      <button type="submit" class="btn btn-primary">
+        {% icon "check" "h-5 w-5" %}{% translate "Save" %}
+      </button>
+      <a href="{% url 'common:management-dashboard' %}" class="btn btn-outline">{% translate "Cancel" %}</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

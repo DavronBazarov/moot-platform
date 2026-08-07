@@ -15,7 +15,7 @@
 <div class="card max-w-3xl">
   <form method="post" enctype="multipart/form-data" class="space-y-5">
     {% csrf_token %}
-    {% include "management/includes/form_fields.html" %}
+    {% include "management/includes/lang_tabs.html" %}
 
     <div class="flex flex-wrap items-center gap-3 border-t border-gray-100 pt-5">
       <button type="submit" class="btn btn-primary">
