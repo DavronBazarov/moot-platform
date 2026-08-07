@@ -18,7 +18,7 @@
     {% for row in rows %}
       <li class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="rounded-full border px-3 py-1 text-xs font-medium {{ row.status_badge_class }}">
+          <span class="{{ row.status_badge_class }}">
             {{ row.appeal.get_status_display }}
           </span>
           <span class="text-xs text-gray-500">

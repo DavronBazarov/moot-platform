@@ -25,19 +25,20 @@ from apps.cases.selectors import (
     published_clarifications,
     team_questions,
 )
+from apps.common.badges import badge
 from apps.competitions.models import DeadlineType, Season
 from apps.competitions.selectors import get_current_season, get_season_deadline
 from apps.teams.selectors import get_team_for
 from apps.teams.views import RepresentativeRequiredMixin
 
 QUESTION_STATUS_BADGE_CLASSES = {
-    QuestionStatus.SUBMITTED: "border-blue-300 bg-blue-50 text-blue-800",
-    QuestionStatus.UNDER_REVIEW: "border-amber-300 bg-amber-50 text-amber-800",
-    QuestionStatus.ACCEPTED: "border-green-300 bg-green-50 text-green-800",
-    QuestionStatus.REJECTED: "border-red-300 bg-red-50 text-red-800",
-    QuestionStatus.INCLUDED: "border-gray-300 bg-gray-100 text-gray-700",
+    QuestionStatus.SUBMITTED: badge("primary"),
+    QuestionStatus.UNDER_REVIEW: badge("amber"),
+    QuestionStatus.ACCEPTED: badge("green"),
+    QuestionStatus.REJECTED: badge("red"),
+    QuestionStatus.INCLUDED: badge("gray"),
 }
-DEFAULT_QUESTION_BADGE_CLASS = "border-gray-300 bg-gray-50 text-gray-700"
+DEFAULT_QUESTION_BADGE_CLASS = badge("gray")
 
 
 # -- Public: Case (Fabula) --------------------------------------------------------

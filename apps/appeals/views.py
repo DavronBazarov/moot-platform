@@ -21,6 +21,7 @@ from django.views.generic import TemplateView
 from apps.appeals import services
 from apps.appeals.forms import AppealForm
 from apps.appeals.models import AppealEvidence, AppealStatus
+from apps.common.badges import badge
 from apps.competitions.selectors import get_current_season
 from apps.oral_rounds.selectors import team_rounds
 from apps.teams.models import Team, TeamStatus
@@ -28,14 +29,14 @@ from apps.teams.selectors import get_team_for
 from apps.teams.views import RepresentativeRequiredMixin
 
 STATUS_BADGE_CLASSES = {
-    AppealStatus.SUBMITTED: "border-blue-300 bg-blue-50 text-blue-800",
-    AppealStatus.UNDER_REVIEW: "border-amber-300 bg-amber-50 text-amber-800",
-    AppealStatus.INFO_REQUESTED: "border-orange-300 bg-orange-50 text-orange-800",
-    AppealStatus.SATISFIED: "border-green-300 bg-green-50 text-green-800",
-    AppealStatus.REJECTED: "border-red-300 bg-red-100 text-red-900",
-    AppealStatus.CLOSED: "border-gray-300 bg-gray-100 text-gray-600",
+    AppealStatus.SUBMITTED: badge("primary"),
+    AppealStatus.UNDER_REVIEW: badge("amber"),
+    AppealStatus.INFO_REQUESTED: badge("amber"),
+    AppealStatus.SATISFIED: badge("green"),
+    AppealStatus.REJECTED: badge("red"),
+    AppealStatus.CLOSED: badge("gray"),
 }
-DEFAULT_BADGE_CLASS = "border-gray-300 bg-gray-50 text-gray-700"
+DEFAULT_BADGE_CLASS = badge("gray")
 EXCERPT_LENGTH = 160
 
 

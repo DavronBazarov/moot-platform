@@ -19,6 +19,7 @@ from django.views.generic import FormView, TemplateView
 
 from apps.accounts.models import Roles
 from apps.accounts.services import send_verification_email
+from apps.common.badges import badge
 from apps.competitions.selectors import get_current_season
 from apps.judges import services
 from apps.judges.forms import (
@@ -41,14 +42,14 @@ from apps.judges.models import (
 EDITABLE_STATUSES = (JudgeStatus.DRAFT,)
 
 STATUS_BADGE_CLASSES = {
-    JudgeStatus.DRAFT: "border-gray-300 bg-gray-50 text-gray-700",
-    JudgeStatus.SUBMITTED: "border-blue-300 bg-blue-50 text-blue-800",
-    JudgeStatus.UNDER_REVIEW: "border-amber-300 bg-amber-50 text-amber-800",
-    JudgeStatus.APPROVED: "border-green-300 bg-green-50 text-green-800",
-    JudgeStatus.REJECTED: "border-red-300 bg-red-50 text-red-800",
-    JudgeStatus.SUSPENDED: "border-orange-300 bg-orange-50 text-orange-800",
+    JudgeStatus.DRAFT: badge("gray"),
+    JudgeStatus.SUBMITTED: badge("primary"),
+    JudgeStatus.UNDER_REVIEW: badge("amber"),
+    JudgeStatus.APPROVED: badge("green"),
+    JudgeStatus.REJECTED: badge("red"),
+    JudgeStatus.SUSPENDED: badge("amber"),
 }
-DEFAULT_BADGE_CLASS = "border-gray-300 bg-gray-50 text-gray-700"
+DEFAULT_BADGE_CLASS = badge("gray")
 
 
 # -- Public sign-up -----------------------------------------------------------

@@ -20,6 +20,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views import View
 from django.views.generic import TemplateView
 
+from apps.common.badges import badge
 from apps.judges.views import JudgeRequiredMixin
 from apps.written_evaluations import services
 from apps.written_evaluations.forms import EvaluationForm
@@ -43,9 +44,9 @@ STATUS_LABELS = {
 }
 
 STATUS_BADGE_CLASSES = {
-    STATUS_IN_PROGRESS: "border-gray-300 bg-gray-50 text-gray-700",
-    STATUS_DRAFT_SAVED: "border-amber-300 bg-amber-50 text-amber-800",
-    STATUS_SUBMITTED: "border-green-300 bg-green-50 text-green-800",
+    STATUS_IN_PROGRESS: badge("gray"),
+    STATUS_DRAFT_SAVED: badge("amber"),
+    STATUS_SUBMITTED: badge("green"),
 }
 
 

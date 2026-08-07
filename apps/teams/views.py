@@ -20,6 +20,7 @@ from django.views.generic import CreateView, FormView, TemplateView, UpdateView
 
 from apps.accounts.models import Roles
 from apps.accounts.services import send_verification_email
+from apps.common.badges import badge
 from apps.competitions.models import SeasonStatus
 from apps.competitions.selectors import get_current_season
 from apps.teams import services
@@ -37,16 +38,16 @@ from apps.teams.services import MAX_MEMBERS, MIN_MEMBERS
 EDITABLE_STATUSES = (TeamStatus.DRAFT, TeamStatus.NEEDS_CORRECTION)
 
 STATUS_BADGE_CLASSES = {
-    TeamStatus.DRAFT: "border-gray-300 bg-gray-50 text-gray-700",
-    TeamStatus.SUBMITTED: "border-blue-300 bg-blue-50 text-blue-800",
-    TeamStatus.UNDER_REVIEW: "border-amber-300 bg-amber-50 text-amber-800",
-    TeamStatus.NEEDS_CORRECTION: "border-orange-300 bg-orange-50 text-orange-800",
-    TeamStatus.APPROVED: "border-green-300 bg-green-50 text-green-800",
-    TeamStatus.REJECTED: "border-red-300 bg-red-50 text-red-800",
-    TeamStatus.WITHDRAWN: "border-gray-300 bg-gray-100 text-gray-600",
-    TeamStatus.DISQUALIFIED: "border-red-300 bg-red-100 text-red-900",
+    TeamStatus.DRAFT: badge("gray"),
+    TeamStatus.SUBMITTED: badge("primary"),
+    TeamStatus.UNDER_REVIEW: badge("amber"),
+    TeamStatus.NEEDS_CORRECTION: badge("amber"),
+    TeamStatus.APPROVED: badge("green"),
+    TeamStatus.REJECTED: badge("red"),
+    TeamStatus.WITHDRAWN: badge("gray"),
+    TeamStatus.DISQUALIFIED: badge("red"),
 }
-DEFAULT_BADGE_CLASS = "border-gray-300 bg-gray-50 text-gray-700"
+DEFAULT_BADGE_CLASS = badge("gray")
 
 
 # -- Public sign-up -----------------------------------------------------------

@@ -23,6 +23,7 @@ from django.utils.translation import gettext_lazy as _lazy
 from django.views import View
 from django.views.generic import TemplateView
 
+from apps.common.badges import badge
 from apps.competitions.selectors import get_current_season
 from apps.memorandums import services
 from apps.memorandums.forms import AIDeclarationForm, MemorandumUploadForm
@@ -38,17 +39,17 @@ from apps.teams.models import Team, TeamStatus
 from apps.teams.selectors import get_team_for
 from apps.teams.views import RepresentativeRequiredMixin
 
-DEFAULT_BADGE_CLASS = "border-gray-300 bg-gray-50 text-gray-700"
+DEFAULT_BADGE_CLASS = badge("gray")
 
 MEMORANDUM_STATUS_BADGE_CLASSES = {
-    MemorandumStatus.NOT_SUBMITTED: "border-gray-300 bg-gray-50 text-gray-700",
-    MemorandumStatus.SUBMITTED: "border-green-300 bg-green-50 text-green-800",
-    MemorandumStatus.DISQUALIFIED: "border-red-300 bg-red-100 text-red-900",
+    MemorandumStatus.NOT_SUBMITTED: badge("gray"),
+    MemorandumStatus.SUBMITTED: badge("green"),
+    MemorandumStatus.DISQUALIFIED: badge("red"),
 }
 ANONYMITY_BADGE_CLASSES = {
-    AnonymityStatus.PENDING: "border-amber-300 bg-amber-50 text-amber-800",
-    AnonymityStatus.PASSED: "border-green-300 bg-green-50 text-green-800",
-    AnonymityStatus.FLAGGED: "border-red-300 bg-red-50 text-red-800",
+    AnonymityStatus.PENDING: badge("amber"),
+    AnonymityStatus.PASSED: badge("green"),
+    AnonymityStatus.FLAGGED: badge("red"),
 }
 # FR-MEM-005: representatives never see the word "flagged" verbatim — organizers
 # review flagged files, so the copy reflects that instead of sounding punitive.
@@ -56,10 +57,10 @@ ANONYMITY_LABELS = {
     AnonymityStatus.FLAGGED: _lazy("Under review by organizers"),
 }
 SCAN_BADGE_CLASSES = {
-    ScanStatus.PENDING: "border-gray-300 bg-gray-50 text-gray-700",
-    ScanStatus.CLEAN: "border-green-300 bg-green-50 text-green-800",
-    ScanStatus.INFECTED: "border-red-300 bg-red-100 text-red-900",
-    ScanStatus.ERROR: "border-orange-300 bg-orange-50 text-orange-800",
+    ScanStatus.PENDING: badge("gray"),
+    ScanStatus.CLEAN: badge("green"),
+    ScanStatus.INFECTED: badge("red"),
+    ScanStatus.ERROR: badge("amber"),
 }
 
 

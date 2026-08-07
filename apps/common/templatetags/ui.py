@@ -3,7 +3,7 @@
 Ishlatish:
     {% load ui %}
     {% icon "user-group" %}
-    {% icon "check-circle" "h-4 w-4 text-green-600" %}
+    {% icon "check-circle" "h-4 w-4 text-green-700" %}
     <span class="{% badge_class 'green' %}">Approved</span>
 """
 
@@ -11,30 +11,20 @@ from django import template
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
 
+from apps.common.badges import badge
 from apps.common.templatetags.icons import ICONS
 
 register = template.Library()
 
 DEFAULT_ICON_CLASS = "h-5 w-5"
 
-# Flowbite uslubidagi nishon (badge) ranglari
-BADGE_CLASSES = {
-    "gray": "bg-gray-100 text-gray-800",
-    "primary": "bg-primary-100 text-primary-800",
-    "green": "bg-green-100 text-green-800",
-    "red": "bg-red-100 text-red-800",
-    "amber": "bg-amber-100 text-amber-800",
-    "blue": "bg-blue-100 text-blue-800",
-    "purple": "bg-purple-100 text-purple-800",
-}
-BADGE_BASE = "inline-flex items-center rounded px-2.5 py-0.5 text-xs font-medium"
-
 
 @register.simple_tag
 def icon(name: str, css: str = DEFAULT_ICON_CLASS) -> str:
-    """Inline SVG ikonka (Heroicons v1 solid, 20x20).
+    """Inline SVG ikonka.
 
     Noma'lum nom berilsa jimgina bo'sh qaytaradi — sahifa buzilmaydi.
+    Shu sabab ishlatilgan nomlar `scripts/check_icons.py` bilan tekshiriladi.
     """
     body = ICONS.get(name)
     if body is None:
@@ -47,11 +37,11 @@ def icon(name: str, css: str = DEFAULT_ICON_CLASS) -> str:
 
 @register.simple_tag
 def badge_class(color: str = "gray") -> str:
-    """Holat nishoni uchun sinflar to'plami."""
-    return f"{BADGE_BASE} {BADGE_CLASSES.get(color, BADGE_CLASSES['gray'])}"
+    """Holat nishoni uchun sinflar to'plami (`apps.common.badges`)."""
+    return badge(color)
 
 
 @register.filter
 def status_badge(color: str) -> str:
     """`{{ 'green'|status_badge }}` ko'rinishida ishlatish uchun."""
-    return badge_class(color)
+    return badge(color)
