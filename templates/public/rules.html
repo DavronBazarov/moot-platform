@@ -36,10 +36,11 @@
           {% endif %}
         </p>
 
-        <div class="mt-auto pt-5">
+        <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
           <a href="{{ document.file.url }}" class="btn btn-primary btn-sm">
             {% icon "download" "h-5 w-5" %}{% translate "Download" %}
           </a>
+          {% edit_link 'content_mgmt:documents_edit' document.pk %}
         </div>
       </article>
     {% endfor %}

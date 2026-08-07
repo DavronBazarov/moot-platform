@@ -33,7 +33,10 @@
               </div>
             {% endif %}
           </div>
-          <figcaption class="px-4 py-3 text-sm font-semibold text-gray-900">{{ item.title }}</figcaption>
+          <figcaption class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+            <span class="text-sm font-semibold text-gray-900">{{ item.title }}</span>
+            {% edit_link 'content_mgmt:media_edit' item.pk %}
+          </figcaption>
         </figure>
       {% endfor %}
     </div>
@@ -68,7 +71,7 @@
 
           <h3 class="card-title mt-4">{{ item.title }}</h3>
 
-          <div class="mt-auto pt-5">
+          <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
             {% if item.external_url %}
               <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
                  class="btn btn-outline btn-sm">
@@ -79,6 +82,7 @@
                 {% icon "play" "h-5 w-5" %}{% translate "Open" %}
               </a>
             {% endif %}
+            {% edit_link 'content_mgmt:media_edit' item.pk %}
           </div>
         </article>
       {% endfor %}
@@ -111,7 +115,7 @@
 
           <h3 class="card-title mt-4">{{ item.title }}</h3>
 
-          <div class="mt-auto pt-5">
+          <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
             {% if item.external_url %}
               <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
                  class="btn btn-outline btn-sm">
@@ -122,6 +126,7 @@
                 {% icon "download" "h-5 w-5" %}{% translate "Download" %}
               </a>
             {% endif %}
+            {% edit_link 'content_mgmt:media_edit' item.pk %}
           </div>
         </article>
       {% endfor %}

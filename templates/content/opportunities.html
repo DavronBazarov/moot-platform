@@ -49,20 +49,19 @@
           </div>
         {% endif %}
 
-        {% if opportunity.external_url or opportunity.file %}
-          <div class="mt-auto pt-5">
-            {% if opportunity.external_url %}
-              <a href="{{ opportunity.external_url }}" target="_blank" rel="noopener noreferrer"
-                 class="btn btn-outline btn-sm">
-                {% translate "Learn more" %}{% icon "external-link" "h-5 w-5" %}
-              </a>
-            {% else %}
-              <a href="{{ opportunity.file.url }}" class="btn btn-outline btn-sm">
-                {% translate "View details" %}{% icon "arrow-right" "h-5 w-5" %}
-              </a>
-            {% endif %}
-          </div>
-        {% endif %}
+        <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
+          {% if opportunity.external_url %}
+            <a href="{{ opportunity.external_url }}" target="_blank" rel="noopener noreferrer"
+               class="btn btn-outline btn-sm">
+              {% translate "Learn more" %}{% icon "external-link" "h-5 w-5" %}
+            </a>
+          {% elif opportunity.file %}
+            <a href="{{ opportunity.file.url }}" class="btn btn-outline btn-sm">
+              {% translate "View details" %}{% icon "arrow-right" "h-5 w-5" %}
+            </a>
+          {% endif %}
+          {% edit_link 'content_mgmt:opportunities_edit' opportunity.pk %}
+        </div>
       </article>
     {% endfor %}
   </div>

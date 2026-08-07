@@ -30,14 +30,15 @@
                 <p class="card-sub">{{ sponsor.description }}</p>
               {% endif %}
 
-              {% if sponsor.website %}
-                <div class="mt-auto pt-5">
+              <div class="mt-auto flex flex-wrap items-center justify-center gap-3 pt-5">
+                {% if sponsor.website %}
                   <a href="{{ sponsor.website }}" target="_blank" rel="noopener noreferrer"
                      class="btn btn-outline btn-sm">
                     {% icon "external-link" "h-5 w-5" %}{% translate "Visit website" %}
                   </a>
-                </div>
-              {% endif %}
+                {% endif %}
+                {% edit_link 'content_mgmt:sponsors_edit' sponsor.pk %}
+              </div>
             </article>
           {% endfor %}
         </div>

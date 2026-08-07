@@ -13,8 +13,10 @@
     <div class="prose-page mt-3 text-gray-500">{{ page.body|markdown }}</div>
   {% endif %}
 
-  {# Aloqa ma'lumotlari sayt sozlamalaridan keladi — footer va bosh sahifa
-     ham shu manbadan oladi, ya'ni email bir joyda o'zgartiriladi. #}
+  {% comment %}
+  Aloqa ma'lumotlari sayt sozlamalaridan keladi — footer va bosh sahifa ham shu
+  manbadan oladi, ya'ni email bir joyda o'zgartiriladi.
+  {% endcomment %}
   <div class="card mt-8">
     <dl class="divide-y divide-gray-100">
       {% if site_settings.organizer_name %}

@@ -5,7 +5,11 @@
 
 {% block management_content %}
 {% translate "Site pages" as parent_label %}{% url 'content_mgmt:pages_list' as parent_url %}
-{% blocktranslate with title=page.get_slug_display asvar page_title %}Edit {{ title }}{% endblocktranslate %}
+{% comment %}
+Sahifa nomi ("Tanlov haqida") — ibora, shuning uchun umumiy "Edit %(title)s"
+qolipi ishlatilmaydi: o'zbekchada "Tanlov haqida ni tahrirlash" bo'lib chiqadi.
+{% endcomment %}
+{% blocktranslate with title=page.get_slug_display asvar page_title %}Edit page: {{ title }}{% endblocktranslate %}
 {% translate "The text is stored as markdown and shown on the public page." as page_subtitle %}
 {% include "management/includes/page_header.html" with title=page_title subtitle=page_subtitle parent_url=parent_url parent_label=parent_label %}
 

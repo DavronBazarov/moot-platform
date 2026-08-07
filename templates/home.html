@@ -119,6 +119,7 @@
             {% if news.excerpt %}
               <p class="mt-2 flex-1 text-sm text-gray-500">{{ news.excerpt }}</p>
             {% endif %}
+            <div class="mt-3">{% edit_link 'content_mgmt:news_edit' news.pk %}</div>
           </div>
         </article>
       {% endfor %}
@@ -130,7 +131,10 @@
 {% if sponsor_groups %}
   <section class="mt-14">
     <div class="mb-7 flex items-end justify-between gap-4">
-      <h2 class="section-title">{% translate "Sponsors & Partners" %}</h2>
+      <div class="flex items-center gap-3">
+        <h2 class="section-title">{% translate "Sponsors & Partners" %}</h2>
+        {% edit_link 'content_mgmt:sponsors_list' %}
+      </div>
       <a href="{% url 'content:sponsors' %}"
          class="inline-flex items-center gap-1.5 text-sm font-bold text-primary-600 hover:underline">
         {% translate "All sponsors" %}{% icon "arrow-right" "h-5 w-5" %}

@@ -17,21 +17,29 @@
   </div>
 
   {% if faq_items %}
-    {# Flowbite accordion — `data-accordion-target` va `id` juftliklari hamda
-       boshlang'ich `hidden` sinfi ishlashi uchun zarur, o'zgartirilmaydi. #}
+    {% comment %}
+    Flowbite accordion — `data-accordion-target` va `id` juftliklari hamda
+    boshlang'ich `hidden` sinfi ishlashi uchun zarur, o'zgartirilmaydi.
+    {% endcomment %}
     <div class="card divide-y divide-gray-100 p-0" data-accordion="collapse">
       {% for item in faq_items %}
         <div>
           <h2 id="faq-heading-{{ forloop.counter }}">
+            {% comment %}
+            Chevron `aria-expanded` ga qarab aylanadi, Flowbite qo'yadigan
+            `data-accordion-icon` sinfiga emas: o'sha konvensiya ikonkaning
+            boshlang'ich yo'nalishiga bog'liq va teskari chiqadi.
+            {% endcomment %}
             <button type="button"
-                    class="flex w-full items-start justify-between gap-4 px-5 py-5 text-left
-                           transition hover:bg-gray-50 sm:px-6"
+                    class="group flex w-full items-start justify-between gap-4 px-5 py-5
+                           text-left transition hover:bg-gray-50 sm:px-6"
                     data-accordion-target="#faq-body-{{ forloop.counter }}"
                     aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
                     aria-controls="faq-body-{{ forloop.counter }}">
               <span class="text-base font-bold tracking-tight text-gray-900">{{ item.question }}</span>
-              <span class="mt-0.5 flex-shrink-0 text-gray-400" data-accordion-icon>
-                {% icon "chevron-down" "h-5 w-5 transition-transform" %}
+              <span class="mt-0.5 flex-shrink-0 text-gray-400 transition-transform
+                           group-aria-expanded:rotate-180">
+                {% icon "chevron-down" "h-5 w-5" %}
               </span>
             </button>
           </h2>

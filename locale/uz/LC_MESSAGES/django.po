@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-07 09:58+0500\n"
+"POT-Creation-Date: 2026-08-07 16:49+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Uzbek\n"
@@ -19,8 +19,8 @@ msgstr ""
 #: apps/accounts/forms.py:14 templates/management/judges/detail.html:133
 #: templates/management/judges/list.html:49
 #: templates/management/teams/detail.html:203
-#: templates/management/teams/detail.html:272 templates/public/contact.html:32
-#: templates/public/contact.html:52 templates/teams/members_list.html:41
+#: templates/management/teams/detail.html:272 templates/public/contact.html:43
+#: templates/public/contact.html:104 templates/teams/members_list.html:41
 msgid "Email"
 msgstr "Elektron pochta"
 
@@ -116,7 +116,7 @@ msgid "Submitted"
 msgstr "Topshirilgan"
 
 #: apps/appeals/models.py:18 apps/cases/models.py:34 apps/judges/models.py:18
-#: apps/results/models.py:14 apps/teams/models.py:17
+#: apps/results/models.py:15 apps/teams/models.py:17
 #: templates/management/results/dashboard.html:60
 msgid "Under Review"
 msgstr "Ko'rib chiqilmoqda"
@@ -158,7 +158,7 @@ msgstr "Anonimlikning buzilishi"
 msgid "Ethics Violation"
 msgstr "Odob-axloq qoidalarini buzish"
 
-#: apps/appeals/models.py:76 apps/content/models.py:17
+#: apps/appeals/models.py:76 apps/content/models.py:19
 #: apps/judges/models.py:66 apps/judges/models.py:91
 #: apps/oral_rounds/models.py:16 apps/teams/models.py:81
 msgid "Other"
@@ -289,8 +289,8 @@ msgstr "Qabul qilingan"
 msgid "Included in Clarifications"
 msgstr "Izohlarga kiritilgan"
 
-#: apps/cases/models.py:63 apps/competitions/models.py:12
-#: apps/content/models.py:40 apps/judges/models.py:16
+#: apps/cases/models.py:63 apps/competitions/models.py:13
+#: apps/content/models.py:49 apps/judges/models.py:16
 #: apps/oral_rounds/models.py:66 apps/teams/models.py:15
 #: templates/management/cases/batch_detail.html:17
 #: templates/management/cases/batch_list.html:42
@@ -299,9 +299,10 @@ msgstr "Izohlarga kiritilgan"
 msgid "Draft"
 msgstr "Qoralama"
 
-#: apps/cases/models.py:64 apps/competitions/models.py:18
-#: apps/content/models.py:42 apps/results/models.py:16
-#: templates/management/cases/batch_list.html:40
+#: apps/cases/models.py:64 apps/competitions/models.py:19
+#: apps/content/models.py:51 apps/content/models.py:246
+#: apps/results/models.py:17 templates/management/cases/batch_list.html:40
+#: templates/management/content/pages_list.html:42
 #: templates/management/results/dashboard.html:86
 #: templates/management/results/dashboard.html:203
 msgid "Published"
@@ -407,7 +408,7 @@ msgstr "Murabbiy"
 msgid "Expert"
 msgstr "Ekspert"
 
-#: apps/certificates/models.py:17 templates/public/contact.html:22
+#: apps/certificates/models.py:17 templates/public/contact.html:30
 msgid "Organizer"
 msgstr "Tashkilotchi"
 
@@ -439,6 +440,26 @@ msgstr "Sertifikatni bekor qilish uchun sabab ko'rsatilishi shart."
 msgid "Too many requests. Please try again later."
 msgstr "So'rovlar juda ko'p. Iltimos, keyinroq qayta urinib ko'ring."
 
+#: apps/common/templatetags/ui.py:108
+#: templates/management/cases/case_list.html:83
+#: templates/management/cases/case_list.html:84
+#: templates/management/certificates/templates.html:27
+#: templates/management/content/documents_list.html:48
+#: templates/management/content/faq_list.html:52
+#: templates/management/content/media_list.html:40
+#: templates/management/content/news_list.html:40
+#: templates/management/content/opportunities_list.html:46
+#: templates/management/content/pages_list.html:51
+#: templates/management/content/sponsors_list.html:46
+#: templates/management/oral_rounds/stages.html:55
+#: templates/management/oral_rounds/venues.html:66
+#: templates/management/results/dashboard.html:225
+#: templates/management/seasons/detail.html:163
+#: templates/management/seasons/list.html:49
+#: templates/teams/members_list.html:77
+msgid "Edit"
+msgstr "Tahrirlash"
+
 #: apps/common/validators.py:61
 #, python-format
 msgid "Executable and script files are not allowed: %(name)s"
@@ -455,66 +476,66 @@ msgstr ""
 msgid "File exceeds the %(max_mb)s MB limit: %(name)s"
 msgstr "Fayl %(max_mb)s MB cheklovidan oshib ketdi: %(name)s"
 
-#: apps/competitions/models.py:13
+#: apps/competitions/models.py:14
 msgid "Registration Open"
 msgstr "Ro'yxatdan o'tish ochiq"
 
-#: apps/competitions/models.py:14
+#: apps/competitions/models.py:15
 msgid "Registration Closed"
 msgstr "Ro'yxatdan o'tish yopiq"
 
-#: apps/competitions/models.py:15
+#: apps/competitions/models.py:16
 msgid "Written Stage"
 msgstr "Yozma bosqich"
 
-#: apps/competitions/models.py:16
+#: apps/competitions/models.py:17
 msgid "Oral Stage"
 msgstr "Og'zaki bosqich"
 
-#: apps/competitions/models.py:17
+#: apps/competitions/models.py:18
 msgid "Results Pending"
 msgstr "Natijalar kutilmoqda"
 
-#: apps/competitions/models.py:19 apps/content/models.py:43
+#: apps/competitions/models.py:20 apps/content/models.py:52
 msgid "Archived"
 msgstr "Arxivlangan"
 
-#: apps/competitions/models.py:59 templates/accounts/login.html:54
+#: apps/competitions/models.py:60 templates/accounts/login.html:54
 #: templates/home.html:29
 msgid "Team Registration"
 msgstr "Jamoalarni ro'yxatdan o'tkazish"
 
-#: apps/competitions/models.py:60 templates/accounts/login.html:58
+#: apps/competitions/models.py:61 templates/accounts/login.html:58
 #: templates/home.html:34
 msgid "Judge Registration"
 msgstr "Hakamlarni ro'yxatdan o'tkazish"
 
-#: apps/competitions/models.py:61
+#: apps/competitions/models.py:62
 msgid "Case Release"
 msgstr "Fabulani e'lon qilish"
 
-#: apps/competitions/models.py:62
+#: apps/competitions/models.py:63
 #: templates/management/cases/questions_list.html:4
 msgid "Clarification Questions"
 msgstr "Izoh uchun savollar"
 
-#: apps/competitions/models.py:63
+#: apps/competitions/models.py:64
 msgid "Clarifications Release"
 msgstr "Izohlarni e'lon qilish"
 
-#: apps/competitions/models.py:64
+#: apps/competitions/models.py:65
 msgid "Claimant Memorandum"
 msgstr "Da'vogar memorandumi"
 
-#: apps/competitions/models.py:65
+#: apps/competitions/models.py:66
 msgid "Respondent Memorandum"
 msgstr "Javobgar memorandumi"
 
-#: apps/competitions/models.py:66
+#: apps/competitions/models.py:67
 msgid "Written Evaluation"
 msgstr "Yozma baholash"
 
-#: apps/competitions/models.py:67
+#: apps/competitions/models.py:68
 #: templates/management/oral_rounds/rounds.html:4
 #: templates/management/oral_rounds/rounds.html:7
 #: templates/management/oral_rounds/stages.html:4
@@ -522,7 +543,7 @@ msgstr "Yozma baholash"
 msgid "Oral Rounds"
 msgstr "Og'zaki raundlar"
 
-#: apps/competitions/models.py:68 templates/appeals/form.html:9
+#: apps/competitions/models.py:69 templates/appeals/form.html:9
 #: templates/appeals/list.html:4 templates/appeals/list.html:8
 #: templates/management/appeals/detail.html:7
 #: templates/management/appeals/list.html:4
@@ -531,9 +552,27 @@ msgstr "Og'zaki raundlar"
 msgid "Appeals"
 msgstr "E'tirozlar"
 
-#: apps/competitions/models.py:69
+#: apps/competitions/models.py:70
 msgid "Results Publication"
 msgstr "Natijalarni e'lon qilish"
+
+#: apps/competitions/models.py:86 apps/content/models.py:30
+#: apps/content/models.py:141 apps/content/models.py:184
+#: apps/results/models.py:79
+msgid "Description (Uzbek)"
+msgstr "Tavsif (o'zbekcha)"
+
+#: apps/competitions/models.py:87 apps/content/models.py:31
+#: apps/content/models.py:142 apps/content/models.py:185
+#: apps/results/models.py:80
+msgid "Description (Russian)"
+msgstr "Tavsif (ruscha)"
+
+#: apps/competitions/models.py:88 apps/content/models.py:32
+#: apps/content/models.py:143 apps/content/models.py:186
+#: apps/results/models.py:81
+msgid "Description (English)"
+msgstr "Tavsif (inglizcha)"
 
 #: apps/competitions/services.py:21
 msgid "This season is archived and read-only."
@@ -544,113 +583,380 @@ msgstr "Ushbu mavsum arxivlangan va faqat o'qish uchun mavjud."
 msgid "Season \"%(name)s\" has been archived and is now read-only."
 msgstr "\"%(name)s\" mavsumi arxivlandi va endi faqat o'qish uchun mavjud."
 
-#: apps/content/management_views.py:65
+#: apps/content/management_forms.py:40
+msgid "Uzbek"
+msgstr "O'zbek tili"
+
+#: apps/content/management_forms.py:41
+msgid "Russian"
+msgstr "Rus tili"
+
+#: apps/content/management_forms.py:42
+msgid "English"
+msgstr "Ingliz tili"
+
+#: apps/content/management_forms.py:239
+msgid "Markdown is supported: **bold**, [link](/rules/), lists."
+msgstr ""
+"Markdown qo'llab-quvvatlanadi: **qalin**, [havola](/rules/), ro'yxatlar."
+
+#: apps/content/management_views.py:136
 msgid "item"
 msgstr "element"
 
-#: apps/content/management_views.py:110
+#: apps/content/management_views.py:181
 msgid "news post"
 msgstr "yangilik"
 
-#: apps/content/management_views.py:142
+#: apps/content/management_views.py:213
 msgid "document"
 msgstr "hujjat"
 
-#: apps/content/management_views.py:174
+#: apps/content/management_views.py:245
 msgid "media item"
 msgstr "media element"
 
-#: apps/content/management_views.py:206
+#: apps/content/management_views.py:277
 msgid "sponsor"
 msgstr "homiy"
 
-#: apps/content/management_views.py:238
+#: apps/content/management_views.py:309
 msgid "opportunity"
 msgstr "imkoniyat"
 
-#: apps/content/models.py:13
+#: apps/content/management_views.py:362
+msgid "Page saved."
+msgstr "Sahifa saqlandi."
+
+#: apps/content/management_views.py:392
+msgid "Question added."
+msgstr "Savol qo'shildi."
+
+#: apps/content/management_views.py:414
+msgid "Question saved."
+msgstr "Savol saqlandi."
+
+#: apps/content/management_views.py:421
+msgid "question"
+msgstr "savol"
+
+#: apps/content/management_views.py:441
+msgid "Question deleted."
+msgstr "Savol o'chirildi."
+
+#: apps/content/management_views.py:473
+msgid "Site settings saved."
+msgstr "Sayt sozlamalari saqlandi."
+
+#: apps/content/models.py:15
 msgid "Regulation"
 msgstr "Nizom"
 
-#: apps/content/models.py:14
+#: apps/content/models.py:16
 msgid "Competition Rules"
 msgstr "Tanlov qoidalari"
 
-#: apps/content/models.py:15
+#: apps/content/models.py:17
 msgid "Evaluation Criteria"
 msgstr "Baholash mezonlari"
 
-#: apps/content/models.py:16
+#: apps/content/models.py:18
 msgid "Calendar Plan"
 msgstr "Kalendar reja"
 
-#: apps/content/models.py:41 apps/oral_rounds/models.py:67
+#: apps/content/models.py:26 apps/content/models.py:61
+#: apps/content/models.py:103 apps/content/models.py:175
+#: apps/content/models.py:240 apps/results/models.py:70
+msgid "Title (Uzbek)"
+msgstr "Sarlavha (o'zbekcha)"
+
+#: apps/content/models.py:27 apps/content/models.py:62
+#: apps/content/models.py:104 apps/content/models.py:176
+#: apps/content/models.py:241 apps/results/models.py:71
+msgid "Title (Russian)"
+msgstr "Sarlavha (ruscha)"
+
+#: apps/content/models.py:28 apps/content/models.py:63
+#: apps/content/models.py:105 apps/content/models.py:177
+#: apps/content/models.py:242 apps/results/models.py:72
+msgid "Title (English)"
+msgstr "Sarlavha (inglizcha)"
+
+#: apps/content/models.py:50 apps/oral_rounds/models.py:67
 msgid "Scheduled"
 msgstr "Rejalashtirilgan"
 
-#: apps/content/models.py:71
+#: apps/content/models.py:65
+msgid "Excerpt (Uzbek)"
+msgstr "Qisqa matn (o'zbekcha)"
+
+#: apps/content/models.py:66
+msgid "Excerpt (Russian)"
+msgstr "Qisqa matn (ruscha)"
+
+#: apps/content/models.py:67
+msgid "Excerpt (English)"
+msgstr "Qisqa matn (inglizcha)"
+
+#: apps/content/models.py:68 apps/content/models.py:243
+msgid "Body (Uzbek)"
+msgstr "Matn (o'zbekcha)"
+
+#: apps/content/models.py:69 apps/content/models.py:244
+msgid "Body (Russian)"
+msgstr "Matn (ruscha)"
+
+#: apps/content/models.py:70 apps/content/models.py:245
+msgid "Body (English)"
+msgstr "Matn (inglizcha)"
+
+#: apps/content/models.py:90
 msgid "Photo"
 msgstr "Foto"
 
-#: apps/content/models.py:72
+#: apps/content/models.py:91
 msgid "Video"
 msgstr "Video"
 
-#: apps/content/models.py:73
+#: apps/content/models.py:92
 msgid "Live Stream"
 msgstr "Jonli efir"
 
-#: apps/content/models.py:74
+#: apps/content/models.py:93
 msgid "Press Release"
 msgstr "Press-reliz"
 
-#: apps/content/models.py:103
+#: apps/content/models.py:126
 msgid "General Partner"
 msgstr "Bosh hamkor"
 
-#: apps/content/models.py:104
+#: apps/content/models.py:127
 msgid "Gold"
 msgstr "Oltin"
 
-#: apps/content/models.py:105
+#: apps/content/models.py:128
 msgid "Silver"
 msgstr "Kumush"
 
-#: apps/content/models.py:106
+#: apps/content/models.py:129
 msgid "Partner"
 msgstr "Hamkor"
 
-#: apps/content/models.py:133
+#: apps/content/models.py:160
 msgid "Grant"
 msgstr "Grant"
 
-#: apps/content/models.py:134
+#: apps/content/models.py:161
 msgid "Scholarship"
 msgstr "Stipendiya"
 
-#: apps/content/models.py:135
+#: apps/content/models.py:162
 msgid "Internship"
 msgstr "Stajirovka"
 
-#: apps/content/models.py:136
+#: apps/content/models.py:163
 msgid "Practice Program"
 msgstr "Amaliyot dasturi"
 
-#: apps/content/models.py:137
+#: apps/content/models.py:164
 msgid "Exchange Program"
 msgstr "Almashuv dasturi"
 
-#: apps/content/models.py:138
+#: apps/content/models.py:165
 msgid "Special Education"
 msgstr "Maxsus ta'lim"
 
-#: apps/content/models.py:139
+#: apps/content/models.py:166
 msgid "Partner Offer"
 msgstr "Hamkor taklifi"
 
-#: apps/content/models.py:169
+#: apps/content/models.py:181
+msgid "Provider (Uzbek)"
+msgstr "Taqdim etuvchi (o'zbekcha)"
+
+#: apps/content/models.py:182
+msgid "Provider (Russian)"
+msgstr "Taqdim etuvchi (ruscha)"
+
+#: apps/content/models.py:183
+msgid "Provider (English)"
+msgstr "Taqdim etuvchi (inglizcha)"
+
+#: apps/content/models.py:187
+msgid "Eligibility (Uzbek)"
+msgstr "Talablar (o'zbekcha)"
+
+#: apps/content/models.py:188
+msgid "Eligibility (Russian)"
+msgstr "Talablar (ruscha)"
+
+#: apps/content/models.py:189
+msgid "Eligibility (English)"
+msgstr "Talablar (inglizcha)"
+
+#: apps/content/models.py:190
+msgid "Related award (Uzbek)"
+msgstr "Tegishli mukofot (o'zbekcha)"
+
+#: apps/content/models.py:191
+msgid "Related award (Russian)"
+msgstr "Tegishli mukofot (ruscha)"
+
+#: apps/content/models.py:192
+msgid "Related award (English)"
+msgstr "Tegishli mukofot (inglizcha)"
+
+#: apps/content/models.py:212
 msgid "opportunities"
 msgstr "imkoniyatlar"
+
+#: apps/content/models.py:226
+msgid "About the Competition"
+msgstr "Tanlov haqida"
+
+#: apps/content/models.py:227 templates/accounts/verify_failed.html:26
+#: templates/base.html:85 templates/base.html:121
+#: templates/public/about.html:58 templates/teams/coach_form.html:51
+#: templates/teams/team_form.html:53
+msgid "Contact"
+msgstr "Aloqa"
+
+#: apps/content/models.py:228 templates/home.html:194
+#: templates/management/content/faq_form.html:7
+#: templates/management/content/faq_list.html:4
+#: templates/management/content/faq_list.html:7
+#: templates/management/includes/sidebar.html:95
+#: templates/public/about.html:52 templates/public/contact.html:108
+msgid "Frequently Asked Questions"
+msgstr "Ko'p so'raladigan savollar"
+
+#: apps/content/models.py:229
+msgid "Home page hero"
+msgstr "Bosh sahifa sarlavhasi"
+
+#: apps/content/models.py:239 templates/management/content/pages_list.html:16
+msgid "Page"
+msgstr "Sahifa"
+
+#: apps/content/models.py:249
+msgid "Updated by"
+msgstr "Kim o'zgartirgan"
+
+#: apps/content/models.py:260
+msgid "site page"
+msgstr "sayt sahifasi"
+
+#: apps/content/models.py:261
+msgid "site pages"
+msgstr "sayt sahifalari"
+
+#: apps/content/models.py:270
+msgid "Question (Uzbek)"
+msgstr "Savol (o'zbekcha)"
+
+#: apps/content/models.py:271
+msgid "Question (Russian)"
+msgstr "Savol (ruscha)"
+
+#: apps/content/models.py:272
+msgid "Question (English)"
+msgstr "Savol (inglizcha)"
+
+#: apps/content/models.py:273
+msgid "Answer (Uzbek)"
+msgstr "Javob (o'zbekcha)"
+
+#: apps/content/models.py:274
+msgid "Answer (Russian)"
+msgstr "Javob (ruscha)"
+
+#: apps/content/models.py:275
+msgid "Answer (English)"
+msgstr "Javob (inglizcha)"
+
+#: apps/content/models.py:276
+msgid "Display order"
+msgstr "Ko'rsatish tartibi"
+
+#: apps/content/models.py:277 templates/management/appeals/detail.html:120
+#: templates/management/content/faq_list.html:44
+#: templates/management/content/opportunities_list.html:23
+#: templates/management/content/opportunities_list.html:38
+#: templates/management/content/sponsors_list.html:23
+#: templates/management/content/sponsors_list.html:38
+#: templates/management/memorandums/detail.html:106
+#: templates/management/teams/detail.html:206
+#: templates/memorandums/versions.html:28
+#: templates/memorandums/versions.html:59
+msgid "Active"
+msgstr "Faol"
+
+#: apps/content/models.py:284
+msgid "FAQ item"
+msgstr "FAQ elementi"
+
+#: apps/content/models.py:285
+msgid "FAQ items"
+msgstr "FAQ elementlari"
+
+#: apps/content/models.py:303
+msgid "Organizer name (Uzbek)"
+msgstr "Tashkilotchi nomi (o'zbekcha)"
+
+#: apps/content/models.py:304
+msgid "Organizer name (Russian)"
+msgstr "Tashkilotchi nomi (ruscha)"
+
+#: apps/content/models.py:305
+msgid "Organizer name (English)"
+msgstr "Tashkilotchi nomi (inglizcha)"
+
+#: apps/content/models.py:306
+msgid "Address (Uzbek)"
+msgstr "Manzil (o'zbekcha)"
+
+#: apps/content/models.py:307
+msgid "Address (Russian)"
+msgstr "Manzil (ruscha)"
+
+#: apps/content/models.py:308
+msgid "Address (English)"
+msgstr "Manzil (inglizcha)"
+
+#: apps/content/models.py:309 templates/management/teams/detail.html:164
+msgid "Contact email"
+msgstr "Bog'lanish uchun email"
+
+#: apps/content/models.py:310
+msgid "Contact phone"
+msgstr "Aloqa telefoni"
+
+#: apps/content/models.py:311
+msgid "Telegram"
+msgstr "Telegram"
+
+#: apps/content/models.py:312
+msgid "Facebook"
+msgstr "Facebook"
+
+#: apps/content/models.py:313
+msgid "Instagram"
+msgstr "Instagram"
+
+#: apps/content/models.py:314
+msgid "YouTube"
+msgstr "YouTube"
+
+#: apps/content/models.py:320 apps/content/models.py:321
+msgid "site settings"
+msgstr "sayt sozlamalari"
+
+#: apps/content/models.py:324 templates/includes/admin_bar.html:21
+#: templates/management/content/site_settings_form.html:4
+#: templates/management/content/site_settings_form.html:7
+#: templates/management/includes/sidebar.html:119
+msgid "Site settings"
+msgstr "Sayt sozlamalari"
 
 #: apps/institutions/management_views.py:61
 msgid "Select both a primary and a duplicate institution."
@@ -762,7 +1068,7 @@ msgstr "Tekshirish yoki rad etishni tanlang."
 msgid "Document verification status updated."
 msgstr "Hujjat tekshiruvi holati yangilandi."
 
-#: apps/judges/models.py:19 apps/results/models.py:15 apps/teams/models.py:19
+#: apps/judges/models.py:19 apps/results/models.py:16 apps/teams/models.py:19
 #: apps/teams/models.py:140 templates/management/results/dashboard.html:74
 msgid "Approved"
 msgstr "Tasdiqlangan"
@@ -1501,23 +1807,23 @@ msgstr "\"%(title)s\" mukofoti yangilandi."
 msgid "Award \"%(title)s\" deleted."
 msgstr "\"%(title)s\" mukofoti o'chirildi."
 
-#: apps/results/models.py:13 templates/management/results/dashboard.html:46
+#: apps/results/models.py:14 templates/management/results/dashboard.html:46
 msgid "Calculated"
 msgstr "Hisoblangan"
 
-#: apps/results/models.py:53
+#: apps/results/models.py:54
 msgid "Competition Champion"
 msgstr "Tanlov chempioni"
 
-#: apps/results/models.py:54
+#: apps/results/models.py:55
 msgid "Best Memorandum"
 msgstr "Eng yaxshi memorandum"
 
-#: apps/results/models.py:55
+#: apps/results/models.py:56
 msgid "Best Oralist"
 msgstr "Eng yaxshi ma'ruzachi"
 
-#: apps/results/models.py:56
+#: apps/results/models.py:57
 msgid "Custom Award"
 msgstr "Maxsus mukofot"
 
@@ -2028,8 +2334,7 @@ msgstr "Kirish"
 #: templates/accounts/password_reset_done.html:9
 #: templates/accounts/password_reset_form.html:9
 #: templates/accounts/verify_failed.html:9 templates/base.html:10
-#: templates/base.html:108 templates/judges/signup.html:9
-#: templates/management/base.html:18 templates/public/about.html:16
+#: templates/judges/signup.html:9 templates/management/base.html:18
 #: templates/teams/signup.html:9
 msgid "Tashkent State University of Law"
 msgstr "Toshkent davlat yuridik universiteti"
@@ -2136,13 +2441,6 @@ msgstr ""
 "tizimga kiring va yangi tekshiruv xatini so'rang, muammo davom etsa "
 "tashkilotchilarga murojaat qiling."
 
-#: templates/accounts/verify_failed.html:26 templates/base.html:85
-#: templates/base.html:111 templates/public/about.html:80
-#: templates/public/contact.html:4 templates/public/contact.html:8
-#: templates/teams/coach_form.html:51 templates/teams/team_form.html:53
-msgid "Contact"
-msgstr "Aloqa"
-
 #: templates/appeals/form.html:4 templates/appeals/list.html:10
 msgid "New appeal"
 msgstr "Yangi e'tiroz"
@@ -2188,9 +2486,12 @@ msgstr "E'tirozni topshirish"
 #: templates/management/certificates/templates.html:59
 #: templates/management/content/confirm_delete.html:23
 #: templates/management/content/documents_form.html:24
+#: templates/management/content/faq_form.html:24
 #: templates/management/content/media_form.html:24
 #: templates/management/content/news_form.html:24
 #: templates/management/content/opportunities_form.html:24
+#: templates/management/content/page_form.html:25
+#: templates/management/content/site_settings_form.html:27
 #: templates/management/content/sponsors_form.html:24
 #: templates/management/institutions/merge.html:52
 #: templates/management/memorandums/deadline_extension.html:29
@@ -2271,12 +2572,17 @@ msgstr "Bildirishnomalar"
 #: templates/management/content/confirm_delete.html:4
 #: templates/management/content/documents_form.html:4
 #: templates/management/content/documents_list.html:4
+#: templates/management/content/faq_form.html:4
+#: templates/management/content/faq_list.html:4
 #: templates/management/content/media_form.html:4
 #: templates/management/content/media_list.html:4
 #: templates/management/content/news_form.html:4
 #: templates/management/content/news_list.html:4
 #: templates/management/content/opportunities_form.html:4
 #: templates/management/content/opportunities_list.html:4
+#: templates/management/content/page_form.html:4
+#: templates/management/content/pages_list.html:4
+#: templates/management/content/site_settings_form.html:4
 #: templates/management/content/sponsors_form.html:4
 #: templates/management/content/sponsors_list.html:4
 #: templates/management/dashboard.html:4
@@ -2322,8 +2628,7 @@ msgstr "Kirish"
 msgid "Open main menu"
 msgstr "Asosiy menyuni ochish"
 
-#: templates/base.html:77 templates/public/about.html:4
-#: templates/public/about.html:11
+#: templates/base.html:77 templates/public/about.html:11
 msgid "About"
 msgstr "Tanlov haqida"
 
@@ -2342,7 +2647,7 @@ msgstr "Izohlar"
 #: templates/management/content/news_form.html:7
 #: templates/management/content/news_list.html:4
 #: templates/management/content/news_list.html:7
-#: templates/management/includes/sidebar.html:94
+#: templates/management/includes/sidebar.html:96
 msgid "News"
 msgstr "Yangiliklar"
 
@@ -2354,8 +2659,8 @@ msgstr "Yangiliklar"
 msgid "Results"
 msgstr "Natijalar"
 
-#: templates/base.html:82 templates/content/news_detail.html:36
-#: templates/public/about.html:77 templates/public/calendar.html:4
+#: templates/base.html:82 templates/content/news_detail.html:39
+#: templates/public/about.html:55 templates/public/calendar.html:4
 #: templates/public/calendar.html:11
 msgid "Calendar"
 msgstr "Kalendar"
@@ -2365,7 +2670,7 @@ msgstr "Kalendar"
 #: templates/management/content/documents_form.html:7
 #: templates/management/content/documents_list.html:4
 #: templates/management/content/documents_list.html:7
-#: templates/management/includes/sidebar.html:95
+#: templates/management/includes/sidebar.html:97
 #: templates/management/judges/detail.html:44
 #: templates/management/judges/detail.html:202
 #: templates/management/judges/list.html:55
@@ -2380,15 +2685,19 @@ msgstr "Hujjatlar"
 #: templates/management/content/opportunities_form.html:7
 #: templates/management/content/opportunities_list.html:4
 #: templates/management/content/opportunities_list.html:7
-#: templates/management/includes/sidebar.html:98
+#: templates/management/includes/sidebar.html:100
 msgid "Opportunities"
 msgstr "Imkoniyatlar"
 
-#: templates/base.html:110 templates/public/contact.html:55
+#: templates/base.html:86 templates/base.html:120
+msgid "FAQ"
+msgstr "Savol-javob"
+
+#: templates/base.html:119 templates/public/contact.html:111
 msgid "Rules"
 msgstr "Qoidalar"
 
-#: templates/base.html:112
+#: templates/base.html:122
 msgid "Verify a certificate"
 msgstr "Sertifikatni tekshirish"
 
@@ -2417,7 +2726,7 @@ msgstr ""
 "%(version)s-versiya &middot; %(lang)s &middot; E'lon qilingan %(pub_date)s"
 
 #: templates/cases/case.html:43 templates/content/documents.html:44
-#: templates/content/media.html:122 templates/judges/documents_list.html:54
+#: templates/content/media.html:126 templates/judges/documents_list.html:54
 #: templates/management/appeals/detail.html:83
 #: templates/management/certificates/list.html:106
 #: templates/management/judges/detail.html:230 templates/public/rules.html:41
@@ -2575,7 +2884,7 @@ msgstr "%(version)s-versiya"
 msgid "Publication date not set"
 msgstr "E'lon qilingan sana ko'rsatilmagan"
 
-#: templates/content/documents.html:57
+#: templates/content/documents.html:58
 msgid "No public documents available yet."
 msgstr "Hozircha ochiq hujjatlar mavjud emas."
 
@@ -2583,7 +2892,7 @@ msgstr "Hozircha ochiq hujjatlar mavjud emas."
 #: templates/management/content/media_form.html:7
 #: templates/management/content/media_list.html:4
 #: templates/management/content/media_list.html:7
-#: templates/management/includes/sidebar.html:96
+#: templates/management/includes/sidebar.html:98
 msgid "Media"
 msgstr "Media"
 
@@ -2596,33 +2905,33 @@ msgstr ""
 msgid "Photo Gallery"
 msgstr "Foto galereya"
 
-#: templates/content/media.html:44
+#: templates/content/media.html:47
 msgid "No photos published yet."
 msgstr "Hozircha fotosuratlar e'lon qilinmagan."
 
-#: templates/content/media.html:53
+#: templates/content/media.html:56
 msgid "Video & Live Stream"
 msgstr "Video va jonli efir"
 
-#: templates/content/media.html:75
+#: templates/content/media.html:78
 msgid "Watch"
 msgstr "Tomosha qilish"
 
-#: templates/content/media.html:79
+#: templates/content/media.html:82
 #: templates/written_evaluations/assignments_list.html:29
 #: templates/written_evaluations/assignments_list.html:56
 msgid "Open"
 msgstr "Ochish"
 
-#: templates/content/media.html:90
+#: templates/content/media.html:94
 msgid "No video or live stream links yet."
 msgstr "Hozircha video yoki jonli efir havolalari yo'q."
 
-#: templates/content/media.html:99
+#: templates/content/media.html:103
 msgid "Press Releases"
 msgstr "Press-relizlar"
 
-#: templates/content/media.html:118
+#: templates/content/media.html:122
 #: templates/management/oral_rounds/rounds.html:97
 #: templates/management/seasons/list.html:47
 #: templates/management/written_evaluations/list.html:182
@@ -2632,11 +2941,11 @@ msgstr "Press-relizlar"
 msgid "View"
 msgstr "Ko'rish"
 
-#: templates/content/media.html:133
+#: templates/content/media.html:138
 msgid "No press releases yet."
 msgstr "Hozircha press-relizlar yo'q."
 
-#: templates/content/news_detail.html:9 templates/content/news_detail.html:33
+#: templates/content/news_detail.html:9 templates/content/news_detail.html:36
 msgid "Back to news"
 msgstr "Yangiliklarga qaytish"
 
@@ -2644,15 +2953,15 @@ msgstr "Yangiliklarga qaytish"
 msgid "Latest updates from the competition."
 msgstr "Tanlovdan so'nggi yangiliklar."
 
-#: templates/content/news_list.html:39 templates/content/news_list.html:66
+#: templates/content/news_list.html:39 templates/content/news_list.html:67
 msgid "Read more"
 msgstr "Batafsil"
 
-#: templates/content/news_list.html:76
+#: templates/content/news_list.html:78
 msgid "News pagination"
 msgstr "Yangiliklar sahifalanishi"
 
-#: templates/content/news_list.html:80
+#: templates/content/news_list.html:82
 #: templates/management/audit/list.html:101
 #: templates/management/emails/list.html:102
 #: templates/management/includes/pagination.html:11
@@ -2660,12 +2969,12 @@ msgstr "Yangiliklar sahifalanishi"
 msgid "Previous"
 msgstr "Oldingi"
 
-#: templates/content/news_list.html:85
+#: templates/content/news_list.html:87
 #, python-format
 msgid "Page %(num)s of %(total)s"
 msgstr "%(total)s dan %(num)s-sahifa"
 
-#: templates/content/news_list.html:90
+#: templates/content/news_list.html:92
 #: templates/management/audit/list.html:107
 #: templates/management/emails/list.html:108
 #: templates/management/includes/pagination.html:17
@@ -2673,7 +2982,7 @@ msgstr "%(total)s dan %(num)s-sahifa"
 msgid "Next"
 msgstr "Keyingi"
 
-#: templates/content/news_list.html:100
+#: templates/content/news_list.html:102
 msgid "No news published yet."
 msgstr "Hozircha yangiliklar e'lon qilinmagan."
 
@@ -2702,15 +3011,15 @@ msgstr "Muddat: %(d)s"
 msgid "Related award: %(award)s"
 msgstr "Tegishli mukofot: %(award)s"
 
-#: templates/content/opportunities.html:57
+#: templates/content/opportunities.html:56
 msgid "Learn more"
 msgstr "Batafsil ma'lumot"
 
-#: templates/content/opportunities.html:61
+#: templates/content/opportunities.html:60
 msgid "View details"
 msgstr "Tafsilotlarni ko'rish"
 
-#: templates/content/opportunities.html:73
+#: templates/content/opportunities.html:72
 msgid "No opportunities published yet."
 msgstr "Hozircha imkoniyatlar e'lon qilinmagan."
 
@@ -2718,7 +3027,7 @@ msgstr "Hozircha imkoniyatlar e'lon qilinmagan."
 #: templates/management/content/sponsors_form.html:7
 #: templates/management/content/sponsors_list.html:4
 #: templates/management/content/sponsors_list.html:7
-#: templates/management/includes/sidebar.html:97
+#: templates/management/includes/sidebar.html:99
 msgid "Sponsors"
 msgstr "Homiylar"
 
@@ -2735,7 +3044,7 @@ msgstr ""
 msgid "Visit website"
 msgstr "Veb-saytga o'tish"
 
-#: templates/content/sponsors.html:51
+#: templates/content/sponsors.html:52
 msgid "No sponsors listed yet."
 msgstr "Hozircha homiylar ro'yxatga olinmagan."
 
@@ -2786,25 +3095,17 @@ msgstr ""
 "Ushbu havolaning amal qilish muddati — 48 soat. Agar siz hisob yaratmagan "
 "bo'lsangiz, ushbu xatga e'tibor bermasangiz ham bo'ladi."
 
-#: templates/home.html:23
-msgid ""
-"Official electronic platform of the international moot competition in "
-"digital law, organized by Tashkent State University of Law."
-msgstr ""
-"Toshkent davlat yuridik universiteti tomonidan tashkil etilgan raqamli huquq"
-" bo'yicha xalqaro talabalar tanlovining rasmiy elektron platformasi."
-
-#: templates/home.html:40 templates/public/about.html:55
+#: templates/home.html:40 templates/public/about.html:30
 #: templates/written_evaluations/assignments_list.html:8
 #: templates/written_evaluations/evaluate.html:13
 msgid "Anonymous evaluation"
 msgstr "Anonim baholash"
 
-#: templates/home.html:43 templates/public/about.html:61
+#: templates/home.html:43 templates/public/about.html:36
 msgid "Server-side round timer"
 msgstr "Server tomonidagi raund taymeri"
 
-#: templates/home.html:46 templates/public/about.html:67
+#: templates/home.html:46 templates/public/about.html:42
 msgid "Verifiable certificates"
 msgstr "Tekshirib bo'ladigan sertifikatlar"
 
@@ -2812,37 +3113,53 @@ msgstr "Tekshirib bo'ladigan sertifikatlar"
 msgid "Key Upcoming Deadlines"
 msgstr "Yaqinlashayotgan asosiy muddatlar"
 
-#: templates/home.html:76 templates/public/calendar.html:46
+#: templates/home.html:74 templates/public/calendar.html:46
 msgid "Hard deadline"
 msgstr "Qat'iy muddat"
 
-#: templates/home.html:83 templates/teams/dashboard.html:154
+#: templates/home.html:82 templates/teams/dashboard.html:154
 msgid "View full calendar"
 msgstr "To'liq kalendarni ko'rish"
 
-#: templates/home.html:87
+#: templates/home.html:86
 msgid "No upcoming deadlines have been published yet."
 msgstr "Hozircha yaqinlashayotgan muddatlar e'lon qilinmagan."
 
-#: templates/home.html:98
+#: templates/home.html:97
 msgid "Latest News"
 msgstr "So'nggi yangiliklar"
 
-#: templates/home.html:101
+#: templates/home.html:100
 msgid "All news"
 msgstr "Barcha yangiliklar"
 
-#: templates/home.html:138
+#: templates/home.html:140
 msgid "All sponsors"
 msgstr "Barcha homiylar"
 
-#: templates/home.html:158
+#: templates/home.html:185
 msgid "Questions about the competition?"
 msgstr "Tanlov haqida savollaringiz bormi?"
 
-#: templates/home.html:163
+#: templates/home.html:198
 msgid "Contact page"
 msgstr "Aloqa sahifasi"
+
+#: templates/includes/admin_bar.html:11
+msgid "Administrator tools"
+msgstr "Administrator vositalari"
+
+#: templates/includes/admin_bar.html:14
+msgid "You are viewing the site as an administrator"
+msgstr "Siz saytni administrator sifatida ko'ryapsiz"
+
+#: templates/includes/admin_bar.html:17
+msgid "Management panel"
+msgstr "Boshqaruv paneli"
+
+#: templates/includes/admin_bar.html:25
+msgid "Pencil icons open the matching form in the language you are viewing."
+msgstr "Qalamcha tugmasi mos formani siz ko'rayotgan tilda ochadi."
 
 #: templates/judges/_form_field.html:18 templates/teams/_form_field.html:18
 #, python-format
@@ -2894,9 +3211,11 @@ msgstr "Eslatma"
 #: templates/management/cases/case_list.html:50
 #: templates/management/certificates/list.html:81
 #: templates/management/content/documents_list.html:25
+#: templates/management/content/faq_list.html:24
 #: templates/management/content/media_list.html:24
 #: templates/management/content/news_list.html:24
 #: templates/management/content/opportunities_list.html:24
+#: templates/management/content/pages_list.html:20
 #: templates/management/content/sponsors_list.html:24
 #: templates/management/emails/list.html:46
 #: templates/management/judges/detail.html:66
@@ -2993,7 +3312,9 @@ msgstr "Tafsilotlar"
 #: templates/management/cases/questions_list.html:18
 #: templates/management/cases/questions_list.html:49
 #: templates/management/certificates/list.html:80
+#: templates/management/content/faq_list.html:23
 #: templates/management/content/news_list.html:22
+#: templates/management/content/pages_list.html:18
 #: templates/management/emails/list.html:22
 #: templates/management/emails/list.html:42
 #: templates/management/judges/list.html:29
@@ -3172,7 +3493,7 @@ msgstr ""
 #: templates/judges/profile_form.html:32
 #: templates/management/judges/detail.html:137
 #: templates/management/teams/detail.html:168
-#: templates/management/teams/detail.html:276
+#: templates/management/teams/detail.html:276 templates/public/contact.html:59
 msgid "Phone"
 msgstr "Telefon"
 
@@ -3195,6 +3516,8 @@ msgid "Years of experience"
 msgstr "Ish tajribasi (yil)"
 
 #: templates/judges/profile_form.html:52
+#: templates/management/content/faq_list.html:22
+#: templates/management/content/pages_list.html:17
 #: templates/management/judges/detail.html:157
 msgid "Languages"
 msgstr "Tillar"
@@ -3206,9 +3529,12 @@ msgstr "Tarjimai hol"
 #: templates/judges/profile_form.html:80
 #: templates/management/cases/case_form.html:27
 #: templates/management/content/documents_form.html:22
+#: templates/management/content/faq_form.html:22
 #: templates/management/content/media_form.html:22
 #: templates/management/content/news_form.html:22
 #: templates/management/content/opportunities_form.html:22
+#: templates/management/content/page_form.html:23
+#: templates/management/content/site_settings_form.html:25
 #: templates/management/content/sponsors_form.html:22
 #: templates/management/oral_rounds/venue_form.html:25
 #: templates/management/seasons/deadline_form.html:22
@@ -3329,18 +3655,6 @@ msgstr "Ball"
 msgid "Reason"
 msgstr "Sabab"
 
-#: templates/management/appeals/detail.html:120
-#: templates/management/content/opportunities_list.html:23
-#: templates/management/content/opportunities_list.html:38
-#: templates/management/content/sponsors_list.html:23
-#: templates/management/content/sponsors_list.html:38
-#: templates/management/memorandums/detail.html:106
-#: templates/management/teams/detail.html:206
-#: templates/memorandums/versions.html:28
-#: templates/memorandums/versions.html:59
-msgid "Active"
-msgstr "Faol"
-
 #: templates/management/appeals/detail.html:132
 #: templates/management/memorandums/detail.html:42
 #: templates/management/memorandums/detail.html:144
@@ -3450,7 +3764,7 @@ msgstr "Audit yozuvi"
 #: templates/management/audit/detail.html:7
 #: templates/management/audit/list.html:4
 #: templates/management/audit/list.html:7
-#: templates/management/includes/sidebar.html:114
+#: templates/management/includes/sidebar.html:116
 msgid "Audit log"
 msgstr "Audit jurnali"
 
@@ -3700,28 +4014,12 @@ msgstr "Versiya"
 msgid "Final already published for this season"
 msgstr "Bu mavsum uchun yakuniy versiya allaqachon e'lon qilingan"
 
-#: templates/management/cases/case_list.html:83
-#: templates/management/cases/case_list.html:84
-#: templates/management/certificates/templates.html:27
-#: templates/management/content/documents_list.html:48
-#: templates/management/content/media_list.html:40
-#: templates/management/content/news_list.html:40
-#: templates/management/content/opportunities_list.html:46
-#: templates/management/content/sponsors_list.html:46
-#: templates/management/oral_rounds/stages.html:55
-#: templates/management/oral_rounds/venues.html:66
-#: templates/management/results/dashboard.html:225
-#: templates/management/seasons/detail.html:163
-#: templates/management/seasons/list.html:49
-#: templates/teams/members_list.html:77
-msgid "Edit"
-msgstr "Tahrirlash"
-
 #: templates/management/cases/case_list.html:103
 msgid "No case files yet."
 msgstr "Hozircha fabula fayllari yo'q."
 
 #: templates/management/cases/questions_list.html:47
+#: templates/management/content/faq_list.html:21
 msgid "Question"
 msgstr "Savol"
 
@@ -3893,6 +4191,7 @@ msgstr ""
 
 #: templates/management/content/confirm_delete.html:21
 #: templates/management/content/documents_list.html:50
+#: templates/management/content/faq_list.html:54
 #: templates/management/content/media_list.html:42
 #: templates/management/content/news_list.html:42
 #: templates/management/content/opportunities_list.html:48
@@ -3934,6 +4233,35 @@ msgstr "Yopiq"
 #: templates/management/content/documents_list.html:59
 msgid "No documents yet."
 msgstr "Hozircha hujjatlar yo'q."
+
+#: templates/management/content/faq_form.html:4
+#: templates/management/content/faq_form.html:9
+msgid "Edit question"
+msgstr "Savolni tahrirlash"
+
+#: templates/management/content/faq_form.html:4
+#: templates/management/content/faq_form.html:11
+#: templates/management/content/faq_list.html:11
+msgid "New question"
+msgstr "Yangi savol"
+
+#: templates/management/content/faq_list.html:12
+msgid "Search by question…"
+msgstr "Savol bo'yicha qidirish…"
+
+#: templates/management/content/faq_list.html:20
+#: templates/management/content/sponsors_list.html:22
+msgid "Order"
+msgstr "Tartib"
+
+#: templates/management/content/faq_list.html:46
+#: templates/management/content/pages_list.html:44
+msgid "Hidden"
+msgstr "Yashirilgan"
+
+#: templates/management/content/faq_list.html:63
+msgid "No questions yet."
+msgstr "Hali savol yo'q."
 
 #: templates/management/content/media_form.html:4
 msgid "Edit Media Item"
@@ -4003,6 +4331,56 @@ msgstr "Muddat"
 msgid "No opportunities yet."
 msgstr "Hozircha imkoniyatlar yo'q."
 
+#: templates/management/content/page_form.html:4
+msgid "Edit page"
+msgstr "Sahifani tahrirlash"
+
+#: templates/management/content/page_form.html:7
+#: templates/management/content/pages_list.html:4
+#: templates/management/content/pages_list.html:7
+#: templates/management/includes/sidebar.html:94
+msgid "Site pages"
+msgstr "Sayt sahifalari"
+
+#: templates/management/content/page_form.html:12
+#, python-format
+#| msgid "Edit %(title)s"
+msgid "Edit page: %(title)s"
+msgstr "Sahifani tahrirlash: %(title)s"
+
+#: templates/management/content/page_form.html:13
+msgid "The text is stored as markdown and shown on the public page."
+msgstr "Matn markdown ko'rinishida saqlanadi va ochiq sahifada ko'rsatiladi."
+
+#: templates/management/content/pages_list.html:8
+msgid "A fixed set of pages: the text is editable, the addresses are not."
+msgstr ""
+"Sahifalar ro'yxati o'zgarmas: matnini tahrirlash mumkin, manzilini emas."
+
+#: templates/management/content/pages_list.html:19
+msgid "Updated"
+msgstr "Yangilangan"
+
+#: templates/management/content/pages_list.html:40
+msgid "Not created yet"
+msgstr "Hali yaratilmagan"
+
+#: templates/management/content/site_settings_form.html:8
+msgid ""
+"Organizer name, contact details and social links shown across the public "
+"site."
+msgstr ""
+"Ochiq saytda ko'rsatiladigan tashkilotchi nomi, aloqa ma'lumotlari va "
+"ijtimoiy tarmoq havolalari."
+
+#: templates/management/content/site_settings_form.html:15
+msgid ""
+"These details appear in the footer of every page. Only a superadministrator "
+"can change them."
+msgstr ""
+"Bu ma'lumotlar har bir sahifaning altbilimida ko'rinadi. Ularni faqat "
+"superadministrator o'zgartira oladi."
+
 #: templates/management/content/sponsors_form.html:4
 msgid "Edit Sponsor"
 msgstr "Homiyni tahrirlash"
@@ -4045,10 +4423,6 @@ msgstr "Nomi"
 #: templates/management/content/sponsors_list.html:21
 msgid "Level"
 msgstr "Daraja"
-
-#: templates/management/content/sponsors_list.html:22
-msgid "Order"
-msgstr "Tartib"
 
 #: templates/management/content/sponsors_list.html:57
 msgid "No sponsors yet."
@@ -4098,7 +4472,7 @@ msgstr "Yangi mavsum"
 
 #: templates/management/emails/list.html:4
 #: templates/management/emails/list.html:7
-#: templates/management/includes/sidebar.html:113
+#: templates/management/includes/sidebar.html:115
 msgid "Email log"
 msgstr "Email jurnali"
 
@@ -4130,6 +4504,10 @@ msgstr "Qayta urinish"
 #: templates/management/emails/list.html:82
 msgid "No email log entries found."
 msgstr "Email jurnalida yozuvlar topilmadi."
+
+#: templates/management/includes/lang_tabs.html:55
+msgid "Required"
+msgstr "Majburiy"
 
 #: templates/management/includes/list_toolbar.html:2
 msgid "Search…"
@@ -4236,18 +4614,18 @@ msgstr "Yakun"
 msgid "Content"
 msgstr "Kontent"
 
-#: templates/management/includes/sidebar.html:106
+#: templates/management/includes/sidebar.html:108
 msgid "Oversight"
 msgstr "Nazorat"
 
-#: templates/management/includes/sidebar.html:111
+#: templates/management/includes/sidebar.html:113
 #: templates/management/reports/hub.html:4
 #: templates/management/reports/hub.html:7
 #: templates/management/reports/statistics.html:7
 msgid "Reports"
 msgstr "Hisobotlar"
 
-#: templates/management/includes/sidebar.html:112
+#: templates/management/includes/sidebar.html:114
 #: templates/management/reports/statistics.html:4
 msgid "Statistics"
 msgstr "Statistika"
@@ -5280,10 +5658,6 @@ msgstr "Ariza"
 msgid "Representative"
 msgstr "Vakil"
 
-#: templates/management/teams/detail.html:164
-msgid "Contact email"
-msgstr "Bog'lanish uchun email"
-
 #: templates/management/teams/detail.html:172
 msgid "Consent confirmed"
 msgstr "Rozilik tasdiqlangan"
@@ -5914,64 +6288,7 @@ msgstr "Natija"
 msgid "No oral rounds scheduled yet."
 msgstr "Hozircha og'zaki raundlar rejalashtirilmagan."
 
-#: templates/public/about.html:13
-msgid "About the Competition"
-msgstr "Tanlov haqida"
-
-#: templates/public/about.html:23
-msgid ""
-"The <strong>International Digital Law Moot</strong> is an official "
-"competition organized by Tashkent State University of Law (TSUL), bringing "
-"together student teams from law schools to argue a simulated digital-law "
-"dispute before a panel of practicing and academic judges."
-msgstr ""
-"<strong>International Digital Law Moot</strong> — Toshkent davlat yuridik "
-"universiteti (TDYU) tomonidan tashkil etiladigan rasmiy tanlov bo'lib, u "
-"huquq yo'nalishidagi OTMlarning talaba jamoalarini birlashtiradi: jamoalar "
-"amaliyotchi va akademik hakamlar hay'ati oldida raqamli huquq bo'yicha "
-"faraziy nizoni himoya qiladi."
-
-#: templates/public/about.html:29
-msgid ""
-"Teams research and draft written memorandums for both sides of a "
-"hypothetical case, then argue their positions in live oral rounds. "
-"Submissions are evaluated double-blind — judges never see a team's name or "
-"home institution, only an anonymous participant code — so that every "
-"argument is assessed strictly on its merits."
-msgstr ""
-"Jamoalar faraziy fabulaning har ikkala tomoni uchun tadqiqot olib boradi va "
-"yozma memorandumlar tayyorlaydi, so'ngra o'z pozitsiyalarini jonli og'zaki "
-"raundlarda himoya qiladi. Ishlar ikki tomonlama anonim tarzda baholanadi — "
-"hakamlar jamoaning nomini yoki OTMini emas, faqat ishtirokchining shifrini "
-"ko'radi — shu tariqa har bir dalil faqat mazmuniga ko'ra baholanadi."
-
-#: templates/public/about.html:35
-msgid ""
-"The competition aims to strengthen participants' skills in legal research, "
-"written advocacy and oral argumentation in the fast-evolving field of "
-"digital and technology law, and to connect the next generation of lawyers "
-"across institutions."
-msgstr ""
-"Tanlovning maqsadi — ishtirokchilarning jadal rivojlanayotgan raqamli va "
-"texnologiya huquqi sohasida huquqiy tadqiqot, yozma va og'zaki himoya "
-"ko'nikmalarini mustahkamlash hamda yosh yuristlar avlodini turli OTMlar "
-"bo'ylab bir-biri bilan bog'lash."
-
-#: templates/public/about.html:42
-#, python-format
-msgid ""
-"For the full set of rules, see the <a href=\"%(rules_url)s\" class=\"font-"
-"medium text-primary-700 hover:underline\">Rules and Regulations</a> page. "
-"For key dates, see the <a href=\"%(calendar_url)s\" class=\"font-medium "
-"text-primary-700 hover:underline\">Calendar</a>."
-msgstr ""
-"Qoidalarning to'liq to'plami bilan <a href=\"%(rules_url)s\" class=\"font-"
-"medium text-primary-700 hover:underline\">Qoidalar va reglament</a> "
-"sahifasida tanishing. Muhim sanalar uchun <a href=\"%(calendar_url)s\" "
-"class=\"font-medium text-primary-700 hover:underline\">Kalendar</a> "
-"sahifasiga qarang."
-
-#: templates/public/about.html:74 templates/public/rules.html:4
+#: templates/public/about.html:49 templates/public/rules.html:4
 #: templates/public/rules.html:8
 msgid "Rules and Regulations"
 msgstr "Qoidalar va reglament"
@@ -5994,25 +6311,33 @@ msgstr "Taxminiy sana"
 msgid "Opens"
 msgstr "Ochiladi"
 
-#: templates/public/calendar.html:79
+#: templates/public/calendar.html:81
 msgid "No deadlines published for the current season yet."
 msgstr "Joriy mavsum uchun hozircha muddatlar e'lon qilinmagan."
 
-#: templates/public/contact.html:10
-msgid ""
-"Questions about the competition, registration or rules? Reach the organizing"
-" committee using the details below."
-msgstr ""
-"Tanlov, ro'yxatdan o'tish yoki qoidalar bo'yicha savollaringiz bormi? "
-"Quyidagi ma'lumotlar orqali tashkiliy qo'mita bilan bog'laning."
-
-#: templates/public/contact.html:44
+#: templates/public/contact.html:72
 msgid "Address"
 msgstr "Manzil"
 
-#: templates/public/contact.html:45
-msgid "Tashkent State University of Law, Tashkent, Uzbekistan"
-msgstr "Toshkent davlat yuridik universiteti, Toshkent, O'zbekiston"
+#: templates/public/contact.html:81
+msgid "Follow us"
+msgstr "Ijtimoiy tarmoqlarda"
+
+#: templates/public/contact.html:114
+msgid "Edit contact details"
+msgstr "Aloqa ma'lumotlarini tahrirlash"
+
+#: templates/public/faq.html:63
+msgid "No questions have been published yet."
+msgstr "Hali savollar e'lon qilinmagan."
+
+#: templates/public/faq.html:72
+msgid "Did not find your answer?"
+msgstr "Javob topa olmadingizmi?"
+
+#: templates/public/faq.html:74
+msgid "Contact the organizers"
+msgstr "Tashkilotchilar bilan bog'lanish"
 
 #: templates/public/rules.html:10
 msgid ""
@@ -6021,7 +6346,7 @@ msgid ""
 msgstr ""
 "Tanlovni tartibga soluvchi nizom, tanlov qoidalari va baholash mezonlari."
 
-#: templates/public/rules.html:51
+#: templates/public/rules.html:52
 msgid "No rules documents published yet."
 msgstr "Hozircha qoidalar hujjatlari e'lon qilinmagan."
 
@@ -6294,6 +6619,72 @@ msgstr "Qoralamani saqlash"
 #: templates/written_evaluations/evaluate.html:164
 msgid "Back to assignments"
 msgstr "Topshiriqlarga qaytish"
+
+#~ msgid ""
+#~ "Official electronic platform of the international moot competition in "
+#~ "digital law, organized by Tashkent State University of Law."
+#~ msgstr ""
+#~ "Toshkent davlat yuridik universiteti tomonidan tashkil etilgan raqamli huquq"
+#~ " bo'yicha xalqaro talabalar tanlovining rasmiy elektron platformasi."
+
+#~ msgid ""
+#~ "The <strong>International Digital Law Moot</strong> is an official "
+#~ "competition organized by Tashkent State University of Law (TSUL), bringing "
+#~ "together student teams from law schools to argue a simulated digital-law "
+#~ "dispute before a panel of practicing and academic judges."
+#~ msgstr ""
+#~ "<strong>International Digital Law Moot</strong> — Toshkent davlat yuridik "
+#~ "universiteti (TDYU) tomonidan tashkil etiladigan rasmiy tanlov bo'lib, u "
+#~ "huquq yo'nalishidagi OTMlarning talaba jamoalarini birlashtiradi: jamoalar "
+#~ "amaliyotchi va akademik hakamlar hay'ati oldida raqamli huquq bo'yicha "
+#~ "faraziy nizoni himoya qiladi."
+
+#~ msgid ""
+#~ "Teams research and draft written memorandums for both sides of a "
+#~ "hypothetical case, then argue their positions in live oral rounds. "
+#~ "Submissions are evaluated double-blind — judges never see a team's name or "
+#~ "home institution, only an anonymous participant code — so that every "
+#~ "argument is assessed strictly on its merits."
+#~ msgstr ""
+#~ "Jamoalar faraziy fabulaning har ikkala tomoni uchun tadqiqot olib boradi va "
+#~ "yozma memorandumlar tayyorlaydi, so'ngra o'z pozitsiyalarini jonli og'zaki "
+#~ "raundlarda himoya qiladi. Ishlar ikki tomonlama anonim tarzda baholanadi — "
+#~ "hakamlar jamoaning nomini yoki OTMini emas, faqat ishtirokchining shifrini "
+#~ "ko'radi — shu tariqa har bir dalil faqat mazmuniga ko'ra baholanadi."
+
+#~ msgid ""
+#~ "The competition aims to strengthen participants' skills in legal research, "
+#~ "written advocacy and oral argumentation in the fast-evolving field of "
+#~ "digital and technology law, and to connect the next generation of lawyers "
+#~ "across institutions."
+#~ msgstr ""
+#~ "Tanlovning maqsadi — ishtirokchilarning jadal rivojlanayotgan raqamli va "
+#~ "texnologiya huquqi sohasida huquqiy tadqiqot, yozma va og'zaki himoya "
+#~ "ko'nikmalarini mustahkamlash hamda yosh yuristlar avlodini turli OTMlar "
+#~ "bo'ylab bir-biri bilan bog'lash."
+
+#, python-format
+#~ msgid ""
+#~ "For the full set of rules, see the <a href=\"%(rules_url)s\" class=\"font-"
+#~ "medium text-primary-700 hover:underline\">Rules and Regulations</a> page. "
+#~ "For key dates, see the <a href=\"%(calendar_url)s\" class=\"font-medium "
+#~ "text-primary-700 hover:underline\">Calendar</a>."
+#~ msgstr ""
+#~ "Qoidalarning to'liq to'plami bilan <a href=\"%(rules_url)s\" class=\"font-"
+#~ "medium text-primary-700 hover:underline\">Qoidalar va reglament</a> "
+#~ "sahifasida tanishing. Muhim sanalar uchun <a href=\"%(calendar_url)s\" "
+#~ "class=\"font-medium text-primary-700 hover:underline\">Kalendar</a> "
+#~ "sahifasiga qarang."
+
+#~ msgid ""
+#~ "Questions about the competition, registration or rules? Reach the organizing"
+#~ " committee using the details below."
+#~ msgstr ""
+#~ "Tanlov, ro'yxatdan o'tish yoki qoidalar bo'yicha savollaringiz bormi? "
+#~ "Quyidagi ma'lumotlar orqali tashkiliy qo'mita bilan bog'laning."
+
+#~ msgid "Tashkent State University of Law, Tashkent, Uzbekistan"
+#~ msgstr "Toshkent davlat yuridik universiteti, Toshkent, O'zbekiston"
 
 #, python-format
 #~ msgid "Requested action: %(action)s"

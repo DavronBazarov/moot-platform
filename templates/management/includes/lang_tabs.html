@@ -66,8 +66,10 @@ O'zbek tili majburiy, `ru`/`en` bo'sh qolsa forma baribir o'tadi.
 
 <div id="lang-tab-panels">
   {% for tab in form.language_tabs %}
-    {# Faol panel `hidden` sinfisiz chiziladi: JS ishlamay qolsa ham
-       kamida bitta til ko'rinib turadi (Flowbite qolganini o'zi boshqaradi). #}
+    {% comment %}
+    Faol panel `hidden` sinfisiz chiziladi: JS ishlamay qolsa ham kamida bitta
+    til ko'rinib turadi (Flowbite qolganini o'zi boshqaradi).
+    {% endcomment %}
     <div class="{% if tab.code != active_lang %}hidden {% endif %}space-y-5"
          id="lang-panel-{{ tab.code }}" role="tabpanel"
          aria-labelledby="lang-tab-{{ tab.code }}">
