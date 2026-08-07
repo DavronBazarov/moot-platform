@@ -155,15 +155,6 @@
         U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
 }
 
-/* ── Imzo burchak: 0 32px 32px 32px ─────────────────────────────────────
-   Buyurtmachi Figma'sidagi assimetrik radius — tizimning tanib olinadigan
-   belgisi. Faqat asosiy kartochkalarda; hamma joyda ishlatilsa charchatadi. */
-@utility rounded-signature {
-    border-radius: 0 2rem 2rem 2rem;
-}
-@utility rounded-signature-sm {
-    border-radius: 0 1rem 1rem 1rem;
-}
 @utility bg-gradient-primary {
     background-image: linear-gradient(286deg, #246bfd 0%, #5089ff 100%);
 }
@@ -246,10 +237,6 @@
     /* ═══ Yuzalar ════════════════════════════════════════════════════════ */
     .card {
         @apply rounded-2xl border border-gray-200 bg-white p-5 shadow-soft sm:p-6;
-    }
-    /* Imzo burchakli kartochka — statistika, hero paneli, muhim bloklar */
-    .card-signature {
-        @apply rounded-signature border border-gray-200 bg-white p-6 shadow-soft;
     }
     .card-flat {
         @apply rounded-2xl border border-gray-200 bg-white;

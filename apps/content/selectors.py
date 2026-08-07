@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 from django.db.models import QuerySet
 from django.utils import timezone
 
@@ -8,6 +10,7 @@ from apps.content.models import (
     OfficialDocument,
     Opportunity,
     Sponsor,
+    SponsorLevel,
 )
 
 
@@ -27,6 +30,21 @@ def public_documents() -> QuerySet[OfficialDocument]:
 def active_sponsors() -> QuerySet[Sponsor]:
     """TZ FR-PUB-005: faol homiy/hamkorlar, ko'rsatish tartibida (Meta.ordering)."""
     return Sponsor.objects.filter(is_active=True)
+
+
+def active_sponsors_by_level() -> list[tuple[str, str, list[Sponsor]]]:
+    """Faol homiylar daraja bo'yicha guruhlangan, `SponsorLevel` tartibida.
+
+    Qaytaradi: [(kod, yorliq, [homiylar]), …] — bo'sh darajalar tashlab ketiladi.
+    Tartib alifbo bo'yicha emas, ahamiyat bo'yicha (General → Gold → Silver → Partner),
+    shuning uchun bazadagi `ordering` bilan hal qilib bo'lmaydi.
+    """
+    grouped: dict[str, list[Sponsor]] = defaultdict(list)
+    for sponsor in active_sponsors():
+        grouped[sponsor.level].append(sponsor)
+    return [
+        (value, label, grouped[value]) for value, label in SponsorLevel.choices if grouped[value]
+    ]
 
 
 def active_opportunities() -> QuerySet[Opportunity]:

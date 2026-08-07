@@ -61,13 +61,9 @@ Surfaces:
 
 ```html
 <div class="card">…</div>              <!-- rounded-2xl, standard panel -->
-<div class="card-signature">…</div>    <!-- 0/32/32/32 — hero and stat surfaces -->
 <div class="card-flat">…</div>         <!-- no padding, for media cards -->
 <h2 class="card-title">…</h2><p class="card-sub">…</p>
 ```
-
-The asymmetric radius is the system's signature. Use it on hero panels, stat
-tiles and the one thing a page is about — not on every card.
 
 Tables:
 
@@ -101,9 +97,12 @@ them. Add positioning utilities only: `class="input pl-10"`.
 Other: `dl` / `dl-label` / `dl-value` for detail pages · `alert alert-info|success|warning|error`
 · `page-title` / `section-title` / `eyebrow` · `nav-item` / `nav-sub` for the sidebar.
 
-Extra utilities: `rounded-signature`, `rounded-signature-sm`, `bg-gradient-primary`,
+Extra utilities: `bg-gradient-primary`,
 `bg-gradient-success`, `bg-gradient-warning`, `bg-gradient-danger`,
 `bg-gradient-dark`, `shadow-soft`, `shadow-lift`.
+
+Corners are symmetric throughout: `rounded-2xl` for panels, `rounded-xl` for
+small tiles, `rounded-full` for buttons and pills.
 
 ## Icons
 

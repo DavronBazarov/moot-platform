@@ -11,7 +11,7 @@
 <div class="space-y-6">
 
   {# ── Asosiy ma'lumot paneli ──────────────────────────────────────────── #}
-  <section class="card-signature">
+  <section class="card">
     <div class="flex flex-wrap items-start justify-between gap-6">
       <div class="min-w-0">
         <p class="eyebrow">{% translate "Team" %}</p>
@@ -34,11 +34,11 @@
         </div>
       </div>
       <div class="flex flex-wrap gap-3">
-        <div class="rounded-signature-sm bg-gray-50 px-5 py-3">
+        <div class="rounded-xl bg-gray-50 px-5 py-3">
           <p class="eyebrow">{% translate "Anonymous code" %}</p>
           <p class="mt-1 font-mono text-lg font-bold text-gray-900">{{ team.anonymous_code|default:"—" }}</p>
         </div>
-        <div class="rounded-signature-sm bg-gray-50 px-5 py-3">
+        <div class="rounded-xl bg-gray-50 px-5 py-3">
           <p class="eyebrow">{% translate "Members" %}</p>
           <p class="mt-1 text-2xl font-extrabold leading-tight text-gray-900">{{ members|length }}</p>
         </div>

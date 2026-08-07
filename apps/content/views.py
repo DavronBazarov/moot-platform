@@ -12,12 +12,10 @@ from apps.content.models import (
     NewsPost,
     OfficialDocument,
     Opportunity,
-    Sponsor,
-    SponsorLevel,
 )
 from apps.content.selectors import (
     active_opportunities,
-    active_sponsors,
+    active_sponsors_by_level,
     public_documents,
     published_media,
     published_news,
@@ -50,7 +48,7 @@ class HomeView(TemplateView):
             if season
             else []
         )
-        context["sponsors"] = active_sponsors()
+        context["sponsor_groups"] = active_sponsors_by_level()
         return context
 
 
@@ -116,12 +114,7 @@ class SponsorListView(TemplateView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        grouped: dict[str, list[Sponsor]] = defaultdict(list)
-        for sponsor in active_sponsors():
-            grouped[sponsor.level].append(sponsor)
-        context["sponsor_groups"] = [
-            (label, grouped[value]) for value, label in SponsorLevel.choices if grouped[value]
-        ]
+        context["sponsor_groups"] = active_sponsors_by_level()
         return context
 
 

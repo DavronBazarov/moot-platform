@@ -34,7 +34,7 @@
         <p class="text-sm font-semibold text-gray-500">{% translate "Memoranda needing judges" %}</p>
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ needing_judges_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl
                    bg-secondary-500 text-gray-900">{% icon "user-group" "h-6 w-6" %}</span>
     </div>
   </div>
@@ -44,7 +44,7 @@
         <p class="text-sm font-semibold text-gray-500">{% translate "Active assignments" %}</p>
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ active_assignments_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl
                    bg-gradient-primary text-white">{% icon "clipboard-list" "h-6 w-6" %}</span>
     </div>
   </div>
@@ -54,7 +54,7 @@
         <p class="text-sm font-semibold text-gray-500">{% translate "Evaluations submitted" %}</p>
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ submitted_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl
                    bg-green-100 text-green-800">{% icon "check-circle" "h-6 w-6" %}</span>
     </div>
   </div>
@@ -64,7 +64,7 @@
         <p class="text-sm font-semibold text-gray-500">{% translate "Evaluations pending" %}</p>
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ pending_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl
                    bg-amber-100 text-amber-800">{% icon "clock" "h-6 w-6" %}</span>
     </div>
   </div>
@@ -74,14 +74,14 @@
         <p class="text-sm font-semibold text-gray-500">{% translate "Overdue" %}</p>
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-red-700">{{ overdue_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl
                    bg-red-100 text-red-800">{% icon "exclamation" "h-6 w-6" %}</span>
     </div>
   </div>
 </div>
 
 {# ── Avtomatik taqsimlash — natija xabar (alert) sifatida qaytadi ─────── #}
-<section class="card-signature mt-6">
+<section class="card mt-6">
   <p class="eyebrow">{% translate "Assign judges" %}</p>
   <h2 class="card-title mb-4 mt-1">{% translate "Memoranda needing judges" %}: {{ needing_judges_count }}</h2>
   <div class="alert alert-info" role="status">

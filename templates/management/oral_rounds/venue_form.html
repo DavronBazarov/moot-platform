@@ -13,7 +13,7 @@
   {% include "management/includes/page_header.html" with title=page_title parent_url=parent_url parent_label=parent_label %}
 {% endif %}
 
-<div class="card-signature max-w-lg">
+<div class="card max-w-lg">
   <form method="post" class="space-y-5">
     {% csrf_token %}
     {% if not venue.pk %}

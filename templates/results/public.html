@@ -17,7 +17,7 @@
     {% for result in results|slice:"1:2" %}
       <article class="card order-2 sm:order-1">
         <div class="flex items-center gap-3">
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-signature-sm
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
                        bg-gray-200 text-xl font-extrabold text-gray-800">{{ result.rank }}</span>
           <div class="min-w-0">
             <p class="truncate text-base font-bold text-gray-900">{{ result.team.name }}</p>
@@ -40,9 +40,9 @@
     {% endfor %}
 
     {% for result in results|slice:":1" %}
-      <article class="order-1 rounded-signature bg-gradient-primary p-7 text-white shadow-lift sm:order-2">
+      <article class="order-1 rounded-2xl bg-gradient-primary p-7 text-white shadow-lift sm:order-2">
         <div class="flex items-center gap-4">
-          <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-signature-sm
+          <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl
                        bg-white/20 text-3xl font-extrabold text-white">{{ result.rank }}</span>
           <div class="min-w-0">
             <p class="text-xs font-bold uppercase tracking-widest text-white/70">{% translate "Winner" %}</p>
@@ -68,7 +68,7 @@
     {% for result in results|slice:"2:3" %}
       <article class="card order-3 sm:order-3">
         <div class="flex items-center gap-3">
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-signature-sm
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
                        bg-secondary-200 text-xl font-extrabold text-gray-900">{{ result.rank }}</span>
           <div class="min-w-0">
             <p class="truncate text-base font-bold text-gray-900">{{ result.team.name }}</p>
@@ -132,7 +132,7 @@
       <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
         {% for award in awards %}
           <li class="card flex items-center gap-4">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-signature-sm
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
                          bg-secondary-500 text-gray-900">{% icon "star" "h-6 w-6" %}</span>
             <div class="min-w-0">
               <p class="card-title">{{ award.title }}</p>

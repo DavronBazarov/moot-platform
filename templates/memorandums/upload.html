@@ -52,7 +52,7 @@
       {% csrf_token %}
 
       {# ── 3-qadam: fayllar ────────────────────────────────────────────── #}
-      <div class="card-signature space-y-5">
+      <div class="card space-y-5">
         <h2 class="card-title">{% translate "Files" %}</h2>
         {% for field in form %}
           {% include "teams/_form_field.html" %}

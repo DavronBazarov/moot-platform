@@ -57,11 +57,31 @@ def _demo_pdf(name: str, label: str) -> ContentFile:
     return ContentFile(body.encode(), name=name)
 
 
-def _demo_png(name: str, index: int) -> ContentFile:
-    """Small real PNG (Pillow) for ImageField thumbnails/logos."""
+def _demo_png(name: str, index: int, label: str = "") -> ContentFile:
+    """Small real PNG (Pillow) for ImageField thumbnails/logos.
+
+    `label` berilsa — bosh harflardan iborat belgi chiziladi. Tekis rangli
+    to'rtburchak sahifada "rasm yuklanmagan" kabi ko'rinadi va dizaynni baholashga
+    xalaqit qiladi; bosh harfli belgi haqiqiy logotipga ancha yaqin.
+    """
+    from PIL import ImageDraw
+
     color = _PNG_COLORS[index % len(_PNG_COLORS)]
     buffer = BytesIO()
-    Image.new("RGB", (320, 200), color=color).save(buffer, format="PNG")
+    if not label:
+        Image.new("RGB", (320, 200), color=color).save(buffer, format="PNG")
+        return ContentFile(buffer.getvalue(), name=name)
+
+    initials = "".join(word[0] for word in label.split()[:3] if word[:1].isalpha()).upper()
+    size = 256
+    image = Image.new("RGB", (size, size), color=color)
+    draw = ImageDraw.Draw(image)
+    # Standart bitmap shrift kichik — kattalashtirib joylashtiramiz
+    tile = Image.new("RGB", (64, 64), color=color)
+    ImageDraw.Draw(tile).text((32, 32), initials or "?", fill="white", anchor="mm")
+    image.paste(tile.resize((size, size), Image.LANCZOS), (0, 0))
+    draw.rectangle([0, 0, size - 1, size - 1], outline=color, width=8)
+    image.save(buffer, format="PNG")
     return ContentFile(buffer.getvalue(), name=name)
 
 
@@ -447,7 +467,7 @@ def _seed_sponsors(season: Season) -> int:
     for index, fields in enumerate(sponsors):
         Sponsor.objects.create(
             season=season,
-            logo=_demo_png(f"sponsor-logo-{index}.png", index),
+            logo=_demo_png(f"sponsor-logo-{index}.png", index, label=fields["name"]),
             **fields,
         )
     return len(sponsors)

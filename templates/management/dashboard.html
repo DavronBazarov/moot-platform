@@ -5,7 +5,7 @@
 
 {% block management_content %}
 {# ── Salomlashuv paneli — gradient, imzo burchak ─────────────────────── #}
-<section class="rounded-signature bg-gradient-primary p-7 text-white shadow-lift sm:p-9">
+<section class="rounded-2xl bg-gradient-primary p-7 text-white shadow-lift sm:p-9">
   <p class="text-xs font-bold uppercase tracking-widest text-white/70">
     {% translate "Management" %}
   </p>
@@ -31,7 +31,7 @@
         <p class="text-sm font-semibold text-gray-500">{% translate "Seasons" %}</p>
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ season_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl
                    bg-gradient-primary text-white">{% icon "collection" "h-6 w-6" %}</span>
     </div>
   </div>
@@ -41,7 +41,7 @@
         <p class="text-sm font-semibold text-gray-500">{% translate "Published news" %}</p>
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ published_news_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl
                    bg-primary-100 text-primary-700">{% icon "newspaper" "h-6 w-6" %}</span>
     </div>
   </div>
@@ -51,7 +51,7 @@
         <p class="text-sm font-semibold text-gray-500">{% translate "Active sponsors" %}</p>
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ active_sponsor_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl
                    bg-secondary-500 text-gray-900">{% icon "star" "h-6 w-6" %}</span>
     </div>
   </div>
@@ -61,7 +61,7 @@
         <p class="text-sm font-semibold text-gray-500">{% translate "Public documents" %}</p>
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ public_document_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+      <span class="flex h-12 w-12 items-center justify-center rounded-xl
                    bg-green-100 text-green-800">{% icon "document-text" "h-6 w-6" %}</span>
     </div>
   </div>
