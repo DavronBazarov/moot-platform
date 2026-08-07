@@ -4,24 +4,37 @@
 {% block title %}{{ news.title }} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<article class="mx-auto max-w-3xl">
-  <a href="{% url 'content:news_list' %}"
-     class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-gray-900">
+<div class="mx-auto max-w-3xl">
+  <a href="{% url 'content:news_list' %}" class="btn btn-outline btn-sm">
     {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to news" %}
   </a>
 
-  <p class="mt-4 text-xs font-medium uppercase tracking-wide text-gray-400">
-    {{ news.published_at|date:"D, d M Y H:i" }}
-  </p>
-  <h1 class="mt-2 text-3xl font-bold tracking-tight text-gray-900">{{ news.title }}</h1>
+  <article class="mt-6">
+    <header>
+      <p class="eyebrow">{{ news.published_at|date:"D, d M Y H:i" }}</p>
+      <h1 class="page-title mt-3">{{ news.title }}</h1>
+      {% if news.excerpt %}
+        <p class="mt-4 text-lg leading-relaxed text-gray-500">{{ news.excerpt }}</p>
+      {% endif %}
+    </header>
 
-  {% if news.cover_image %}
-    <img src="{{ news.cover_image.url }}" alt="{{ news.title }}"
-         class="mt-6 w-full rounded-lg object-cover">
-  {% endif %}
+    {% if news.cover_image %}
+      <img src="{{ news.cover_image.url }}" alt="{{ news.title }}"
+           class="mt-7 max-h-[28rem] w-full rounded-signature object-cover shadow-soft">
+    {% endif %}
 
-  <div class="prose prose-gray mt-6 max-w-none text-gray-500">
-    {{ news.body|linebreaks }}
+    <div class="card mt-7 space-y-4 leading-relaxed text-gray-600">
+      {{ news.body|linebreaks }}
+    </div>
+  </article>
+
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a href="{% url 'content:news_list' %}" class="btn btn-primary btn-sm">
+      {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to news" %}
+    </a>
+    <a href="{% url 'content:calendar' %}" class="btn btn-outline btn-sm">
+      {% icon "calendar" "h-4 w-4" %}{% translate "Calendar" %}
+    </a>
   </div>
-</article>
+</div>
 {% endblock %}

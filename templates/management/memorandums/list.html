@@ -7,51 +7,72 @@
 {% translate "Memorandums" as page_title %}
 {% include "management/includes/page_header.html" with title=page_title %}
 
-<div class="mb-6 flex flex-wrap items-center justify-end gap-3">
-  <a href="{% url 'memorandums_mgmt:deadline-extension' %}"
-     class="inline-flex items-center gap-2 whitespace-nowrap rounded-lg border border-gray-300 bg-white px-4 py-2.5
-            text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200">
-    {% translate "Outage: extend deadline for all" %}
+{# ── Monitoring: eng muhim raqamlar yuqorida ──────────────────────────── #}
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+  <div class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-gray-500">{% translate "Submitted" %}</p>
+        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ submitted_count }}</p>
+      </div>
+      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+                   bg-gradient-primary text-white">{% icon "document-text" "h-5 w-5" %}</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-gray-500">{% translate "Not submitted" %}</p>
+        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ not_submitted_count }}</p>
+      </div>
+      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+                   bg-amber-100 text-amber-800">{% icon "clock" "h-5 w-5" %}</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-gray-500">{% translate "Disqualified" %}</p>
+        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ disqualified_count }}</p>
+      </div>
+      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+                   bg-red-100 text-red-800">{% icon "ban" "h-5 w-5" %}</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-gray-500">{% translate "Flagged (anonymity)" %}</p>
+        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ flagged_count }}</p>
+      </div>
+      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+                   bg-secondary-500 text-gray-900">{% icon "flag" "h-5 w-5" %}</span>
+    </div>
+  </div>
+</div>
+
+<div class="mt-6 flex flex-wrap items-center justify-end gap-3">
+  <a href="{% url 'memorandums_mgmt:deadline-extension' %}" class="btn btn-outline">
+    {% icon "clock" "h-4 w-4" %}{% translate "Outage: extend deadline for all" %}
   </a>
 </div>
 
-<div class="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-    <p class="text-sm font-medium text-gray-500">{% translate "Submitted" %}</p>
-    <p class="mt-2 text-3xl font-bold text-gray-900">{{ submitted_count }}</p>
-  </div>
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-    <p class="text-sm font-medium text-gray-500">{% translate "Not submitted" %}</p>
-    <p class="mt-2 text-3xl font-bold text-gray-900">{{ not_submitted_count }}</p>
-  </div>
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-    <p class="text-sm font-medium text-gray-500">{% translate "Disqualified" %}</p>
-    <p class="mt-2 text-3xl font-bold text-gray-900">{{ disqualified_count }}</p>
-  </div>
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-    <p class="text-sm font-medium text-gray-500">{% translate "Flagged (anonymity)" %}</p>
-    <p class="mt-2 text-3xl font-bold text-gray-900">{{ flagged_count }}</p>
-  </div>
-</div>
-
-<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+{# ── Filtrlar ─────────────────────────────────────────────────────────── #}
+<form method="get" class="card mt-6 flex flex-wrap items-end gap-3">
   <div class="max-w-sm flex-1">
-    <label for="filter-q" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Search" %}</label>
+    <label for="filter-q" class="label">{% translate "Search" %}</label>
     <div class="relative">
-      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
         {% icon "search" "h-4 w-4 text-gray-400" %}
       </div>
       <input type="search" name="q" id="filter-q" value="{{ q }}"
              placeholder="{% translate 'Anonymous code, team name…' %}"
-             class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 pl-10 text-sm
-                    text-gray-900 focus:border-primary-500 focus:ring-primary-500">
+             class="input pl-10">
     </div>
   </div>
   <div>
-    <label for="filter-season" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Season" %}</label>
-    <select name="season" id="filter-season"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-season" class="label">{% translate "Season" %}</label>
+    <select name="season" id="filter-season" class="input">
       <option value="">{% translate "All" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
@@ -61,10 +82,8 @@
     </select>
   </div>
   <div>
-    <label for="filter-side" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Side" %}</label>
-    <select name="side" id="filter-side"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-side" class="label">{% translate "Side" %}</label>
+    <select name="side" id="filter-side" class="input">
       <option value="">{% translate "All" %}</option>
       {% for value, label in side_choices %}
         <option value="{{ value }}" {% if value == selected_side %}selected{% endif %}>{{ label }}</option>
@@ -72,10 +91,8 @@
     </select>
   </div>
   <div>
-    <label for="filter-status" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Status" %}</label>
-    <select name="status" id="filter-status"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-status" class="label">{% translate "Status" %}</label>
+    <select name="status" id="filter-status" class="input">
       <option value="">{% translate "All" %}</option>
       {% for value, label in status_choices %}
         <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
@@ -83,77 +100,79 @@
     </select>
   </div>
   <div>
-    <label for="filter-anonymity" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Anonymity" %}</label>
-    <select name="anonymity" id="filter-anonymity"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-anonymity" class="label">{% translate "Anonymity" %}</label>
+    <select name="anonymity" id="filter-anonymity" class="input">
       <option value="">{% translate "All" %}</option>
       <option value="flagged" {% if selected_anonymity == "flagged" %}selected{% endif %}>{% translate "Flagged only" %}</option>
     </select>
   </div>
   <div>
-    <label for="filter-scan" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Scan" %}</label>
-    <select name="scan" id="filter-scan"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-scan" class="label">{% translate "Scan" %}</label>
+    <select name="scan" id="filter-scan" class="input">
       <option value="">{% translate "All" %}</option>
       {% for value, label in scan_choices %}
         <option value="{{ value }}" {% if value == selected_scan %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
   </div>
-  <button type="submit"
-          class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                 text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <button type="submit" class="btn btn-primary">
     {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
   </button>
 </form>
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+{# ── Jadval ───────────────────────────────────────────────────────────── #}
+<div class="table-wrap mt-6">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Team" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Side" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Submitted at" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Late" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Penalty" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Scan" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Anonymity" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Versions" %}</th>
+          <th scope="col">{% translate "Team" %}</th>
+          <th scope="col">{% translate "Side" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Submitted at" %}</th>
+          <th scope="col">{% translate "Late" %}</th>
+          <th scope="col">{% translate "Penalty" %}</th>
+          <th scope="col">{% translate "Scan" %}</th>
+          <th scope="col">{% translate "Anonymity" %}</th>
+          <th scope="col">{% translate "Versions" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for memorandum in memoranda %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3">
-              <a href="{% url 'memorandums_mgmt:detail' memorandum.pk %}" class="font-medium text-gray-900 hover:text-primary-700">
-                <span class="font-mono text-xs">{{ memorandum.team.anonymous_code|default:"—" }}</span>
+          <tr>
+            <td>
+              <a href="{% url 'memorandums_mgmt:detail' memorandum.pk %}"
+                 class="cell-code font-bold transition hover:text-primary-600">
+                {{ memorandum.team.anonymous_code|default:"—" }}
               </a>
-              <div class="text-xs text-gray-400">{{ memorandum.team.name }}</div>
+              <div class="mt-0.5 text-xs text-gray-500">{{ memorandum.team.name }}</div>
             </td>
-            <td class="px-4 py-3">{{ memorandum.get_side_display }}</td>
-            <td class="px-4 py-3">
-              <span class="{% badge_class 'gray' %}">{{ memorandum.get_status_display }}</span>
+            <td>{{ memorandum.get_side_display }}</td>
+            <td>
+              {% if memorandum.status == "submitted" %}
+                <span class="{% badge_class 'green' %}">{{ memorandum.get_status_display }}</span>
+              {% elif memorandum.status == "disqualified" %}
+                <span class="{% badge_class 'red' %}">{{ memorandum.get_status_display }}</span>
+              {% else %}
+                <span class="{% badge_class 'gray' %}">{{ memorandum.get_status_display }}</span>
+              {% endif %}
             </td>
-            <td class="px-4 py-3">{{ memorandum.submitted_at|default:"—" }}</td>
-            <td class="px-4 py-3">{% blocktranslate with minutes=memorandum.late_minutes %}{{ minutes }} min{% endblocktranslate %}</td>
-            <td class="px-4 py-3">
-              {{ memorandum.penalty_points }}
+            <td>{{ memorandum.submitted_at|default:"—" }}</td>
+            <td>{% blocktranslate with minutes=memorandum.late_minutes %}{{ minutes }} min{% endblocktranslate %}</td>
+            <td>
+              <span class="cell-strong">{{ memorandum.penalty_points }}</span>
               {% if memorandum.penalty_overridden %}
                 <span class="ml-1 {% badge_class 'amber' %}">{% translate "overridden" %}</span>
               {% endif %}
             </td>
-            <td class="px-4 py-3">
+            <td>
               {% if memorandum.active_version %}
                 {{ memorandum.active_version.get_malware_scan_status_display }}
               {% else %}
                 —
               {% endif %}
             </td>
-            <td class="px-4 py-3">
+            <td>
               {% if memorandum.anonymity_status == "flagged" %}
                 <span class="{% badge_class 'red' %}">{{ memorandum.get_anonymity_status_display }}</span>
               {% elif memorandum.anonymity_status == "passed" %}
@@ -162,14 +181,14 @@
                 <span class="{% badge_class 'gray' %}">{{ memorandum.get_anonymity_status_display }}</span>
               {% endif %}
             </td>
-            <td class="px-4 py-3">{{ memorandum.versions_count }}</td>
+            <td>{{ memorandum.versions_count }}</td>
           </tr>
         {% empty %}
           <tr>
-            <td colspan="9" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "document-text" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No memorandums found." %}</span>
+            <td colspan="9">
+              <div class="empty-state">
+                {% icon "document-text" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No memorandums found." %}</span>
               </div>
             </td>
           </tr>

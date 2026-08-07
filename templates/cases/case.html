@@ -4,8 +4,8 @@
 {% block title %}{% translate "Case (Fabula)" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight text-gray-900">{% translate "Case (Fabula)" %}</h1>
+<header class="mb-6">
+  <h1 class="page-title">{% translate "Case (Fabula)" %}</h1>
   <p class="mt-2 text-gray-500">
     {% if season %}
       {% blocktranslate with season_name=season.name %}Published case files for {{ season_name }}.{% endblocktranslate %}
@@ -13,42 +13,43 @@
       {% translate "No competition season is currently configured." %}
     {% endif %}
   </p>
-</div>
+</header>
 
 {% if case_files %}
-  <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-    <ul class="divide-y divide-gray-100">
-      {% for case_file in case_files %}
-        <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-          <div>
-            <div class="flex flex-wrap items-center gap-2">
-              <p class="font-medium text-gray-900">{{ case_file.title }}</p>
-              {% if case_file.is_final %}
-                <span class="{% badge_class 'green' %}">{% translate "FINAL VERSION" %}</span>
-              {% endif %}
-            </div>
-            <p class="mt-1 text-xs text-gray-400">
-              {% blocktranslate with version=case_file.version lang=case_file.language|upper pub_date=case_file.published_at|date:"d M Y" %}Version {{ version }} &middot; {{ lang }} &middot; Published {{ pub_date }}{% endblocktranslate %}
-            </p>
-            {% if case_file.description %}
-              <p class="mt-1 text-sm text-gray-500">{{ case_file.description }}</p>
+  <ul class="grid grid-cols-1 gap-4">
+    {% for case_file in case_files %}
+      <li class="card flex flex-wrap items-center gap-5">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-signature-sm
+                     {% if case_file.is_final %}bg-gradient-primary text-white{% else %}bg-primary-100 text-primary-700{% endif %}">
+          {% icon "document-text" "h-5 w-5" %}
+        </span>
+
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="card-title">{{ case_file.title }}</h2>
+            {% if case_file.is_final %}
+              <span class="{% badge_class 'green' %}">{% translate "FINAL VERSION" %}</span>
             {% endif %}
           </div>
-          <a href="{{ case_file.file.url }}"
-             class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-gray-300 bg-white
-                    px-3 py-2 text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none
-                    focus:ring-4 focus:ring-gray-200">
-            {% icon "download" "h-4 w-4" %}{% translate "Download" %}
-          </a>
-        </li>
-      {% endfor %}
-    </ul>
-  </div>
+          <p class="eyebrow mt-1.5">
+            {% blocktranslate with version=case_file.version lang=case_file.language|upper pub_date=case_file.published_at|date:"d M Y" %}Version {{ version }} &middot; {{ lang }} &middot; Published {{ pub_date }}{% endblocktranslate %}
+          </p>
+          {% if case_file.description %}
+            <p class="mt-2 text-sm text-gray-600">{{ case_file.description }}</p>
+          {% endif %}
+        </div>
+
+        <a href="{{ case_file.file.url }}" class="btn btn-primary shrink-0">
+          {% icon "download" "h-4 w-4" %}{% translate "Download" %}
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
 {% else %}
-  <div class="rounded-lg border border-gray-200 bg-white px-4 py-10 shadow-sm">
-    <div class="flex flex-col items-center gap-2 text-gray-400">
-      {% icon "folder-open" "h-8 w-8" %}
-      <span class="text-sm">{% translate "No case file has been published yet. Check back later." %}</span>
+  <div class="card">
+    <div class="empty-state">
+      {% icon "folder-open" "h-9 w-9" %}
+      <span class="empty-state-text">{% translate "No case file has been published yet. Check back later." %}</span>
     </div>
   </div>
 {% endif %}

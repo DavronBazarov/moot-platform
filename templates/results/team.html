@@ -4,101 +4,99 @@
 {% block title %}{% translate "Results" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-6 text-2xl font-semibold tracking-tight text-gray-900">{% translate "Your results" %}</h1>
+<header class="mb-6">
+  <h1 class="page-title">{% translate "Your results" %}</h1>
+</header>
 
 {% if not team %}
-  <div class="rounded-lg border border-gray-200 bg-white px-4 py-10 shadow-sm">
-    <div class="flex flex-col items-center gap-2 text-gray-400">
-      {% icon "user-group" "h-8 w-8" %}
-      <span class="text-sm">{% translate "No team application found for the current season." %}</span>
+  <div class="card">
+    <div class="empty-state">
+      {% icon "user-group" "h-9 w-9" %}
+      <span class="empty-state-text">{% translate "No team application found for the current season." %}</span>
     </div>
   </div>
 {% elif show_details %}
   {% if pending_publication %}
-    <div class="mb-4 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm
-                text-amber-800" role="alert">
+    <div class="alert alert-warning mb-6" role="alert">
       <span class="mt-px flex-shrink-0">{% icon "exclamation" %}</span>
-      <div class="flex-1 font-medium">
+      <div class="flex-1">
         {% translate "Your results have been approved and are pending publication. Your rank will be shown once results are published." %}
       </div>
     </div>
   {% endif %}
 
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-    <dl class="grid grid-cols-2 gap-4 text-sm sm:grid-cols-3">
-      {% if not pending_publication %}
-        <div>
-          <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{% translate "Rank" %}</dt>
-          <dd class="mt-1 text-lg font-semibold text-gray-900">{{ result.rank|default:"—" }}</dd>
-        </div>
-      {% endif %}
-      <div>
-        <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{% translate "Written %" %}</dt>
-        <dd class="mt-1 text-lg font-semibold text-gray-900">
-          {{ result.written_percent|default:"—" }}
-        </dd>
+  <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {# ── Yakuniy ball — eng muhim raqam, kattaroq va gradientli ────────── #}
+    <div class="rounded-signature bg-gradient-primary p-6 text-white shadow-lift sm:col-span-2">
+      <dt class="text-xs font-bold uppercase tracking-widest text-white/70">{% translate "Final score" %}</dt>
+      <dd class="mt-2 text-5xl font-extrabold tracking-tight">{{ result.final_score|default:"—" }}</dd>
+    </div>
+
+    {% if not pending_publication %}
+      <div class="card">
+        <dt class="dl-label">{% translate "Rank" %}</dt>
+        <dd class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ result.rank|default:"—" }}</dd>
       </div>
-      <div>
-        <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{% translate "Oral %" %}</dt>
-        <dd class="mt-1 text-lg font-semibold text-gray-900">
-          {{ result.oral_percent|default:"—" }}
-        </dd>
-      </div>
-      <div>
-        <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{% translate "Final score" %}</dt>
-        <dd class="mt-1 text-lg font-semibold text-gray-900">
-          {{ result.final_score|default:"—" }}
-        </dd>
-      </div>
-      <div>
-        <dt class="text-xs font-semibold uppercase tracking-wide text-gray-500">{% translate "Wins" %}</dt>
-        <dd class="mt-1 text-lg font-semibold text-gray-900">{{ result.wins }}</dd>
-      </div>
-    </dl>
-  </div>
+    {% endif %}
+
+    <div class="card">
+      <dt class="dl-label">{% translate "Wins" %}</dt>
+      <dd class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ result.wins }}</dd>
+    </div>
+
+    <div class="card">
+      <dt class="dl-label">{% translate "Written %" %}</dt>
+      <dd class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ result.written_percent|default:"—" }}</dd>
+    </div>
+
+    <div class="card">
+      <dt class="dl-label">{% translate "Oral %" %}</dt>
+      <dd class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ result.oral_percent|default:"—" }}</dd>
+    </div>
+  </dl>
 {% else %}
-  <div class="rounded-lg border border-gray-200 bg-white px-4 py-10 shadow-sm">
-    <div class="flex flex-col items-center gap-2 text-gray-400">
-      {% icon "chart-bar" "h-8 w-8" %}
-      <span class="text-sm">{% translate "Results are not available yet." %}</span>
+  <div class="card">
+    <div class="empty-state">
+      {% icon "chart-bar" "h-9 w-9" %}
+      <span class="empty-state-text">{% translate "Results are not available yet." %}</span>
     </div>
   </div>
 {% endif %}
 
 {% if team %}
-  <div class="mt-10">
-    <h2 class="mb-4 text-xl font-semibold tracking-tight text-gray-900">{% translate "Certificates" %}</h2>
+  <section class="mt-10">
+    <h2 class="section-title mb-4">{% translate "Certificates" %}</h2>
     {% if certificates %}
-      <ul class="space-y-3">
+      <ul class="grid grid-cols-1 gap-3">
         {% for cert in certificates %}
-          <li class="flex flex-wrap items-center justify-between gap-3 rounded-lg border
-                     border-gray-200 bg-white p-4 shadow-sm">
-            <div>
-              <p class="font-medium text-gray-900">
-                {{ cert.get_recipient_type_display }}
-                {% if cert.award_title %} — {{ cert.award_title }}{% endif %}
-              </p>
-              <p class="text-xs text-gray-500">
-                {% blocktranslate with serial=cert.serial_number issued_date=cert.issued_at|date:"Y-m-d" %}{{ serial }} · issued {{ issued_date }}{% endblocktranslate %}
-              </p>
+          <li class="card flex flex-wrap items-center justify-between gap-4">
+            <div class="flex min-w-0 items-center gap-4">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-signature-sm
+                           bg-green-100 text-green-800">{% icon "badge-check" "h-5 w-5" %}</span>
+              <div class="min-w-0">
+                <p class="font-bold text-gray-900">
+                  {{ cert.get_recipient_type_display }}
+                  {% if cert.award_title %} — {{ cert.award_title }}{% endif %}
+                </p>
+                <p class="mt-0.5 font-mono text-xs text-gray-500">
+                  {% blocktranslate with serial=cert.serial_number issued_date=cert.issued_at|date:"Y-m-d" %}{{ serial }} · issued {{ issued_date }}{% endblocktranslate %}
+                </p>
+              </div>
             </div>
-            <a href="{% url 'certificates:download' cert.verification_code %}"
-               class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3
-                      py-1.5 text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none
-                      focus:ring-4 focus:ring-gray-200">
+            <a href="{% url 'certificates:download' cert.verification_code %}" class="btn btn-outline btn-sm shrink-0">
               {% icon "download" "h-4 w-4" %}{% translate "Download" %}
             </a>
           </li>
         {% endfor %}
       </ul>
     {% else %}
-      <div class="rounded-lg border border-gray-200 bg-white px-4 py-10 shadow-sm">
-        <div class="flex flex-col items-center gap-2 text-gray-400">
-          {% icon "badge-check" "h-8 w-8" %}
-          <span class="text-sm">{% translate "No certificates issued yet." %}</span>
+      <div class="card">
+        <div class="empty-state">
+          {% icon "badge-check" "h-9 w-9" %}
+          <span class="empty-state-text">{% translate "No certificates issued yet." %}</span>
         </div>
       </div>
     {% endif %}
-  </div>
+  </section>
 {% endif %}
 {% endblock %}

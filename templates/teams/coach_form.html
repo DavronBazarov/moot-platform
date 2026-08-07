@@ -5,11 +5,16 @@
 
 {% block content %}
 <div class="mx-auto max-w-2xl">
-  <h1 class="mb-6 text-2xl font-bold tracking-tight text-gray-900">{% translate "Coach" %}</h1>
+  <a href="{% url 'teams:dashboard' %}"
+     class="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-gray-500 transition
+            hover:text-primary-600">
+    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+  </a>
+  <h1 class="page-title">{% translate "Coach" %}</h1>
 
   {% if not can_edit %}
-    <div class="mb-4 flex items-start gap-3 rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm text-gray-600">
-      <span class="mt-px flex-shrink-0">{% icon "information-circle" "h-4 w-4 text-gray-400" %}</span>
+    <div class="alert alert-info mt-6" role="status">
+      <span class="mt-px flex-shrink-0">{% icon "information-circle" %}</span>
       <div class="flex-1">
         {% blocktranslate with status=team.get_status_display %}The coach cannot be edited while the application is in "{{ status }}" status.{% endblocktranslate %}
       </div>
@@ -17,10 +22,9 @@
   {% endif %}
 
   {% if form.non_field_errors %}
-    <div class="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
-         role="alert">
+    <div class="alert alert-error mt-6" role="alert">
       <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
-      <div class="flex-1 font-medium">
+      <div class="flex-1">
         {% for error in form.non_field_errors %}
           <p>{{ error }}</p>
         {% endfor %}
@@ -28,26 +32,35 @@
     </div>
   {% endif %}
 
-  <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-    <form method="post" class="space-y-5" novalidate>
-      {% csrf_token %}
-      {% for field in form %}
-        {% include "teams/_form_field.html" %}
-      {% endfor %}
+  <form method="post" class="mt-6 space-y-6" novalidate>
+    {% csrf_token %}
 
-      <div class="flex items-center gap-4">
-        {% if can_edit %}
-          <button type="submit"
-                  class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                         text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-            {% translate "Save" %}
-          </button>
-        {% endif %}
-        <a href="{% url 'teams:dashboard' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">
-          {% translate "Back to dashboard" %}
-        </a>
+    <section class="card">
+      <h2 class="card-title">{% translate "Details" %}</h2>
+      <div class="mt-5 space-y-5">
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          {% include "teams/_form_field.html" with field=form.last_name %}
+          {% include "teams/_form_field.html" with field=form.first_name %}
+        </div>
+        {% include "teams/_form_field.html" with field=form.position %}
+        {% include "teams/_form_field.html" with field=form.institution %}
       </div>
-    </form>
-  </div>
+    </section>
+
+    <section class="card">
+      <h2 class="card-title">{% translate "Contact" %}</h2>
+      <div class="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2">
+        {% include "teams/_form_field.html" with field=form.email %}
+        {% include "teams/_form_field.html" with field=form.phone %}
+      </div>
+    </section>
+
+    <div class="flex flex-wrap items-center gap-3">
+      {% if can_edit %}
+        <button type="submit" class="btn btn-primary btn-lg">{% translate "Save" %}</button>
+      {% endif %}
+      <a href="{% url 'teams:dashboard' %}" class="btn btn-outline">{% translate "Back to dashboard" %}</a>
+    </div>
+  </form>
 </div>
 {% endblock %}

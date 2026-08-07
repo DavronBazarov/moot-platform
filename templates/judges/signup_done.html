@@ -1,20 +1,23 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "Check your email" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mx-auto max-w-md text-center">
-  <h1 class="mb-4 text-2xl font-bold tracking-tight text-gray-900">{% translate "Check your email" %}</h1>
-  <p class="text-gray-600">
-    {% blocktranslate with email=user.email %}We've sent a verification link to <strong>{{ email }}</strong>. Open it to activate
+<div class="mx-auto flex max-w-md flex-col items-center py-8">
+  <div class="card-signature w-full text-center">
+    <span class="mx-auto flex h-16 w-16 items-center justify-center rounded-signature-sm
+                 bg-gradient-primary text-white">
+      {% icon "mail" "h-7 w-7" %}
+    </span>
+    <h1 class="page-title mt-5">{% translate "Check your email" %}</h1>
+    <p class="mt-3 text-sm text-gray-600">
+      {% blocktranslate with email=user.email %}We've sent a verification link to <strong>{{ email }}</strong>. Open it to activate
     your account, then sign in to start your judge application.{% endblocktranslate %}
-  </p>
-  <a href="{% url 'accounts:login' %}"
-     class="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-            font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-            focus:ring-primary-300">
-    {% translate "Go to sign in" %}
-  </a>
+    </p>
+    <a href="{% url 'accounts:login' %}" class="btn btn-primary btn-lg mt-6 w-full">
+      {% translate "Go to sign in" %}
+    </a>
+  </div>
 </div>
 {% endblock %}

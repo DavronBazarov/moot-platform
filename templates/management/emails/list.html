@@ -7,56 +7,51 @@
 {% translate "Email log" as page_title %}
 {% include "management/includes/page_header.html" with title=page_title %}
 
-<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+<form method="get" class="card mb-6 flex flex-wrap items-end gap-3">
   <div class="min-w-[16rem] max-w-sm flex-1">
-    <label for="filter-q" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Search" %}</label>
+    <label for="filter-q" class="label">{% translate "Search" %}</label>
     <div class="relative">
-      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
         {% icon "search" "h-4 w-4 text-gray-400" %}
       </div>
       <input type="search" name="q" id="filter-q" value="{{ q }}" placeholder="{% translate 'Recipient or subject…' %}"
-             class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 pl-10 text-sm
-                    text-gray-900 focus:border-primary-500 focus:ring-primary-500">
+             class="input pl-10">
     </div>
   </div>
   <div>
-    <label for="filter-status" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Status" %}</label>
-    <select name="status" id="filter-status"
-            class="rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-status" class="label">{% translate "Status" %}</label>
+    <select name="status" id="filter-status" class="input">
       <option value="">{% translate "All" %}</option>
       {% for value, label in status_choices %}
         <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
   </div>
-  <button type="submit"
-          class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                 text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <button type="submit" class="btn btn-primary">
     {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
   </button>
 </form>
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Recipient" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Subject" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Attempts" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Sent at" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Error" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold"><span class="sr-only">{% translate "Actions" %}</span></th>
+          <th scope="col">{% translate "Recipient" %}</th>
+          <th scope="col">{% translate "Subject" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Attempts" %}</th>
+          <th scope="col">{% translate "Sent at" %}</th>
+          <th scope="col">{% translate "Error" %}</th>
+          <th scope="col"><span class="sr-only">{% translate "Actions" %}</span></th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for email_log in email_logs %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3 text-gray-900">{{ email_log.recipient }}</td>
-            <td class="px-4 py-3">{{ email_log.subject|truncatechars:60 }}</td>
-            <td class="px-4 py-3">
+          <tr>
+            <td class="cell-strong py-2.5">{{ email_log.recipient }}</td>
+            <td class="py-2.5">{{ email_log.subject|truncatechars:60 }}</td>
+            <td class="py-2.5">
               {% if email_log.status == 'sent' %}
                 <span class="{% badge_class 'green' %}">{{ email_log.get_status_display }}</span>
               {% elif email_log.status == 'failed' %}
@@ -65,15 +60,15 @@
                 <span class="{% badge_class 'amber' %}">{{ email_log.get_status_display }}</span>
               {% endif %}
             </td>
-            <td class="px-4 py-3">{{ email_log.attempts }}</td>
-            <td class="px-4 py-3">{{ email_log.sent_at|default:"—" }}</td>
-            <td class="px-4 py-3 text-gray-500">{{ email_log.error|truncatechars:80|default:"—" }}</td>
-            <td class="px-4 py-3 text-right">
+            <td class="cell-code py-2.5">{{ email_log.attempts }}</td>
+            <td class="cell-code whitespace-nowrap py-2.5">{{ email_log.sent_at|default:"—" }}</td>
+            <td class="py-2.5">{{ email_log.error|truncatechars:80|default:"—" }}</td>
+            <td class="py-2.5">
               {% if email_log.status == "failed" %}
-                <form method="post" action="{% url 'notifications_mgmt:emails_retry' email_log.pk %}">
+                <form method="post" action="{% url 'notifications_mgmt:emails_retry' email_log.pk %}" class="flex justify-end">
                   {% csrf_token %}
-                  <button type="submit" class="text-xs font-medium text-primary-700 hover:text-primary-800 hover:underline">
-                    {% translate "Retry" %}
+                  <button type="submit" class="btn-icon" title="{% translate 'Retry' %}">
+                    {% icon "refresh" "h-4 w-4" %}<span class="sr-only">{% translate "Retry" %}</span>
                   </button>
                 </form>
               {% endif %}
@@ -81,10 +76,10 @@
           </tr>
         {% empty %}
           <tr>
-            <td colspan="7" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "mail" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No email log entries found." %}</span>
+            <td colspan="7">
+              <div class="empty-state">
+                {% icon "mail" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No email log entries found." %}</span>
               </div>
             </td>
           </tr>
@@ -94,23 +89,22 @@
   </div>
 </div>
 
+{# Sahifalash qo'lda — filtr parametrlarini saqlaydi (umumiy include ularni yo'qotadi). #}
 {% if is_paginated %}
-  <div class="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
-    <div class="text-sm text-gray-500">
+  <div class="mt-5 flex flex-col items-center justify-between gap-3 sm:flex-row">
+    <span class="text-sm font-medium text-gray-500">
       {% blocktranslate with number=page_obj.number pages=page_obj.paginator.num_pages total=page_obj.paginator.count %}Page {{ number }} of {{ pages }} ({{ total }} total){% endblocktranslate %}
-    </div>
-    <div class="flex items-center gap-1">
+    </span>
+    <div class="flex items-center gap-2">
       {% if page_obj.has_previous %}
         <a href="?page={{ page_obj.previous_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_status %}&amp;status={{ selected_status }}{% endif %}"
-           class="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-2
-                  text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-primary-700">
+           class="btn btn-outline btn-sm">
           {% icon "chevron-left" "h-4 w-4" %}{% translate "Previous" %}
         </a>
       {% endif %}
       {% if page_obj.has_next %}
         <a href="?page={{ page_obj.next_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_status %}&amp;status={{ selected_status }}{% endif %}"
-           class="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3 py-2
-                  text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-primary-700">
+           class="btn btn-outline btn-sm">
           {% translate "Next" %}{% icon "chevron-right" "h-4 w-4" %}
         </a>
       {% endif %}

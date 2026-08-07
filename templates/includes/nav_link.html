@@ -1,12 +1,12 @@
 {% comment %}
 Ochiq portal yuqori menyusining bitta bandi.
 Parametrlar: url (majburiy), label (majburiy).
-Faol holat manzil bo'yicha aniqlanadi — til prefiksi (/ru/...) ham to'g'ri ishlaydi.
+Faol holat manzil bo'yicha — til prefiksi (/ru/...) bilan ham to'g'ri ishlaydi.
 {% endcomment %}
 <li>
   <a href="{{ url }}"
-     class="block rounded-lg px-3 py-2 transition
-            {% if request.path == url %}bg-primary-50 text-primary-800{% else %}text-gray-700 hover:bg-gray-100 hover:text-gray-900{% endif %}">
+     class="block rounded-full px-3.5 py-2 transition
+            {% if request.path == url %}bg-primary-500 text-white shadow-soft{% else %}text-gray-700 hover:bg-gray-100 hover:text-gray-900{% endif %}">
     {{ label }}
   </a>
 </li>

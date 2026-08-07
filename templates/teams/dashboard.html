@@ -4,136 +4,208 @@
 {% block title %}{% translate "Team dashboard" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-6 text-2xl font-bold tracking-tight text-gray-900">{% translate "Team dashboard" %}</h1>
-
 {% if not team %}
-  <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-    <p class="mb-4 text-gray-500">
-      {% if season %}
-        {% blocktranslate with season_name=season.name %}You have not started a team application for {{ season_name }} yet.{% endblocktranslate %}
-      {% else %}
-        {% translate "No competition season is currently configured. You can still start a draft application; it will be linked to a season once one opens for registration." %}
-      {% endif %}
-    </p>
-    <a href="{% url 'teams:apply' %}"
-       class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-              text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-      {% icon "plus" "h-4 w-4" %}{% translate "Create application" %}
-    </a>
+  {# ── Ariza hali boshlanmagan — markazlashtirilgan taklif kartochkasi ──── #}
+  <div class="mx-auto max-w-xl py-4">
+    <div class="card-signature text-center">
+      <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-signature-sm
+                   bg-gradient-primary text-white">{% icon "user-group" "h-7 w-7" %}</span>
+      <h1 class="page-title mt-5">{% translate "Team dashboard" %}</h1>
+      <p class="mt-3 text-gray-500">
+        {% if season %}
+          {% blocktranslate with season_name=season.name %}You have not started a team application for {{ season_name }} yet.{% endblocktranslate %}
+        {% else %}
+          {% translate "No competition season is currently configured. You can still start a draft application; it will be linked to a season once one opens for registration." %}
+        {% endif %}
+      </p>
+      <a href="{% url 'teams:apply' %}" class="btn btn-primary btn-lg mt-6">
+        {% icon "plus" "h-4 w-4" %}{% translate "Create application" %}
+      </a>
+    </div>
   </div>
 {% else %}
-  <div class="mb-6 rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h2 class="text-lg font-semibold text-gray-900">{{ team.name }}</h2>
-        <p class="text-sm text-gray-500">{{ season.name }}</p>
+  {# ── 1. Holat paneli: jamoa nomi · mavsum · holat nishoni · shifr ─────── #}
+  <section class="rounded-signature bg-gradient-primary p-6 text-white shadow-lift sm:p-9">
+    <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
+      <div class="min-w-0">
+        <p class="text-xs font-bold uppercase tracking-widest text-white/70">
+          {% translate "Team dashboard" %}
+        </p>
+        <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ team.name }}</h1>
+        <p class="mt-2 font-semibold text-white/85">{{ season.name }}</p>
       </div>
-      {% if team.status == "approved" %}
-        <span class="{% badge_class 'green' %}">{{ status_label }}</span>
-      {% elif team.status == "rejected" or team.status == "disqualified" %}
-        <span class="{% badge_class 'red' %}">{{ status_label }}</span>
-      {% elif team.status == "under_review" or team.status == "needs_correction" %}
-        <span class="{% badge_class 'amber' %}">{{ status_label }}</span>
-      {% elif team.status == "submitted" %}
-        <span class="{% badge_class 'blue' %}">{{ status_label }}</span>
-      {% else %}
-        <span class="{% badge_class 'gray' %}">{{ status_label }}</span>
-      {% endif %}
+      <div class="flex flex-col items-start gap-3 sm:items-end">
+        {% if team.status == "approved" %}
+          <span class="{% badge_class 'green' %}">{{ status_label }}</span>
+        {% elif team.status == "rejected" or team.status == "disqualified" %}
+          <span class="{% badge_class 'red' %}">{{ status_label }}</span>
+        {% elif team.status == "under_review" or team.status == "needs_correction" %}
+          <span class="{% badge_class 'amber' %}">{{ status_label }}</span>
+        {% elif team.status == "submitted" %}
+          <span class="{% badge_class 'blue' %}">{{ status_label }}</span>
+        {% else %}
+          <span class="{% badge_class 'gray' %}">{{ status_label }}</span>
+        {% endif %}
+
+        {% if team.anonymous_code %}
+          <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/70">
+            {% translate "Anonymous code:" %}
+            <span class="inline-flex items-center rounded-full bg-white/15 px-3 py-1 font-mono text-xs
+                         font-bold normal-case tracking-normal text-white">{{ team.anonymous_code }}</span>
+          </p>
+        {% endif %}
+      </div>
     </div>
+  </section>
 
-    {% if team.anonymous_code %}
-      <p class="mt-4 text-sm text-gray-500">
-        {% translate "Anonymous code:" %}
-        <span class="font-mono font-medium text-gray-900">{{ team.anonymous_code }}</span>
-      </p>
-    {% endif %}
-
-    {% if team.status == 'needs_correction' and team.admin_comment %}
-      <div class="mt-4 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm
-                  text-amber-800" role="alert">
-        <span class="mt-px flex-shrink-0">{% icon "exclamation" %}</span>
-        <div class="flex-1">
-          <p class="font-medium">{% translate "Correction requested:" %}</p>
-          <p class="mt-1">{{ team.admin_comment }}</p>
-        </div>
+  {% if team.status == 'needs_correction' and team.admin_comment %}
+    <div class="alert alert-warning mt-6" role="alert">
+      <span class="mt-px flex-shrink-0">{% icon "exclamation" %}</span>
+      <div class="flex-1">
+        <p class="font-bold">{% translate "Correction requested:" %}</p>
+        <p class="mt-1">{{ team.admin_comment }}</p>
       </div>
-    {% endif %}
+    </div>
+  {% endif %}
 
-    {% if team.status == 'rejected' and team.rejection_reason %}
-      <div class="mt-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm
-                  text-red-800" role="alert">
-        <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
-        <div class="flex-1">
-          <p class="font-medium">{% translate "Rejection reason:" %}</p>
-          <p class="mt-1">{{ team.rejection_reason }}</p>
-        </div>
+  {% if team.status == 'rejected' and team.rejection_reason %}
+    <div class="alert alert-error mt-6" role="alert">
+      <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+      <div class="flex-1">
+        <p class="font-bold">{% translate "Rejection reason:" %}</p>
+        <p class="mt-1">{{ team.rejection_reason }}</p>
       </div>
-    {% endif %}
+    </div>
+  {% endif %}
 
-    <div class="mt-6 flex flex-wrap gap-3">
+  {% with deadlines=season.deadlines.all %}
+  <div class="mt-6 grid grid-cols-1 gap-6 {% if deadlines %}lg:grid-cols-3{% endif %}">
+
+    {% comment %}
+      2. Ariza jarayoni qadamlari.
+      Bajarilgan qadam — yashil doira + belgi; joriy qadam (birinchi
+      bajarilmagani) ajratilgan; qolganlari kulrang.
+
+      "Joriy" qadamni shablonda hisoblab bo'lmaydi (`checklist` faqat `done`
+      bayrog'ini beradi), shuning uchun CSS qardosh selektori ishlatiladi:
+      har bir bajarilmagan qadamda `step-pending` sinfi bor; agar undan OLDIN
+      yana bitta `step-pending` bo'lsa, ajratish olib tashlanadi. Natijada
+      faqat birinchi bajarilmagan qadam ajralib turadi.
+    {% endcomment %}
+    <section class="card {% if deadlines %}lg:col-span-2{% endif %}">
+      <h2 class="section-title">{% translate "Application progress" %}</h2>
+
+      <ol class="mt-5 space-y-1.5">
+        {% for item in checklist %}
+          <li class="flex items-center gap-3 rounded-2xl border px-3 py-2.5
+                     {% if item.done %}border-transparent
+                     {% else %}step-pending border-primary-200 bg-primary-50
+                       [.step-pending~&]:border-transparent [.step-pending~&]:bg-transparent{% endif %}">
+            <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold
+                         {% if item.done %}bg-gradient-success text-white
+                         {% else %}border-2 border-gray-200 bg-white text-gray-400{% endif %}">
+              {% if item.done %}{% icon "check" "h-4 w-4" %}{% else %}{{ forloop.counter }}{% endif %}
+            </span>
+            <span class="flex-1 text-sm font-semibold
+                         {% if item.done %}text-gray-900{% else %}text-gray-500{% endif %}">
+              {{ item.label }}
+            </span>
+          </li>
+        {% endfor %}
+      </ol>
+
+      {% if can_edit %}
+        <form method="post" action="{% url 'teams:submit' %}" class="mt-6 border-t border-gray-100 pt-5">
+          {% csrf_token %}
+          <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto">
+            {% icon "check" "h-4 w-4" %}{% translate "Submit application" %}
+          </button>
+        </form>
+      {% endif %}
+    </section>
+
+    {# ── Muddatlar — alohida kartochka ───────────────────────────────── #}
+    {% if deadlines %}
+      <section class="card">
+        <div class="flex items-center justify-between gap-3">
+          <h2 class="section-title">{% translate "Deadlines" %}</h2>
+          {% icon "calendar" "h-6 w-6 text-gray-300" %}
+        </div>
+        <ul class="mt-4 divide-y divide-gray-100">
+          {% for deadline in deadlines %}
+            <li class="flex items-start gap-3 py-3">
+              <span class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full
+                           {% if deadline.is_hard_deadline %}bg-red-50 text-red-700
+                           {% else %}bg-primary-50 text-primary-700{% endif %}">
+                {% icon "clock" "h-4 w-4" %}
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="text-sm font-bold text-gray-900">{{ deadline.get_type_display }}</p>
+                <p class="mt-0.5 text-xs text-gray-500">
+                  {{ deadline.ends_at|date:"D, d M Y H:i" }} ({{ season.timezone }})
+                </p>
+              </div>
+            </li>
+          {% endfor %}
+        </ul>
+        <a href="{% url 'content:calendar' %}"
+           class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary-600 hover:underline">
+          {% translate "View full calendar" %}{% icon "arrow-right" "h-4 w-4" %}
+        </a>
+      </section>
+    {% endif %}
+  </div>
+  {% endwith %}
+
+  {# ── 3. Tez havolalar ──────────────────────────────────────────────── #}
+  <section class="mt-6">
+    <h2 class="section-title mb-4">{% translate "Quick links" %}</h2>
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {% if can_edit %}
         <a href="{% url 'teams:edit' %}"
-           class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
-                  text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
-                  focus:ring-gray-200">
-          {% icon "pencil-alt" "h-4 w-4" %}{% translate "Edit profile" %}
+           class="group flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5
+                  text-sm font-bold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300
+                  hover:text-primary-700 hover:shadow-lift">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
+                       transition group-hover:bg-gradient-primary group-hover:text-white">
+            {% icon "pencil-alt" "h-4 w-4" %}
+          </span>
+          {% translate "Edit profile" %}
         </a>
       {% endif %}
       <a href="{% url 'teams:members' %}"
-         class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
-                text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
-                focus:ring-gray-200">
-        {% icon "user-group" "h-4 w-4" %}{% translate "Members" %}
+         class="group flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5
+                text-sm font-bold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300
+                hover:text-primary-700 hover:shadow-lift">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
+                     transition group-hover:bg-gradient-primary group-hover:text-white">
+          {% icon "user-group" "h-4 w-4" %}
+        </span>
+        {% translate "Members" %}
       </a>
       <a href="{% url 'teams:coach' %}"
-         class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
-                text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
-                focus:ring-gray-200">
-        {% icon "academic-cap" "h-4 w-4" %}{% translate "Coach" %}
+         class="group flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5
+                text-sm font-bold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300
+                hover:text-primary-700 hover:shadow-lift">
+        <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
+                     transition group-hover:bg-gradient-primary group-hover:text-white">
+          {% icon "academic-cap" "h-4 w-4" %}
+        </span>
+        {% translate "Coach" %}
       </a>
       {% if team.status == 'approved' %}
         <a href="{% url 'teams:change-requests' %}"
-           class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
-                  text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
-                  focus:ring-gray-200">
-          {% icon "refresh" "h-4 w-4" %}{% translate "Change requests" %}
+           class="group flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5
+                  text-sm font-bold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300
+                  hover:text-primary-700 hover:shadow-lift">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
+                       transition group-hover:bg-gradient-primary group-hover:text-white">
+            {% icon "refresh" "h-4 w-4" %}
+          </span>
+          {% translate "Change requests" %}
         </a>
       {% endif %}
     </div>
-  </div>
-
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-    <h3 class="text-sm font-semibold uppercase tracking-wide text-gray-500">
-      {% translate "Application progress" %}
-    </h3>
-    <ol class="mt-5 space-y-4">
-      {% for item in checklist %}
-        <li class="flex items-center gap-3">
-          <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full
-                       {% if item.done %}bg-green-100 text-green-600{% else %}border-2 border-gray-200 text-gray-300{% endif %}">
-            {% if item.done %}
-              {% icon "check" "h-4 w-4" %}
-            {% else %}
-              <span class="h-2 w-2 rounded-full bg-gray-300"></span>
-            {% endif %}
-          </span>
-          <span class="text-sm font-medium {% if item.done %}text-gray-900{% else %}text-gray-400{% endif %}">
-            {{ item.label }}
-          </span>
-        </li>
-      {% endfor %}
-    </ol>
-
-    {% if can_edit %}
-      <form method="post" action="{% url 'teams:submit' %}" class="mt-6">
-        {% csrf_token %}
-        <button type="submit"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                       text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-          {% icon "check" "h-4 w-4" %}{% translate "Submit application" %}
-        </button>
-      </form>
-    {% endif %}
-  </div>
+  </section>
 {% endif %}
 {% endblock %}

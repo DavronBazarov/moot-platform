@@ -8,53 +8,53 @@
 {% include "management/includes/page_header.html" with title=page_title %}
 
 <div class="mb-6 flex justify-end">
-  <a href="{% url 'institutions_mgmt:merge' %}"
-     class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium text-white
-            hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <a href="{% url 'institutions_mgmt:merge' %}" class="btn btn-primary">
     {% icon "switch-horizontal" "h-4 w-4" %}{% translate "Merge duplicates" %}
   </a>
 </div>
 
-<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+<form method="get" class="card mb-6 flex flex-wrap items-end gap-3">
   <div class="max-w-sm flex-1">
-    <label for="filter-q" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Search" %}</label>
+    <label for="filter-q" class="label">{% translate "Search" %}</label>
     <div class="relative">
-      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
         {% icon "search" "h-4 w-4 text-gray-400" %}
       </div>
       <input type="search" name="q" id="filter-q" value="{{ q }}"
              placeholder="{% translate 'Search by name, city, country…' %}"
-             class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 pl-10 text-sm
-                    text-gray-900 focus:border-primary-500 focus:ring-primary-500">
+             class="input pl-10">
     </div>
   </div>
+  <button type="submit" class="btn btn-primary">
+    {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
+  </button>
 </form>
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Name" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Country" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "City" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Teams" %}</th>
+          <th scope="col">{% translate "Name" %}</th>
+          <th scope="col">{% translate "Teams" %}</th>
+          <th scope="col">{% translate "Country" %}</th>
+          <th scope="col">{% translate "City" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for institution in institutions %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3 font-medium text-gray-900">{{ institution.name }}</td>
-            <td class="px-4 py-3">{{ institution.country|default:"—" }}</td>
-            <td class="px-4 py-3">{{ institution.city|default:"—" }}</td>
-            <td class="px-4 py-3">{{ institution.team_count }}</td>
+          <tr>
+            <td class="cell-strong">{{ institution.name }}</td>
+            <td>{{ institution.team_count }}</td>
+            <td>{{ institution.country|default:"—" }}</td>
+            <td>{{ institution.city|default:"—" }}</td>
           </tr>
         {% empty %}
           <tr>
-            <td colspan="4" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "office-building" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No institutions yet." %}</span>
+            <td colspan="4">
+              <div class="empty-state">
+                {% icon "office-building" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No institutions yet." %}</span>
               </div>
             </td>
           </tr>

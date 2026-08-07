@@ -1,29 +1,23 @@
 {% load i18n %}
 {% comment %}
-  Bitta bog'langan forma maydonini loyihaning umumiy uslubida chiqaradi.
-  Kontekstda `field` (BoundField) kutiladi — `{% include %}` joriy kontekstni
-  meros qilib olgani uchun oddiy `{% for field in form %}` sikli ishlaydi.
-  Input sinflari `apps/common/form_styles.py` dan keladi.
+  Bitta bog'langan forma maydonini chiqaradi. Kontekstda `field` (BoundField)
+  kutiladi — `{% include %}` joriy kontekstni meros qilib olgani uchun oddiy
+  `{% for field in form %}` sikli ishlaydi.
+  Input sinflari `apps/common/form_styles.py` dan, ko'rinishi `input.css` dan keladi.
 {% endcomment %}
 <div>
   {% if field.field.widget.input_type == 'checkbox' %}
-    <div class="flex items-start gap-2">
+    <div class="flex items-start gap-2.5">
       <div class="flex h-5 items-center">{{ field }}</div>
-      <label for="{{ field.id_for_label }}" class="text-sm font-medium text-gray-900">{{ field.label }}</label>
+      <label for="{{ field.id_for_label }}" class="text-sm font-semibold text-gray-900">{{ field.label }}</label>
     </div>
   {% else %}
-    <label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium text-gray-900">
-      {{ field.label }}
-    </label>
+    <label for="{{ field.id_for_label }}" class="label">{{ field.label }}</label>
     {{ field }}
     {% if field.field.widget.input_type == 'file' and field.value %}
-      <p class="mt-1 text-xs text-gray-500">{% blocktranslate with filename=field.value %}Current file: {{ filename }}{% endblocktranslate %}</p>
+      <p class="help">{% blocktranslate with filename=field.value %}Current file: {{ filename }}{% endblocktranslate %}</p>
     {% endif %}
   {% endif %}
-  {% if field.help_text %}
-    <p class="mt-1 text-xs text-gray-500">{{ field.help_text }}</p>
-  {% endif %}
-  {% for error in field.errors %}
-    <p class="mt-1 text-xs font-medium text-red-600">{{ error }}</p>
-  {% endfor %}
+  {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+  {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
 </div>

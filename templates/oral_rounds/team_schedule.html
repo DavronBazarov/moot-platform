@@ -4,61 +4,75 @@
 {% block title %}{% translate "Oral schedule" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-2 text-2xl font-bold tracking-tight text-gray-900">{% translate "Oral schedule" %}</h1>
-<p class="mb-6 text-sm text-gray-500">
-  {% translate "Opponents are shown by anonymous code only." %}
-</p>
+<div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <p class="eyebrow">{% translate "Team" %}</p>
+    <h1 class="page-title mt-1.5">{% translate "Oral schedule" %}</h1>
+    <p class="mt-2 text-sm text-gray-500">{% translate "Opponents are shown by anonymous code only." %}</p>
+  </div>
+  <a href="{% url 'teams:dashboard' %}" class="btn btn-outline btn-sm">
+    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+  </a>
+</div>
 
 {% if not team %}
-  <p class="text-sm text-gray-500">{% translate "No team application found for the current season." %}</p>
+  <div class="card">
+    <div class="empty-state">
+      {% icon "user-group" "h-9 w-9" %}
+      <span class="empty-state-text">{% translate "No team application found for the current season." %}</span>
+    </div>
+  </div>
 {% elif rows %}
-  <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-    <div class="overflow-x-auto">
-      <table class="w-full text-left text-sm text-gray-500">
-        <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table class="table">
+        <thead>
           <tr>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Stage" %}</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Round" %}</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Starts at" %}</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Venue / link" %}</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Opponent" %}</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Result" %}</th>
+            <th scope="col">{% translate "Starts at" %}</th>
+            <th scope="col">{% translate "Stage" %}</th>
+            <th scope="col">{% translate "Round" %}</th>
+            <th scope="col">{% translate "Opponent" %}</th>
+            <th scope="col">{% translate "Venue / link" %}</th>
+            <th scope="col">{% translate "Status" %}</th>
+            <th scope="col">{% translate "Result" %}</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-100">
+        <tbody>
           {% for row in rows %}
-            <tr class="hover:bg-gray-50">
-              <td class="whitespace-nowrap px-4 py-3 text-gray-900">{{ row.round.stage.name }}</td>
-              <td class="whitespace-nowrap px-4 py-3">#{{ row.round.round_number }}</td>
-              <td class="whitespace-nowrap px-4 py-3">
+            <tr>
+              <td class="whitespace-nowrap">
                 {% if row.round.starts_at %}
-                  {{ row.round.starts_at|date:"Y-m-d H:i T" }}
+                  <span class="cell-strong">{{ row.round.starts_at|date:"Y-m-d" }}</span>
+                  <span class="block text-xs text-gray-500">{{ row.round.starts_at|date:"H:i T" }}</span>
                 {% else %}
                   —
                 {% endif %}
               </td>
-              <td class="whitespace-nowrap px-4 py-3">
+              <td class="cell-strong whitespace-nowrap">{{ row.round.stage.name }}</td>
+              <td class="whitespace-nowrap">#{{ row.round.round_number }}</td>
+              <td class="cell-code whitespace-nowrap">{{ row.opponent_code }}</td>
+              <td class="whitespace-nowrap">
                 {% if row.round.venue %}
                   {{ row.round.venue.name }}
                   {% if row.round.venue.room %}({{ row.round.venue.room }}){% endif %}
                   {% if row.round.venue.meeting_url %}
-                    <br>
                     <a href="{{ row.round.venue.meeting_url }}" target="_blank" rel="noopener"
-                       class="font-medium text-primary-700 hover:underline">
-                      {% translate "Join link" %}
+                       class="mt-1 flex items-center gap-1 text-xs font-bold text-primary-600 hover:underline">
+                      {% icon "external-link" "h-3.5 w-3.5" %}{% translate "Join link" %}
                     </a>
                   {% endif %}
                 {% else %}
                   —
                 {% endif %}
               </td>
-              <td class="whitespace-nowrap px-4 py-3 font-mono text-gray-900">{{ row.opponent_code }}</td>
-              <td class="whitespace-nowrap px-4 py-3">{{ row.round.get_status_display }}</td>
-              <td class="whitespace-nowrap px-4 py-3">
-                {% if row.result == "Won" %}
+              <td class="whitespace-nowrap">
+                <span class="{% badge_class 'gray' %}">{{ row.round.get_status_display }}</span>
+              </td>
+              <td class="whitespace-nowrap">
+                {# Solishtirish barqaror KOD bo'yicha — tarjima qilingan matn bo'yicha emas. #}
+                {% if row.result_code == "won" %}
                   <span class="{% badge_class 'green' %}">{% translate "Won" %}</span>
-                {% elif row.result == "Lost" %}
+                {% elif row.result_code == "lost" %}
                   <span class="{% badge_class 'red' %}">{% translate "Lost" %}</span>
                 {% else %}
                   —
@@ -71,12 +85,11 @@
     </div>
   </div>
 {% else %}
-  <p class="text-sm text-gray-500">{% translate "No oral rounds scheduled yet." %}</p>
+  <div class="card">
+    <div class="empty-state">
+      {% icon "calendar" "h-9 w-9" %}
+      <span class="empty-state-text">{% translate "No oral rounds scheduled yet." %}</span>
+    </div>
+  </div>
 {% endif %}
-
-<p class="mt-6">
-  <a href="{% url 'teams:dashboard' %}" class="text-sm font-medium text-gray-500 hover:text-primary-700">
-    {% translate "Back to dashboard" %}
-  </a>
-</p>
 {% endblock %}

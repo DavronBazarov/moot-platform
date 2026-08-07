@@ -336,13 +336,20 @@ class TeamScheduleView(RepresentativeRequiredMixin, TemplateView):
                     if oral_round.claimant_team_id == team.pk
                     else oral_round.claimant_team
                 )
+                # Kod barqaror ("won"/"lost"), yorliq tarjima qilinadi. Shablon
+                # faqat KOD bo'yicha solishtiradi: tarjima qilingan matn bilan
+                # solishtirilsa uz/ru tilida nishon umuman chiqmasdi.
+                result_code = None
                 result = None
                 if oral_round.status == RoundStatus.FINALIZED:
-                    result = _("Won") if oral_round.winner_team_id == team.pk else _("Lost")
+                    won = oral_round.winner_team_id == team.pk
+                    result_code = "won" if won else "lost"
+                    result = _("Won") if won else _("Lost")
                 rows.append(
                     {
                         "round": oral_round,
                         "opponent_code": opponent.anonymous_code,
+                        "result_code": result_code,
                         "result": result,
                     }
                 )

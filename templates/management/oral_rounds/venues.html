@@ -16,10 +16,8 @@
 <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
   <form method="get" class="flex flex-wrap items-end gap-3">
     <div>
-      <label for="venues-season" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Season" %}</label>
-      <select name="season" id="venues-season" onchange="this.form.submit()"
-              class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                     focus:border-primary-500 focus:ring-primary-500">
+      <label for="venues-season" class="label">{% translate "Season" %}</label>
+      <select name="season" id="venues-season" onchange="this.form.submit()" class="input">
         <option value="">{% translate "Current" %}</option>
         {% for season in seasons %}
           <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
@@ -30,49 +28,51 @@
     </div>
   </form>
   <a href="{% url 'rounds_mgmt:venue-add' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
-     class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-            text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+     class="btn btn-primary">
     {% icon "plus" "h-4 w-4" %}{% translate "Add venue" %}
   </a>
 </div>
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Name" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Room" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Type" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Meeting link" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Actions" %}</th>
+          <th scope="col">{% translate "Name" %}</th>
+          <th scope="col">{% translate "Room" %}</th>
+          <th scope="col">{% translate "Type" %}</th>
+          <th scope="col">{% translate "Meeting link" %}</th>
+          <th scope="col">{% translate "Actions" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for venue in venues %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3 font-medium text-gray-900">{{ venue.name }}</td>
-            <td class="px-4 py-3">{{ venue.room|default:"—" }}</td>
-            <td class="px-4 py-3">{{ venue.get_type_display }}</td>
-            <td class="px-4 py-3">
+          <tr>
+            <td class="cell-strong">{{ venue.name }}</td>
+            <td>{{ venue.room|default:"—" }}</td>
+            <td>{{ venue.get_type_display }}</td>
+            <td>
               {% if venue.meeting_url %}
-                <a href="{{ venue.meeting_url }}" class="font-medium text-primary-700 hover:underline" target="_blank" rel="noopener">
-                  {% translate "Link" %}
+                <a href="{{ venue.meeting_url }}" target="_blank" rel="noopener"
+                   class="inline-flex items-center gap-1 font-bold text-primary-600 hover:underline">
+                  {% icon "external-link" "h-4 w-4" %}{% translate "Link" %}
                 </a>
               {% else %}
                 —
               {% endif %}
             </td>
-            <td class="px-4 py-3">
-              <a href="{% url 'rounds_mgmt:venue-edit' venue.pk %}" class="font-medium text-primary-700 hover:underline">{% translate "Edit" %}</a>
+            <td>
+              <a href="{% url 'rounds_mgmt:venue-edit' venue.pk %}" class="btn btn-outline btn-sm">
+                {% icon "pencil-alt" "h-4 w-4" %}{% translate "Edit" %}
+              </a>
             </td>
           </tr>
         {% empty %}
           <tr>
-            <td colspan="5" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "office-building" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No venues yet." %}</span>
+            <td colspan="5">
+              <div class="empty-state">
+                {% icon "office-building" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No venues yet." %}</span>
               </div>
             </td>
           </tr>

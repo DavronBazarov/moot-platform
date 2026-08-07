@@ -1,13 +1,24 @@
 {% extends "base.html" %}
-{% load i18n %}
+{% load i18n ui %}
 
 {% block title %}{% translate "About" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mx-auto max-w-3xl">
-  <h1 class="text-3xl font-bold tracking-tight text-gray-900">{% translate "About the Competition" %}</h1>
+<div class="mx-auto max-w-4xl">
 
-  <div class="prose prose-gray mt-6 max-w-none space-y-4 text-gray-500">
+  {# ── Sarlavha paneli — gradient, imzo burchak ──────────────────────────── #}
+  <section class="rounded-signature bg-gradient-primary p-7 text-white shadow-lift sm:p-9">
+    <p class="text-xs font-bold uppercase tracking-widest text-white/70">{% translate "About" %}</p>
+    <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
+      {% translate "About the Competition" %}
+    </h1>
+    <p class="mt-3 text-white/85">
+      {% translate "Tashkent State University of Law" %} &middot; International Digital Law Moot
+    </p>
+  </section>
+
+  {# ── Asosiy matn ──────────────────────────────────────────────────────── #}
+  <div class="card mt-6 space-y-4 leading-relaxed text-gray-600">
     <p>
       {% blocktranslate trimmed %}The <strong>International Digital Law Moot</strong> is an official competition organized
       by Tashkent State University of Law (TSUL), bringing together student teams from law
@@ -33,6 +44,41 @@
       page. For key dates, see the
       <a href="{{ calendar_url }}" class="font-medium text-primary-700 hover:underline">Calendar</a>.{% endblocktranslate %}
     </p>
+  </div>
+
+  {# ── Tanlovning belgilari ──────────────────────────────────────────────── #}
+  <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+    <div class="card">
+      <span class="flex h-11 w-11 items-center justify-center rounded-signature-sm bg-primary-100 text-primary-700">
+        {% icon "shield-check" %}
+      </span>
+      <p class="mt-4 font-bold text-gray-900">{% translate "Anonymous evaluation" %}</p>
+    </div>
+    <div class="card">
+      <span class="flex h-11 w-11 items-center justify-center rounded-signature-sm bg-secondary-500 text-gray-900">
+        {% icon "clock" %}
+      </span>
+      <p class="mt-4 font-bold text-gray-900">{% translate "Server-side round timer" %}</p>
+    </div>
+    <div class="card">
+      <span class="flex h-11 w-11 items-center justify-center rounded-signature-sm bg-green-100 text-green-800">
+        {% icon "badge-check" %}
+      </span>
+      <p class="mt-4 font-bold text-gray-900">{% translate "Verifiable certificates" %}</p>
+    </div>
+  </div>
+
+  {# ── Keyingi qadamlar ──────────────────────────────────────────────────── #}
+  <div class="mt-6 flex flex-wrap gap-3">
+    <a href="{% url 'content:rules' %}" class="btn btn-primary">
+      {% icon "document-text" "h-4 w-4" %}{% translate "Rules and Regulations" %}
+    </a>
+    <a href="{% url 'content:calendar' %}" class="btn btn-outline">
+      {% icon "calendar" "h-4 w-4" %}{% translate "Calendar" %}
+    </a>
+    <a href="{% url 'content:contact' %}" class="btn btn-outline">
+      {% icon "mail" "h-4 w-4" %}{% translate "Contact" %}
+    </a>
   </div>
 </div>
 {% endblock %}

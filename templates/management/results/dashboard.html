@@ -7,97 +7,94 @@
 {% translate "Results" as page_title %}
 {% include "management/includes/page_header.html" with title=page_title %}
 
-<div class="mb-6 flex flex-wrap items-center justify-end gap-3">
+{# ── Mavsum tanlash + qayta hisoblash ─────────────────────────────────── #}
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+  <form method="get" class="card flex flex-wrap items-end gap-3">
+    <div>
+      <label for="filter-season" class="label">{% translate "Season" %}</label>
+      <select name="season" id="filter-season" onchange="this.form.submit()" class="input">
+        <option value="">{% translate "Current" %}</option>
+        {% for season in seasons %}
+          <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
+            {{ season }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+  </form>
   <form method="post" action="{% url 'results_mgmt:calculate' %}">
     {% csrf_token %}
     <input type="hidden" name="season" value="{{ selected_season }}">
-    <button type="submit"
-            class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                   text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+    <button type="submit" class="btn btn-primary">
       {% icon "chart-bar" "h-4 w-4" %}{% translate "Calculate results" %}
     </button>
   </form>
 </div>
 
-<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-  <div>
-    <label for="filter-season" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Season" %}</label>
-    <select name="season" id="filter-season" onchange="this.form.submit()"
-            class="rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
-      <option value="">{% translate "Current" %}</option>
-      {% for season in seasons %}
-        <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
-          {{ season }}
-        </option>
-      {% endfor %}
-    </select>
-  </div>
-</form>
-
+{# ── Bosqich chizig'i: Calculated → Under review → Approved → Published ── #}
 {% if current_status %}
-  <div class="mb-6 rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+  <section class="card-signature mb-6">
     <ol class="flex flex-wrap items-start">
       <li class="flex flex-1 items-center">
-        <div class="flex flex-col items-center gap-1.5 text-center">
-          <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold
-            {% if current_status == "calculated" %}bg-primary-700 text-white
-            {% else %}bg-green-100 text-green-700{% endif %}">
-            {% if current_status == "calculated" %}1{% else %}{% icon "check" "h-4 w-4" %}{% endif %}
+        <div class="flex flex-col items-center gap-2 text-center">
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-extrabold
+            {% if current_status == "calculated" %}bg-gradient-primary text-white shadow-lift
+            {% else %}bg-green-100 text-green-800{% endif %}">
+            {% if current_status == "calculated" %}1{% else %}{% icon "check" "h-5 w-5" %}{% endif %}
           </span>
-          <span class="text-xs font-medium {% if current_status == "calculated" %}text-gray-900{% else %}text-gray-500{% endif %}">
+          <span class="text-xs font-bold {% if current_status == "calculated" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Calculated" %}
           </span>
         </div>
-        <div class="mx-2 mt-4 h-0.5 flex-1 {% if current_status == "calculated" %}bg-gray-200{% else %}bg-primary-700{% endif %}"></div>
+        <div class="mx-3 mt-5 h-1 flex-1 rounded-full {% if current_status == "calculated" %}bg-gray-200{% else %}bg-primary-500{% endif %}"></div>
       </li>
       <li class="flex flex-1 items-center">
-        <div class="flex flex-col items-center gap-1.5 text-center">
-          <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold
-            {% if current_status == "under_review" %}bg-primary-700 text-white
-            {% elif current_status == "approved" or current_status == "published" %}bg-green-100 text-green-700
+        <div class="flex flex-col items-center gap-2 text-center">
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-extrabold
+            {% if current_status == "under_review" %}bg-gradient-primary text-white shadow-lift
+            {% elif current_status == "approved" or current_status == "published" %}bg-green-100 text-green-800
             {% else %}bg-gray-100 text-gray-400{% endif %}">
-            {% if current_status == "approved" or current_status == "published" %}{% icon "check" "h-4 w-4" %}{% else %}2{% endif %}
+            {% if current_status == "approved" or current_status == "published" %}{% icon "check" "h-5 w-5" %}{% else %}2{% endif %}
           </span>
-          <span class="text-xs font-medium {% if current_status == "under_review" %}text-gray-900{% else %}text-gray-500{% endif %}">
+          <span class="text-xs font-bold {% if current_status == "under_review" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Under Review" %}
           </span>
         </div>
-        <div class="mx-2 mt-4 h-0.5 flex-1 {% if current_status == "approved" or current_status == "published" %}bg-primary-700{% else %}bg-gray-200{% endif %}"></div>
+        <div class="mx-3 mt-5 h-1 flex-1 rounded-full {% if current_status == "approved" or current_status == "published" %}bg-primary-500{% else %}bg-gray-200{% endif %}"></div>
       </li>
       <li class="flex flex-1 items-center">
-        <div class="flex flex-col items-center gap-1.5 text-center">
-          <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold
-            {% if current_status == "approved" %}bg-primary-700 text-white
-            {% elif current_status == "published" %}bg-green-100 text-green-700
+        <div class="flex flex-col items-center gap-2 text-center">
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-extrabold
+            {% if current_status == "approved" %}bg-gradient-primary text-white shadow-lift
+            {% elif current_status == "published" %}bg-green-100 text-green-800
             {% else %}bg-gray-100 text-gray-400{% endif %}">
-            {% if current_status == "published" %}{% icon "check" "h-4 w-4" %}{% else %}3{% endif %}
+            {% if current_status == "published" %}{% icon "check" "h-5 w-5" %}{% else %}3{% endif %}
           </span>
-          <span class="text-xs font-medium {% if current_status == "approved" %}text-gray-900{% else %}text-gray-500{% endif %}">
+          <span class="text-xs font-bold {% if current_status == "approved" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Approved" %}
           </span>
         </div>
-        <div class="mx-2 mt-4 h-0.5 flex-1 {% if current_status == "published" %}bg-primary-700{% else %}bg-gray-200{% endif %}"></div>
+        <div class="mx-3 mt-5 h-1 flex-1 rounded-full {% if current_status == "published" %}bg-primary-500{% else %}bg-gray-200{% endif %}"></div>
       </li>
       <li class="flex items-center">
-        <div class="flex flex-col items-center gap-1.5 text-center">
-          <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold
-            {% if current_status == "published" %}bg-primary-700 text-white{% else %}bg-gray-100 text-gray-400{% endif %}">
+        <div class="flex flex-col items-center gap-2 text-center">
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-extrabold
+            {% if current_status == "published" %}bg-gradient-primary text-white shadow-lift{% else %}bg-gray-100 text-gray-400{% endif %}">
             4
           </span>
-          <span class="text-xs font-medium {% if current_status == "published" %}text-gray-900{% else %}text-gray-500{% endif %}">
+          <span class="text-xs font-bold {% if current_status == "published" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Published" %}
           </span>
         </div>
       </li>
     </ol>
 
-    <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4">
-      <div class="text-sm text-gray-500">
-        {% translate "Workflow status:" %}
-        <span class="font-semibold text-gray-900">{{ current_status_label }}</span>
+    <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-gray-100 pt-5">
+      <div>
+        <p class="eyebrow">{% translate "Workflow status:" %}</p>
+        <p class="mt-1 text-lg font-bold tracking-tight text-gray-900">{{ current_status_label }}</p>
         {% if mixed_status %}
-          <span class="ml-2 text-xs font-medium text-amber-600">{% translate "Mixed states — recalculate before advancing." %}</span>
+          <p class="mt-1 text-xs font-bold text-amber-800">{% translate "Mixed states — recalculate before advancing." %}</p>
         {% endif %}
       </div>
       {% if next_status %}
@@ -106,62 +103,64 @@
           <input type="hidden" name="season" value="{{ selected_season }}">
           <input type="hidden" name="target_status" value="{{ next_status }}">
           {% if next_status == "published" %}
-            <label class="flex items-center gap-2 text-xs text-gray-600">
-              <input type="checkbox" name="confirm_publish" required
-                     class="h-4 w-4 rounded border-gray-300 text-primary-700 focus:ring-primary-500">
+            <label class="flex max-w-xs items-start gap-2.5 text-xs font-semibold text-gray-700">
+              <input type="checkbox" name="confirm_publish" required class="input-checkbox mt-px">
               {% translate "I understand this becomes public + teams emailed" %}
             </label>
+            <button type="submit" class="btn btn-danger">
+              {% icon "speakerphone" "h-4 w-4" %}{% blocktranslate with target=next_status_label %}Advance to {{ target }}{% endblocktranslate %}
+            </button>
+          {% else %}
+            <button type="submit" class="btn btn-primary">
+              {% icon "arrow-right" "h-4 w-4" %}{% blocktranslate with target=next_status_label %}Advance to {{ target }}{% endblocktranslate %}
+            </button>
           {% endif %}
-          <button type="submit"
-                  class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                         text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-            {% blocktranslate with target=next_status_label %}Advance to {{ target }}{% endblocktranslate %}
-          </button>
         </form>
       {% else %}
-        <span class="text-xs text-gray-400">{% translate "Final stage reached." %}</span>
+        <span class="{% badge_class 'green' %}">{% translate "Final stage reached." %}</span>
       {% endif %}
     </div>
-  </div>
+  </section>
 {% endif %}
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+{# ── Reyting jadvali ──────────────────────────────────────────────────── #}
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Rank" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Team" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Written %" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Oral %" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Penalties" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Final" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Wins" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Tie-break" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Rank" %}</th>
+          <th scope="col">{% translate "Team" %}</th>
+          <th scope="col">{% translate "Final" %}</th>
+          <th scope="col">{% translate "Written %" %}</th>
+          <th scope="col">{% translate "Oral %" %}</th>
+          <th scope="col">{% translate "Penalties" %}</th>
+          <th scope="col">{% translate "Wins" %}</th>
+          <th scope="col">{% translate "Tie-break" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for result in results %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3 font-semibold text-gray-900">{{ result.rank|default:"—" }}</td>
-            <td class="px-4 py-3">
-              <span class="font-mono text-xs text-gray-900">{{ result.team.anonymous_code|default:"—" }}</span>
-              <div class="text-xs text-gray-400">{{ result.team.name }}</div>
+          <tr>
+            <td class="cell-strong text-lg">{{ result.rank|default:"—" }}</td>
+            <td>
+              <span class="cell-code">{{ result.team.anonymous_code|default:"—" }}</span>
+              <div class="mt-0.5 text-xs text-gray-500">{{ result.team.name }}</div>
             </td>
-            <td class="px-4 py-3">{{ result.written_percent|default:"—" }}</td>
-            <td class="px-4 py-3">{{ result.oral_percent|default:"—" }}</td>
-            <td class="px-4 py-3">{{ result.penalty_points }}</td>
-            <td class="px-4 py-3 font-semibold text-gray-900">{{ result.final_score|default:"—" }}</td>
-            <td class="px-4 py-3">{{ result.wins }}</td>
-            <td class="px-4 py-3">
+            <td class="cell-strong text-lg">{{ result.final_score|default:"—" }}</td>
+            <td>{{ result.written_percent|default:"—" }}</td>
+            <td>{{ result.oral_percent|default:"—" }}</td>
+            <td>{{ result.penalty_points }}</td>
+            <td>{{ result.wins }}</td>
+            <td>
               {% if result.tie_broken_by %}
                 <span class="{% badge_class 'amber' %}">{{ result.tie_broken_by }}</span>
               {% else %}
                 —
               {% endif %}
             </td>
-            <td class="px-4 py-3">
+            <td>
               {% if result.status == "published" %}
                 <span class="{% badge_class 'green' %}">{{ result.get_status_display }}</span>
               {% elif result.status == "approved" %}
@@ -175,10 +174,10 @@
           </tr>
         {% empty %}
           <tr>
-            <td colspan="9" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "chart-bar" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No results calculated for this season yet." %}</span>
+            <td colspan="9">
+              <div class="empty-state">
+                {% icon "chart-bar" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No results calculated for this season yet." %}</span>
               </div>
             </td>
           </tr>
@@ -188,98 +187,123 @@
   </div>
 </div>
 
+{# ── Mukofotlar ───────────────────────────────────────────────────────── #}
 <div class="mt-8 grid gap-6 lg:grid-cols-3">
   <div class="space-y-6 lg:col-span-2">
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
-        {% translate "Awards (FR-RES-007)" %}
-      </h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm text-gray-500">
+    <section class="card">
+      <h2 class="card-title mb-5">{% translate "Awards (FR-RES-007)" %}</h2>
+      <div class="table-scroll">
+        <table class="table">
           <thead>
-            <tr class="border-b border-gray-200 text-left text-gray-500">
-              <th class="py-2 pr-3 font-medium">{% translate "Type" %}</th>
-              <th class="py-2 pr-3 font-medium">{% translate "Title" %}</th>
-              <th class="py-2 pr-3 font-medium">{% translate "Team" %}</th>
-              <th class="py-2 pr-3 font-medium">{% translate "Member" %}</th>
-              <th class="py-2 pr-3 font-medium">{% translate "Published" %}</th>
-              <th class="py-2 pr-3 font-medium">{% translate "Actions" %}</th>
+            <tr>
+              <th scope="col">{% translate "Title" %}</th>
+              <th scope="col">{% translate "Type" %}</th>
+              <th scope="col">{% translate "Team" %}</th>
+              <th scope="col">{% translate "Member" %}</th>
+              <th scope="col">{% translate "Published" %}</th>
+              <th scope="col"><span class="sr-only">{% translate "Actions" %}</span></th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100">
+          <tbody>
             {% translate "Yes,No" as yesno_labels %}
             {% for award in awards %}
               <tr>
-                <td class="py-2 pr-3">{{ award.get_type_display }}</td>
-                <td class="py-2 pr-3 text-gray-900">{{ award.title }}</td>
-                <td class="py-2 pr-3 font-mono text-xs">{{ award.team.anonymous_code|default:"—" }}</td>
-                <td class="py-2 pr-3">{{ award.team_member|default:"—" }}</td>
-                <td class="py-2 pr-3">{{ award.is_published|yesno:yesno_labels }}</td>
-                <td class="py-2 pr-3">
-                  <a href="?season={{ selected_season }}&edit={{ award.pk }}"
-                     class="font-medium text-primary-700 hover:text-primary-800 hover:underline">
-                    {% translate "Edit" %}
-                  </a>
-                  <form method="post" action="{% url 'results_mgmt:award-delete' award.pk %}" class="inline">
-                    {% csrf_token %}
-                    <button type="submit" class="ml-2 text-xs font-medium text-red-600 hover:underline">
-                      {% translate "Delete" %}
-                    </button>
-                  </form>
+                <td class="cell-strong">{{ award.title }}</td>
+                <td>{{ award.get_type_display }}</td>
+                <td class="cell-code">{{ award.team.anonymous_code|default:"—" }}</td>
+                <td>{{ award.team_member|default:"—" }}</td>
+                <td>
+                  {% if award.is_published %}
+                    <span class="{% badge_class 'green' %}">{{ award.is_published|yesno:yesno_labels }}</span>
+                  {% else %}
+                    <span class="{% badge_class 'gray' %}">{{ award.is_published|yesno:yesno_labels }}</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <div class="flex items-center justify-end gap-1">
+                    <a href="?season={{ selected_season }}&edit={{ award.pk }}" class="btn-icon"
+                       title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-4 w-4" %}</a>
+                    <form method="post" action="{% url 'results_mgmt:award-delete' award.pk %}" class="inline">
+                      {% csrf_token %}
+                      <button type="submit" class="btn-icon btn-icon-danger"
+                              title="{% translate 'Delete' %}">{% icon "trash" "h-4 w-4" %}</button>
+                    </form>
+                  </div>
                 </td>
               </tr>
             {% empty %}
-              <tr><td colspan="6" class="py-4 text-center text-gray-400">{% translate "No awards yet." %}</td></tr>
+              <tr>
+                <td colspan="6">
+                  <div class="empty-state">
+                    {% icon "badge-check" "h-9 w-9" %}
+                    <span class="empty-state-text">{% translate "No awards yet." %}</span>
+                  </div>
+                </td>
+              </tr>
             {% endfor %}
           </tbody>
         </table>
       </div>
     </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-500">
-        {% translate "Best memorandum — hint (highest written raw score)" %}
-      </h2>
-      <p class="mb-3 text-xs text-gray-400">{% translate "Suggestion only — the award above still requires a manual pick." %}</p>
-      <table class="w-full text-left text-sm text-gray-500">
-        <tbody class="divide-y divide-gray-100">
-          {% for result in memorandum_hint %}
-            <tr>
-              <td class="py-1.5 font-mono text-xs text-gray-900">{{ result.team.anonymous_code }}</td>
-              <td class="py-1.5 text-gray-500">{{ result.team.name }}</td>
-              <td class="py-1.5 text-right font-semibold text-gray-900">{{ result.written_raw }}</td>
-            </tr>
-          {% empty %}
-            <tr><td class="py-2 text-gray-400">{% translate "No written scores yet." %}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
+    <section class="card">
+      <h2 class="card-title">{% translate "Best memorandum — hint (highest written raw score)" %}</h2>
+      <p class="card-sub mb-4">{% translate "Suggestion only — the award above still requires a manual pick." %}</p>
+      <div class="table-scroll">
+        <table class="table">
+          <tbody>
+            {% for result in memorandum_hint %}
+              <tr>
+                <td class="cell-code">{{ result.team.anonymous_code }}</td>
+                <td>{{ result.team.name }}</td>
+                <td class="cell-strong text-right">{{ result.written_raw }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td>
+                  <div class="empty-state">
+                    {% icon "document-text" "h-9 w-9" %}
+                    <span class="empty-state-text">{% translate "No written scores yet." %}</span>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-gray-500">
-        {% translate "Best speaker — hint (highest average SpeakerEvaluation score)" %}
-      </h2>
-      <p class="mb-3 text-xs text-gray-400">{% translate "Suggestion only — the award above still requires a manual pick." %}</p>
-      <table class="w-full text-left text-sm text-gray-500">
-        <tbody class="divide-y divide-gray-100">
-          {% for row in speaker_hint %}
-            <tr>
-              <td class="py-1.5 font-mono text-xs text-gray-900">{{ row.team_member__team__anonymous_code }}</td>
-              <td class="py-1.5 text-gray-500">{{ row.team_member__first_name }} {{ row.team_member__last_name }}</td>
-              <td class="py-1.5 text-right font-semibold text-gray-900">{{ row.avg_score|floatformat:2 }}</td>
-            </tr>
-          {% empty %}
-            <tr><td class="py-2 text-gray-400">{% translate "No eligible speaker evaluations yet." %}</td></tr>
-          {% endfor %}
-        </tbody>
-      </table>
+    <section class="card">
+      <h2 class="card-title">{% translate "Best speaker — hint (highest average SpeakerEvaluation score)" %}</h2>
+      <p class="card-sub mb-4">{% translate "Suggestion only — the award above still requires a manual pick." %}</p>
+      <div class="table-scroll">
+        <table class="table">
+          <tbody>
+            {% for row in speaker_hint %}
+              <tr>
+                <td class="cell-code">{{ row.team_member__team__anonymous_code }}</td>
+                <td>{{ row.team_member__first_name }} {{ row.team_member__last_name }}</td>
+                <td class="cell-strong text-right">{{ row.avg_score|floatformat:2 }}</td>
+              </tr>
+            {% empty %}
+              <tr>
+                <td>
+                  <div class="empty-state">
+                    {% icon "chat-alt-2" "h-9 w-9" %}
+                    <span class="empty-state-text">{% translate "No eligible speaker evaluations yet." %}</span>
+                  </div>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
     </section>
   </div>
 
   <div>
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
+    <section class="card">
+      <h2 class="card-title mb-5">
         {% if editing_award %}{% translate "Edit award" %}{% else %}{% translate "New award" %}{% endif %}
       </h2>
       <form method="post"
@@ -288,17 +312,11 @@
         {% csrf_token %}
         <input type="hidden" name="season" value="{{ selected_season }}">
         {% include "management/includes/form_fields.html" with form=award_form %}
-        <button type="submit"
-                class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                       font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-                       focus:ring-primary-300">
-          {% if editing_award %}{% translate "Save changes" %}{% else %}{% translate "Create award" %}{% endif %}
+        <button type="submit" class="btn btn-primary w-full">
+          {% icon "check" "h-4 w-4" %}{% if editing_award %}{% translate "Save changes" %}{% else %}{% translate "Create award" %}{% endif %}
         </button>
         {% if editing_award %}
-          <a href="?season={{ selected_season }}"
-             class="block text-center text-xs font-medium text-gray-500 hover:text-primary-700 hover:underline">
-            {% translate "Cancel" %}
-          </a>
+          <a href="?season={{ selected_season }}" class="btn btn-outline w-full">{% translate "Cancel" %}</a>
         {% endif %}
       </form>
     </section>

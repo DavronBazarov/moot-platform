@@ -8,19 +8,15 @@
 {% include "management/includes/page_header.html" with title=page_title %}
 
 <div class="mb-6 flex flex-wrap items-center justify-end gap-3">
-  <a href="{% url 'cases_mgmt:batches' %}"
-     class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm
-            font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200">
-    {% translate "Clarification batches" %}
+  <a href="{% url 'cases_mgmt:batches' %}" class="btn btn-outline">
+    {% icon "collection" "h-4 w-4" %}{% translate "Clarification batches" %}
   </a>
 </div>
 
-<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+<form method="get" class="card mb-6 flex flex-wrap items-end gap-3">
   <div>
-    <label for="filter-status" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Status" %}</label>
-    <select name="status" id="filter-status"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-status" class="label">{% translate "Status" %}</label>
+    <select name="status" id="filter-status" class="input">
       <option value="">{% translate "All" %}</option>
       {% for value, label in status_choices %}
         <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
@@ -28,10 +24,8 @@
     </select>
   </div>
   <div>
-    <label for="filter-season" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Season" %}</label>
-    <select name="season" id="filter-season"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-season" class="label">{% translate "Season" %}</label>
+    <select name="season" id="filter-season" class="input">
       <option value="">{% translate "All" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
@@ -40,68 +34,67 @@
       {% endfor %}
     </select>
   </div>
-  <button type="submit"
-          class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                 text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <button type="submit" class="btn btn-primary">
     {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
   </button>
 </form>
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Team" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Question" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Submitted at" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Admin note" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Update status" %}</th>
+          <th scope="col">{% translate "Question" %}</th>
+          <th scope="col">{% translate "Team" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Submitted at" %}</th>
+          <th scope="col">{% translate "Admin note" %}</th>
+          <th scope="col">{% translate "Update status" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for question in questions %}
-          <tr class="align-top hover:bg-gray-50">
-            <td class="px-4 py-3 font-mono text-xs text-gray-900">
-              {{ question.team.anonymous_code|default:question.team.name }}
+          <tr class="align-top">
+            <td class="max-w-md cell-strong">{{ question.question|truncatechars:100 }}</td>
+            <td class="cell-code">{{ question.team.anonymous_code|default:question.team.name }}</td>
+            <td>
+              {% if question.status == "accepted" or question.status == "included" %}
+                <span class="{% badge_class 'green' %}">{{ question.get_status_display }}</span>
+              {% elif question.status == "rejected" %}
+                <span class="{% badge_class 'red' %}">{{ question.get_status_display }}</span>
+              {% elif question.status == "under_review" %}
+                <span class="{% badge_class 'amber' %}">{{ question.get_status_display }}</span>
+              {% else %}
+                <span class="{% badge_class 'gray' %}">{{ question.get_status_display }}</span>
+              {% endif %}
             </td>
-            <td class="px-4 py-3">{{ question.question|truncatechars:100 }}</td>
-            <td class="px-4 py-3">
-              <span class="{% badge_class 'gray' %}">{{ question.get_status_display }}</span>
-            </td>
-            <td class="px-4 py-3">{{ question.submitted_at }}</td>
-            <td class="px-4 py-3">{{ question.admin_note|default:"—" }}</td>
-            <td class="px-4 py-3">
-              <form method="post" action="{% url 'cases_mgmt:question-status' question.pk %}" class="flex flex-col gap-2">
+            <td>{{ question.submitted_at }}</td>
+            <td>{{ question.admin_note|default:"—" }}</td>
+            <td>
+              <form method="post" action="{% url 'cases_mgmt:question-status' question.pk %}"
+                    class="flex w-56 flex-col gap-2">
                 {% csrf_token %}
                 <input type="hidden" name="filter_status" value="{{ selected_status }}">
                 <input type="hidden" name="filter_season" value="{{ selected_season }}">
-                <select name="status"
-                        class="rounded-lg border border-gray-300 bg-gray-50 p-1.5 text-xs text-gray-900
-                               focus:border-primary-500 focus:ring-primary-500">
+                <select name="status" class="input">
                   {% for value, label in status_choices %}
                     <option value="{{ value }}">{{ label }}</option>
                   {% endfor %}
                 </select>
                 <textarea name="note" rows="2" placeholder="{% translate 'Admin note (optional)' %}"
-                          class="rounded-lg border border-gray-300 bg-gray-50 p-1.5 text-xs text-gray-900
-                                 focus:border-primary-500 focus:ring-primary-500"></textarea>
-                <button type="submit"
-                        class="inline-flex w-fit items-center gap-1 rounded-lg bg-primary-700 px-3 py-1.5 text-xs
-                               font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-                               focus:ring-primary-300">
-                  {% translate "Apply" %}
+                          class="input"></textarea>
+                <button type="submit" class="btn btn-primary btn-sm w-fit">
+                  {% icon "check" "h-3.5 w-3.5" %}{% translate "Apply" %}
                 </button>
               </form>
             </td>
           </tr>
         {% empty %}
           <tr>
-            <td colspan="6" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "annotation" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No questions found." %}</span>
+            <td colspan="6">
+              <div class="empty-state">
+                {% icon "annotation" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No questions found." %}</span>
               </div>
             </td>
           </tr>

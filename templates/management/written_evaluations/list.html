@@ -7,19 +7,11 @@
 {% translate "Written Evaluations" as page_title %}
 {% include "management/includes/page_header.html" with title=page_title %}
 
-<div class="mb-6 flex flex-wrap items-center justify-end gap-3">
-  <a href="{% url 'wev_mgmt:scores' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
-     class="inline-flex items-center gap-1 text-sm font-medium text-gray-500 hover:text-primary-700">
-    {% translate "Scores overview" %} {% icon "arrow-right" "h-4 w-4" %}
-  </a>
-</div>
-
-<form method="get" class="mb-4 flex flex-wrap items-end gap-3">
-  <div>
-    <label for="filter-season" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Season" %}</label>
-    <select name="season" id="filter-season" onchange="this.form.submit()"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+{# ── Mavsum tanlovi + hisobot havolasi ────────────────────────────────── #}
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+  <form method="get">
+    <label for="filter-season" class="label">{% translate "Season" %}</label>
+    <select name="season" id="filter-season" onchange="this.form.submit()" class="input">
       <option value="">{% translate "Current" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
@@ -27,52 +19,92 @@
         </option>
       {% endfor %}
     </select>
-  </div>
-</form>
+  </form>
+  <a href="{% url 'wev_mgmt:scores' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
+     class="btn btn-outline">
+    {% icon "chart-bar" "h-4 w-4" %}{% translate "Scores overview" %}
+  </a>
+</div>
 
-<div class="mb-6 grid grid-cols-2 gap-4 sm:grid-cols-5">
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-    <p class="text-sm font-medium text-gray-500">{% translate "Memoranda needing judges" %}</p>
-    <p class="mt-2 text-3xl font-bold text-gray-900">{{ needing_judges_count }}</p>
+{# ── Holat manzarasi ──────────────────────────────────────────────────── #}
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+  <div class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-gray-500">{% translate "Memoranda needing judges" %}</p>
+        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ needing_judges_count }}</p>
+      </div>
+      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+                   bg-secondary-500 text-gray-900">{% icon "user-group" "h-5 w-5" %}</span>
+    </div>
   </div>
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-    <p class="text-sm font-medium text-gray-500">{% translate "Active assignments" %}</p>
-    <p class="mt-2 text-3xl font-bold text-gray-900">{{ active_assignments_count }}</p>
+  <div class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-gray-500">{% translate "Active assignments" %}</p>
+        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ active_assignments_count }}</p>
+      </div>
+      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+                   bg-gradient-primary text-white">{% icon "clipboard-list" "h-5 w-5" %}</span>
+    </div>
   </div>
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-    <p class="text-sm font-medium text-gray-500">{% translate "Evaluations submitted" %}</p>
-    <p class="mt-2 text-3xl font-bold text-gray-900">{{ submitted_count }}</p>
+  <div class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-gray-500">{% translate "Evaluations submitted" %}</p>
+        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ submitted_count }}</p>
+      </div>
+      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+                   bg-green-100 text-green-800">{% icon "check-circle" "h-5 w-5" %}</span>
+    </div>
   </div>
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-    <p class="text-sm font-medium text-gray-500">{% translate "Evaluations pending" %}</p>
-    <p class="mt-2 text-3xl font-bold text-gray-900">{{ pending_count }}</p>
+  <div class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-gray-500">{% translate "Evaluations pending" %}</p>
+        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ pending_count }}</p>
+      </div>
+      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+                   bg-amber-100 text-amber-800">{% icon "clock" "h-5 w-5" %}</span>
+    </div>
   </div>
-  <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-    <p class="text-sm font-medium text-gray-500">{% translate "Overdue" %}</p>
-    <p class="mt-2 text-3xl font-bold text-red-600">{{ overdue_count }}</p>
+  <div class="card">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p class="text-sm font-semibold text-gray-500">{% translate "Overdue" %}</p>
+        <p class="mt-2 text-4xl font-extrabold tracking-tight text-red-700">{{ overdue_count }}</p>
+      </div>
+      <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
+                   bg-red-100 text-red-800">{% icon "exclamation" "h-5 w-5" %}</span>
+    </div>
   </div>
 </div>
 
-<form method="post" action="{% url 'wev_mgmt:assign' %}" class="mb-6">
-  {% csrf_token %}
-  <input type="hidden" name="season" value="{{ selected_season }}">
-  <button type="submit"
-          class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                 text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-    {% translate "Assign judges" %}
-  </button>
-  <span class="ml-2 text-xs text-gray-400">
-    {% translate "Auto-assigns 2 approved judges to every submitted memorandum still short of judges (FR-ASG-002)." %}
-  </span>
-</form>
+{# ── Avtomatik taqsimlash — natija xabar (alert) sifatida qaytadi ─────── #}
+<section class="card-signature mt-6">
+  <p class="eyebrow">{% translate "Assign judges" %}</p>
+  <h2 class="card-title mb-4 mt-1">{% translate "Memoranda needing judges" %}: {{ needing_judges_count }}</h2>
+  <div class="alert alert-info" role="status">
+    <span class="mt-px flex-shrink-0">{% icon "information-circle" %}</span>
+    <div class="flex-1">
+      {% translate "Auto-assigns 2 approved judges to every submitted memorandum still short of judges (FR-ASG-002)." %}
+    </div>
+  </div>
+  <form method="post" action="{% url 'wev_mgmt:assign' %}" class="mt-4">
+    {% csrf_token %}
+    <input type="hidden" name="season" value="{{ selected_season }}">
+    <button type="submit" class="btn btn-primary">
+      {% icon "switch-horizontal" "h-4 w-4" %}{% translate "Assign judges" %}
+    </button>
+  </form>
+</section>
 
-<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+{# ── Filtrlar ─────────────────────────────────────────────────────────── #}
+<form method="get" class="card mt-6 flex flex-wrap items-end gap-3">
   <input type="hidden" name="season" value="{{ selected_season }}">
   <div>
-    <label for="filter-status" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Status" %}</label>
-    <select name="status" id="filter-status"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-status" class="label">{% translate "Status" %}</label>
+    <select name="status" id="filter-status" class="input">
       <option value="">{% translate "All" %}</option>
       {% for value, label in status_choices %}
         <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
@@ -80,10 +112,8 @@
     </select>
   </div>
   <div>
-    <label for="filter-judge" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Judge" %}</label>
-    <select name="judge" id="filter-judge"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-judge" class="label">{% translate "Judge" %}</label>
+    <select name="judge" id="filter-judge" class="input">
       <option value="">{% translate "All" %}</option>
       {% for judge in judges %}
         <option value="{{ judge.pk }}" {% if judge.pk|stringformat:"s" == selected_judge %}selected{% endif %}>
@@ -92,41 +122,49 @@
       {% endfor %}
     </select>
   </div>
-  <button type="submit"
-          class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                 text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <button type="submit" class="btn btn-primary">
     {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
   </button>
 </form>
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+{# ── Biriktirmalar jadvali ────────────────────────────────────────────── #}
+<div class="table-wrap mt-6">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Team" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Side" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Judge" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Deadline" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Evaluation" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Actions" %}</th>
+          <th scope="col">{% translate "Team" %}</th>
+          <th scope="col">{% translate "Side" %}</th>
+          <th scope="col">{% translate "Judge" %}</th>
+          <th scope="col">{% translate "Deadline" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Evaluation" %}</th>
+          <th scope="col">{% translate "Actions" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for assignment in assignments %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3">
-              <span class="font-mono text-xs text-gray-900">{{ assignment.memorandum.team.anonymous_code|default:"—" }}</span>
-              <div class="text-xs text-gray-400">{{ assignment.memorandum.team.name }}</div>
+          <tr>
+            <td>
+              <a href="{% url 'wev_mgmt:assignment' assignment.pk %}"
+                 class="cell-code font-bold transition hover:text-primary-600">
+                {{ assignment.memorandum.team.anonymous_code|default:"—" }}
+              </a>
+              <div class="mt-0.5 text-xs text-gray-500">{{ assignment.memorandum.team.name }}</div>
             </td>
-            <td class="px-4 py-3">{{ assignment.memorandum.get_side_display }}</td>
-            <td class="px-4 py-3">{{ assignment.judge.user.email }}</td>
-            <td class="px-4 py-3">{{ assignment.deadline|default:"—" }}</td>
-            <td class="px-4 py-3">
-              <span class="{% badge_class 'gray' %}">{{ assignment.get_status_display }}</span>
+            <td>{{ assignment.memorandum.get_side_display }}</td>
+            <td>{{ assignment.judge.user.email }}</td>
+            <td>{{ assignment.deadline|default:"—" }}</td>
+            <td>
+              {% if assignment.status == "completed" %}
+                <span class="{% badge_class 'green' %}">{{ assignment.get_status_display }}</span>
+              {% elif assignment.status == "reassigned" %}
+                <span class="{% badge_class 'gray' %}">{{ assignment.get_status_display }}</span>
+              {% else %}
+                <span class="{% badge_class 'primary' %}">{{ assignment.get_status_display }}</span>
+              {% endif %}
             </td>
-            <td class="px-4 py-3">
+            <td>
               {% with evaluation=assignment.evaluation %}
                 {% if evaluation.submitted_at %}
                   <span class="{% badge_class 'green' %}">
@@ -139,18 +177,20 @@
                 {% endif %}
               {% endwith %}
             </td>
-            <td class="px-4 py-3">
-              <a href="{% url 'wev_mgmt:assignment' assignment.pk %}" class="font-medium text-gray-600 hover:text-primary-700">
-                {% translate "View" %}
+            <td>
+              <a href="{% url 'wev_mgmt:assignment' assignment.pk %}" class="btn-icon"
+                 title="{% translate 'View' %}">
+                <span class="sr-only">{% translate "View" %}</span>
+                {% icon "eye" "h-4 w-4" %}
               </a>
             </td>
           </tr>
         {% empty %}
           <tr>
-            <td colspan="7" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "clipboard-list" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No assignments found." %}</span>
+            <td colspan="7">
+              <div class="empty-state">
+                {% icon "clipboard-list" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No assignments found." %}</span>
               </div>
             </td>
           </tr>

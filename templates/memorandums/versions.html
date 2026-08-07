@@ -4,58 +4,57 @@
 {% block title %}{% blocktranslate with side=side_label %}{{ side }} versions{% endblocktranslate %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mb-6 flex items-center justify-between">
-  <h1 class="text-2xl font-semibold tracking-tight text-gray-900">{% blocktranslate with side=side_label %}{{ side }} — version history{% endblocktranslate %}</h1>
-  <a href="{% url 'memorandums:upload' side %}"
-     class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-            text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-    {% translate "Upload new version" %}
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <p class="eyebrow">{% translate "Memorandums" %}</p>
+    <h1 class="mt-1.5 page-title">{% blocktranslate with side=side_label %}{{ side }} — version history{% endblocktranslate %}</h1>
+  </div>
+  <a href="{% url 'memorandums:upload' side %}" class="btn btn-primary">
+    {% icon "cloud-upload" "h-4 w-4" %}{% translate "Upload new version" %}
   </a>
 </div>
 
 {% if versions %}
-  <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-    <div class="overflow-x-auto">
-      <table class="w-full text-left text-sm text-gray-500">
-        <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+  <div class="table-wrap">
+    <div class="table-scroll">
+      <table class="table">
+        <thead>
           <tr>
-            <th scope="col" class="px-4 py-3 font-semibold">#</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Uploaded" %}</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "PDF" %}</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Editable" %}</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Scan" %}</th>
-            <th scope="col" class="px-4 py-3 font-semibold">{% translate "Active" %}</th>
+            <th scope="col">#</th>
+            <th scope="col">{% translate "Uploaded" %}</th>
+            <th scope="col">{% translate "PDF" %}</th>
+            <th scope="col">{% translate "Editable" %}</th>
+            <th scope="col">{% translate "Scan" %}</th>
+            <th scope="col">{% translate "Active" %}</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-100">
+        <tbody>
           {% for version in versions %}
-            <tr class="hover:bg-gray-50">
-              <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">
-                {{ version.version_number }}
-              </td>
-              <td class="whitespace-nowrap px-4 py-3">
+            <tr>
+              <td class="cell-strong whitespace-nowrap">{{ version.version_number }}</td>
+              <td class="whitespace-nowrap">
                 {{ version.uploaded_at|date:"Y-m-d H:i" }} (Asia/Tashkent)
               </td>
-              <td class="whitespace-nowrap px-4 py-3">
+              <td class="whitespace-nowrap">
                 <a href="{% url 'memorandum_files:version-file' version.pk 'pdf' %}"
-                   class="text-primary-700 underline hover:text-primary-800">
+                   class="font-semibold text-primary-600 hover:underline">
                   {{ version.original_pdf_name }}
                 </a>
-                <p class="text-xs text-gray-400">
+                <p class="cell-code mt-0.5">
                   {{ version.pdf_size|filesizeformat }} · {{ version.pdf_checksum|slice:":12" }}&hellip;
                 </p>
               </td>
-              <td class="whitespace-nowrap px-4 py-3">
+              <td class="whitespace-nowrap">
                 <a href="{% url 'memorandum_files:version-file' version.pk 'editable' %}"
-                   class="text-primary-700 underline hover:text-primary-800">
+                   class="font-semibold text-primary-600 hover:underline">
                   {{ version.original_editable_name }}
                 </a>
-                <p class="text-xs text-gray-400">
+                <p class="cell-code mt-0.5">
                   {{ version.editable_size|filesizeformat }} · {{ version.editable_checksum|slice:":12" }}&hellip;
                 </p>
               </td>
-              <td class="whitespace-nowrap px-4 py-3">{{ version.get_malware_scan_status_display }}</td>
-              <td class="whitespace-nowrap px-4 py-3">
+              <td class="whitespace-nowrap">{{ version.get_malware_scan_status_display }}</td>
+              <td class="whitespace-nowrap">
                 {% if version.is_active %}
                   <span class="{% badge_class 'green' %}">{% translate "Active" %}</span>
                 {% endif %}
@@ -67,12 +66,17 @@
     </div>
   </div>
 {% else %}
-  <p class="text-gray-500">{% translate "No versions uploaded yet." %}</p>
+  <div class="card">
+    <div class="empty-state">
+      {% icon "collection" "h-9 w-9" %}
+      <span class="empty-state-text">{% translate "No versions uploaded yet." %}</span>
+    </div>
+  </div>
 {% endif %}
 
-<p class="mt-6">
-  <a href="{% url 'memorandums:overview' %}" class="text-sm text-gray-500 hover:text-gray-700">
-    {% translate "Back to memorandums" %}
+<p class="mt-8">
+  <a href="{% url 'memorandums:overview' %}" class="btn btn-ghost btn-sm">
+    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to memorandums" %}
   </a>
 </p>
 {% endblock %}

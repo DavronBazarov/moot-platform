@@ -8,55 +8,49 @@
 {% translate "Institutions" as parent_label %}{% url 'institutions_mgmt:list' as parent_url %}
 {% include "management/includes/page_header.html" with title=page_title parent_url=parent_url parent_label=parent_label %}
 
-<div class="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800" role="alert">
-  <span class="mt-px flex-shrink-0">{% icon "exclamation" "h-5 w-5" %}</span>
-  <div class="flex-1 font-medium">
-    {% blocktranslate %}All teams belonging to the duplicate are repointed to the primary institution, then the
+<div class="max-w-2xl space-y-6">
+  <div class="alert alert-warning" role="alert">
+    <span class="mt-px flex-shrink-0">{% icon "exclamation" %}</span>
+    <div class="flex-1">
+      {% blocktranslate %}All teams belonging to the duplicate are repointed to the primary institution, then the
     duplicate is deleted. This cannot be undone.{% endblocktranslate %}
+    </div>
   </div>
+
+  <form method="post" class="card-signature space-y-5">
+    {% csrf_token %}
+    <div>
+      <label class="label" for="id_duplicate">{% translate "Duplicate (will be deleted)" %}</label>
+      <select id="id_duplicate" name="duplicate" required class="input">
+        <option value="">{% translate "Select institution…" %}</option>
+        {% for institution in institutions %}
+          <option value="{{ institution.pk }}">
+            {% blocktranslate count counter=institution.team_count with name=institution.name %}{{ name }} ({{ counter }} team){% plural %}{{ name }} ({{ counter }} teams){% endblocktranslate %}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="flex justify-center text-gray-300">{% icon "chevron-down" "h-6 w-6" %}</div>
+
+    <div>
+      <label class="label" for="id_primary">{% translate "Primary (kept)" %}</label>
+      <select id="id_primary" name="primary" required class="input">
+        <option value="">{% translate "Select institution…" %}</option>
+        {% for institution in institutions %}
+          <option value="{{ institution.pk }}">
+            {% blocktranslate count counter=institution.team_count with name=institution.name %}{{ name }} ({{ counter }} team){% plural %}{{ name }} ({{ counter }} teams){% endblocktranslate %}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-3 pt-2">
+      <button type="submit" class="btn btn-danger">
+        {% icon "switch-horizontal" "h-4 w-4" %}{% translate "Merge" %}
+      </button>
+      <a href="{% url 'institutions_mgmt:list' %}" class="btn btn-outline">{% translate "Cancel" %}</a>
+    </div>
+  </form>
 </div>
-
-<form method="post" class="max-w-xl space-y-5 rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-  {% csrf_token %}
-  <div>
-    <label class="mb-2 block text-sm font-medium text-gray-900" for="id_duplicate">
-      {% translate "Duplicate (will be deleted)" %}
-    </label>
-    <select id="id_duplicate" name="duplicate" required
-            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
-      <option value="">{% translate "Select institution…" %}</option>
-      {% for institution in institutions %}
-        <option value="{{ institution.pk }}">
-          {% blocktranslate count counter=institution.team_count with name=institution.name %}{{ name }} ({{ counter }} team){% plural %}{{ name }} ({{ counter }} teams){% endblocktranslate %}
-        </option>
-      {% endfor %}
-    </select>
-  </div>
-
-  <div>
-    <label class="mb-2 block text-sm font-medium text-gray-900" for="id_primary">
-      {% translate "Primary (kept)" %}
-    </label>
-    <select id="id_primary" name="primary" required
-            class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
-      <option value="">{% translate "Select institution…" %}</option>
-      {% for institution in institutions %}
-        <option value="{{ institution.pk }}">
-          {% blocktranslate count counter=institution.team_count with name=institution.name %}{{ name }} ({{ counter }} team){% plural %}{{ name }} ({{ counter }} teams){% endblocktranslate %}
-        </option>
-      {% endfor %}
-    </select>
-  </div>
-
-  <div class="flex items-center gap-3 pt-2">
-    <button type="submit"
-            class="inline-flex items-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm font-medium text-white
-                   hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-300">
-      {% translate "Merge" %}
-    </button>
-    <a href="{% url 'institutions_mgmt:list' %}" class="text-sm font-medium text-gray-500 hover:text-gray-700">{% translate "Cancel" %}</a>
-  </div>
-</form>
 {% endblock %}

@@ -8,55 +8,50 @@
 {% include "management/includes/page_header.html" with title=page_title %}
 
 <div class="mb-6 flex flex-wrap items-center justify-end gap-3">
-  <a href="{% url 'cases_mgmt:questions' %}"
-     class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm
-            font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200">
-    {% translate "Review questions" %}
+  <a href="{% url 'cases_mgmt:questions' %}" class="btn btn-outline">
+    {% icon "annotation" "h-4 w-4" %}{% translate "Review questions" %}
   </a>
-  <a href="{% url 'cases_mgmt:batch-add' %}"
-     class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-            text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <a href="{% url 'cases_mgmt:batch-add' %}" class="btn btn-primary">
     {% icon "plus" "h-4 w-4" %}{% translate "New batch" %}
   </a>
 </div>
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Title" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Season" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Clarifications" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Published at" %}</th>
+          <th scope="col">{% translate "Title" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Clarifications" %}</th>
+          <th scope="col">{% translate "Season" %}</th>
+          <th scope="col">{% translate "Published at" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for batch in batches %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3">
-              <a href="{% url 'cases_mgmt:batch-detail' batch.pk %}" class="font-medium text-gray-900 hover:text-primary-700">
-                {{ batch.title }}
-              </a>
+          <tr>
+            <td>
+              <a href="{% url 'cases_mgmt:batch-detail' batch.pk %}"
+                 class="cell-strong transition hover:text-primary-600">{{ batch.title }}</a>
             </td>
-            <td class="px-4 py-3">{{ batch.season }}</td>
-            <td class="px-4 py-3">
+            <td>
               {% if batch.status == "published" %}
                 <span class="{% badge_class 'green' %}">{% translate "Published" %}</span>
               {% else %}
                 <span class="{% badge_class 'gray' %}">{% translate "Draft" %}</span>
               {% endif %}
             </td>
-            <td class="px-4 py-3">{{ batch.clarifications.count }}</td>
-            <td class="px-4 py-3">{{ batch.published_at|default:"—" }}</td>
+            <td>{{ batch.clarifications.count }}</td>
+            <td>{{ batch.season }}</td>
+            <td>{{ batch.published_at|default:"—" }}</td>
           </tr>
         {% empty %}
           <tr>
-            <td colspan="5" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "annotation" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No batches yet." %}</span>
+            <td colspan="5">
+              <div class="empty-state">
+                {% icon "annotation" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No batches yet." %}</span>
               </div>
             </td>
           </tr>

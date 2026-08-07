@@ -8,14 +8,13 @@
   <img src="{% static 'img/logo_uz-512.png' %}" class="mb-6 h-16 w-16"
        alt="{% translate 'Tashkent State University of Law' %}">
 
-  <div class="w-full rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-    <h1 class="text-2xl font-bold text-gray-900">{% translate "Sign in" %}</h1>
+  <div class="card-signature w-full">
+    <h1 class="page-title">{% translate "Sign in" %}</h1>
 
     {% if form.non_field_errors %}
-      <div class="mt-5 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800"
-           role="alert">
+      <div class="alert alert-error mt-5" role="alert">
         <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
-        <div class="flex-1 font-medium">
+        <div class="flex-1">
           {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
         </div>
       </div>
@@ -25,48 +24,37 @@
       {% csrf_token %}
 
       <div>
-        <label for="{{ form.username.id_for_label }}" class="mb-2 block text-sm font-medium text-gray-900">
-          {{ form.username.label }}
-        </label>
+        <label for="{{ form.username.id_for_label }}" class="label">{{ form.username.label }}</label>
         {{ form.username }}
-        {% for error in form.username.errors %}
-          <p class="mt-1 text-xs font-medium text-red-600">{{ error }}</p>
-        {% endfor %}
+        {% for error in form.username.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
       </div>
 
       <div>
-        <label for="{{ form.password.id_for_label }}" class="mb-2 block text-sm font-medium text-gray-900">
-          {{ form.password.label }}
-        </label>
+        <label for="{{ form.password.id_for_label }}" class="label">{{ form.password.label }}</label>
         {{ form.password }}
-        {% for error in form.password.errors %}
-          <p class="mt-1 text-xs font-medium text-red-600">{{ error }}</p>
-        {% endfor %}
+        {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
       </div>
 
       <div class="flex items-center justify-end">
-        <a href="{% url 'accounts:password-reset' %}" class="text-sm font-medium text-primary-700 hover:underline">
+        <a href="{% url 'accounts:password-reset' %}"
+           class="text-sm font-bold text-primary-600 hover:underline">
           {% translate "Forgot your password?" %}
         </a>
       </div>
 
       {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
 
-      <button type="submit"
-              class="w-full rounded-lg bg-primary-700 px-5 py-3 text-base font-medium text-white
-                     hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-        {% translate "Sign in" %}
-      </button>
+      <button type="submit" class="btn btn-primary btn-lg w-full">{% translate "Sign in" %}</button>
     </form>
   </div>
 
   <p class="mt-6 text-sm text-gray-500">
     {% translate "Not registered yet?" %}
-    <a href="{% url 'teams:signup' %}" class="font-medium text-primary-700 hover:underline">
+    <a href="{% url 'teams:signup' %}" class="font-bold text-primary-600 hover:underline">
       {% translate "Team Registration" %}
     </a>
     &middot;
-    <a href="{% url 'judges:signup' %}" class="font-medium text-primary-700 hover:underline">
+    <a href="{% url 'judges:signup' %}" class="font-bold text-primary-600 hover:underline">
       {% translate "Judge Registration" %}
     </a>
   </p>

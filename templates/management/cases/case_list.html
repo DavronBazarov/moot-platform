@@ -7,23 +7,20 @@
 {% translate "Case / Fabula files" as page_title %}
 {% include "management/includes/page_header.html" with title=page_title %}
 
-<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+<form method="get" class="card mb-6 flex flex-wrap items-end gap-3">
   <div class="max-w-sm flex-1">
-    <label for="filter-q" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Search" %}</label>
+    <label for="filter-q" class="label">{% translate "Search" %}</label>
     <div class="relative">
-      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
         {% icon "search" "h-4 w-4 text-gray-400" %}
       </div>
       <input type="search" name="q" id="filter-q" value="{{ q }}" placeholder="{% translate 'Title…' %}"
-             class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 pl-10 text-sm
-                    text-gray-900 focus:border-primary-500 focus:ring-primary-500">
+             class="input pl-10">
     </div>
   </div>
   <div>
-    <label for="filter-season" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Season" %}</label>
-    <select name="season" id="filter-season"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-season" class="label">{% translate "Season" %}</label>
+    <select name="season" id="filter-season" class="input">
       <option value="">{% translate "All" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
@@ -32,42 +29,36 @@
       {% endfor %}
     </select>
   </div>
-  <button type="submit"
-          class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                 text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <button type="submit" class="btn btn-primary">
     {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
   </button>
-  <a href="{% url 'cases_mgmt:add' %}"
-     class="ml-auto inline-flex items-center gap-2 whitespace-nowrap rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-            font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <a href="{% url 'cases_mgmt:add' %}" class="btn btn-secondary ml-auto whitespace-nowrap">
     {% icon "plus" "h-4 w-4" %}{% translate "New case file" %}
   </a>
 </form>
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Title" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Season" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Version" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Final" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Published at" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold"></th>
+          <th scope="col">{% translate "Title" %}</th>
+          <th scope="col">{% translate "Version" %}</th>
+          <th scope="col">{% translate "Final" %}</th>
+          <th scope="col">{% translate "Published at" %}</th>
+          <th scope="col">{% translate "Season" %}</th>
+          <th scope="col" class="text-right">{% translate "Actions" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for case_file in case_files %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3">
-              <a href="{% url 'cases_mgmt:edit' case_file.pk %}" class="font-medium text-gray-900 hover:text-primary-700">
-                {{ case_file.title }}
-              </a>
+          <tr>
+            <td>
+              <a href="{% url 'cases_mgmt:edit' case_file.pk %}"
+                 class="cell-strong transition hover:text-primary-600">{{ case_file.title }}</a>
             </td>
-            <td class="px-4 py-3">{{ case_file.season }}</td>
-            <td class="px-4 py-3">{{ case_file.version }}</td>
-            <td class="px-4 py-3">
+            <td class="cell-code">{{ case_file.version }}</td>
+            <td>
               {% if case_file.is_final %}
                 <span class="{% badge_class 'primary' %}">{% translate "Final" %}</span>
               {% else %}
@@ -79,31 +70,37 @@
                 </span>
               {% endif %}
             </td>
-            <td class="px-4 py-3">
+            <td>
               {% if case_file.published_at %}
                 <span class="{% badge_class 'green' %}">{{ case_file.published_at }}</span>
               {% else %}
-                <span class="text-gray-400">{% translate "Draft" %}</span>
+                <span class="{% badge_class 'gray' %}">{% translate "Draft" %}</span>
               {% endif %}
             </td>
-            <td class="px-4 py-3 text-right">
-              <a href="{% url 'cases_mgmt:edit' case_file.pk %}" class="font-medium text-gray-600 hover:text-primary-700">
-                {% translate "Edit" %}
-              </a>
-              {% if not case_file.published_at %}
-                <form method="post" action="{% url 'cases_mgmt:publish' case_file.pk %}" class="ml-3 inline">
-                  {% csrf_token %}
-                  <button type="submit" class="font-medium text-red-700 hover:text-red-800">{% translate "Publish" %}</button>
-                </form>
-              {% endif %}
+            <td>{{ case_file.season }}</td>
+            <td>
+              <div class="flex items-center justify-end gap-2">
+                <a href="{% url 'cases_mgmt:edit' case_file.pk %}" class="btn-icon" title="{% translate 'Edit' %}">
+                  <span class="sr-only">{% translate "Edit" %}</span>
+                  {% icon "pencil-alt" "h-4 w-4" %}
+                </a>
+                {% if not case_file.published_at %}
+                  <form method="post" action="{% url 'cases_mgmt:publish' case_file.pk %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger btn-sm whitespace-nowrap">
+                      {% icon "speakerphone" "h-3.5 w-3.5" %}{% translate "Publish" %}
+                    </button>
+                  </form>
+                {% endif %}
+              </div>
             </td>
           </tr>
         {% empty %}
           <tr>
-            <td colspan="6" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "document-text" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No case files yet." %}</span>
+            <td colspan="6">
+              <div class="empty-state">
+                {% icon "document-text" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No case files yet." %}</span>
               </div>
             </td>
           </tr>

@@ -4,102 +4,134 @@
 {% block title %}{% translate "Media" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mb-8">
-  <h1 class="text-3xl font-bold tracking-tight text-gray-900">{% translate "Media" %}</h1>
-  <p class="mt-2 text-gray-500">{% translate "Photo gallery, video materials, live stream links and press releases." %}</p>
+<div class="mb-8 max-w-2xl">
+  <h1 class="page-title">{% translate "Media" %}</h1>
+  <p class="mt-3 text-gray-500">{% translate "Photo gallery, video materials, live stream links and press releases." %}</p>
 </div>
 
+{# ── Foto galereya ──────────────────────────────────────────────────────── #}
 <section class="mb-12">
-  <h2 class="mb-4 text-xl font-semibold tracking-tight text-gray-900">{% translate "Photo Gallery" %}</h2>
+  <div class="mb-4 flex items-center gap-3">
+    <h2 class="section-title">{% translate "Photo Gallery" %}</h2>
+    {% if photos %}<span class="{% badge_class 'gray' %}">{{ photos|length }}</span>{% endif %}
+  </div>
+
   {% if photos %}
-    <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-4">
       {% for item in photos %}
-        <figure class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-          {% if item.thumbnail %}
-            <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}" class="h-32 w-full object-cover">
-          {% elif item.file %}
-            <img src="{{ item.file.url }}" alt="{{ item.title }}" class="h-32 w-full object-cover">
-          {% endif %}
-          <figcaption class="px-2 py-2 text-xs text-gray-500">{{ item.title }}</figcaption>
+        <figure class="card-flat overflow-hidden shadow-soft transition hover:shadow-lift">
+          <div class="overflow-hidden">
+            {% if item.thumbnail %}
+              <img src="{{ item.thumbnail.url }}" alt="{{ item.title }}"
+                   class="h-40 w-full object-cover transition duration-300 hover:scale-105">
+            {% elif item.file %}
+              <img src="{{ item.file.url }}" alt="{{ item.title }}"
+                   class="h-40 w-full object-cover transition duration-300 hover:scale-105">
+            {% else %}
+              <div class="flex h-40 w-full items-center justify-center bg-primary-50 text-primary-300">
+                {% icon "photograph" "h-9 w-9" %}
+              </div>
+            {% endif %}
+          </div>
+          <figcaption class="px-4 py-3 text-sm font-semibold text-gray-900">{{ item.title }}</figcaption>
         </figure>
       {% endfor %}
     </div>
   {% else %}
-    <div class="flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-10 text-center
-                text-gray-400 shadow-sm">
-      {% icon "photograph" "h-8 w-8" %}
-      <span class="text-sm">{% translate "No photos published yet." %}</span>
+    <div class="card">
+      <div class="empty-state">
+        {% icon "photograph" "h-10 w-10" %}
+        <span class="empty-state-text">{% translate "No photos published yet." %}</span>
+      </div>
     </div>
   {% endif %}
 </section>
 
+{# ── Video va jonli translyatsiya ───────────────────────────────────────── #}
 <section class="mb-12">
-  <h2 class="mb-4 text-xl font-semibold tracking-tight text-gray-900">{% translate "Video & Live Stream" %}</h2>
+  <div class="mb-4 flex items-center gap-3">
+    <h2 class="section-title">{% translate "Video & Live Stream" %}</h2>
+    {% if videos %}<span class="{% badge_class 'gray' %}">{{ videos|length }}</span>{% endif %}
+  </div>
+
   {% if videos %}
-    <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-      <ul class="divide-y divide-gray-100">
-        {% for item in videos %}
-          <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-            <div>
-              <span class="{% badge_class 'primary' %}">{{ item.get_type_display }}</span>
-              <p class="mt-1 font-medium text-gray-900">{{ item.title }}</p>
-            </div>
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {% for item in videos %}
+        <article class="card flex flex-col">
+          <div class="flex items-start justify-between gap-3">
+            <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-signature-sm
+                         bg-gradient-primary text-white">
+              {% icon "play" %}
+            </span>
+            <span class="{% badge_class 'primary' %}">{{ item.get_type_display }}</span>
+          </div>
+
+          <h3 class="card-title mt-4">{{ item.title }}</h3>
+
+          <div class="mt-auto pt-5">
             {% if item.external_url %}
               <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
-                        text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4
-                        focus:ring-gray-200">
+                 class="btn btn-outline btn-sm">
                 {% icon "external-link" "h-4 w-4" %}{% translate "Watch" %}
               </a>
             {% elif item.file %}
-              <a href="{{ item.file.url }}"
-                 class="inline-flex shrink-0 items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
-                        text-sm font-medium text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-4
-                        focus:ring-gray-200">
+              <a href="{{ item.file.url }}" class="btn btn-outline btn-sm">
                 {% icon "play" "h-4 w-4" %}{% translate "Open" %}
               </a>
             {% endif %}
-          </li>
-        {% endfor %}
-      </ul>
+          </div>
+        </article>
+      {% endfor %}
     </div>
   {% else %}
-    <div class="flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-10 text-center
-                text-gray-400 shadow-sm">
-      {% icon "play" "h-8 w-8" %}
-      <span class="text-sm">{% translate "No video or live stream links yet." %}</span>
+    <div class="card">
+      <div class="empty-state">
+        {% icon "play" "h-10 w-10" %}
+        <span class="empty-state-text">{% translate "No video or live stream links yet." %}</span>
+      </div>
     </div>
   {% endif %}
 </section>
 
+{# ── Press-relizlar ─────────────────────────────────────────────────────── #}
 <section>
-  <h2 class="mb-4 text-xl font-semibold tracking-tight text-gray-900">{% translate "Press Releases" %}</h2>
+  <div class="mb-4 flex items-center gap-3">
+    <h2 class="section-title">{% translate "Press Releases" %}</h2>
+    {% if press_items %}<span class="{% badge_class 'gray' %}">{{ press_items|length }}</span>{% endif %}
+  </div>
+
   {% if press_items %}
-    <div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-      <ul class="divide-y divide-gray-100">
-        {% for item in press_items %}
-          <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
-            <p class="font-medium text-gray-900">{{ item.title }}</p>
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+      {% for item in press_items %}
+        <article class="card flex flex-col">
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-signature-sm
+                       bg-primary-100 text-primary-700">
+            {% icon "newspaper" %}
+          </span>
+
+          <h3 class="card-title mt-4">{{ item.title }}</h3>
+
+          <div class="mt-auto pt-5">
             {% if item.external_url %}
               <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
-                 class="inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:underline">
-                {% translate "View" %}{% icon "arrow-right" "h-4 w-4" %}
+                 class="btn btn-outline btn-sm">
+                {% icon "external-link" "h-4 w-4" %}{% translate "View" %}
               </a>
             {% elif item.file %}
-              <a href="{{ item.file.url }}"
-                 class="inline-flex items-center gap-1 text-sm font-medium text-primary-700 hover:underline">
+              <a href="{{ item.file.url }}" class="btn btn-outline btn-sm">
                 {% icon "download" "h-4 w-4" %}{% translate "Download" %}
               </a>
             {% endif %}
-          </li>
-        {% endfor %}
-      </ul>
+          </div>
+        </article>
+      {% endfor %}
     </div>
   {% else %}
-    <div class="flex flex-col items-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-10 text-center
-                text-gray-400 shadow-sm">
-      {% icon "newspaper" "h-8 w-8" %}
-      <span class="text-sm">{% translate "No press releases yet." %}</span>
+    <div class="card">
+      <div class="empty-state">
+        {% icon "newspaper" "h-10 w-10" %}
+        <span class="empty-state-text">{% translate "No press releases yet." %}</span>
+      </div>
     </div>
   {% endif %}
 </section>

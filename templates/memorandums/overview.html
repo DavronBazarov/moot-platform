@@ -4,55 +4,66 @@
 {% block title %}{% translate "Memorandums" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<h1 class="mb-6 text-2xl font-semibold tracking-tight text-gray-900">{% translate "Memorandums" %}</h1>
+<header class="mb-6">
+  <h1 class="page-title">{% translate "Memorandums" %}</h1>
+</header>
 
-<div class="grid gap-6 md:grid-cols-2">
+<div class="grid grid-cols-1 gap-6 md:grid-cols-2">
   {% for card in cards %}
-    <div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+    <section class="card flex flex-col">
+      {# ── Sarlavha: tomon + holat nishoni ──────────────────────────────── #}
       <div class="flex flex-wrap items-center justify-between gap-3">
-        <h2 class="text-lg font-semibold text-gray-900">{{ card.side_label }}</h2>
+        <h2 class="section-title">{{ card.side_label }}</h2>
         <span class="{{ card.status_badge_class }}">
           {{ card.status_label }}
         </span>
       </div>
 
       {# -- Deadline (TZ §16.8: always shown with timezone) -------------------- #}
-      <p class="mt-3 text-sm text-gray-500">
-        {% if card.deadline %}
-          {% translate "Deadline:" %}
-          <span class="font-medium text-gray-900">
-            {{ card.deadline.ends_at|date:"Y-m-d H:i" }} (Asia/Tashkent)
-          </span>
-          {% if card.is_past %}
-            <span class="text-red-600">{% translate "— deadline passed" %}</span>
-          {% else %}
-            <span class="text-gray-500">{% blocktranslate with hours=card.hours_left|floatformat:1 %}— {{ hours }}h left{% endblocktranslate %}</span>
-          {% endif %}
-        {% else %}
-          {% translate "No deadline configured for this side yet." %}
-        {% endif %}
-      </p>
+      <div class="mt-4 flex items-start gap-3 rounded-2xl bg-gray-50 p-4">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-signature-sm
+                     {% if card.is_past %}bg-red-100 text-red-700{% else %}bg-primary-100 text-primary-700{% endif %}">
+          {% icon "clock" "h-5 w-5" %}
+        </span>
+        <div class="min-w-0 flex-1 text-sm">
+          <p class="dl-label">{% translate "Deadline" %}</p>
+          <p class="mt-1 text-gray-500">
+            {% if card.deadline %}
+              <span class="font-bold text-gray-900">
+                {{ card.deadline.ends_at|date:"Y-m-d H:i" }} (Asia/Tashkent)
+              </span>
+              {% if card.is_past %}
+                <span class="font-bold text-red-700">{% translate "— deadline passed" %}</span>
+              {% else %}
+                <span class="text-gray-500">{% blocktranslate with hours=card.hours_left|floatformat:1 %}— {{ hours }}h left{% endblocktranslate %}</span>
+              {% endif %}
+            {% else %}
+              {% translate "No deadline configured for this side yet." %}
+            {% endif %}
+          </p>
+        </div>
+      </div>
 
       {% if card.memorandum and card.active_version %}
         {# -- Active version -------------------------------------------------- #}
-        <div class="mt-4 rounded-lg border border-gray-200 bg-gray-50 p-4 text-sm">
-          <p class="font-medium text-gray-900">
+        <div class="mt-4 rounded-2xl border border-gray-200 bg-white p-4 text-sm">
+          <p class="font-bold text-gray-900">
             {% blocktranslate with version=card.active_version.version_number %}Active version {{ version }}{% endblocktranslate %}
           </p>
           <p class="mt-1 text-gray-500">
             {% blocktranslate with uploaded_at=card.active_version.uploaded_at|date:"Y-m-d H:i" %}Uploaded {{ uploaded_at }} (Asia/Tashkent){% endblocktranslate %}
           </p>
-          <div class="mt-2 flex flex-wrap gap-3">
+          <div class="mt-3 flex flex-col gap-2">
             <a href="{% url 'memorandum_files:version-file' card.active_version.pk 'pdf' %}"
-               class="text-primary-700 underline hover:text-primary-800">
-              {{ card.active_version.original_pdf_name }}
+               class="inline-flex items-center gap-2 font-semibold text-primary-600 hover:underline">
+              {% icon "download" "h-4 w-4" %}{{ card.active_version.original_pdf_name }}
             </a>
             <a href="{% url 'memorandum_files:version-file' card.active_version.pk 'editable' %}"
-               class="text-primary-700 underline hover:text-primary-800">
-              {{ card.active_version.original_editable_name }}
+               class="inline-flex items-center gap-2 font-semibold text-primary-600 hover:underline">
+              {% icon "download" "h-4 w-4" %}{{ card.active_version.original_editable_name }}
             </a>
           </div>
-          <p class="mt-2">
+          <p class="mt-3">
             {% translate "Scan status:" %}
             <span class="{{ card.scan_badge_class }}">
               {{ card.scan_status_label }}
@@ -65,12 +76,16 @@
           {% blocktranslate with v_url=versions_url %}A version was uploaded but has not passed the scan yet — it is not active. See the <a href="{{ v_url }}" class="underline">version history</a> for status.{% endblocktranslate %}
         </p>
       {% else %}
-        <p class="mt-4 text-sm text-gray-500">{% translate "No version uploaded yet." %}</p>
+        <div class="mt-4 rounded-2xl border border-dashed border-gray-300 bg-gray-50">
+          <div class="empty-state py-8">
+            {% icon "cloud-upload" "h-9 w-9" %}
+            <span class="empty-state-text">{% translate "No version uploaded yet." %}</span>
+          </div>
+        </div>
       {% endif %}
 
       {% if card.memorandum.late_minutes %}
-        <div class="mt-3 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm
-                    text-amber-800" role="alert">
+        <div class="alert alert-warning mt-4" role="alert">
           <span class="mt-px flex-shrink-0">{% icon "exclamation" %}</span>
           <div class="flex-1">
             {% blocktranslate with minutes=card.memorandum.late_minutes points=card.memorandum.penalty_points %}Submitted {{ minutes }} minutes late — penalty {{ points }} points.{% endblocktranslate %}
@@ -79,7 +94,7 @@
       {% endif %}
 
       {% if card.memorandum and card.anonymity_label %}
-        <p class="mt-3 text-sm text-gray-500">
+        <p class="mt-4 text-sm text-gray-500">
           {% translate "Anonymity check:" %}
           <span class="{{ card.anonymity_badge_class }}">
             {{ card.anonymity_label }}
@@ -87,35 +102,28 @@
         </p>
       {% endif %}
 
-      <div class="mt-6 flex flex-wrap gap-3 text-sm">
-        <a href="{% url 'memorandums:upload' card.side %}"
-           class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-3 py-1.5 font-medium
-                  text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-          {% translate "Upload new version" %}
+      {# ── Amallar ──────────────────────────────────────────────────────── #}
+      <div class="mt-6 flex flex-wrap gap-3 border-t border-gray-100 pt-5">
+        <a href="{% url 'memorandums:upload' card.side %}" class="btn btn-primary btn-sm">
+          {% icon "cloud-upload" "h-4 w-4" %}{% translate "Upload new version" %}
         </a>
         {% if card.memorandum %}
-          <a href="{% url 'memorandums:versions' card.side %}"
-             class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3
-                    py-1.5 font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
-                    focus:ring-gray-200">
-            {% translate "Version history" %}
+          <a href="{% url 'memorandums:versions' card.side %}" class="btn btn-outline btn-sm">
+            {% icon "collection" "h-4 w-4" %}{% translate "Version history" %}
           </a>
         {% endif %}
-        <a href="{% url 'memorandums:ai-declaration' card.side %}"
-           class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5
-                  font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
-                  focus:ring-gray-200">
-          {% translate "AI declaration" %}
-          {% if not card.has_ai_declaration %}<span class="text-amber-600">{% translate "(not filed)" %}</span>{% endif %}
+        <a href="{% url 'memorandums:ai-declaration' card.side %}" class="btn btn-outline btn-sm">
+          {% icon "sparkles" "h-4 w-4" %}{% translate "AI declaration" %}
+          {% if not card.has_ai_declaration %}<span class="text-amber-700">{% translate "(not filed)" %}</span>{% endif %}
         </a>
       </div>
-    </div>
+    </section>
   {% endfor %}
 </div>
 
-<p class="mt-6">
-  <a href="{% url 'teams:dashboard' %}" class="text-sm text-gray-500 hover:text-gray-700">
-    {% translate "Back to dashboard" %}
+<p class="mt-8">
+  <a href="{% url 'teams:dashboard' %}" class="btn btn-ghost btn-sm">
+    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

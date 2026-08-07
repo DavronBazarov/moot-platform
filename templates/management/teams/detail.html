@@ -8,129 +8,239 @@
 {% translate "Teams" as parent_label %}{% url 'teams_mgmt:list' as parent_url %}
 {% include "management/includes/page_header.html" with title=team.name parent_url=parent_url parent_label=parent_label %}
 
-<div class="mb-6">
-  {% if team.status == "approved" %}
-    <span class="{% badge_class 'green' %}">{{ team.get_status_display }}</span>
-  {% elif team.status == "rejected" or team.status == "disqualified" %}
-    <span class="{% badge_class 'red' %}">{{ team.get_status_display }}</span>
-  {% elif team.status == "submitted" or team.status == "needs_correction" %}
-    <span class="{% badge_class 'amber' %}">{{ team.get_status_display }}</span>
-  {% elif team.status == "under_review" %}
-    <span class="{% badge_class 'primary' %}">{{ team.get_status_display }}</span>
-  {% else %}
-    <span class="{% badge_class 'gray' %}">{{ team.get_status_display }}</span>
-  {% endif %}
-</div>
+<div class="space-y-6">
 
-<div class="grid gap-6 lg:grid-cols-3">
-  <div class="space-y-6 lg:col-span-2">
+  {# ── Asosiy ma'lumot paneli ──────────────────────────────────────────── #}
+  <section class="card-signature">
+    <div class="flex flex-wrap items-start justify-between gap-6">
+      <div class="min-w-0">
+        <p class="eyebrow">{% translate "Team" %}</p>
+        <h2 class="section-title mt-2">{{ team.name }}</h2>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          {% if team.status == "approved" %}
+            <span class="{% badge_class 'green' %}">{{ team.get_status_display }}</span>
+          {% elif team.status == "rejected" or team.status == "disqualified" %}
+            <span class="{% badge_class 'red' %}">{{ team.get_status_display }}</span>
+          {% elif team.status == "submitted" or team.status == "needs_correction" %}
+            <span class="{% badge_class 'amber' %}">{{ team.get_status_display }}</span>
+          {% elif team.status == "under_review" %}
+            <span class="{% badge_class 'primary' %}">{{ team.get_status_display }}</span>
+          {% else %}
+            <span class="{% badge_class 'gray' %}">{{ team.get_status_display }}</span>
+          {% endif %}
+          <span class="text-sm font-medium text-gray-500">
+            {{ team.institution|default:"—" }} &middot; {{ team.season }}
+          </span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <div class="rounded-signature-sm bg-gray-50 px-5 py-3">
+          <p class="eyebrow">{% translate "Anonymous code" %}</p>
+          <p class="mt-1 font-mono text-lg font-bold text-gray-900">{{ team.anonymous_code|default:"—" }}</p>
+        </div>
+        <div class="rounded-signature-sm bg-gray-50 px-5 py-3">
+          <p class="eyebrow">{% translate "Members" %}</p>
+          <p class="mt-1 text-2xl font-extrabold leading-tight text-gray-900">{{ members|length }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">{% translate "Application" %}</h2>
-      <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Season" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ team.season }}</dd>
+  {# ── Holat izohlari ──────────────────────────────────────────────────── #}
+  {% if team.admin_comment or team.rejection_reason %}
+    <section class="card">
+      <h2 class="card-title mb-5">{% translate "Status notes" %}</h2>
+      {% if team.admin_comment %}
+        <div class="alert alert-info" role="status">
+          <span class="mt-px flex-shrink-0">{% icon "annotation" %}</span>
+          <div class="flex-1">
+            <span class="font-bold">{% translate "Admin comment:" %}</span> {{ team.admin_comment }}
+          </div>
         </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Institution" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ team.institution|default:"—" }}</dd>
+      {% endif %}
+      {% if team.rejection_reason %}
+        <div class="alert alert-error mt-3" role="alert">
+          <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+          <div class="flex-1">
+            <span class="font-bold">{% translate "Rejection reason:" %}</span> {{ team.rejection_reason }}
+          </div>
         </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Representative" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ team.representative_user.email }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Contact email" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ team.contact_email }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Phone" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ team.phone|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Consent confirmed" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ team.consent_confirmed|yesno:yesno_labels }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Submitted at" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ team.submitted_at|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Approved at" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ team.approved_at|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Approved by" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ team.approved_by|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Anonymous code" %}</dt>
-          <dd class="mt-1 font-mono text-sm text-gray-900">{{ team.anonymous_code|default:"—" }}</dd>
-        </div>
-      </dl>
+      {% endif %}
     </section>
+  {% endif %}
 
-    {% if team.admin_comment or team.rejection_reason %}
-      <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-        <h2 class="mb-4 text-lg font-semibold text-gray-900">{% translate "Status notes" %}</h2>
-        {% if team.admin_comment %}
-          <p class="text-sm text-gray-500">
-            <span class="font-medium text-gray-900">{% translate "Admin comment:" %}</span> {{ team.admin_comment }}
-          </p>
-        {% endif %}
-        {% if team.rejection_reason %}
-          <p class="mt-2 text-sm text-gray-500">
-            <span class="font-medium text-gray-900">{% translate "Rejection reason:" %}</span> {{ team.rejection_reason }}
-          </p>
-        {% endif %}
-      </section>
+  {# ── Amallar — sahifaning yuqorisida, ko'rinadigan joyda ─────────────── #}
+  <section class="card">
+    <h2 class="card-title">{% translate "Actions" %}</h2>
+
+    {% if team.status == "submitted" %}
+      <form method="post" action="{% url 'teams_mgmt:start-review' team.pk %}" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">
+          {% icon "eye" "h-4 w-4" %}{% translate "Start review" %}
+        </button>
+      </form>
     {% endif %}
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">
-        {% translate "Members" %} ({{ members|length }})
-      </h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm text-gray-500">
-          <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+    {% if team.status == "under_review" %}
+      <form method="post" action="{% url 'teams_mgmt:approve' team.pk %}" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">
+          {% icon "check-circle" "h-4 w-4" %}{% translate "Approve" %}
+        </button>
+      </form>
+
+      <div class="mt-5 grid gap-4 sm:grid-cols-2">
+        <form method="post" action="{% url 'teams_mgmt:needs-correction' team.pk %}"
+              class="rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+          {% csrf_token %}
+          <label for="team-correction-comment" class="label">{% translate "Comment for the team" %}</label>
+          <textarea id="team-correction-comment" name="comment" rows="3" required class="input"></textarea>
+          <button type="submit" class="btn btn-outline mt-3 w-full">
+            {% icon "refresh" "h-4 w-4" %}{% translate "Needs correction" %}
+          </button>
+        </form>
+
+        <form method="post" action="{% url 'teams_mgmt:reject' team.pk %}"
+              class="rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+          {% csrf_token %}
+          <label for="team-reject-reason" class="label">{% translate "Rejection reason" %}</label>
+          <textarea id="team-reject-reason" name="reason" rows="3" required class="input"></textarea>
+          <button type="submit" class="btn btn-danger mt-3 w-full">
+            {% icon "x-circle" "h-4 w-4" %}{% translate "Reject" %}
+          </button>
+        </form>
+      </div>
+    {% endif %}
+
+    {% if team.status == "approved" %}
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <form method="post" action="{% url 'teams_mgmt:withdraw' team.pk %}"
+              class="rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+          {% csrf_token %}
+          <label for="team-withdraw-reason" class="label">{% translate "Withdrawal reason (optional)" %}</label>
+          <textarea id="team-withdraw-reason" name="reason" rows="2" class="input"></textarea>
+          <button type="submit" class="btn btn-outline mt-3 w-full">
+            {% icon "arrow-left" "h-4 w-4" %}{% translate "Withdraw" %}
+          </button>
+        </form>
+
+        <form method="post" action="{% url 'teams_mgmt:disqualify' team.pk %}"
+              class="rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+          {% csrf_token %}
+          <label for="team-disqualify-reason" class="label">{% translate "Disqualification reason" %}</label>
+          <textarea id="team-disqualify-reason" name="reason" rows="2" required class="input"></textarea>
+          <button type="submit" class="btn btn-danger mt-3 w-full">
+            {% icon "ban" "h-4 w-4" %}{% translate "Disqualify" %}
+          </button>
+        </form>
+      </div>
+    {% endif %}
+
+    {% if not actionable %}
+      <p class="mt-3 text-sm text-gray-500">
+        {% blocktranslate with status=team.get_status_display %}No actions available for status "{{ status }}".{% endblocktranslate %}
+      </p>
+    {% endif %}
+  </section>
+
+  {# ── Ariza tafsilotlari ──────────────────────────────────────────────── #}
+  <section class="card">
+    <h2 class="card-title mb-5">{% translate "Application" %}</h2>
+    <dl class="dl">
+      <div>
+        <dt class="dl-label">{% translate "Season" %}</dt>
+        <dd class="dl-value">{{ team.season }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Institution" %}</dt>
+        <dd class="dl-value">{{ team.institution|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Representative" %}</dt>
+        <dd class="dl-value">{{ team.representative_user.email }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Contact email" %}</dt>
+        <dd class="dl-value">{{ team.contact_email }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Phone" %}</dt>
+        <dd class="dl-value">{{ team.phone|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Consent confirmed" %}</dt>
+        <dd class="dl-value">{{ team.consent_confirmed|yesno:yesno_labels }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Submitted at" %}</dt>
+        <dd class="dl-value">{{ team.submitted_at|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Approved at" %}</dt>
+        <dd class="dl-value">{{ team.approved_at|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Approved by" %}</dt>
+        <dd class="dl-value">{{ team.approved_by|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Anonymous code" %}</dt>
+        <dd class="dl-value font-mono">{{ team.anonymous_code|default:"—" }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  {# ── A'zolar ─────────────────────────────────────────────────────────── #}
+  <section>
+    <h2 class="section-title mb-4">{% translate "Members" %} ({{ members|length }})</h2>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
             <tr>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Name" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Email" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Study level" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Course" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Active" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Documents" %}</th>
+              <th scope="col">{% translate "Name" %}</th>
+              <th scope="col">{% translate "Email" %}</th>
+              <th scope="col">{% translate "Study level" %}</th>
+              <th scope="col">{% translate "Course" %}</th>
+              <th scope="col">{% translate "Active" %}</th>
+              <th scope="col">{% translate "Documents" %}</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100">
+          <tbody>
             {% for member in members %}
-              <tr class="hover:bg-gray-50">
-                <td class="px-4 py-3 font-medium text-gray-900">{{ member.last_name }} {{ member.first_name }}</td>
-                <td class="px-4 py-3">{{ member.email }}</td>
-                <td class="px-4 py-3">{{ member.get_study_level_display }}</td>
-                <td class="px-4 py-3">{{ member.course|default:"—" }}</td>
-                <td class="px-4 py-3">{{ member.is_active|yesno:yesno_labels }}</td>
-                <td class="px-4 py-3">
-                  {% if member.student_document %}
-                    <a class="font-medium text-primary-700 hover:text-primary-800"
-                       href="{% url 'team_files:member-document' member.pk 'student' %}">{% translate "Student doc" %}</a>
-                  {% endif %}
-                  {% if member.translated_document %}
-                    <a class="ml-2 font-medium text-primary-700 hover:text-primary-800"
-                       href="{% url 'team_files:member-document' member.pk 'translated' %}">{% translate "Translated doc" %}</a>
-                  {% endif %}
-                  {% if not member.student_document and not member.translated_document %}
-                    <span class="text-gray-400">—</span>
-                  {% endif %}
+              <tr>
+                <td class="cell-strong">{{ member.last_name }} {{ member.first_name }}</td>
+                <td>{{ member.email }}</td>
+                <td>{{ member.get_study_level_display }}</td>
+                <td>{{ member.course|default:"—" }}</td>
+                <td>{{ member.is_active|yesno:yesno_labels }}</td>
+                <td>
+                  <div class="flex flex-wrap items-center gap-2">
+                    {% if member.student_document %}
+                      <a class="btn btn-outline btn-sm"
+                         href="{% url 'team_files:member-document' member.pk 'student' %}">
+                        {% icon "document-download" "h-4 w-4" %}{% translate "Student doc" %}
+                      </a>
+                    {% endif %}
+                    {% if member.translated_document %}
+                      <a class="btn btn-outline btn-sm"
+                         href="{% url 'team_files:member-document' member.pk 'translated' %}">
+                        {% icon "document-download" "h-4 w-4" %}{% translate "Translated doc" %}
+                      </a>
+                    {% endif %}
+                    {% if not member.student_document and not member.translated_document %}
+                      <span class="text-gray-400">—</span>
+                    {% endif %}
+                  </div>
                 </td>
               </tr>
             {% empty %}
               <tr>
-                <td colspan="6" class="px-4 py-10 text-center">
-                  <div class="flex flex-col items-center gap-2 text-gray-400">
-                    {% icon "user-group" "h-8 w-8" %}
-                    <span class="text-sm">{% translate "No members." %}</span>
+                <td colspan="6">
+                  <div class="empty-state">
+                    {% icon "user-group" "h-9 w-9" %}
+                    <span class="empty-state-text">{% translate "No members." %}</span>
                   </div>
                 </td>
               </tr>
@@ -138,197 +248,111 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">{% translate "Coach" %}</h2>
-      {% if coach %}
-        <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
-          <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Name" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ coach.last_name }} {{ coach.first_name }}</dd>
-          </div>
-          <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Position" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ coach.position|default:"—" }}</dd>
-          </div>
-          <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Institution" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ coach.institution|default:"—" }}</dd>
-          </div>
-          <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Email" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ coach.email|default:"—" }}</dd>
-          </div>
-          <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Phone" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ coach.phone|default:"—" }}</dd>
-          </div>
-        </dl>
-      {% else %}
-        <p class="text-sm text-gray-400">{% translate "No coach registered." %}</p>
-      {% endif %}
-    </section>
+  {# ── Murabbiy ────────────────────────────────────────────────────────── #}
+  <section class="card">
+    <h2 class="card-title mb-5">{% translate "Coach" %}</h2>
+    {% if coach %}
+      <dl class="dl">
+        <div>
+          <dt class="dl-label">{% translate "Name" %}</dt>
+          <dd class="dl-value">{{ coach.last_name }} {{ coach.first_name }}</dd>
+        </div>
+        <div>
+          <dt class="dl-label">{% translate "Position" %}</dt>
+          <dd class="dl-value">{{ coach.position|default:"—" }}</dd>
+        </div>
+        <div>
+          <dt class="dl-label">{% translate "Institution" %}</dt>
+          <dd class="dl-value">{{ coach.institution|default:"—" }}</dd>
+        </div>
+        <div>
+          <dt class="dl-label">{% translate "Email" %}</dt>
+          <dd class="dl-value">{{ coach.email|default:"—" }}</dd>
+        </div>
+        <div>
+          <dt class="dl-label">{% translate "Phone" %}</dt>
+          <dd class="dl-value">{{ coach.phone|default:"—" }}</dd>
+        </div>
+      </dl>
+    {% else %}
+      <div class="empty-state">
+        {% icon "academic-cap" "h-9 w-9" %}
+        <span class="empty-state-text">{% translate "No coach registered." %}</span>
+      </div>
+    {% endif %}
+  </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">{% translate "Change requests" %}</h2>
-      {% for cr in change_requests %}
-        <div class="mb-4 rounded-lg border border-gray-200 p-4 last:mb-0">
-          <div class="flex items-center justify-between">
-            <span class="text-sm font-medium text-gray-900">{{ cr.requested_by.email }}</span>
-            {% if cr.status == "approved" %}
-              <span class="{% badge_class 'green' %}">{{ cr.get_status_display }}</span>
-            {% elif cr.status == "rejected" %}
-              <span class="{% badge_class 'red' %}">{{ cr.get_status_display }}</span>
-            {% else %}
-              <span class="{% badge_class 'amber' %}">{{ cr.get_status_display }}</span>
-            {% endif %}
-          </div>
-          <p class="mt-1 text-sm text-gray-500">{{ cr.description }}</p>
-          {% if cr.document %}
-            <a class="mt-1 inline-block text-sm font-medium text-primary-700 hover:text-primary-800"
-               href="{% url 'team_files:change-request-document' cr.pk %}">{% translate "Attached document" %}</a>
-          {% endif %}
-          {% if cr.admin_comment %}
-            <p class="mt-1 text-sm text-gray-500">{% blocktranslate with comment=cr.admin_comment %}Admin comment: {{ comment }}{% endblocktranslate %}</p>
-          {% endif %}
-          {% if cr.status == "submitted" %}
-            <form method="post" action="{% url 'teams_mgmt:cr-decide' cr.pk %}" class="mt-3 space-y-2">
-              {% csrf_token %}
-              <textarea name="admin_comment" rows="2" placeholder="{% translate 'Comment (optional)' %}"
-                        class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                               focus:border-primary-500 focus:ring-primary-500"></textarea>
-              <div class="flex gap-2">
-                <button type="submit" name="status" value="approved"
-                        class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-3 py-1.5 text-xs font-medium
-                               text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-                  {% translate "Approve request" %}
-                </button>
-                <button type="submit" name="status" value="rejected"
-                        class="inline-flex items-center gap-2 rounded-lg bg-red-700 px-3 py-1.5 text-xs font-medium
-                               text-white hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-300">
-                  {% translate "Reject request" %}
-                </button>
-              </div>
-            </form>
+  {# ── O'zgartirish so'rovlari ─────────────────────────────────────────── #}
+  <section class="card">
+    <h2 class="card-title mb-5">{% translate "Change requests" %}</h2>
+    {% for cr in change_requests %}
+      <div class="mb-4 rounded-2xl border border-gray-200 p-4 last:mb-0">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-sm font-bold text-gray-900">{{ cr.requested_by.email }}</span>
+          {% if cr.status == "approved" %}
+            <span class="{% badge_class 'green' %}">{{ cr.get_status_display }}</span>
+          {% elif cr.status == "rejected" %}
+            <span class="{% badge_class 'red' %}">{{ cr.get_status_display }}</span>
+          {% else %}
+            <span class="{% badge_class 'amber' %}">{{ cr.get_status_display }}</span>
           {% endif %}
         </div>
-      {% empty %}
-        <p class="text-sm text-gray-400">{% translate "No change requests." %}</p>
-      {% endfor %}
-    </section>
-  </div>
+        <p class="mt-2 text-sm text-gray-600">{{ cr.description }}</p>
+        {% if cr.document %}
+          <a class="btn btn-outline btn-sm mt-3"
+             href="{% url 'team_files:change-request-document' cr.pk %}">
+            {% icon "paper-clip" "h-4 w-4" %}{% translate "Attached document" %}
+          </a>
+        {% endif %}
+        {% if cr.admin_comment %}
+          <p class="mt-2 text-sm text-gray-500">{% blocktranslate with comment=cr.admin_comment %}Admin comment: {{ comment }}{% endblocktranslate %}</p>
+        {% endif %}
+        {% if cr.status == "submitted" %}
+          <form method="post" action="{% url 'teams_mgmt:cr-decide' cr.pk %}" class="mt-4">
+            {% csrf_token %}
+            <label for="cr-comment-{{ cr.pk }}" class="sr-only">{% translate "Comment (optional)" %}</label>
+            <textarea id="cr-comment-{{ cr.pk }}" name="admin_comment" rows="2"
+                      placeholder="{% translate 'Comment (optional)' %}" class="input"></textarea>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="submit" name="status" value="approved" class="btn btn-primary btn-sm">
+                {% translate "Approve request" %}
+              </button>
+              <button type="submit" name="status" value="rejected" class="btn btn-danger btn-sm">
+                {% translate "Reject request" %}
+              </button>
+            </div>
+          </form>
+        {% endif %}
+      </div>
+    {% empty %}
+      <div class="empty-state">
+        {% icon "annotation" "h-9 w-9" %}
+        <span class="empty-state-text">{% translate "No change requests." %}</span>
+      </div>
+    {% endfor %}
+  </section>
 
-  <div class="space-y-6">
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">{% translate "Actions" %}</h2>
-
-      {% if team.status == "submitted" %}
-        <form method="post" action="{% url 'teams_mgmt:start-review' team.pk %}">
-          {% csrf_token %}
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                         font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-            {% translate "Start review" %}
-          </button>
-        </form>
-      {% endif %}
-
-      {% if team.status == "under_review" %}
-        <form method="post" action="{% url 'teams_mgmt:approve' team.pk %}" class="mb-4">
-          {% csrf_token %}
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                         font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-            {% translate "Approve" %}
-          </button>
-        </form>
-
-        <form method="post" action="{% url 'teams_mgmt:needs-correction' team.pk %}" class="mb-4 space-y-2">
-          {% csrf_token %}
-          <label class="block text-sm font-medium text-gray-900">{% translate "Comment for the team" %}</label>
-          <textarea name="comment" rows="3" required
-                    class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                           focus:border-primary-500 focus:ring-primary-500"></textarea>
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4
-                         py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
-                         focus:ring-gray-200">
-            {% translate "Needs correction" %}
-          </button>
-        </form>
-
-        <form method="post" action="{% url 'teams_mgmt:reject' team.pk %}" class="space-y-2">
-          {% csrf_token %}
-          <label class="block text-sm font-medium text-gray-900">{% translate "Rejection reason" %}</label>
-          <textarea name="reason" rows="3" required
-                    class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                           focus:border-primary-500 focus:ring-primary-500"></textarea>
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm
-                         font-medium text-white hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-300">
-            {% translate "Reject" %}
-          </button>
-        </form>
-      {% endif %}
-
-      {% if team.status == "approved" %}
-        <form method="post" action="{% url 'teams_mgmt:disqualify' team.pk %}" class="mb-4 space-y-2">
-          {% csrf_token %}
-          <label class="block text-sm font-medium text-gray-900">{% translate "Disqualification reason" %}</label>
-          <textarea name="reason" rows="3" required
-                    class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                           focus:border-primary-500 focus:ring-primary-500"></textarea>
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm
-                         font-medium text-white hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-300">
-            {% translate "Disqualify" %}
-          </button>
-        </form>
-
-        <form method="post" action="{% url 'teams_mgmt:withdraw' team.pk %}" class="space-y-2">
-          {% csrf_token %}
-          <label class="block text-sm font-medium text-gray-900">{% translate "Withdrawal reason (optional)" %}</label>
-          <textarea name="reason" rows="2"
-                    class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                           focus:border-primary-500 focus:ring-primary-500"></textarea>
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4
-                         py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
-                         focus:ring-gray-200">
-            {% translate "Withdraw" %}
-          </button>
-        </form>
-      {% endif %}
-
-      {% if not actionable %}
-        <p class="text-sm text-gray-400">
-          {% blocktranslate with status=team.get_status_display %}No actions available for status "{{ status }}".{% endblocktranslate %}
-        </p>
-      {% endif %}
-    </section>
-
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">
-        {% translate "Anonymous code override" %}
-      </h2>
-      <form method="post" action="{% url 'teams_mgmt:override-code' team.pk %}" class="space-y-2">
-        {% csrf_token %}
-        <label class="block text-sm font-medium text-gray-900">{% translate "New code" %}</label>
-        <input type="text" name="new_code" value="{{ team.anonymous_code }}"
-               class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 font-mono text-sm text-gray-900
-                      focus:border-primary-500 focus:ring-primary-500">
-        <label class="block text-sm font-medium text-gray-900">{% translate "Reason" %}</label>
-        <textarea name="reason" rows="2" required
-                  class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                         focus:border-primary-500 focus:ring-primary-500"></textarea>
-        <button type="submit"
-                class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                       font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-          {% translate "Override code" %}
-        </button>
-      </form>
-    </section>
-  </div>
+  {# ── Shifrni qo'lda o'zgartirish ─────────────────────────────────────── #}
+  <section class="card">
+    <h2 class="card-title mb-5">{% translate "Anonymous code override" %}</h2>
+    <form method="post" action="{% url 'teams_mgmt:override-code' team.pk %}" class="max-w-xl space-y-4">
+      {% csrf_token %}
+      <div>
+        <label for="team-new-code" class="label">{% translate "New code" %}</label>
+        <input type="text" id="team-new-code" name="new_code" value="{{ team.anonymous_code }}"
+               class="input font-mono">
+      </div>
+      <div>
+        <label for="team-code-reason" class="label">{% translate "Reason" %}</label>
+        <textarea id="team-code-reason" name="reason" rows="2" required class="input"></textarea>
+      </div>
+      <button type="submit" class="btn btn-outline">
+        {% icon "pencil-alt" "h-4 w-4" %}{% translate "Override code" %}
+      </button>
+    </form>
+  </section>
 </div>
 {% endblock %}

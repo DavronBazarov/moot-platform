@@ -8,199 +8,205 @@
 {% include "management/includes/page_header.html" with title=memorandum.team.anonymous_code|default:"—" parent_url=parent_url parent_label=parent_label subtitle=memorandum.team.name %}
 
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
-  <p class="text-sm text-gray-500">{{ memorandum.get_side_display }}</p>
-  <span class="{% badge_class 'gray' %}">{{ memorandum.get_status_display }}</span>
+  <p class="text-sm font-semibold text-gray-500">{{ memorandum.get_side_display }}</p>
+  <div class="flex flex-wrap items-center gap-2">
+    {% if memorandum.anonymity_status == "flagged" %}
+      <span class="{% badge_class 'red' %}">{{ memorandum.get_anonymity_status_display }}</span>
+    {% endif %}
+    {% if memorandum.status == "submitted" %}
+      <span class="{% badge_class 'green' %}">{{ memorandum.get_status_display }}</span>
+    {% elif memorandum.status == "disqualified" %}
+      <span class="{% badge_class 'red' %}">{{ memorandum.get_status_display }}</span>
+    {% else %}
+      <span class="{% badge_class 'gray' %}">{{ memorandum.get_status_display }}</span>
+    {% endif %}
+  </div>
+</div>
+
+{# ── Eng muhim raqamlar — kechikish va jarima ─────────────────────────── #}
+<div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
+  <div class="card">
+    <p class="text-sm font-semibold text-gray-500">{% translate "Late minutes" %}</p>
+    <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ memorandum.late_minutes }}</p>
+  </div>
+  <div class="card">
+    <p class="text-sm font-semibold text-gray-500">{% translate "Penalty points" %}</p>
+    <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ memorandum.penalty_points }}</p>
+    {% if memorandum.penalty_overridden %}
+      <span class="mt-2 inline-flex {% badge_class 'amber' %}">{% translate "overridden" %}</span>
+    {% endif %}
+  </div>
+  <div class="card">
+    <p class="text-sm font-semibold text-gray-500">{% translate "Late exception granted" %}</p>
+    <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">
+      {% if memorandum.late_exception_granted %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}
+    </p>
+  </div>
 </div>
 
 <div class="grid gap-6 lg:grid-cols-3">
   <div class="space-y-6 lg:col-span-2">
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">{% translate "Memorandum" %}</h2>
-      <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+    <section class="card">
+      <h2 class="card-title mb-5">{% translate "Memorandum" %}</h2>
+      <dl class="dl">
         <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Season" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ memorandum.season }}</dd>
+          <dt class="dl-label">{% translate "Season" %}</dt>
+          <dd class="dl-value">{{ memorandum.season }}</dd>
         </div>
         <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Institution" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ memorandum.team.institution|default:"—" }}</dd>
+          <dt class="dl-label">{% translate "Institution" %}</dt>
+          <dd class="dl-value">{{ memorandum.team.institution|default:"—" }}</dd>
         </div>
         <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Side" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ memorandum.get_side_display }}</dd>
+          <dt class="dl-label">{% translate "Side" %}</dt>
+          <dd class="dl-value">{{ memorandum.get_side_display }}</dd>
         </div>
         <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Status" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ memorandum.get_status_display }}</dd>
+          <dt class="dl-label">{% translate "Status" %}</dt>
+          <dd class="dl-value">{{ memorandum.get_status_display }}</dd>
         </div>
         <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Deadline" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ deadline.ends_at|default:"—" }}</dd>
+          <dt class="dl-label">{% translate "Deadline" %}</dt>
+          <dd class="dl-value">{{ deadline.ends_at|default:"—" }}</dd>
         </div>
         <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Submitted at" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ memorandum.submitted_at|default:"—" }}</dd>
+          <dt class="dl-label">{% translate "Submitted at" %}</dt>
+          <dd class="dl-value">{{ memorandum.submitted_at|default:"—" }}</dd>
         </div>
         <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Late minutes" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ memorandum.late_minutes }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Penalty points" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">
-            {{ memorandum.penalty_points }}
-            {% if memorandum.penalty_overridden %}
-              <span class="ml-1 {% badge_class 'amber' %}">{% translate "overridden" %}</span>
-            {% endif %}
-          </dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Anonymity status" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ memorandum.get_anonymity_status_display }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Late exception granted" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{% if memorandum.late_exception_granted %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</dd>
+          <dt class="dl-label">{% translate "Anonymity status" %}</dt>
+          <dd class="dl-value">{{ memorandum.get_anonymity_status_display }}</dd>
         </div>
         {% if memorandum.late_exception_reason %}
           <div class="sm:col-span-2">
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Late exception reason" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ memorandum.late_exception_reason }}</dd>
+            <dt class="dl-label">{% translate "Late exception reason" %}</dt>
+            <dd class="dl-value">{{ memorandum.late_exception_reason }}</dd>
           </div>
         {% endif %}
       </dl>
     </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
+    {# ── Versiyalar tarixi — vaqt chizig'i ──────────────────────────────── #}
+    <section class="card">
+      <h2 class="card-title mb-5">
         {% blocktranslate with count=versions|length %}Versions ({{ count }}){% endblocktranslate %}
       </h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm text-gray-500">
-          <thead class="text-xs uppercase tracking-wide text-gray-700">
-            <tr class="border-b border-gray-200">
-              <th scope="col" class="py-2 pr-3 font-semibold">#</th>
-              <th scope="col" class="py-2 pr-3 font-semibold">{% translate "Uploaded at" %}</th>
-              <th scope="col" class="py-2 pr-3 font-semibold">{% translate "Uploaded by" %}</th>
-              <th scope="col" class="py-2 pr-3 font-semibold">{% translate "Scan status" %}</th>
-              <th scope="col" class="py-2 pr-3 font-semibold">{% translate "Active" %}</th>
-              <th scope="col" class="py-2 pr-3 font-semibold">{% translate "Metadata issues" %}</th>
-              <th scope="col" class="py-2 pr-3 font-semibold">{% translate "Files" %}</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-gray-100">
-            {% for version in versions %}
-              <tr>
-                <td class="py-2 pr-3">{{ version.version_number }}</td>
-                <td class="py-2 pr-3">{{ version.uploaded_at }}</td>
-                <td class="py-2 pr-3">{{ version.uploaded_by|default:"—" }}</td>
-                <td class="py-2 pr-3">{{ version.get_malware_scan_status_display }}</td>
-                <td class="py-2 pr-3">{% if version.is_active %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</td>
-                <td class="py-2 pr-3">
-                  {% with issues=version.metadata_check_result.issues %}
-                    {% if issues %}
-                      <span class="text-red-600">{% blocktranslate count counter=issues|length %}{{ counter }} issue{% plural %}{{ counter }} issues{% endblocktranslate %}</span>
-                    {% else %}
-                      <span class="text-gray-400">—</span>
-                    {% endif %}
-                  {% endwith %}
-                </td>
-                <td class="py-2 pr-3">
-                  <a class="text-gray-600 hover:text-primary-700"
-                     href="{% url 'memorandum_files:version-file' version.pk 'pdf' %}">PDF</a>
-                  <a class="ml-2 text-gray-600 hover:text-primary-700"
-                     href="{% url 'memorandum_files:version-file' version.pk 'editable' %}">{% translate "Editable" %}</a>
-                </td>
-              </tr>
-            {% empty %}
-              <tr><td colspan="7" class="py-4 text-center text-gray-400">{% translate "No versions uploaded yet." %}</td></tr>
-            {% endfor %}
-          </tbody>
-        </table>
-      </div>
+      {% if versions %}
+        <ol class="relative ml-3 border-l border-gray-200">
+          {% for version in versions %}
+            <li class="relative mb-7 ml-6 last:mb-0">
+              <span class="absolute -left-9 flex h-6 w-6 items-center justify-center rounded-full ring-4 ring-white
+                           {% if version.is_active %}bg-gradient-primary text-white{% else %}bg-gray-100 text-gray-500{% endif %}">
+                {% icon "document-text" "h-3.5 w-3.5" %}
+              </span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-sm font-bold text-gray-900">#{{ version.version_number }}</span>
+                {% if version.is_active %}
+                  <span class="{% badge_class 'primary' %}">{% translate "Active" %}</span>
+                {% endif %}
+                <span class="{% badge_class 'gray' %}">{{ version.get_malware_scan_status_display }}</span>
+                {% with issues=version.metadata_check_result.issues %}
+                  {% if issues %}
+                    <span class="{% badge_class 'red' %}">{% blocktranslate count counter=issues|length %}{{ counter }} issue{% plural %}{{ counter }} issues{% endblocktranslate %}</span>
+                  {% endif %}
+                {% endwith %}
+              </div>
+              <p class="mt-1.5 text-xs font-semibold text-gray-500">{{ version.uploaded_at }}</p>
+              <p class="mt-0.5 text-xs text-gray-500">
+                {% translate "Uploaded by" %}: {{ version.uploaded_by|default:"—" }}
+              </p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a class="btn btn-outline btn-sm" href="{% url 'memorandum_files:version-file' version.pk 'pdf' %}">
+                  {% icon "document-download" "h-3.5 w-3.5" %}PDF
+                </a>
+                <a class="btn btn-outline btn-sm" href="{% url 'memorandum_files:version-file' version.pk 'editable' %}">
+                  {% icon "document-download" "h-3.5 w-3.5" %}{% translate "Editable" %}
+                </a>
+              </div>
+            </li>
+          {% endfor %}
+        </ol>
+      {% else %}
+        <div class="empty-state">
+          {% icon "cloud-upload" "h-9 w-9" %}
+          <span class="empty-state-text">{% translate "No versions uploaded yet." %}</span>
+        </div>
+      {% endif %}
     </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">{% translate "AI declaration" %}</h2>
+    <section class="card">
+      <h2 class="card-title mb-5">{% translate "AI declaration" %}</h2>
       {% if ai_declaration %}
-        <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
+        <dl class="dl">
           <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Used AI" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{% if ai_declaration.used_ai %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</dd>
+            <dt class="dl-label">{% translate "Used AI" %}</dt>
+            <dd class="dl-value">{% if ai_declaration.used_ai %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}</dd>
           </div>
           <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Tools" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ ai_declaration.tools|default:"—" }}</dd>
+            <dt class="dl-label">{% translate "Tools" %}</dt>
+            <dd class="dl-value">{{ ai_declaration.tools|default:"—" }}</dd>
           </div>
           <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Purpose" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ ai_declaration.purpose|default:"—" }}</dd>
+            <dt class="dl-label">{% translate "Purpose" %}</dt>
+            <dd class="dl-value">{{ ai_declaration.purpose|default:"—" }}</dd>
           </div>
           <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Confirmed by" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ ai_declaration.confirmed_by|default:"—" }}</dd>
+            <dt class="dl-label">{% translate "Confirmed by" %}</dt>
+            <dd class="dl-value">{{ ai_declaration.confirmed_by|default:"—" }}</dd>
           </div>
           <div>
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Confirmed at" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ ai_declaration.confirmed_at|default:"—" }}</dd>
+            <dt class="dl-label">{% translate "Confirmed at" %}</dt>
+            <dd class="dl-value">{{ ai_declaration.confirmed_at|default:"—" }}</dd>
           </div>
           <div class="sm:col-span-2">
-            <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Usage description" %}</dt>
-            <dd class="mt-1 text-sm text-gray-900">{{ ai_declaration.usage_description|default:"—" }}</dd>
+            <dt class="dl-label">{% translate "Usage description" %}</dt>
+            <dd class="dl-value">{{ ai_declaration.usage_description|default:"—" }}</dd>
           </div>
         </dl>
       {% else %}
-        <p class="text-sm text-gray-400">{% translate "No AI declaration submitted yet." %}</p>
+        <div class="empty-state">
+          {% icon "sparkles" "h-9 w-9" %}
+          <span class="empty-state-text">{% translate "No AI declaration submitted yet." %}</span>
+        </div>
       {% endif %}
     </section>
   </div>
 
-  <div class="space-y-4">
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
-        {% translate "Penalty override (BR-PEN-002)" %}
-      </h2>
-      <form method="post" action="{% url 'memorandums_mgmt:penalty' memorandum.pk %}" class="space-y-3">
+  {# ── Amallar — har biri alohida kartochkada ───────────────────────────── #}
+  <div class="space-y-6">
+    <section class="card">
+      <p class="eyebrow">{% translate "Penalty" %}</p>
+      <h2 class="card-title mb-4 mt-1">{% translate "Penalty override (BR-PEN-002)" %}</h2>
+      <form method="post" action="{% url 'memorandums_mgmt:penalty' memorandum.pk %}" class="space-y-4">
         {% csrf_token %}
         {% include "management/includes/form_fields.html" with form=penalty_form %}
-        <button type="submit"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5
-                       text-sm font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-                       focus:ring-primary-300">
-          {% translate "Override penalty" %}
+        <button type="submit" class="btn btn-primary w-full">
+          {% icon "scale" "h-4 w-4" %}{% translate "Override penalty" %}
         </button>
       </form>
     </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
-        {% translate "Late-submission exception (FR-MEM-008)" %}
-      </h2>
-      <form method="post" action="{% url 'memorandums_mgmt:exception' memorandum.pk %}" class="space-y-3">
+    <section class="card">
+      <p class="eyebrow">{% translate "Late" %}</p>
+      <h2 class="card-title mb-4 mt-1">{% translate "Late-submission exception (FR-MEM-008)" %}</h2>
+      <form method="post" action="{% url 'memorandums_mgmt:exception' memorandum.pk %}" class="space-y-4">
         {% csrf_token %}
         {% include "management/includes/form_fields.html" with form=exception_form %}
-        <button type="submit"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5
-                       text-sm font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-                       focus:ring-primary-300">
-          {% translate "Grant exception" %}
+        <button type="submit" class="btn btn-secondary w-full">
+          {% icon "clock" "h-4 w-4" %}{% translate "Grant exception" %}
         </button>
       </form>
     </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-      <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-gray-500">
-        {% translate "Anonymity status (FR-MEM-005)" %}
-      </h2>
-      <form method="post" action="{% url 'memorandums_mgmt:anonymity' memorandum.pk %}" class="space-y-3">
+    <section class="card">
+      <p class="eyebrow">{% translate "Anonymity" %}</p>
+      <h2 class="card-title mb-4 mt-1">{% translate "Anonymity status (FR-MEM-005)" %}</h2>
+      <form method="post" action="{% url 'memorandums_mgmt:anonymity' memorandum.pk %}" class="space-y-4">
         {% csrf_token %}
         {% include "management/includes/form_fields.html" with form=anonymity_form %}
-        <button type="submit"
-                class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5
-                       text-sm font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-                       focus:ring-primary-300">
-          {% translate "Update anonymity status" %}
+        <button type="submit" class="btn btn-outline w-full">
+          {% icon "shield-check" "h-4 w-4" %}{% translate "Update anonymity status" %}
         </button>
       </form>
     </section>

@@ -13,12 +13,10 @@
   {% include "management/includes/page_header.html" with title=page_title parent_url=parent_url parent_label=parent_label %}
 {% endif %}
 
-<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+<form method="get" class="card mb-6 flex flex-wrap items-end gap-3">
   <div>
-    <label for="rounds-season" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Season" %}</label>
-    <select name="season" id="rounds-season" onchange="this.form.submit()"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="rounds-season" class="label">{% translate "Season" %}</label>
+    <select name="season" id="rounds-season" onchange="this.form.submit()" class="input">
       <option value="">{% translate "Current" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
@@ -28,10 +26,8 @@
     </select>
   </div>
   <div>
-    <label for="rounds-stage" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Stage" %}</label>
-    <select name="stage" id="rounds-stage"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="rounds-stage" class="label">{% translate "Stage" %}</label>
+    <select name="stage" id="rounds-stage" class="input">
       <option value="">{% translate "All" %}</option>
       {% for stage in stages %}
         <option value="{{ stage.pk }}" {% if stage.pk|stringformat:"s" == selected_stage %}selected{% endif %}>
@@ -41,77 +37,73 @@
     </select>
   </div>
   <div>
-    <label for="rounds-status" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Status" %}</label>
-    <select name="status" id="rounds-status"
-            class="block rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="rounds-status" class="label">{% translate "Status" %}</label>
+    <select name="status" id="rounds-status" class="input">
       <option value="">{% translate "All" %}</option>
       {% for value, label in status_choices %}
         <option value="{{ value }}" {% if value == selected_status %}selected{% endif %}>{{ label }}</option>
       {% endfor %}
     </select>
   </div>
-  <button type="submit"
-          class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                 text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <button type="submit" class="btn btn-primary">
     {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
   </button>
   <a href="{% url 'rounds_mgmt:round-add' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
-     class="ml-auto inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
-            text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4
-            focus:ring-gray-200">
+     class="btn btn-outline ml-auto">
     {% icon "plus" "h-4 w-4" %}{% translate "Add round manually" %}
   </a>
 </form>
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Stage" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">#</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Teams" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Starts at" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Venue" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Judges" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Winner" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Actions" %}</th>
+          <th scope="col">{% translate "Teams" %}</th>
+          <th scope="col">{% translate "Stage" %}</th>
+          <th scope="col">#</th>
+          <th scope="col">{% translate "Starts at" %}</th>
+          <th scope="col">{% translate "Venue" %}</th>
+          <th scope="col">{% translate "Judges" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Winner" %}</th>
+          <th scope="col">{% translate "Actions" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for round in rounds %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3 text-gray-900">{{ round.stage.name }}</td>
-            <td class="px-4 py-3">{{ round.round_number }}</td>
-            <td class="px-4 py-3">
-              <div>
-                <span class="font-mono text-xs text-gray-900">{{ round.claimant_team.anonymous_code|default:"—" }}</span>
-                <span class="text-gray-400">{% translate "vs" %}</span>
-                <span class="font-mono text-xs text-gray-900">{{ round.respondent_team.anonymous_code|default:"—" }}</span>
+          <tr>
+            <td>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="cell-code">{{ round.claimant_team.anonymous_code|default:"—" }}</span>
+                <span class="text-xs font-bold uppercase tracking-wider text-gray-400">{% translate "vs" %}</span>
+                <span class="cell-code">{{ round.respondent_team.anonymous_code|default:"—" }}</span>
               </div>
-              <div class="text-xs text-gray-400">
+              <div class="mt-1 text-xs text-gray-500">
                 {% blocktranslate with claimant=round.claimant_team.name respondent=round.respondent_team.name %}{{ claimant }} vs {{ respondent }}{% endblocktranslate %}
               </div>
             </td>
-            <td class="px-4 py-3">{{ round.starts_at|default:"—" }}</td>
-            <td class="px-4 py-3">{{ round.venue.name|default:"—" }}</td>
-            <td class="px-4 py-3">{{ round.judges_count }}</td>
-            <td class="px-4 py-3">
+            <td class="cell-strong whitespace-nowrap">{{ round.stage.name }}</td>
+            <td>{{ round.round_number }}</td>
+            <td class="whitespace-nowrap">{{ round.starts_at|default:"—" }}</td>
+            <td>{{ round.venue.name|default:"—" }}</td>
+            <td>{{ round.judges_count }}</td>
+            <td>
               <span class="{% badge_class 'gray' %}">{{ round.get_status_display }}</span>
             </td>
-            <td class="px-4 py-3 font-mono text-xs text-gray-900">{{ round.winner_team.anonymous_code|default:"—" }}</td>
-            <td class="px-4 py-3">
-              <a href="{% url 'rounds_mgmt:round' round.pk %}" class="font-medium text-primary-700 hover:underline">{% translate "View" %}</a>
+            <td class="cell-code">{{ round.winner_team.anonymous_code|default:"—" }}</td>
+            <td>
+              <a href="{% url 'rounds_mgmt:round' round.pk %}" class="btn btn-outline btn-sm">
+                {% icon "eye" "h-4 w-4" %}{% translate "View" %}
+              </a>
             </td>
           </tr>
         {% empty %}
           <tr>
-            <td colspan="9" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "scale" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No rounds found." %}</span>
+            <td colspan="9">
+              <div class="empty-state">
+                {% icon "scale" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No rounds found." %}</span>
               </div>
             </td>
           </tr>

@@ -5,36 +5,39 @@
 
 {% block content %}
 <div class="mx-auto max-w-2xl">
-  <h1 class="mb-2 text-2xl font-semibold tracking-tight text-gray-900">{% blocktranslate with side=side_label %}{{ side }} — AI use declaration{% endblocktranslate %}</h1>
-  <p class="mb-6 text-sm text-gray-500">
-    {% translate "Declare any use of AI tools in preparing this memorandum (FR-MEM-006). Saving this form records who confirmed it and when." %}
-  </p>
+  <header class="mb-6">
+    <p class="eyebrow">{% translate "Memorandums" %}</p>
+    <h1 class="mt-1.5 page-title">{% blocktranslate with side=side_label %}{{ side }} — AI use declaration{% endblocktranslate %}</h1>
+  </header>
+
+  <div class="alert alert-info" role="alert">
+    <span class="mt-px flex-shrink-0">{% icon "information-circle" %}</span>
+    <div class="flex-1">
+      {% translate "Declare any use of AI tools in preparing this memorandum (FR-MEM-006). Saving this form records who confirmed it and when." %}
+    </div>
+  </div>
 
   {% if form.non_field_errors %}
-    <div class="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm
-                text-red-800" role="alert">
+    <div class="alert alert-error mt-4" role="alert">
       <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
-      <div class="flex-1 font-medium">
+      <div class="flex-1">
         {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
       </div>
     </div>
   {% endif %}
 
-  <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+  <div class="card-signature mt-6">
     <form method="post" enctype="multipart/form-data" class="space-y-5" novalidate>
       {% csrf_token %}
       {% for field in form %}
         {% include "teams/_form_field.html" %}
       {% endfor %}
 
-      <div class="flex items-center gap-4">
-        <button type="submit"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                       font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-                       focus:ring-primary-300">
-          {% translate "Save declaration" %}
+      <div class="flex flex-wrap items-center gap-3 border-t border-gray-100 pt-5">
+        <button type="submit" class="btn btn-primary">
+          {% icon "check" "h-4 w-4" %}{% translate "Save declaration" %}
         </button>
-        <a href="{% url 'memorandums:overview' %}" class="text-sm text-gray-500 hover:text-gray-700">
+        <a href="{% url 'memorandums:overview' %}" class="btn btn-ghost">
           {% translate "Cancel" %}
         </a>
       </div>

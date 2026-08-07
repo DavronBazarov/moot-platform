@@ -8,126 +8,214 @@
 {% translate "Judges" as parent_label %}{% url 'judges_mgmt:list' as parent_url %}
 {% include "management/includes/page_header.html" with title=judge.user.email parent_url=parent_url parent_label=parent_label %}
 
-<div class="mb-6">
-  {% if judge.status == "approved" %}
-    <span class="{% badge_class 'green' %}">{{ judge.get_status_display }}</span>
-  {% elif judge.status == "rejected" or judge.status == "suspended" %}
-    <span class="{% badge_class 'red' %}">{{ judge.get_status_display }}</span>
-  {% elif judge.status == "under_review" %}
-    <span class="{% badge_class 'primary' %}">{{ judge.get_status_display }}</span>
-  {% elif judge.status == "submitted" %}
-    <span class="{% badge_class 'amber' %}">{{ judge.get_status_display }}</span>
-  {% else %}
-    <span class="{% badge_class 'gray' %}">{{ judge.get_status_display }}</span>
-  {% endif %}
-</div>
+<div class="space-y-6">
 
-<div class="grid gap-6 lg:grid-cols-3">
-  <div class="space-y-6 lg:col-span-2">
+  {# ── Asosiy ma'lumot paneli ──────────────────────────────────────────── #}
+  <section class="card-signature">
+    <div class="flex flex-wrap items-start justify-between gap-6">
+      <div class="min-w-0">
+        <p class="eyebrow">{% translate "Judge" %}</p>
+        <h2 class="section-title mt-2">{{ judge.user.first_name }} {{ judge.user.last_name }}</h2>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          {% if judge.status == "approved" %}
+            <span class="{% badge_class 'green' %}">{{ judge.get_status_display }}</span>
+          {% elif judge.status == "rejected" or judge.status == "suspended" %}
+            <span class="{% badge_class 'red' %}">{{ judge.get_status_display }}</span>
+          {% elif judge.status == "under_review" %}
+            <span class="{% badge_class 'primary' %}">{{ judge.get_status_display }}</span>
+          {% elif judge.status == "submitted" %}
+            <span class="{% badge_class 'amber' %}">{{ judge.get_status_display }}</span>
+          {% else %}
+            <span class="{% badge_class 'gray' %}">{{ judge.get_status_display }}</span>
+          {% endif %}
+          <span class="text-sm font-medium text-gray-500">
+            {{ judge.organization|default:"—" }} &middot; {{ judge.country|default:"—" }}
+          </span>
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <div class="rounded-signature-sm bg-gray-50 px-5 py-3">
+          <p class="eyebrow">{% translate "Workload" %}</p>
+          <p class="mt-1 text-sm font-bold text-gray-900">
+            {% blocktranslate with written=judge.max_written_assignments oral=judge.max_oral_rounds %}{{ written }} written / {{ oral }} oral{% endblocktranslate %}
+          </p>
+        </div>
+        <div class="rounded-signature-sm bg-gray-50 px-5 py-3">
+          <p class="eyebrow">{% translate "Documents" %}</p>
+          <p class="mt-1 text-2xl font-extrabold leading-tight text-gray-900">{{ documents|length }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">{% translate "Profile" %}</h2>
-      <dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Name" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.user.first_name }} {{ judge.user.last_name }}</dd>
+  {# ── Holat izohlari ──────────────────────────────────────────────────── #}
+  {% if judge.rejection_reason %}
+    <section class="card">
+      <h2 class="card-title mb-5">{% translate "Status notes" %}</h2>
+      <div class="alert alert-error" role="alert">
+        <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+        <div class="flex-1">
+          <span class="font-bold">{% translate "Rejection reason:" %}</span> {{ judge.rejection_reason }}
         </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Email" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.user.email }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Phone" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.phone|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Organization" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.organization|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Position" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.position|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Country" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.country|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Years of experience" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.years_of_experience|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Languages" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.languages|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Submitted at" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.submitted_at|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Approved at" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.approved_at|default:"—" }}</dd>
-        </div>
-        <div>
-          <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">{% translate "Approved by" %}</dt>
-          <dd class="mt-1 text-sm text-gray-900">{{ judge.approved_by|default:"—" }}</dd>
-        </div>
-      </dl>
-      {% if judge.biography %}
-        <p class="mt-4 text-sm text-gray-500"><span class="font-medium text-gray-900">{% translate "Biography:" %}</span> {{ judge.biography }}</p>
-      {% endif %}
+      </div>
     </section>
+  {% endif %}
 
-    {% if judge.rejection_reason %}
-      <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-        <h2 class="mb-4 text-lg font-semibold text-gray-900">{% translate "Status notes" %}</h2>
-        <p class="text-sm text-gray-500">
-          <span class="font-medium text-gray-900">{% translate "Rejection reason:" %}</span> {{ judge.rejection_reason }}
-        </p>
-      </section>
+  {# ── Amallar — sahifaning yuqorisida ─────────────────────────────────── #}
+  <section class="card">
+    <h2 class="card-title">{% translate "Actions" %}</h2>
+
+    {% if judge.status == "submitted" %}
+      <form method="post" action="{% url 'judges_mgmt:start-review' judge.pk %}" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">
+          {% icon "eye" "h-4 w-4" %}{% translate "Start review" %}
+        </button>
+      </form>
     {% endif %}
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">
-        {% translate "Expertise" %} ({{ expertises|length }})
-      </h2>
-      {% if expertises %}
-        <ul class="space-y-1 text-sm">
-          {% for expertise in expertises %}
-            <li>
-              <span class="font-medium text-gray-900">{{ expertise.get_area_display }}</span>
-              {% if expertise.note %}<span class="text-gray-500"> — {{ expertise.note }}</span>{% endif %}
-            </li>
-          {% endfor %}
-        </ul>
-      {% else %}
-        <p class="text-sm text-gray-400">{% translate "No expertise areas declared." %}</p>
-      {% endif %}
-    </section>
+    {% if judge.status == "under_review" %}
+      <form method="post" action="{% url 'judges_mgmt:approve' judge.pk %}" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">
+          {% icon "check-circle" "h-4 w-4" %}{% translate "Approve" %}
+        </button>
+      </form>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">
-        {% translate "Documents" %} ({{ documents|length }})
-      </h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm text-gray-500">
-          <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+      <form method="post" action="{% url 'judges_mgmt:reject' judge.pk %}"
+            class="mt-5 max-w-md rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+        {% csrf_token %}
+        <label for="judge-reject-reason" class="label">{% translate "Rejection reason" %}</label>
+        <textarea id="judge-reject-reason" name="reason" rows="3" required class="input"></textarea>
+        <button type="submit" class="btn btn-danger mt-3 w-full">
+          {% icon "x-circle" "h-4 w-4" %}{% translate "Reject" %}
+        </button>
+      </form>
+    {% endif %}
+
+    {% if judge.status == "approved" %}
+      <form method="post" action="{% url 'judges_mgmt:suspend' judge.pk %}"
+            class="mt-4 max-w-md rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+        {% csrf_token %}
+        <label for="judge-suspend-reason" class="label">{% translate "Suspension reason" %}</label>
+        <textarea id="judge-suspend-reason" name="reason" rows="3" required class="input"></textarea>
+        <button type="submit" class="btn btn-outline mt-3 w-full">
+          {% icon "pause" "h-4 w-4" %}{% translate "Suspend" %}
+        </button>
+      </form>
+    {% endif %}
+
+    {% if judge.status == "suspended" %}
+      <form method="post" action="{% url 'judges_mgmt:reinstate' judge.pk %}" class="mt-4">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary">
+          {% icon "refresh" "h-4 w-4" %}{% translate "Reinstate" %}
+        </button>
+      </form>
+    {% endif %}
+
+    {% if not actionable %}
+      <p class="mt-3 text-sm text-gray-500">
+        {% blocktranslate with status=judge.get_status_display %}No actions available for status "{{ status }}".{% endblocktranslate %}
+      </p>
+    {% endif %}
+  </section>
+
+  {# ── Profil ──────────────────────────────────────────────────────────── #}
+  <section class="card">
+    <h2 class="card-title mb-5">{% translate "Profile" %}</h2>
+    <dl class="dl">
+      <div>
+        <dt class="dl-label">{% translate "Name" %}</dt>
+        <dd class="dl-value">{{ judge.user.first_name }} {{ judge.user.last_name }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Email" %}</dt>
+        <dd class="dl-value">{{ judge.user.email }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Phone" %}</dt>
+        <dd class="dl-value">{{ judge.phone|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Organization" %}</dt>
+        <dd class="dl-value">{{ judge.organization|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Position" %}</dt>
+        <dd class="dl-value">{{ judge.position|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Country" %}</dt>
+        <dd class="dl-value">{{ judge.country|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Years of experience" %}</dt>
+        <dd class="dl-value">{{ judge.years_of_experience|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Languages" %}</dt>
+        <dd class="dl-value">{{ judge.languages|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Submitted at" %}</dt>
+        <dd class="dl-value">{{ judge.submitted_at|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Approved at" %}</dt>
+        <dd class="dl-value">{{ judge.approved_at|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Approved by" %}</dt>
+        <dd class="dl-value">{{ judge.approved_by|default:"—" }}</dd>
+      </div>
+    </dl>
+    {% if judge.biography %}
+      <p class="mt-6 border-t border-gray-100 pt-5 text-sm text-gray-600">
+        <span class="font-bold text-gray-900">{% translate "Biography:" %}</span> {{ judge.biography }}
+      </p>
+    {% endif %}
+  </section>
+
+  {# ── Mutaxassislik ───────────────────────────────────────────────────── #}
+  <section class="card">
+    <h2 class="card-title mb-5">{% translate "Expertise" %} ({{ expertises|length }})</h2>
+    {% if expertises %}
+      <ul class="flex flex-wrap gap-2">
+        {% for expertise in expertises %}
+          <li class="rounded-full bg-primary-50 px-4 py-2 text-sm text-primary-800">
+            <span class="font-bold">{{ expertise.get_area_display }}</span>
+            {% if expertise.note %}<span class="text-primary-700"> — {{ expertise.note }}</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <div class="empty-state">
+        {% icon "sparkles" "h-9 w-9" %}
+        <span class="empty-state-text">{% translate "No expertise areas declared." %}</span>
+      </div>
+    {% endif %}
+  </section>
+
+  {# ── Hujjatlar ───────────────────────────────────────────────────────── #}
+  <section>
+    <h2 class="section-title mb-4">{% translate "Documents" %} ({{ documents|length }})</h2>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
             <tr>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Type" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "File" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Verification" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Actions" %}</th>
+              <th scope="col">{% translate "Type" %}</th>
+              <th scope="col">{% translate "Verification" %}</th>
+              <th scope="col">{% translate "File" %}</th>
+              <th scope="col">{% translate "Actions" %}</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100">
+          <tbody>
             {% for document in documents %}
-              <tr class="hover:bg-gray-50">
-                <td class="px-4 py-3">{{ document.get_document_type_display }}</td>
-                <td class="px-4 py-3">
-                  <a class="font-medium text-primary-700 hover:text-primary-800"
-                     href="{% url 'judge_files:judge-document' document.pk %}">{% translate "Download" %}</a>
-                </td>
-                <td class="px-4 py-3">
+              <tr>
+                <td class="cell-strong">{{ document.get_document_type_display }}</td>
+                <td>
                   {% if document.verification_status == "verified" %}
                     <span class="{% badge_class 'green' %}">{{ document.get_verification_status_display }}</span>
                   {% elif document.verification_status == "rejected" %}
@@ -136,19 +224,20 @@
                     <span class="{% badge_class 'amber' %}">{{ document.get_verification_status_display }}</span>
                   {% endif %}
                 </td>
-                <td class="px-4 py-3">
-                  <form method="post" action="{% url 'judges_mgmt:document-decide' document.pk %}" class="inline-flex gap-2">
+                <td>
+                  <a class="btn btn-outline btn-sm"
+                     href="{% url 'judge_files:judge-document' document.pk %}">
+                    {% icon "document-download" "h-4 w-4" %}{% translate "Download" %}
+                  </a>
+                </td>
+                <td>
+                  <form method="post" action="{% url 'judges_mgmt:document-decide' document.pk %}"
+                        class="inline-flex flex-wrap gap-2">
                     {% csrf_token %}
-                    <button type="submit" name="decision" value="verified"
-                            class="inline-flex items-center gap-1 rounded-lg bg-primary-700 px-2.5 py-1.5 text-xs
-                                   font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-                                   focus:ring-primary-300">
+                    <button type="submit" name="decision" value="verified" class="btn btn-primary btn-sm">
                       {% translate "Verify" %}
                     </button>
-                    <button type="submit" name="decision" value="rejected"
-                            class="inline-flex items-center gap-1 rounded-lg bg-red-700 px-2.5 py-1.5 text-xs
-                                   font-medium text-white hover:bg-red-800 focus:outline-none focus:ring-4
-                                   focus:ring-red-300">
+                    <button type="submit" name="decision" value="rejected" class="btn btn-danger btn-sm">
                       {% translate "Reject" %}
                     </button>
                   </form>
@@ -156,10 +245,10 @@
               </tr>
             {% empty %}
               <tr>
-                <td colspan="4" class="px-4 py-10 text-center">
-                  <div class="flex flex-col items-center gap-2 text-gray-400">
-                    {% icon "document-text" "h-8 w-8" %}
-                    <span class="text-sm">{% translate "No documents." %}</span>
+                <td colspan="4">
+                  <div class="empty-state">
+                    {% icon "document-text" "h-9 w-9" %}
+                    <span class="empty-state-text">{% translate "No documents." %}</span>
                   </div>
                 </td>
               </tr>
@@ -167,36 +256,37 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">
-        {% translate "Availability" %} ({{ availability|length }})
-      </h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm text-gray-500">
-          <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+  {# ── Bandlik jadvali ─────────────────────────────────────────────────── #}
+  <section>
+    <h2 class="section-title mb-4">{% translate "Availability" %} ({{ availability|length }})</h2>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
             <tr>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Start" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "End" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Available" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Note" %}</th>
+              <th scope="col">{% translate "Start" %}</th>
+              <th scope="col">{% translate "End" %}</th>
+              <th scope="col">{% translate "Available" %}</th>
+              <th scope="col">{% translate "Note" %}</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100">
+          <tbody>
             {% for slot in availability %}
-              <tr class="hover:bg-gray-50">
-                <td class="px-4 py-3">{{ slot.start_at }}</td>
-                <td class="px-4 py-3">{{ slot.end_at }}</td>
-                <td class="px-4 py-3">{{ slot.available|yesno:yesno_labels }}</td>
-                <td class="px-4 py-3">{{ slot.note|default:"—" }}</td>
+              <tr>
+                <td class="cell-strong">{{ slot.start_at }}</td>
+                <td>{{ slot.end_at }}</td>
+                <td>{{ slot.available|yesno:yesno_labels }}</td>
+                <td>{{ slot.note|default:"—" }}</td>
               </tr>
             {% empty %}
               <tr>
-                <td colspan="4" class="px-4 py-10 text-center">
-                  <div class="flex flex-col items-center gap-2 text-gray-400">
-                    {% icon "clock" "h-8 w-8" %}
-                    <span class="text-sm">{% translate "No availability declared." %}</span>
+                <td colspan="4">
+                  <div class="empty-state">
+                    {% icon "clock" "h-9 w-9" %}
+                    <span class="empty-state-text">{% translate "No availability declared." %}</span>
                   </div>
                 </td>
               </tr>
@@ -204,27 +294,27 @@
           </tbody>
         </table>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">
-        {% translate "Conflict declarations" %} ({{ conflicts|length }})
-      </h2>
-      <div class="overflow-x-auto">
-        <table class="w-full text-left text-sm text-gray-500">
-          <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+  {# ── Manfaatlar to'qnashuvi deklaratsiyalari ─────────────────────────── #}
+  <section>
+    <h2 class="section-title mb-4">{% translate "Conflict declarations" %} ({{ conflicts|length }})</h2>
+    <div class="table-wrap">
+      <div class="table-scroll">
+        <table class="table">
+          <thead>
             <tr>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Type" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Target" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Conflict" %}</th>
-              <th scope="col" class="px-4 py-3 font-semibold">{% translate "Confirmed at" %}</th>
+              <th scope="col">{% translate "Target" %}</th>
+              <th scope="col">{% translate "Type" %}</th>
+              <th scope="col">{% translate "Conflict" %}</th>
+              <th scope="col">{% translate "Confirmed at" %}</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-gray-100">
+          <tbody>
             {% for declaration in conflicts %}
-              <tr class="hover:bg-gray-50">
-                <td class="px-4 py-3">{{ declaration.get_declaration_type_display }}</td>
-                <td class="px-4 py-3">
+              <tr>
+                <td class="cell-strong">
                   {% if declaration.team %}
                     {{ declaration.team.name }} ({{ declaration.team.anonymous_code|default:"—" }})
                   {% elif declaration.institution %}
@@ -233,21 +323,22 @@
                     {% translate "All (season-wide)" %}
                   {% endif %}
                 </td>
-                <td class="px-4 py-3">
+                <td>{{ declaration.get_declaration_type_display }}</td>
+                <td>
                   {% if declaration.has_conflict %}
                     <span class="{% badge_class 'red' %}">{{ declaration.has_conflict|yesno:yesno_labels }}</span>
                   {% else %}
                     <span class="{% badge_class 'gray' %}">{{ declaration.has_conflict|yesno:yesno_labels }}</span>
                   {% endif %}
                 </td>
-                <td class="px-4 py-3">{{ declaration.confirmed_at|default:"—" }}</td>
+                <td>{{ declaration.confirmed_at|default:"—" }}</td>
               </tr>
             {% empty %}
               <tr>
-                <td colspan="4" class="px-4 py-10 text-center">
-                  <div class="flex flex-col items-center gap-2 text-gray-400">
-                    {% icon "shield-check" "h-8 w-8" %}
-                    <span class="text-sm">{% translate "No conflict declarations." %}</span>
+                <td colspan="4">
+                  <div class="empty-state">
+                    {% icon "shield-check" "h-9 w-9" %}
+                    <span class="empty-state-text">{% translate "No conflict declarations." %}</span>
                   </div>
                 </td>
               </tr>
@@ -255,105 +346,30 @@
           </tbody>
         </table>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
-  <div class="space-y-6">
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">{% translate "Actions" %}</h2>
-
-      {% if judge.status == "submitted" %}
-        <form method="post" action="{% url 'judges_mgmt:start-review' judge.pk %}">
-          {% csrf_token %}
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                         font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-            {% translate "Start review" %}
-          </button>
-        </form>
-      {% endif %}
-
-      {% if judge.status == "under_review" %}
-        <form method="post" action="{% url 'judges_mgmt:approve' judge.pk %}" class="mb-4">
-          {% csrf_token %}
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                         font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-            {% translate "Approve" %}
-          </button>
-        </form>
-
-        <form method="post" action="{% url 'judges_mgmt:reject' judge.pk %}" class="space-y-2">
-          {% csrf_token %}
-          <label class="block text-sm font-medium text-gray-900">{% translate "Rejection reason" %}</label>
-          <textarea name="reason" rows="3" required
-                    class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                           focus:border-primary-500 focus:ring-primary-500"></textarea>
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm
-                         font-medium text-white hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-300">
-            {% translate "Reject" %}
-          </button>
-        </form>
-      {% endif %}
-
-      {% if judge.status == "approved" %}
-        <form method="post" action="{% url 'judges_mgmt:suspend' judge.pk %}" class="space-y-2">
-          {% csrf_token %}
-          <label class="block text-sm font-medium text-gray-900">{% translate "Suspension reason" %}</label>
-          <textarea name="reason" rows="3" required
-                    class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                           focus:border-primary-500 focus:ring-primary-500"></textarea>
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white
-                         px-4 py-2.5 text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none
-                         focus:ring-4 focus:ring-gray-200">
-            {% translate "Suspend" %}
-          </button>
-        </form>
-      {% endif %}
-
-      {% if judge.status == "suspended" %}
-        <form method="post" action="{% url 'judges_mgmt:reinstate' judge.pk %}">
-          {% csrf_token %}
-          <button type="submit"
-                  class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                         font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-            {% translate "Reinstate" %}
-          </button>
-        </form>
-      {% endif %}
-
-      {% if not actionable %}
-        <p class="text-sm text-gray-400">
-          {% blocktranslate with status=judge.get_status_display %}No actions available for status "{{ status }}".{% endblocktranslate %}
-        </p>
-      {% endif %}
-    </section>
-
-    <section class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-      <h2 class="mb-4 text-lg font-semibold text-gray-900">
-        {% translate "Workload limits" %}
-      </h2>
-      <form method="post" action="{% url 'judges_mgmt:workload' judge.pk %}" class="space-y-2">
-        {% csrf_token %}
-        <label class="block text-sm font-medium text-gray-900">{% translate "Max written assignments" %}</label>
-        <input type="number" name="max_written_assignments" min="0" max="50"
-               value="{{ judge.max_written_assignments }}"
-               class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                      focus:border-primary-500 focus:ring-primary-500">
-        <label class="block text-sm font-medium text-gray-900">{% translate "Max oral rounds" %}</label>
-        <input type="number" name="max_oral_rounds" min="0" max="50"
-               value="{{ judge.max_oral_rounds }}"
-               class="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                      focus:border-primary-500 focus:ring-primary-500">
-        <button type="submit"
-                class="flex w-full items-center justify-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                       font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-          {% translate "Update workload" %}
-        </button>
-      </form>
-    </section>
-  </div>
+  {# ── Yuklama chegaralari ─────────────────────────────────────────────── #}
+  <section class="card">
+    <h2 class="card-title mb-5">{% translate "Workload limits" %}</h2>
+    <form method="post" action="{% url 'judges_mgmt:workload' judge.pk %}" class="max-w-xl space-y-4">
+      {% csrf_token %}
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div>
+          <label for="judge-max-written" class="label">{% translate "Max written assignments" %}</label>
+          <input type="number" id="judge-max-written" name="max_written_assignments" min="0" max="50"
+                 value="{{ judge.max_written_assignments }}" class="input">
+        </div>
+        <div>
+          <label for="judge-max-oral" class="label">{% translate "Max oral rounds" %}</label>
+          <input type="number" id="judge-max-oral" name="max_oral_rounds" min="0" max="50"
+                 value="{{ judge.max_oral_rounds }}" class="input">
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">
+        {% icon "adjustments" "h-4 w-4" %}{% translate "Update workload" %}
+      </button>
+    </form>
+  </section>
 </div>
 {% endblock %}

@@ -8,44 +8,36 @@
 {% include "management/includes/page_header.html" with title=page_title %}
 
 <div class="mb-6 flex flex-wrap items-center justify-end gap-3">
-  <a href="{% url 'certs_mgmt:templates' %}"
-     class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm
-            font-medium text-gray-900 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200">
+  <a href="{% url 'certs_mgmt:templates' %}" class="btn btn-outline">
     {% icon "cog" "h-4 w-4" %}{% translate "Templates" %}
   </a>
-  <a href="{% url 'certs_mgmt:generate' %}"
-     class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-            text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <a href="{% url 'certs_mgmt:generate' %}" class="btn btn-primary">
     {% icon "plus" "h-4 w-4" %}{% translate "Generate certificate" %}
   </a>
 </div>
 
-<section class="mb-6 rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-  <h2 class="text-lg font-semibold text-gray-900">
-    {% translate "Bulk generate (FR-CER-002, &sect;22)" %}
-  </h2>
-  <p class="mt-1 text-sm text-gray-500">
+{# ── Ommaviy generatsiya ──────────────────────────────────────────────── #}
+<section class="card-signature mb-6">
+  <h2 class="card-title">{% translate "Bulk generate (FR-CER-002, &sect;22)" %}</h2>
+  <p class="card-sub max-w-3xl">
     {% blocktranslate %}Issues certificates in the background for all active members and coaches of approved teams,
     plus approved judges. People who already hold a non-revoked certificate of the same type are
     skipped.{% endblocktranslate %}
   </p>
-  <form method="post" action="{% url 'certs_mgmt:bulk-generate' %}" class="mt-4 flex flex-wrap items-end gap-3">
+  <form method="post" action="{% url 'certs_mgmt:bulk-generate' %}" class="mt-5 flex flex-wrap items-end gap-3">
     {% csrf_token %}
     {% include "management/includes/form_fields.html" with form=bulk_form %}
-    <button type="submit"
-            class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                   text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
-      {% translate "Start bulk generation" %}
+    <button type="submit" class="btn btn-primary">
+      {% icon "sparkles" "h-4 w-4" %}{% translate "Start bulk generation" %}
     </button>
   </form>
 </section>
 
-<form method="get" class="mb-6 flex flex-wrap items-end gap-3 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
+{# ── Filtr ────────────────────────────────────────────────────────────── #}
+<form method="get" class="card mb-6 flex flex-wrap items-end gap-3">
   <div>
-    <label for="filter-season" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Season" %}</label>
-    <select name="season" id="filter-season"
-            class="rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-season" class="label">{% translate "Season" %}</label>
+    <select name="season" id="filter-season" class="input">
       <option value="">{% translate "All" %}</option>
       {% for season in seasons %}
         <option value="{{ season.pk }}" {% if season.pk|stringformat:"s" == selected_season %}selected{% endif %}>
@@ -55,10 +47,8 @@
     </select>
   </div>
   <div>
-    <label for="filter-type" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Type" %}</label>
-    <select name="type" id="filter-type"
-            class="rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-type" class="label">{% translate "Type" %}</label>
+    <select name="type" id="filter-type" class="input">
       <option value="">{% translate "All" %}</option>
       {% for value, label in type_choices %}
         <option value="{{ value }}" {% if value == selected_type %}selected{% endif %}>{{ label }}</option>
@@ -66,72 +56,66 @@
     </select>
   </div>
   <div>
-    <label for="filter-revoked" class="mb-2 block text-sm font-medium text-gray-900">{% translate "Revoked" %}</label>
-    <select name="revoked" id="filter-revoked"
-            class="rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900
-                   focus:border-primary-500 focus:ring-primary-500">
+    <label for="filter-revoked" class="label">{% translate "Revoked" %}</label>
+    <select name="revoked" id="filter-revoked" class="input">
       <option value="">{% translate "All" %}</option>
       <option value="0" {% if selected_revoked == "0" %}selected{% endif %}>{% translate "Valid only" %}</option>
       <option value="1" {% if selected_revoked == "1" %}selected{% endif %}>{% translate "Revoked only" %}</option>
     </select>
   </div>
-  <button type="submit"
-          class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm font-medium
-                 text-white hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-300">
+  <button type="submit" class="btn btn-primary">
     {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
   </button>
 </form>
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Serial" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Recipient" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Type" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Issued" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Status" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Actions" %}</th>
+          <th scope="col">{% translate "Recipient" %}</th>
+          <th scope="col">{% translate "Serial" %}</th>
+          <th scope="col">{% translate "Type" %}</th>
+          <th scope="col">{% translate "Issued" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Actions" %}</th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for cert in certificates %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3 font-mono text-xs text-gray-900">{{ cert.serial_number }}</td>
-            <td class="px-4 py-3">
-              <span class="font-medium text-gray-900">{{ cert.recipient_name }}</span>
+          <tr>
+            <td>
+              <span class="cell-strong">{{ cert.recipient_name }}</span>
               {% if cert.team_or_institution %}
-                <div class="text-xs text-gray-400">{{ cert.team_or_institution }}</div>
+                <div class="mt-0.5 text-xs text-gray-500">{{ cert.team_or_institution }}</div>
               {% endif %}
             </td>
-            <td class="px-4 py-3">{{ cert.get_recipient_type_display }}</td>
-            <td class="px-4 py-3">{{ cert.issued_at }}</td>
-            <td class="px-4 py-3">
+            <td class="cell-code">{{ cert.serial_number }}</td>
+            <td>{{ cert.get_recipient_type_display }}</td>
+            <td>{{ cert.issued_at }}</td>
+            <td>
               {% if cert.is_valid %}
                 <span class="{% badge_class 'green' %}">{% translate "Valid" %}</span>
               {% else %}
                 <span class="{% badge_class 'red' %}">{% translate "Revoked" %}</span>
               {% endif %}
             </td>
-            <td class="px-4 py-3">
-              <div class="flex items-center gap-3">
-                <a href="{% url 'certificates:download' cert.verification_code %}"
-                   class="text-sm font-medium text-primary-700 hover:text-primary-800 hover:underline">
-                  {% translate "Download" %}
+            <td>
+              <div class="flex items-start gap-2">
+                <a href="{% url 'certificates:download' cert.verification_code %}" class="btn btn-outline btn-sm">
+                  {% icon "download" "h-3.5 w-3.5" %}{% translate "Download" %}
                 </a>
                 {% if cert.is_valid %}
                   <details class="inline-block">
-                    <summary class="cursor-pointer text-xs font-medium text-red-600 hover:underline">
-                      {% translate "Revoke" %}
+                    <summary class="btn btn-ghost btn-sm cursor-pointer text-red-700">
+                      {% icon "ban" "h-3.5 w-3.5" %}{% translate "Revoke" %}
                     </summary>
-                    <form method="post" action="{% url 'certs_mgmt:revoke' cert.pk %}" class="mt-2 space-y-2">
+                    <form method="post" action="{% url 'certs_mgmt:revoke' cert.pk %}" class="mt-2 w-56 space-y-2">
                       {% csrf_token %}
-                      <textarea name="reason" rows="2" required placeholder="{% translate 'Reason' %}"
-                                class="w-48 rounded-lg border border-gray-300 p-2 text-xs text-gray-900
-                                       focus:border-primary-500 focus:ring-primary-500"></textarea>
-                      <button type="submit"
-                              class="rounded-lg bg-red-700 px-2.5 py-1 text-xs font-medium text-white hover:bg-red-800">
+                      <label for="revoke-reason-{{ cert.pk }}" class="sr-only">{% translate "Reason" %}</label>
+                      <textarea name="reason" id="revoke-reason-{{ cert.pk }}" rows="2" required
+                                placeholder="{% translate 'Reason' %}" class="input"></textarea>
+                      <button type="submit" class="btn btn-danger btn-sm w-full">
                         {% translate "Confirm revoke" %}
                       </button>
                     </form>
@@ -142,10 +126,10 @@
           </tr>
         {% empty %}
           <tr>
-            <td colspan="6" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "badge-check" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No certificates found." %}</span>
+            <td colspan="6">
+              <div class="empty-state">
+                {% icon "badge-check" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No certificates found." %}</span>
               </div>
             </td>
           </tr>

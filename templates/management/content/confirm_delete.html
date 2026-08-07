@@ -7,19 +7,20 @@
 {% blocktranslate with type=type_label asvar page_title %}Delete {{ type }}?{% endblocktranslate %}
 {% include "management/includes/page_header.html" with title=page_title parent_url=list_url parent_label=type_label %}
 
-<div class="max-w-lg rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-  <p class="text-sm text-gray-500">
-    {% blocktranslate %}Are you sure you want to delete <strong>{{ object }}</strong>? This action cannot be undone.{% endblocktranslate %}
-  </p>
+<div class="card max-w-lg">
+  <div class="alert alert-warning" role="alert">
+    <span class="mt-px flex-shrink-0">{% icon "exclamation" %}</span>
+    <div class="flex-1">
+      {% blocktranslate %}Are you sure you want to delete <strong>{{ object }}</strong>? This action cannot be undone.{% endblocktranslate %}
+    </div>
+  </div>
 
-  <form method="post" class="mt-6 flex items-center gap-3">
+  <form method="post" class="mt-6 flex flex-wrap items-center gap-3">
     {% csrf_token %}
-    <button type="submit"
-            class="inline-flex items-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm font-medium
-                   text-white hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-300">
-      {% translate "Delete" %}
+    <button type="submit" class="btn btn-danger">
+      {% icon "trash" "h-4 w-4" %}{% translate "Delete" %}
     </button>
-    <a href="{{ list_url }}" class="text-sm font-medium text-gray-500 hover:text-primary-700">{% translate "Cancel" %}</a>
+    <a href="{{ list_url }}" class="btn btn-outline">{% translate "Cancel" %}</a>
   </form>
 </div>
 {% endblock %}

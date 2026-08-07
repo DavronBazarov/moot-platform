@@ -12,95 +12,90 @@
 <div class="space-y-8">
   {% for row in rows %}
     <section>
-      <div class="mb-3 flex flex-wrap items-baseline justify-between gap-2">
-        <h2 class="text-lg font-semibold text-gray-900">{{ row.season }}</h2>
-        <span class="text-xs text-gray-500">{{ row.team_status_breakdown }}</span>
+      <div class="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="section-title">{{ row.season }}</h2>
+        <span class="text-sm font-semibold text-gray-500">{{ row.team_status_breakdown }}</span>
       </div>
-      <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
-        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div class="card">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-medium text-gray-500">{% translate "Teams" %}</p>
-              <p class="mt-1 text-xl font-bold text-gray-900">{{ row.teams_total }}</p>
+              <p class="text-sm font-semibold text-gray-500">{% translate "Teams" %}</p>
+              <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ row.teams_total }}</p>
             </div>
-            <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
-              {% icon "user-group" "h-4 w-4" %}
-            </span>
+            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-signature-sm
+                         bg-gradient-primary text-white">{% icon "user-group" "h-5 w-5" %}</span>
           </div>
         </div>
-        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
+        <div class="card">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-medium text-gray-500">{% translate "Countries" %}</p>
-              <p class="mt-1 text-xl font-bold text-gray-900">{{ row.countries_count }}</p>
+              <p class="text-sm font-semibold text-gray-500">{% translate "Countries" %}</p>
+              <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ row.countries_count }}</p>
             </div>
-            <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-blue-50 text-blue-700">
-              {% icon "globe-alt" "h-4 w-4" %}
-            </span>
+            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-signature-sm
+                         bg-primary-100 text-primary-700">{% icon "globe-alt" "h-5 w-5" %}</span>
           </div>
         </div>
-        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
+        <div class="card">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-medium text-gray-500">{% translate "Institutions" %}</p>
-              <p class="mt-1 text-xl font-bold text-gray-900">{{ row.institutions_count }}</p>
+              <p class="text-sm font-semibold text-gray-500">{% translate "Institutions" %}</p>
+              <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ row.institutions_count }}</p>
             </div>
-            <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
-              {% icon "office-building" "h-4 w-4" %}
-            </span>
+            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-signature-sm
+                         bg-secondary-500 text-gray-900">{% icon "office-building" "h-5 w-5" %}</span>
           </div>
         </div>
-        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
+        <div class="card">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-medium text-gray-500">{% translate "Memoranda submitted" %}</p>
-              <p class="mt-1 text-xl font-bold text-gray-900">{{ row.memorandum_submitted_count }}</p>
+              <p class="text-sm font-semibold text-gray-500">{% translate "Memoranda submitted" %}</p>
+              <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ row.memorandum_submitted_count }}</p>
             </div>
-            <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-700">
-              {% icon "document-text" "h-4 w-4" %}
-            </span>
+            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-signature-sm
+                         bg-green-100 text-green-800">{% icon "document-text" "h-5 w-5" %}</span>
           </div>
         </div>
-        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
+        <div class="card">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-medium text-gray-500">{% translate "Judges approved" %}</p>
-              <p class="mt-1 text-xl font-bold text-gray-900">{{ row.judges_approved }}</p>
+              <p class="text-sm font-semibold text-gray-500">{% translate "Judges approved" %}</p>
+              <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ row.judges_approved }}</p>
             </div>
-            <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-purple-50 text-purple-700">
-              {% icon "scale" "h-4 w-4" %}
-            </span>
+            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-signature-sm
+                         bg-primary-100 text-primary-700">{% icon "scale" "h-5 w-5" %}</span>
           </div>
         </div>
-        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
+        <div class="card">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-medium text-gray-500">{% translate "Rounds finalized" %}</p>
-              <p class="mt-1 text-xl font-bold text-gray-900">{{ row.rounds_finalized }}</p>
+              <p class="text-sm font-semibold text-gray-500">{% translate "Rounds finalized" %}</p>
+              <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ row.rounds_finalized }}</p>
             </div>
-            <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
-              {% icon "flag" "h-4 w-4" %}
-            </span>
+            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-signature-sm
+                         bg-amber-100 text-amber-800">{% icon "flag" "h-5 w-5" %}</span>
           </div>
         </div>
-        <div class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-          <div class="flex items-center justify-between gap-2">
+        <div class="card">
+          <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-medium text-gray-500">{% translate "Certificates issued" %}</p>
-              <p class="mt-1 text-xl font-bold text-gray-900">{{ row.certificates_issued }}</p>
+              <p class="text-sm font-semibold text-gray-500">{% translate "Certificates issued" %}</p>
+              <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ row.certificates_issued }}</p>
             </div>
-            <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-green-50 text-green-700">
-              {% icon "badge-check" "h-4 w-4" %}
-            </span>
+            <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-signature-sm
+                         bg-green-100 text-green-800">{% icon "badge-check" "h-5 w-5" %}</span>
           </div>
         </div>
       </div>
     </section>
-    {% if not forloop.last %}<hr class="border-gray-100">{% endif %}
   {% empty %}
-    <p class="rounded-lg border border-gray-200 bg-white px-4 py-10 text-center text-sm text-gray-400 shadow-sm">
-      {% translate "No seasons yet." %}
-    </p>
+    <div class="card">
+      <div class="empty-state">
+        {% icon "chart-bar" "h-9 w-9" %}
+        <span class="empty-state-text">{% translate "No seasons yet." %}</span>
+      </div>
+    </div>
   {% endfor %}
 </div>
 {% endblock %}

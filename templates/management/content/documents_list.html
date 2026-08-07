@@ -12,54 +12,51 @@
 {% translate "Search by title…" as search_placeholder %}
 {% include "management/includes/list_toolbar.html" with create_url=create_url create_label=create_label search_placeholder=search_placeholder %}
 
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
         <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Title" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Type" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Season" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Public" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Published at" %}</th>
-          <th scope="col" class="px-4 py-3 font-semibold"></th>
+          <th scope="col">{% translate "Title" %}</th>
+          <th scope="col">{% translate "Type" %}</th>
+          <th scope="col">{% translate "Season" %}</th>
+          <th scope="col">{% translate "Public" %}</th>
+          <th scope="col">{% translate "Published at" %}</th>
+          <th scope="col"><span class="sr-only">{% translate "Actions" %}</span></th>
         </tr>
       </thead>
-      <tbody class="divide-y divide-gray-100">
+      <tbody>
         {% for document in documents %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3">
-              <a href="{% url 'content_mgmt:documents_edit' document.pk %}" class="font-medium text-gray-900 hover:text-primary-700">
-                {{ document.title }}
-              </a>
+          <tr>
+            <td>
+              <a href="{% url 'content_mgmt:documents_edit' document.pk %}"
+                 class="cell-strong transition hover:text-primary-600">{{ document.title }}</a>
             </td>
-            <td class="px-4 py-3">{{ document.get_type_display }}</td>
-            <td class="px-4 py-3">{{ document.season|default:"—" }}</td>
-            <td class="px-4 py-3">
+            <td>{{ document.get_type_display }}</td>
+            <td>{{ document.season|default:"—" }}</td>
+            <td>
               {% if document.is_public %}
                 <span class="{% badge_class 'green' %}">{% translate "Public" %}</span>
               {% else %}
                 <span class="{% badge_class 'gray' %}">{% translate "Private" %}</span>
               {% endif %}
             </td>
-            <td class="px-4 py-3">{{ document.published_at|default:"—" }}</td>
-            <td class="px-4 py-3">
+            <td>{{ document.published_at|default:"—" }}</td>
+            <td>
               <div class="flex items-center justify-end gap-1">
-                <a href="{% url 'content_mgmt:documents_edit' document.pk %}"
-                   class="inline-flex justify-center rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+                <a href="{% url 'content_mgmt:documents_edit' document.pk %}" class="btn-icon"
                    title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-4 w-4" %}</a>
-                <a href="{% url 'content_mgmt:documents_delete' document.pk %}"
-                   class="inline-flex justify-center rounded-lg p-2 text-gray-500 hover:bg-red-50 hover:text-red-700"
+                <a href="{% url 'content_mgmt:documents_delete' document.pk %}" class="btn-icon btn-icon-danger"
                    title="{% translate 'Delete' %}">{% icon "trash" "h-4 w-4" %}</a>
               </div>
             </td>
           </tr>
         {% empty %}
           <tr>
-            <td colspan="6" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "document-text" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No documents yet." %}</span>
+            <td colspan="6">
+              <div class="empty-state">
+                {% icon "document-text" "h-9 w-9" %}
+                <span class="empty-state-text">{% translate "No documents yet." %}</span>
               </div>
             </td>
           </tr>

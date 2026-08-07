@@ -4,10 +4,10 @@
 {% block title %}{% translate "Notifications" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+<div class="mb-6 flex flex-wrap items-end justify-between gap-3">
   <div>
-    <h1 class="text-2xl font-bold tracking-tight text-gray-900">{% translate "Notifications" %}</h1>
-    <p class="mt-1 text-sm text-gray-500">
+    <h1 class="page-title">{% translate "Notifications" %}</h1>
+    <p class="mt-1.5 text-sm text-gray-500">
       {% if unread_count %}
         {% blocktranslate count counter=unread_count %}{{ counter }} unread{% plural %}{{ counter }} unread{% endblocktranslate %}
       {% else %}
@@ -18,46 +18,49 @@
   {% if unread_count %}
     <form method="post" action="{% url 'notifications:mark-all-read' %}">
       {% csrf_token %}
-      <button type="submit"
-              class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                     font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-                     focus:ring-primary-300">
-        {% translate "Mark all read" %}
+      <button type="submit" class="btn btn-primary">
+        {% icon "check" "h-4 w-4" %}{% translate "Mark all read" %}
       </button>
     </form>
   {% endif %}
 </div>
 
 {% if notifications %}
-  <ul class="space-y-3">
+  <ul class="grid grid-cols-1 gap-3">
     {% for notification in notifications %}
-      <li class="rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
-        <div class="flex items-start justify-between gap-3">
-          <div class="flex min-w-0 items-start gap-2">
-            {% if not notification.is_read %}
-              <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-blue-600" aria-hidden="true" title="{% translate 'Unread' %}"></span>
-            {% else %}
-              <span class="mt-1.5 h-2 w-2 shrink-0" aria-hidden="true"></span>
-            {% endif %}
-            <div class="min-w-0">
-              <p class="text-sm {% if not notification.is_read %}font-bold text-gray-900{% else %}font-medium text-gray-500{% endif %}">
+      {# Ro'yxat o'qilmaganlardan boshlanadi (selector tartibi) — chegarada ajratgich #}
+      {% ifchanged notification.is_read %}
+        {% if notification.is_read and not forloop.first %}
+          <li class="my-2 h-px bg-gray-200" aria-hidden="true"></li>
+        {% endif %}
+      {% endifchanged %}
+
+      <li class="{% if notification.is_read %}card-flat p-5{% else %}card border-l-4 border-l-primary-500 bg-primary-50/40{% endif %}">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              {% if not notification.is_read %}
+                <span class="{% badge_class 'primary' %}">{% translate "Unread" %}</span>
+              {% endif %}
+              <p class="min-w-0 text-sm {% if not notification.is_read %}font-bold text-gray-900{% else %}font-semibold text-gray-500{% endif %}">
                 {{ notification.title }}
               </p>
-              {% if notification.message %}
-                <p class="mt-1 text-sm text-gray-500">{{ notification.message }}</p>
+            </div>
+            {% if notification.message %}
+              <p class="mt-1.5 text-sm text-gray-500">{{ notification.message }}</p>
+            {% endif %}
+            <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-gray-400">
+              <span>{{ notification.created_at|date:"Y-m-d H:i" }}</span>
+              {% if notification.url %}
+                <a href="{{ notification.url }}"
+                   class="font-bold text-primary-600 hover:underline">{% translate "View" %}</a>
               {% endif %}
-              <div class="mt-2 flex items-center gap-3 text-xs text-gray-400">
-                <span>{{ notification.created_at|date:"Y-m-d H:i" }}</span>
-                {% if notification.url %}
-                  <a href="{{ notification.url }}" class="text-gray-600 hover:underline">{% translate "View" %}</a>
-                {% endif %}
-              </div>
             </div>
           </div>
           {% if not notification.is_read %}
             <form method="post" action="{% url 'notifications:mark-read' notification.pk %}" class="shrink-0">
               {% csrf_token %}
-              <button type="submit" class="text-xs text-gray-500 hover:underline">{% translate "Mark read" %}</button>
+              <button type="submit" class="btn btn-outline btn-sm">{% translate "Mark read" %}</button>
             </form>
           {% endif %}
         </div>
@@ -66,22 +69,19 @@
   </ul>
 
   {% if is_paginated %}
-    <nav class="mt-8 flex items-center justify-between text-sm" aria-label="{% translate 'Notifications pagination' %}">
+    <nav class="mt-8 flex items-center justify-between gap-3 text-sm"
+         aria-label="{% translate 'Notifications pagination' %}">
       <div>
         {% if page_obj.has_previous %}
-          <a href="?page={{ page_obj.previous_page_number }}"
-             class="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3
-                    py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-primary-700">
+          <a href="?page={{ page_obj.previous_page_number }}" class="btn btn-outline btn-sm">
             {% icon "chevron-left" "h-4 w-4" %}{% translate "Previous" %}
           </a>
         {% endif %}
       </div>
-      <p class="text-gray-500">{% blocktranslate with current=page_obj.number total=paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktranslate %}</p>
+      <p class="font-semibold text-gray-500">{% blocktranslate with current=page_obj.number total=paginator.num_pages %}Page {{ current }} of {{ total }}{% endblocktranslate %}</p>
       <div>
         {% if page_obj.has_next %}
-          <a href="?page={{ page_obj.next_page_number }}"
-             class="inline-flex items-center gap-1 rounded-lg border border-gray-300 bg-white px-3
-                    py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-primary-700">
+          <a href="?page={{ page_obj.next_page_number }}" class="btn btn-outline btn-sm">
             {% translate "Next" %}{% icon "chevron-right" "h-4 w-4" %}
           </a>
         {% endif %}
@@ -89,10 +89,10 @@
     </nav>
   {% endif %}
 {% else %}
-  <div class="rounded-lg border border-gray-200 bg-white px-4 py-10 shadow-sm">
-    <div class="flex flex-col items-center gap-2 text-gray-400">
-      {% icon "bell" "h-8 w-8" %}
-      <span class="text-sm">{% translate "No notifications yet." %}</span>
+  <div class="card">
+    <div class="empty-state">
+      {% icon "bell" "h-9 w-9" %}
+      <span class="empty-state-text">{% translate "No notifications yet." %}</span>
     </div>
   </div>
 {% endif %}

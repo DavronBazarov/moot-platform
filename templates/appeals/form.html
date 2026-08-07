@@ -5,14 +5,16 @@
 
 {% block content %}
 <div class="mx-auto max-w-2xl">
-  <h1 class="mb-6 text-2xl font-semibold tracking-tight text-gray-900">{% translate "Submit an appeal" %}</h1>
+  <header class="mb-6">
+    <p class="eyebrow">{% translate "Appeals" %}</p>
+    <h1 class="mt-1.5 page-title">{% translate "Submit an appeal" %}</h1>
+  </header>
 
   {# FR-APL-002: mandatory warning shown before the form, on every load. #}
-  <div class="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm
-              text-amber-800" role="alert">
+  <div class="alert alert-warning" role="alert">
     <span class="mt-px flex-shrink-0">{% icon "exclamation" %}</span>
     <div class="flex-1">
-      <p class="font-medium">{% translate "Please read before submitting:" %}</p>
+      <p class="font-bold">{% translate "Please read before submitting:" %}</p>
       <p class="mt-1">
         {% translate "Appeals against a judge's legal position or score are not accepted. Appeals may only report procedural violations or irregularities — for example a rule breach, an anonymity breach, or an administrative error." %}
       </p>
@@ -20,45 +22,40 @@
   </div>
 
   {% if form.non_field_errors %}
-    <div class="mb-4 flex items-start gap-3 rounded-lg border border-red-200 bg-red-50 p-4 text-sm
-                text-red-800" role="alert">
+    <div class="alert alert-error mt-4" role="alert">
       <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
-      <div class="flex-1 font-medium">
+      <div class="flex-1">
         {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
       </div>
     </div>
   {% endif %}
 
-  <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
-    <form method="post" enctype="multipart/form-data" class="space-y-5" novalidate>
-      {% csrf_token %}
+  <form method="post" enctype="multipart/form-data" class="mt-6 space-y-6" novalidate>
+    {% csrf_token %}
+
+    <div class="card-signature space-y-5">
       {% for field in form %}
         {% include "teams/_form_field.html" %}
       {% endfor %}
+    </div>
 
+    <div class="card space-y-2">
+      <h2 class="card-title">{% translate "Evidence files (optional)" %}</h2>
       <div>
-        <label class="mb-2 block text-sm font-medium text-gray-900">
-          {% translate "Evidence files (optional)" %}
-        </label>
-        <input type="file" name="evidence" multiple
-               class="block w-full cursor-pointer rounded-lg border border-gray-300 bg-gray-50 text-sm
-                      text-gray-900 file:mr-4 file:border-0 file:bg-gray-100 file:px-4 file:py-2.5
-                      file:text-sm file:font-medium file:text-gray-700 hover:file:bg-gray-200">
-        <p class="mt-1 text-xs text-gray-500">{% translate "You may attach one or more supporting files." %}</p>
+        <label for="appeal-evidence" class="label">{% translate "Files" %}</label>
+        <input type="file" name="evidence" id="appeal-evidence" multiple class="input-file">
+        <p class="help">{% translate "You may attach one or more supporting files." %}</p>
       </div>
+    </div>
 
-      <div class="flex items-center gap-4">
-        <button type="submit"
-                class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-                       font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-                       focus:ring-primary-300">
-          {% translate "Submit appeal" %}
-        </button>
-        <a href="{% url 'appeals:list' %}" class="text-sm text-gray-500 hover:text-gray-700">
-          {% translate "Cancel" %}
-        </a>
-      </div>
-    </form>
-  </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <button type="submit" class="btn btn-primary btn-lg">
+        {% icon "flag" "h-5 w-5" %}{% translate "Submit appeal" %}
+      </button>
+      <a href="{% url 'appeals:list' %}" class="btn btn-ghost">
+        {% translate "Cancel" %}
+      </a>
+    </div>
+  </form>
 </div>
 {% endblock %}
