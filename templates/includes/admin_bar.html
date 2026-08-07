@@ -1,0 +1,28 @@
+{% load i18n ui %}
+{% comment %}
+Ochiq saytda faqat administratorga ko'rinadigan ingichka chiziq.
+Sayt kontenti EMAS — sariq fon bilan ataylab ajratiladi, tashrifchi ko'radigan
+dizaynga qo'shilib ketmasin.
+
+Ko'rinish himoya emas (TZ §18.2): har bir havola nishoni serverda ruxsat
+tekshiradi. Bu shunchaki "qayerdan tahrirlanadi" degan savolga javob.
+{% endcomment %}
+{% if user.is_authenticated and user.is_management_staff %}
+  <div class="admin-bar" role="complementary" aria-label="{% translate 'Administrator tools' %}">
+    <span class="inline-flex items-center gap-1.5">
+      {% icon "shield-check" "h-4 w-4" %}
+      {% translate "You are viewing the site as an administrator" %}
+    </span>
+    <a href="{% url 'common:management-dashboard' %}">
+      {% icon "view-grid" "h-4 w-4" %}{% translate "Management panel" %}
+    </a>
+    {% if user.is_site_admin %}
+      <a href="{% url 'content_mgmt:site_settings' %}">
+        {% icon "adjustments" "h-4 w-4" %}{% translate "Site settings" %}
+      </a>
+    {% endif %}
+    <span class="ml-auto text-gray-700">
+      {% translate "Pencil icons open the matching form in the language you are viewing." %}
+    </span>
+  </div>
+{% endif %}

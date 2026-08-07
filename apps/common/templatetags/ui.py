@@ -11,8 +11,11 @@ Ishlatish:
 import markdown as markdown_lib
 import nh3
 from django import template
+from django.urls import reverse
 from django.utils.html import escape
 from django.utils.safestring import mark_safe
+from django.utils.translation import get_language
+from django.utils.translation import gettext as _
 
 from apps.common.badges import badge
 from apps.common.templatetags.icons import ICON_VIEWBOX, ICONS
@@ -73,6 +76,40 @@ def badge_class(color: str = "gray") -> str:
 def status_badge(color: str) -> str:
     """`{{ 'green'|status_badge }}` ko'rinishida ishlatish uchun."""
     return badge(color)
+
+
+@register.simple_tag(takes_context=True)
+def edit_link(context, url_name: str, *args, label: str = "") -> str:
+    """Ochiq sahifada administratorga ko'rinadigan "Tahrirlash" qalamchasi.
+
+        {% edit_link 'content_mgmt:news_edit' news.pk %}
+
+    Joriy til `?lang=` bilan uzatiladi: `/ru/about/` da bosilsa, forma darhol
+    rus tilidagi maydonni ochadi. 3 tilli tahrirlashni ishlaydigan qiladigan
+    asosiy detal shu — noto'g'ri matnni ko'rgan joyingizdan o'sha tilning
+    maydoniga tushasiz.
+
+    Ko'rinish himoya EMAS (TZ §18.2) — nishon view `RoleRequiredMixin` bilan
+    qo'riqlangan. Bu shunchaki qulaylik.
+
+    ⚠️ Faqat ochiq kontent sahifalarida ishlatiladi. Hakamga ko'rinadigan
+    sahifalarda (judges/, oral_rounds/, written_evaluations/, memorandums/)
+    hech qachon — anonimlik chegarasi (TZ §18.3).
+    """
+    user = getattr(context.get("request"), "user", None)
+    if user is None or not user.is_authenticated or not user.is_management_staff:
+        return ""
+
+    url = reverse(url_name, args=args)
+    language = get_language()
+    if language:
+        url = f"{url}?lang={language}"
+
+    text = label or _("Edit")
+    return mark_safe(  # noqa: S308 — `url` reverse'dan, matn ekranlangan
+        f'<a href="{escape(url)}" class="btn-edit-inline" data-edit-link>'
+        f"{icon('pencil-alt', 'h-4 w-4')}{escape(text)}</a>"
+    )
 
 
 @register.filter(name="markdown")

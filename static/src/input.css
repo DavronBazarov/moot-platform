@@ -234,6 +234,27 @@
         @apply hover:bg-red-50 hover:text-red-700 focus:ring-red-200;
     }
 
+    /* ═══ Admin qatlami ══════════════════════════════════════════════════
+       Ochiq saytda faqat administratorga ko'rinadigan tahrirlash elementlari.
+       Ular sayt kontenti EMAS — shuning uchun sariq aksent va uzuq chegara
+       bilan mazmundan ataylab ajratiladi, tashrifchi ko'radigan dizaynga
+       qo'shilib ketmasin.                                                  */
+    .btn-edit-inline {
+        @apply inline-flex items-center gap-1.5 rounded-full border border-dashed
+               border-secondary-600 bg-secondary-50 px-2.5 py-1 text-xs font-bold
+               text-gray-900 opacity-75 transition
+               hover:bg-secondary-300 hover:opacity-100
+               focus:outline-none focus:ring-4 focus:ring-secondary-300;
+    }
+    .admin-bar {
+        @apply flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-secondary-600
+               bg-secondary-100 px-4 py-1.5 text-xs font-bold text-gray-900
+               sm:px-6 lg:px-10 2xl:px-16;
+    }
+    .admin-bar a {
+        @apply inline-flex items-center gap-1.5 hover:underline;
+    }
+
     /* ═══ Yuzalar ════════════════════════════════════════════════════════ */
     .card {
         @apply rounded-2xl border border-gray-200 bg-white p-5 shadow-soft sm:p-6;
