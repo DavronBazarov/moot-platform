@@ -5,7 +5,7 @@
 
 {% block layout %}
   <header class="sticky top-0 z-30 border-b border-gray-200/80 bg-white/90 backdrop-blur">
-    <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <div class="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10 2xl:px-16">
       <a href="{% url 'home' %}" class="flex items-center gap-3">
         <img src="{% static 'img/logo_uz-512.png' %}" alt="{% translate 'Tashkent State University of Law' %}"
              class="h-10 w-10">
@@ -97,14 +97,14 @@
     </div>
   </header>
 
-  <main class="mx-auto w-full max-w-[1600px] flex-1 px-4 py-8 sm:px-6 lg:px-8">
+  <main class="w-full flex-1 px-4 py-8 sm:px-6 lg:px-10 2xl:px-16">
     {% include "includes/messages.html" %}
     {% block content %}{% endblock %}
   </main>
 
   <footer class="mt-8 border-t border-gray-200 bg-white">
-    <div class="mx-auto flex max-w-[1600px] flex-col items-center justify-between gap-3 px-4 py-8
-                text-sm text-gray-500 sm:flex-row sm:px-6 lg:px-8">
+    <div class="flex w-full flex-col items-center justify-between gap-3 px-4 py-8
+                text-sm text-gray-500 sm:flex-row sm:px-6 lg:px-10 2xl:px-16">
       <span class="font-medium">{% translate "Tashkent State University of Law" %} — International Digital Law Moot</span>
       <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-semibold">
         <a href="{% url 'content:rules' %}" class="hover:text-primary-600">{% translate "Rules" %}</a>
