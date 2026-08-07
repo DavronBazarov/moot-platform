@@ -20,7 +20,7 @@ test:
 	docker compose run --rm web pytest
 
 check:
-	docker compose run --rm web sh -c "ruff check . && ruff format --check . && python manage.py makemigrations --check --dry-run && python scripts/i18n_validate.py && pytest"
+	docker compose run --rm web sh -c "ruff check . && ruff format --check . && python manage.py makemigrations --check --dry-run && python scripts/i18n_validate.py && python scripts/check_icons.py && pytest"
 
 # Yangi/o'zgargan matnlarni .po ga yig'adi (tarjimasizlari bo'sh qoladi)
 messages:

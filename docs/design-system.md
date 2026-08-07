@@ -1,268 +1,146 @@
 # Design system
 
-The interface is adapted from the **Flowbite Admin Dashboard** template (MIT) —
-plain HTML, Tailwind 4, vanilla JS, which is exactly our stack. This page is the
-reference for writing or converting any template.
+The whole look of the platform is defined in **one file**: `static/src/input.css`.
+Templates use semantic classes (`btn`, `card`, `table`) rather than long utility
+chains, so changing a button radius or the accent colour is a one-line edit
+instead of a sweep across 122 templates.
 
-Never invent a new visual language. If a pattern below covers the case, use it
-verbatim. If it does not, take the nearest pattern from
-`/home/dev1/flowbite-admin-dashboard/` and keep its classes.
+Read this before writing or changing any template.
+
+## Where things live
+
+| Concern | File |
+|---|---|
+| Colour, type, shadows, component classes | `static/src/input.css` |
+| Form widget classes | `apps/common/form_styles.py` (names only — CSS defines the look) |
+| Status badge palette | `apps/common/badges.py` (used by both `{% badge_class %}` and views) |
+| Icons | `apps/common/templatetags/icons.py` + the `{% icon %}` tag |
+
+Tailwind scans `templates/**`, `apps/**/templates/**`, `apps/**/*.py` and the
+Flowbite package. The Python entry matters: classes coming from `form_styles.py`
+and the badge palettes would otherwise never reach the stylesheet.
 
 ## Tokens
 
 | Token | Value | Use |
 |---|---|---|
-| `primary-700` | `#252574` | Primary button background, active icon |
-| `primary-800` | `#1d1d5d` | Primary button hover |
-| `primary-50` / `primary-100` | tints | Active nav item, badges, soft panels |
-| `primary-900` | `#181849` | TSUL brand navy — logo-adjacent surfaces only |
-| Page background | `bg-gray-50` | Set by the layout, do not repeat |
-| Surface | `bg-white border border-gray-200 rounded-lg shadow-sm` | Every card/panel |
-| Body text | `text-gray-500` | Secondary text |
-| Headings | `text-gray-900` | Titles, table cell emphasis |
-| Radius | `rounded-lg` | Cards, buttons, inputs. `rounded-full` only for pills |
-| Font | Inter (`font-sans`, default) | `font-mono` for anonymous codes only |
+| `primary-500` | `#246BFD` | Accent: primary buttons, active nav, links |
+| `primary-600` | `#1E58CF` | Hover, and link text where contrast matters |
+| `primary-100` | `#E9F0FF` | Soft accent surfaces, badges |
+| `secondary-500` | `#FFD300` | Secondary call to action, highlight |
+| `gray-900 … gray-50` | `#212121 … #FAFAFA` | Text, borders, page ground |
+| `green-500` `amber-500` `red-500` | `#07BD74` `#FACC15` `#F75555` | Status **fills** |
+| `green-800` `amber-800` `red-800` | derived | Status **text** — the fills fail contrast |
+| `dark-1/2/3` | `#181A20` `#1F222A` `#35383F` | The operator timer screen only |
 
-Colour is carried by `primary-*`, never by `slate-*`. **Any `slate-*` class you
-find is old styling — replace it with the `gray-*` equivalent.**
+Fonts: **Urbanist** for Latin, **Inter** for Cyrillic. Urbanist has no Cyrillic
+coverage and the interface is served in Russian, so both are declared with
+`unicode-range` and the browser switches per glyph.
 
-## Page shells
+Contrast is why the status scale has two halves: `#07BD74` on white is 2.46 : 1
+and `#FACC15` is 1.53 : 1, both far below the 4.5 : 1 needed for text. Use the
+fill for surfaces and the 800 step for any label sitting on it — `#045E3A` on
+`#E1F7EE` is 7.03 : 1.
 
-Public page:
+## Component classes
 
-```django
-{% extends "base.html" %}
-{% load i18n ui %}
-
-{% block title %}{% translate "Results" %} — International Digital Law Moot{% endblock %}
-
-{% block content %}
-  <h1 class="text-2xl font-bold tracking-tight text-gray-900">{% translate "Results" %}</h1>
-  ...
-{% endblock %}
-```
-
-Admin page — always open with the breadcrumb header:
-
-```django
-{% extends "management/base.html" %}
-{% load i18n ui %}
-
-{% block title %}{% translate "Teams" %} — {% translate "Management" %}{% endblock %}
-
-{% block management_content %}
-  {% translate "Teams" as page_title %}
-  {% include "management/includes/page_header.html" with title=page_title %}
-  ...
-{% endblock %}
-```
-
-With a parent level:
-
-```django
-{% translate "Teams" as parent_label %}{% url 'teams_mgmt:list' as parent_url %}
-{% include "management/includes/page_header.html" with title=team.name parent_url=parent_url parent_label=parent_label %}
-```
-
-## Components
-
-### Card
+Buttons — pills; the primary one carries the gradient.
 
 ```html
-<div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
-  <h2 class="text-lg font-semibold text-gray-900">Title</h2>
-  <p class="mt-1 text-sm text-gray-500">Supporting copy.</p>
-</div>
+<button class="btn btn-primary">Save</button>
+<button class="btn btn-outline">Cancel</button>
+<button class="btn btn-secondary">Highlighted action</button>
+<button class="btn btn-danger">Delete</button>
+<a class="btn btn-primary btn-sm">Small</a>
+<a class="btn btn-primary btn-lg">Large</a>
+<a class="btn-icon" title="Edit">{% icon "pencil-alt" "h-4 w-4" %}</a>
+<a class="btn-icon btn-icon-danger" title="Delete">{% icon "trash" "h-4 w-4" %}</a>
 ```
 
-### Buttons
+Surfaces:
 
 ```html
-<!-- primary -->
-<button class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-4 py-2.5 text-sm
-               font-medium text-white hover:bg-primary-800 focus:outline-none focus:ring-4
-               focus:ring-primary-300">…</button>
-
-<!-- secondary -->
-<button class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5
-               text-sm font-medium text-gray-900 hover:bg-gray-100 focus:outline-none
-               focus:ring-4 focus:ring-gray-200">…</button>
-
-<!-- destructive -->
-<button class="inline-flex items-center gap-2 rounded-lg bg-red-700 px-4 py-2.5 text-sm font-medium
-               text-white hover:bg-red-800 focus:outline-none focus:ring-4 focus:ring-red-300">…</button>
-
-<!-- large call to action (public pages) -->
-<a class="inline-flex items-center gap-2 rounded-lg bg-primary-700 px-6 py-3 text-base font-medium
-          text-white hover:bg-primary-800 focus:ring-4 focus:ring-primary-300">…</a>
+<div class="card">…</div>              <!-- rounded-2xl, standard panel -->
+<div class="card-signature">…</div>    <!-- 0/32/32/32 — hero and stat surfaces -->
+<div class="card-flat">…</div>         <!-- no padding, for media cards -->
+<h2 class="card-title">…</h2><p class="card-sub">…</p>
 ```
 
-Icon-only action inside a table row:
+The asymmetric radius is the system's signature. Use it on hero panels, stat
+tiles and the one thing a page is about — not on every card.
+
+Tables:
 
 ```django
-<a class="inline-flex justify-center rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
-   title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-4 w-4" %}</a>
-```
-
-### Table
-
-```django
-<div class="overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
-  <div class="overflow-x-auto">
-    <table class="w-full text-left text-sm text-gray-500">
-      <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-700">
-        <tr>
-          <th scope="col" class="px-4 py-3 font-semibold">{% translate "Name" %}</th>
-        </tr>
-      </thead>
-      <tbody class="divide-y divide-gray-100">
-        {% for row in rows %}
-          <tr class="hover:bg-gray-50">
-            <td class="px-4 py-3">
-              <a href="…" class="font-medium text-gray-900 hover:text-primary-700">{{ row.name }}</a>
-            </td>
-          </tr>
-        {% empty %}
-          <tr>
-            <td colspan="N" class="px-4 py-10 text-center">
-              <div class="flex flex-col items-center gap-2 text-gray-400">
-                {% icon "user-group" "h-8 w-8" %}
-                <span class="text-sm">{% translate "No teams found." %}</span>
-              </div>
-            </td>
-          </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
-</div>
+<div class="table-wrap"><div class="table-scroll">
+  <table class="table">
+    <thead><tr><th scope="col">Name</th></tr></thead>
+    <tbody>
+      <tr><td><a class="cell-strong">…</a></td><td class="cell-code">IDL-2026-A0417</td></tr>
+      {% empty %}
+      <tr><td colspan="N">
+        <div class="empty-state">{% icon "user-group" "h-9 w-9" %}
+          <span class="empty-state-text">{% translate "No teams found." %}</span></div>
+      </td></tr>
+    </tbody>
+  </table>
+</div></div>
 {% include "management/includes/pagination.html" %}
 ```
 
-The table must stay inside `overflow-x-auto` so the page never scrolls sideways.
-
-### Badges
-
-Use the tag rather than hand-written classes:
+Forms — **never write input classes in a template**; `form_styles.py` supplies
+them. Add positioning utilities only: `class="input pl-10"`.
 
 ```django
-<span class="{% badge_class 'green' %}">{% translate "Approved" %}</span>
-```
-
-Colours: `gray` (neutral/draft), `primary` (informational), `green` (approved,
-published, passed), `red` (rejected, disqualified, revoked, hard deadline),
-`amber` (pending, in progress, flagged), `blue`, `purple`.
-
-### Forms
-
-Input classes come from `apps/common/form_styles.py` — **never write input
-classes in a template**. Render fields through the shared partials:
-
-```django
-<form method="post" class="space-y-5">
-  {% csrf_token %}
-  {% include "management/includes/form_fields.html" %}
-  <button type="submit" class="…primary button…">{% translate "Save" %}</button>
-</form>
-```
-
-For hand-laid-out forms, wrap each field with the app's `_form_field.html`
-partial (`teams/`, `judges/`) or copy this shape:
-
-```django
-<label for="{{ field.id_for_label }}" class="mb-2 block text-sm font-medium text-gray-900">
-  {{ field.label }}
-</label>
+<label for="{{ field.id_for_label }}" class="label">{{ field.label }}</label>
 {{ field }}
-<p class="mt-1 text-xs text-gray-500">{{ field.help_text }}</p>
-<p class="mt-1 text-xs font-medium text-red-600">{{ error }}</p>
+<p class="help">{{ field.help_text }}</p>
+<p class="field-error">{{ error }}</p>
 ```
 
-Form card on public pages: `mx-auto max-w-2xl rounded-lg border border-gray-200 bg-white p-6 shadow-sm sm:p-8`.
+Other: `dl` / `dl-label` / `dl-value` for detail pages · `alert alert-info|success|warning|error`
+· `page-title` / `section-title` / `eyebrow` · `nav-item` / `nav-sub` for the sidebar.
 
-### Definition list (detail pages)
-
-```html
-<dl class="grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2">
-  <div>
-    <dt class="text-xs font-medium uppercase tracking-wide text-gray-400">Label</dt>
-    <dd class="mt-1 text-sm text-gray-900">Value</dd>
-  </div>
-</dl>
-```
-
-### Alerts
-
-Django messages render through `includes/messages.html` — already styled, do not
-duplicate. For inline notices:
-
-```django
-<div class="flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm
-            text-amber-800" role="alert">
-  <span class="mt-px flex-shrink-0">{% icon "exclamation" %}</span>
-  <div class="flex-1 font-medium">{% translate "…" %}</div>
-</div>
-```
-
-Swap `amber` for `red` / `green` / `primary` with the matching icon
-(`x-circle`, `check-circle`, `information-circle`).
-
-### Stat card
-
-```django
-<div class="rounded-lg border border-gray-200 bg-white p-5 shadow-sm">
-  <div class="flex items-start justify-between">
-    <div>
-      <p class="text-sm font-medium text-gray-500">{% translate "Teams" %}</p>
-      <p class="mt-2 text-3xl font-bold text-gray-900">{{ count }}</p>
-    </div>
-    <span class="flex h-11 w-11 items-center justify-center rounded-lg bg-primary-50 text-primary-700">
-      {% icon "user-group" "h-6 w-6" %}
-    </span>
-  </div>
-</div>
-```
-
-### Interactive widgets (Flowbite JS is loaded globally)
-
-Dropdown: `data-dropdown-toggle="id"` on the button, `<div id="id" class="z-50 hidden …">`.
-Modal: `data-modal-target="id"` / `data-modal-toggle="id"`.
-Collapse: `data-collapse-toggle="id"`.
-Tabs, tooltips, drawers: same attribute style — see the Flowbite template.
+Extra utilities: `rounded-signature`, `rounded-signature-sm`, `bg-gradient-primary`,
+`bg-gradient-success`, `bg-gradient-warning`, `bg-gradient-danger`,
+`bg-gradient-dark`, `shadow-soft`, `shadow-lift`.
 
 ## Icons
 
 ```django
 {% load ui %}
-{% icon "user-group" %}                    {# default h-5 w-5 #}
-{% icon "check-circle" "h-4 w-4 text-green-600" %}
+{% icon "user-group" %}                      {# default h-5 w-5 #}
+{% icon "check-circle" "h-4 w-4 text-green-700" %}
 ```
 
-Names come from Heroicons v1 solid (`apps/common/templatetags/icons.py`).
-An unknown name renders nothing rather than breaking the page. Common picks:
-`user-group` teams · `scale` judges · `document-text` memoranda ·
-`folder-open` case · `annotation` clarifications · `clock` deadlines/timer ·
-`chart-bar` results · `badge-check` certificates · `shield-check` audit ·
-`collection` seasons · `office-building` institutions · `newspaper` news ·
-`clipboard-list` evaluation · `bell` notifications · `download` / `cloud-upload`
-files · `search` `filter` `plus` `pencil-alt` `trash` `check` `x`
-`chevron-down` `chevron-right` `arrow-left` `arrow-right` `eye` `external-link`.
+Iconsax bold, 24×24. Names are the project's own and stay stable even though the
+underlying set changed — `apps/common/templatetags/icons.py` is generated, not
+hand-edited. An unknown name renders nothing rather than breaking the page, so
+`scripts/check_icons.py` runs inside `make check` to catch typos.
 
-## Rules when converting an existing template
+## Reference pages
+
+Copy from these rather than inventing a variation:
+
+- `templates/home.html` — gradient hero, deadlines card
+- `templates/accounts/login.html` — centred form card
+- `templates/management/dashboard.html` — gradient panel, stat tiles, quick links
+- `templates/management/teams/list.html` — breadcrumb, filter bar, table, empty state
+
+## Rules
 
 1. **Change presentation only.** Every `{% translate %}`, `{% blocktranslate %}`,
-   `{% url %}`, `{% if %}`, `{% for %}`, HTMX attribute, form field, CSRF token
-   and variable must survive unchanged. Same content, new clothes.
-2. **Do not alter English source strings** — they are `msgid`s with translations
-   already written. Adding a *new* string is fine; it gets translated later.
-3. Replace every `slate-*` with the `gray-*` equivalent; `rounded-md` → `rounded-lg`;
-   plain bordered panels → the card pattern with `shadow-sm`.
-4. Buttons and links that trigger actions get the button classes above; keep
-   `<form method="post">` + `{% csrf_token %}` exactly as they are.
-5. **No `dark:` classes.** The platform is light-only; a half-finished dark mode
-   is worse than none.
-6. Never touch `_base.html`, `base.html`, `management/base.html`,
-   `management/includes/sidebar.html`, `includes/messages.html`,
-   `includes/language_switcher.html`, `includes/nav_link.html` — they are done.
-7. Do not add JavaScript. Flowbite data attributes cover dropdowns/modals/tabs.
-8. Keep the page working without images: this project has no stock photography.
+   `{% url %}`, form field, CSRF token and control-flow tag must survive intact.
+   Source strings are `msgid`s with translations already written.
+2. **Do not touch the JavaScript hooks**: `.criterion-input`, `#eval-total`, the
+   `#upload-*` ids, and the entire operator timer contract (`#operator-root`,
+   `.segment-*`, `.timer-action-btn`, its `data-*` attributes and script).
+3. Flowbite needs its `data-*` ↔ `id` pairs and the initial `class="hidden"`.
+4. `<select onchange="this.form.submit()">` must stay inside its `<form>`.
+5. **Anonymity** (TZ §18.3): team and institution names never appear on
+   judge-facing or public competition pages — not in text, and not in `title`,
+   `alt`, `aria-label` or `data-*`. Only the anonymous code, in `cell-code`.
+6. No `dark:` classes; the interface is light-only. The operator timer is dark by
+   using the `dark-1/2/3` tokens directly, because it is projected in the room.
+7. Never re-introduce `slate-*`, `rounded-md`, or hand-written button/card/input
+   utility chains.

@@ -8,10 +8,11 @@ Reja va progress: `PLAN.md` (100 vazifa, 12 faza) — vazifa bajarilganda checkb
 
 - Python 3.13 · Django 5.2 LTS (`Django>=5.2,<5.3`) · PostgreSQL 17 · psycopg3
 - Frontend: **faqat** Django Templates + HTMX 2 + Tailwind CSS 4 CLI + vanilla JS. **React/Vue/SPA/DRF API TAQIQLANADI** (TZ §14.2, §26)
-- Dizayn: **Flowbite Admin Dashboard** tizimi (MIT). Shablon yozishdan oldin
-  `docs/design-system.md` ni o'qi — tokenlar, layoutlar, komponent naqshlari shunda.
-  Yangi vizual til o'ylab topilmaydi; ikonka `{% icon %}`, nishon `{% badge_class %}`,
-  input sinflari `apps/common/form_styles.py` dan. `slate-*` va `dark:` ishlatilmaydi.
+- Dizayn: butun ko'rinish **`static/src/input.css`** dagi komponent qatlamidan keladi.
+  Shablon yozishdan oldin `docs/design-system.md` ni o'qi. Shablonda uzun utility
+  zanjiri emas, ma'noli sinf yoziladi: `btn btn-primary`, `card`, `table`, `input`.
+  Ikonka `{% icon %}` (Iconsax), nishon `{% badge_class %}`, input sinflari
+  `apps/common/form_styles.py` dan. `slate-*`, `rounded-md`, `dark:` ishlatilmaydi.
 - Celery + Redis (fon vazifalari), ClamAV (fayl skan), WeasyPrint (PDF), private storage
 - UI **3 tilli**: `uz` (asosiy, prefikssiz `/`), `ru` (`/ru/`), `en` (`/en/`).
   Manba matnlar (msgid) **ingliz tilida** yoziladi, tarjimalar `locale/<til>/LC_MESSAGES/django.po` da.

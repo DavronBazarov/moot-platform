@@ -1,19 +1,25 @@
 Third-party assets bundled with this project
 ============================================
 
+Iconsax — https://github.com/lusaxweb/iconsax
+    MIT License, Copyright (c) Vuesax.
+    The bold 24x24 set is embedded in `apps/common/templatetags/icons.py`.
+    Icon names in templates are the project's own; the mapping to Iconsax names
+    lives in the generation step recorded in that file's header.
+
 Flowbite — https://github.com/themesberg/flowbite
     MIT License, Copyright (c) 2023 Bergside Inc.
-    `static/js/vendor/flowbite.min.js` is redistributed unmodified.
-    The interface design (navbar/sidebar layout, cards, tables, forms, buttons,
-    badges) is adapted from the Flowbite Admin Dashboard template, also MIT.
+    `static/js/vendor/flowbite.min.js` is redistributed unmodified and provides
+    the dropdown, collapse and drawer behaviour.
 
-Heroicons v1 — https://github.com/tailwindlabs/heroicons
-    MIT License, Copyright (c) 2020 Refactoring UI Inc.
-    The solid 20x20 set is embedded in `apps/common/templatetags/icons.py`.
+Urbanist — https://github.com/coreyhu/Urbanist
+    SIL Open Font License 1.1, Copyright (c) The Urbanist Project Authors.
+    Variable woff2 subsets (latin, latin-ext) in `static/fonts/`.
 
 Inter — https://github.com/rsms/inter
     SIL Open Font License 1.1, Copyright (c) 2016 The Inter Project Authors.
-    Variable woff2 subsets in `static/fonts/`.
+    Variable woff2 subsets in `static/fonts/`; carries Cyrillic, which Urbanist
+    does not cover.
 
 htmx — https://github.com/bigskysoftware/htmx
     Zero-Clause BSD. `static/js/vendor/htmx.min.js`.

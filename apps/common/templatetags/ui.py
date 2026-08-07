@@ -12,7 +12,7 @@ from django.utils.html import escape
 from django.utils.safestring import mark_safe
 
 from apps.common.badges import badge
-from apps.common.templatetags.icons import ICONS
+from apps.common.templatetags.icons import ICON_VIEWBOX, ICONS
 
 register = template.Library()
 
@@ -30,7 +30,7 @@ def icon(name: str, css: str = DEFAULT_ICON_CLASS) -> str:
     if body is None:
         return ""
     return mark_safe(  # noqa: S308 — `body` ishlab chiquvchi nazoratidagi doimiy, `css` ekranlangan
-        f'<svg class="{escape(css)}" fill="currentColor" viewBox="0 0 20 20" '
+        f'<svg class="{escape(css)}" fill="currentColor" viewBox="{ICON_VIEWBOX}" '
         f'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">{body}</svg>'
     )
 
