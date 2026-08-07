@@ -3,6 +3,7 @@ from decimal import Decimal
 from django.db import models, transaction
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.i18n_fields import TranslatedText
 from apps.common.models import BaseModel
 
 
@@ -70,14 +71,23 @@ class DeadlineType(models.TextChoices):
 
 
 class SeasonDeadline(BaseModel):
-    """TZ FR-SEA-003: mavsumga bog'liq muddat (deadline)."""
+    """TZ FR-SEA-003: mavsumga bog'liq muddat (deadline).
+
+    `description` is rendered on the PUBLIC `/calendar/` page, so it is stored
+    per language and read back through `TranslatedText`. `type` needs no such
+    treatment — `DeadlineType` labels are already `gettext_lazy` strings.
+    """
 
     season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="deadlines")
     type = models.CharField(max_length=30, choices=DeadlineType.choices)
     starts_at = models.DateTimeField(null=True, blank=True)
     ends_at = models.DateTimeField()
     is_hard_deadline = models.BooleanField(default=True)
-    description = models.TextField(blank=True)
+    description_uz = models.TextField(_("Description (Uzbek)"), blank=True)
+    description_ru = models.TextField(_("Description (Russian)"), blank=True)
+    description_en = models.TextField(_("Description (English)"), blank=True)
+
+    description = TranslatedText("description")
 
     class Meta:
         unique_together = ("season", "type")

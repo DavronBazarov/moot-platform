@@ -1,6 +1,7 @@
 from django import forms
 
 from apps.common.form_styles import CHECKBOX_CLASSES, INPUT_CLASSES
+from apps.common.i18n_fields import translated_field_names
 from apps.competitions.models import Season, SeasonDeadline
 
 DATETIME_LOCAL_ATTRS = {"type": "datetime-local"}
@@ -46,11 +47,20 @@ class SeasonForm(TailwindFormMixin, forms.ModelForm):
 class SeasonDeadlineForm(TailwindFormMixin, forms.ModelForm):
     class Meta:
         model = SeasonDeadline
-        fields = ["type", "starts_at", "ends_at", "is_hard_deadline", "description"]
+        fields = [
+            "type",
+            "starts_at",
+            "ends_at",
+            "is_hard_deadline",
+            *translated_field_names("description"),
+        ]
         widgets = {
-            "description": forms.Textarea(attrs={"rows": 3}),
             "starts_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
             "ends_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
+            **{
+                name: forms.Textarea(attrs={"rows": 3})
+                for name in translated_field_names("description")
+            },
         }
 
     def __init__(self, *args, **kwargs):

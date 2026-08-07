@@ -28,5 +28,5 @@ def published_awards(season: Season) -> QuerySet[Award]:
     return (
         Award.objects.filter(season=season, is_published=True)
         .select_related("team", "team_member")
-        .order_by("type", "title")
+        .order_by("type", "title_uz")
     )

@@ -10,6 +10,7 @@ service yet (plain CRUD via the management UI, like `RoundStage`/`Venue` in
 
 from django.contrib import admin
 
+from apps.common.i18n_fields import translated_search_fields
 from apps.results.models import Award, TeamSeasonResult
 
 
@@ -42,6 +43,8 @@ class TeamSeasonResultAdmin(admin.ModelAdmin):
 
 @admin.register(Award)
 class AwardAdmin(admin.ModelAdmin):
-    list_display = ["season", "type", "title", "team", "team_member", "is_published"]
+    list_display = ["season", "type", "title_uz", "team", "team_member", "is_published"]
     list_filter = ["season", "type", "is_published"]
-    search_fields = ["title", "team__name", "team__anonymous_code"]
+    # Every language column is searchable: an admin typing the Russian title
+    # must find the row too.
+    search_fields = [*translated_search_fields("title"), "team__name", "team__anonymous_code"]

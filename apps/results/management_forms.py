@@ -14,6 +14,7 @@ from __future__ import annotations
 
 from django import forms
 
+from apps.common.i18n_fields import translated_field_names
 from apps.competitions.forms import TailwindFormMixin
 from apps.results.models import Award
 from apps.teams.models import Team, TeamMember
@@ -24,8 +25,18 @@ TEXTAREA_ROWS_3 = {"rows": 3}
 class AwardForm(TailwindFormMixin, forms.ModelForm):
     class Meta:
         model = Award
-        fields = ["type", "title", "team", "team_member", "description", "is_published"]
-        widgets = {"description": forms.Textarea(attrs=TEXTAREA_ROWS_3)}
+        fields = [
+            "type",
+            *translated_field_names("title"),
+            "team",
+            "team_member",
+            *translated_field_names("description"),
+            "is_published",
+        ]
+        widgets = {
+            name: forms.Textarea(attrs=TEXTAREA_ROWS_3)
+            for name in translated_field_names("description")
+        }
 
     def __init__(self, *args, season=None, **kwargs):
         super().__init__(*args, **kwargs)

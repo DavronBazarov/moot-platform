@@ -399,19 +399,46 @@ RESOLVED_APPEAL_PENALTY_REASON = (
 
 # ------------------------------------------------------------------------------- awards
 
+# Award text is stored per language, so the demo data carries all three — the
+# public results page is what the customer looks at when checking the Russian
+# and English builds.
 AWARD_SPECS = {
-    AwardType.CHAMPION: (
-        "Competition Champion",
-        "Highest final score in the season after the written and oral stages.",
-    ),
-    AwardType.BEST_MEMORANDUM: (
-        "Best Memorandum",
-        "Highest average written score across the claimant and respondent memoranda.",
-    ),
-    AwardType.BEST_SPEAKER: (
-        "Best Oralist",
-        "Highest average individual speaker score across the qualifying rounds.",
-    ),
+    AwardType.CHAMPION: {
+        "title_uz": "Tanlov g'olibi",
+        "title_ru": "Победитель конкурса",
+        "title_en": "Competition Champion",
+        "description_uz": (
+            "Yozma va og'zaki bosqichlar yakunlangach mavsumdagi eng yuqori yakuniy ball."
+        ),
+        "description_ru": (
+            "Наивысший итоговый балл сезона по результатам письменного и устного этапов."
+        ),
+        "description_en": "Highest final score in the season after the written and oral stages.",
+    },
+    AwardType.BEST_MEMORANDUM: {
+        "title_uz": "Eng yaxshi memorandum",
+        "title_ru": "Лучший меморандум",
+        "title_en": "Best Memorandum",
+        "description_uz": (
+            "Da'vogar va javobgar memorandumlari bo'yicha eng yuqori o'rtacha yozma ball."
+        ),
+        "description_ru": ("Наивысший средний письменный балл по меморандумам истца и ответчика."),
+        "description_en": (
+            "Highest average written score across the claimant and respondent memoranda."
+        ),
+    },
+    AwardType.BEST_SPEAKER: {
+        "title_uz": "Eng yaxshi notiq",
+        "title_ru": "Лучший оратор",
+        "title_en": "Best Oralist",
+        "description_uz": (
+            "Saralash raundlari bo'yicha eng yuqori o'rtacha individual notiqlik bali."
+        ),
+        "description_ru": ("Наивысший средний индивидуальный балл оратора по отборочным раундам."),
+        "description_en": (
+            "Highest average individual speaker score across the qualifying rounds."
+        ),
+    },
 }
 
 
@@ -909,13 +936,11 @@ def _seed_awards(season: Season, ranked: list[TeamSeasonResult], admin: User) ->
     awards = []
 
     def _create(award_type, **fields) -> None:
-        title, description = AWARD_SPECS[award_type]
         awards.append(
             Award.objects.create(
                 season=season,
                 type=award_type,
-                title=title,
-                description=description,
+                **AWARD_SPECS[award_type],
                 approved_by=admin,
                 is_published=True,
                 **fields,
@@ -976,7 +1001,7 @@ def _seed_certificates(
             recipient_name=champion.name,
             recipient_email=champion.representative_user.email,
             team_or_institution=champion.institution.name if champion.institution else "",
-            award_title=AWARD_SPECS[AwardType.CHAMPION][0],
+            award_title=AWARD_SPECS[AwardType.CHAMPION]["title_uz"],
             role_label="Winning team",
             actor=admin,
         )
@@ -993,7 +1018,7 @@ def _seed_certificates(
                 recipient_email=member.email,
                 recipient_reference=str(member.pk),
                 team_or_institution=member.team.name,
-                award_title=AWARD_SPECS[AwardType.BEST_SPEAKER][0],
+                award_title=AWARD_SPECS[AwardType.BEST_SPEAKER]["title_uz"],
                 role_label="Oralist",
                 actor=admin,
             )

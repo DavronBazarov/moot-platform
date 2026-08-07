@@ -173,16 +173,20 @@ def test_award_create(client, admin, season):
         {
             "season": str(season.pk),
             "type": AwardType.BEST_MEMORANDUM,
-            "title": "Best Memorandum 2026",
+            "title_uz": "Best Memorandum 2026",
+            "title_ru": "",
+            "title_en": "",
             "team": str(team.pk),
             "team_member": "",
-            "description": "",
+            "description_uz": "",
+            "description_ru": "",
+            "description_en": "",
             "is_published": "on",
         },
         follow=True,
     )
 
     assert response.status_code == 200
-    award = Award.objects.get(season=season, title="Best Memorandum 2026")
+    award = Award.objects.get(season=season, title_uz="Best Memorandum 2026")
     assert award.team_id == team.pk
     assert award.is_published is True

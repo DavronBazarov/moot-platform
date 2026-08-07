@@ -104,14 +104,14 @@ def test_public_awards_shows_only_published_awards(client, season):
     Award.objects.create(
         season=season,
         type=AwardType.CHAMPION,
-        title="Competition Champion",
+        title_uz="Competition Champion",
         team=winner,
         is_published=True,
     )
     Award.objects.create(
         season=season,
         type=AwardType.BEST_MEMORANDUM,
-        title="Best Memorandum (draft)",
+        title_uz="Best Memorandum (draft)",
         team=winner,
         is_published=False,
     )

@@ -2,6 +2,7 @@ from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.i18n_fields import TranslatedText
 from apps.common.models import BaseModel
 from apps.competitions.models import Season
 from apps.teams.models import Team, TeamMember
@@ -57,23 +58,39 @@ class AwardType(models.TextChoices):
 
 
 class Award(BaseModel):
+    """FR-RES-007: nomination shown on the PUBLIC results page.
+
+    `title`/`description` are admin-written content, so they are stored per
+    language and read back through `TranslatedText` — a Russian visitor of
+    `/results/` must not be served the Uzbek string.
+    """
+
     season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="awards")
     type = models.CharField(max_length=30, choices=AwardType.choices, default=AwardType.CUSTOM)
-    title = models.CharField(max_length=255)
+    title_uz = models.CharField(_("Title (Uzbek)"), max_length=255)
+    title_ru = models.CharField(_("Title (Russian)"), max_length=255, blank=True)
+    title_en = models.CharField(_("Title (English)"), max_length=255, blank=True)
     team = models.ForeignKey(
         Team, null=True, blank=True, on_delete=models.SET_NULL, related_name="awards"
     )
     team_member = models.ForeignKey(
         TeamMember, null=True, blank=True, on_delete=models.SET_NULL, related_name="awards"
     )
-    description = models.TextField(blank=True)
+    description_uz = models.TextField(_("Description (Uzbek)"), blank=True)
+    description_ru = models.TextField(_("Description (Russian)"), blank=True)
+    description_en = models.TextField(_("Description (English)"), blank=True)
     approved_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL
     )
     is_published = models.BooleanField(default=False)
 
+    title = TranslatedText("title")
+    description = TranslatedText("description")
+
     class Meta:
-        ordering = ["type", "title"]
+        # Uzbek is the authoring language, so it is the only column guaranteed
+        # to be filled — ordering by any other one would scatter empty rows.
+        ordering = ["type", "title_uz"]
 
     def __str__(self) -> str:
         return self.title
