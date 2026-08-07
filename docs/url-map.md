@@ -23,7 +23,8 @@ is never the only protection (TZ §18.2, CLAUDE.md invariant 3).
 | `/media/...` (gallery) | `apps.content.urls` `MediaListView` | Photo/video/livestream gallery |
 | `/sponsors/` | `apps.content.urls` | Sponsors page |
 | `/opportunities/` | `apps.content.urls` | Grants/internships/opportunities board |
-| `/about/`, `/rules/`, `/calendar/`, `/contact/` | `apps.content.urls` | Static informational pages |
+| `/about/`, `/contact/`, `/faq/` | `apps.content.urls` | Informational pages — text comes from `SitePage`, edited at `/management/pages/` |
+| `/rules/`, `/calendar/` | `apps.content.urls` | Document list / deadline timeline, both driven by their own models |
 | `/case/` | `apps.cases.urls` | Published case (fabula) page |
 | `/clarifications/` | `apps.cases.urls` | Published official clarifications |
 | `/results/` | `apps.results.urls` | Public results — only shows `Published` season results |
@@ -96,6 +97,9 @@ is never the only protection (TZ §18.2, CLAUDE.md invariant 3).
 | `/management/` | `apps.common.urls` | Dashboard (headline counts, quick links) |
 | `/management/seasons/...` | `apps.competitions.urls` | Season CRUD, deadlines, archive |
 | `/management/news/...`, `/management/documents/...`, `/management/media/...`, `/management/sponsors/...`, `/management/opportunities/...` | `apps.content.management_urls` | Public-portal content CRUD |
+| `/management/faq/...` | `apps.content.management_urls` | FAQ items — full CRUD |
+| `/management/pages/`, `/management/pages/<slug>/edit/` | `apps.content.management_urls` | The four fixed pages (about, contact, faq, home-hero). Edit only — the slug is a `TextChoices` value because the route is hardcoded in the navigation |
+| `/management/settings/` | `apps.content.management_urls` | Site settings (organizer name, contact details, social links) — **superadministrator only**; the single row backs the footer, contact page and home page |
 | `/management/teams/...` | `apps.teams.management_urls` | Team application review, status transitions, code override, change-request decisions |
 | `/management/institutions/...` | `apps.institutions.management_urls` | Institution directory + duplicate merge |
 | `/management/judges/...` | `apps.judges.management_urls` | Judge application review, workload, suspend/reinstate, conflicts overview |

@@ -104,18 +104,55 @@ Extra utilities: `bg-gradient-primary`,
 Corners are symmetric throughout: `rounded-2xl` for panels, `rounded-xl` for
 small tiles, `rounded-full` for buttons and pills.
 
+## Admin-authored text
+
+Page bodies, news articles and FAQ answers are written by administrators in
+markdown and stored in the database. Render them through the filter, never with
+`|safe` — the filter runs the output through an `nh3` allowlist:
+
+```django
+{% load ui %}
+<div class="prose-page">{{ page.body|markdown }}</div>
+```
+
+`prose-page` restores the heading, list, link and table styling that Tailwind's
+preflight strips. It is the only place those base styles are defined, so all
+admin-written text across the site looks the same.
+
+## The administrator layer
+
+On the public site, an administrator sees a thin bar and a pencil beside each
+editable block. These are deliberately yellow and dashed: they are tooling, not
+site content, and must never blend into what a visitor sees.
+
+```django
+{% edit_link 'content_mgmt:page_edit' 'about' %}
+{% edit_link 'content_mgmt:news_edit' news.pk %}
+```
+
+The tag renders nothing unless `user.is_management_staff`, and appends the
+language being viewed (`?lang=ru`) so the form opens on the matching tab.
+
+Visibility is not protection (TZ §18.2) — the target view enforces the role.
+**Never place `edit_link` on a judge-facing or competition page** (`judges/`,
+`oral_rounds/`, `written_evaluations/`, `memorandums/`): an editing affordance
+there sits directly against the anonymity boundary (TZ §18.3).
+
+Classes: `.admin-bar`, `.btn-edit-inline`.
+
 ## Icons
 
 ```django
 {% load ui %}
-{% icon "user-group" %}                      {# default h-5 w-5 #}
+{% icon "user-group" %}                      {# default h-6 w-6 #}
 {% icon "check-circle" "h-4 w-4 text-green-700" %}
 ```
 
-Iconsax bold, 24×24. Names are the project's own and stay stable even though the
-underlying set changed — `apps/common/templatetags/icons.py` is generated, not
-hand-edited. An unknown name renders nothing rather than breaking the page, so
-`scripts/check_icons.py` runs inside `make check` to catch typos.
+Iconsax linear, 24×24, drawn as strokes in `currentColor`. Names are the project's
+own and stay stable even though the underlying set changed —
+`apps/common/templatetags/icons.py` is generated, not hand-edited. An unknown name
+renders nothing rather than breaking the page, so `scripts/check_icons.py` runs
+inside `make check` to catch typos.
 
 ## Reference pages
 

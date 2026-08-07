@@ -8,10 +8,13 @@ from django.views.generic import DetailView, ListView, TemplateView
 from apps.competitions.selectors import get_current_season
 from apps.content.models import (
     DocumentType,
+    FaqItem,
     MediaType,
     NewsPost,
     OfficialDocument,
     Opportunity,
+    SitePage,
+    SitePageSlug,
 )
 from apps.content.selectors import (
     active_opportunities,
@@ -26,6 +29,20 @@ RULES_DOCUMENT_TYPES = [
     DocumentType.COMPETITION_RULES,
     DocumentType.EVALUATION_CRITERIA,
 ]
+
+
+def site_page(slug: str) -> SitePage:
+    """Belgilangan sahifa matni, hech qachon `None` emas.
+
+    Marshrut kodda qat'iy (`SitePageSlug`), ya'ni sahifa navigatsiyada doim
+    turadi. Shu sabab yozuv topilmasa yoki e'lon qilinmagan bo'lsa 404 emas,
+    saqlanmagan bo'sh nusxa qaytadi: sarlavha o'rniga sahifaning rasmiy nomi
+    ko'rinadi, tanasi esa bo'sh qoladi va shablon uni yashiradi.
+    """
+    page = SitePage.objects.filter(slug=slug, is_published=True).first()
+    if page is not None:
+        return page
+    return SitePage(slug=slug, title_uz=str(SitePageSlug(slug).label))
 
 
 class HomeView(TemplateView):
@@ -49,6 +66,7 @@ class HomeView(TemplateView):
             else []
         )
         context["sponsor_groups"] = active_sponsors_by_level()
+        context["hero"] = site_page(SitePageSlug.HOME_HERO)
         return context
 
 
@@ -128,16 +146,50 @@ class OpportunityListView(ListView):
         return active_opportunities()
 
 
-class AboutView(TemplateView):
-    """TZ 15.1: tanlov va tashkilotchi haqida statik sahifa."""
+class SitePageView(TemplateView):
+    """Matni administrator tomonidan tahrirlanadigan statik sahifa.
+
+    Ilgari bu matnlar shablon ichida yozilgan va faqat `.po` orqali tarjima
+    qilingan edi — ya'ni bitta abzatsni tuzatish uchun ham deploy kerak bo'lardi.
+    """
+
+    page_slug: str = ""
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["page"] = site_page(self.page_slug)
+        return context
+
+
+class AboutView(SitePageView):
+    """TZ 15.1: tanlov va tashkilotchi haqida."""
 
     template_name = "public/about.html"
+    page_slug = SitePageSlug.ABOUT
 
 
-class ContactView(TemplateView):
-    """TZ 15.1: aloqa ma'lumotlari statik sahifa."""
+class ContactView(SitePageView):
+    """TZ 15.1: aloqa ma'lumotlari.
+
+    Tashkilotchi nomi, email va manzil sahifa matnida emas, `SiteSetting` da —
+    ular footer va bosh sahifada ham ishlatiladi, ya'ni bitta joydan boshqariladi
+    (`apps.content.context_processors.site_settings`).
+    """
 
     template_name = "public/contact.html"
+    page_slug = SitePageSlug.CONTACT
+
+
+class FaqView(SitePageView):
+    """Ko'p so'raladigan savollar — sahifa kirish matni + savol-javob ro'yxati."""
+
+    template_name = "public/faq.html"
+    page_slug = SitePageSlug.FAQ
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["faq_items"] = FaqItem.objects.filter(is_active=True)
+        return context
 
 
 class CalendarView(TemplateView):

@@ -83,6 +83,7 @@
           {% translate "Documents" as l_docs %}{% url 'content:documents' as u_docs %}
           {% translate "Opportunities" as l_opp %}{% url 'content:opportunities' as u_opp %}
           {% translate "Contact" as l_contact %}{% url 'content:contact' as u_contact %}
+          {% translate "FAQ" as l_faq %}{% url 'content:faq' as u_faq %}
           {% include "includes/nav_link.html" with url=u_about label=l_about %}
           {% include "includes/nav_link.html" with url=u_case label=l_case %}
           {% include "includes/nav_link.html" with url=u_clar label=l_clar %}
@@ -91,11 +92,14 @@
           {% include "includes/nav_link.html" with url=u_cal label=l_cal %}
           {% include "includes/nav_link.html" with url=u_docs label=l_docs %}
           {% include "includes/nav_link.html" with url=u_opp label=l_opp %}
+          {% include "includes/nav_link.html" with url=u_faq label=l_faq %}
           {% include "includes/nav_link.html" with url=u_contact label=l_contact %}
         </ul>
       </nav>
     </div>
   </header>
+
+  {% include "includes/admin_bar.html" %}
 
   <main class="w-full flex-1 px-4 py-8 sm:px-6 lg:px-10 2xl:px-16">
     {% include "includes/messages.html" %}
@@ -105,11 +109,17 @@
   <footer class="mt-8 border-t border-gray-200 bg-white">
     <div class="flex w-full flex-col items-center justify-between gap-3 px-4 py-8
                 text-sm text-gray-500 sm:flex-row sm:px-6 lg:px-10 2xl:px-16">
-      <span class="font-medium">{% translate "Tashkent State University of Law" %} — International Digital Law Moot</span>
+      {# Tashkilotchi nomi va aloqa ma'lumoti sayt sozlamalaridan — bitta joydan
+         boshqariladi, shablonda takrorlanmaydi. #}
+      <span class="font-medium">{{ site_settings.organizer_name }} — International Digital Law Moot</span>
       <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-semibold">
         <a href="{% url 'content:rules' %}" class="hover:text-primary-600">{% translate "Rules" %}</a>
+        <a href="{% url 'content:faq' %}" class="hover:text-primary-600">{% translate "FAQ" %}</a>
         <a href="{% url 'content:contact' %}" class="hover:text-primary-600">{% translate "Contact" %}</a>
         <a href="{% url 'certificates:verify' %}" class="hover:text-primary-600">{% translate "Verify a certificate" %}</a>
+        {% if site_settings.contact_email %}
+          <a href="mailto:{{ site_settings.contact_email }}" class="hover:text-primary-600">{{ site_settings.contact_email }}</a>
+        {% endif %}
       </div>
     </div>
   </footer>

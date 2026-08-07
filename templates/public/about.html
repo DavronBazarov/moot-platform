@@ -1,52 +1,27 @@
 {% extends "base.html" %}
 {% load i18n ui %}
 
-{% block title %}{% translate "About" %} — International Digital Law Moot{% endblock %}
+{% block title %}{{ page.title }} — International Digital Law Moot{% endblock %}
 
 {% block content %}
 <div class="mx-auto max-w-4xl">
 
-  {# ── Sarlavha paneli — gradient, imzo burchak ──────────────────────────── #}
+  {# ── Sarlavha paneli ──────────────────────────────────────────────────── #}
   <section class="rounded-2xl bg-gradient-primary p-7 text-white shadow-lift sm:p-9">
     <p class="text-xs font-bold uppercase tracking-widest text-white/70">{% translate "About" %}</p>
-    <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">
-      {% translate "About the Competition" %}
-    </h1>
+    <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{{ page.title }}</h1>
     <p class="mt-3 text-white/85">
-      {% translate "Tashkent State University of Law" %} &middot; International Digital Law Moot
+      {{ site_settings.organizer_name }} &middot; International Digital Law Moot
     </p>
   </section>
 
-  {# ── Asosiy matn ──────────────────────────────────────────────────────── #}
-  <div class="card mt-6 space-y-4 leading-relaxed text-gray-600">
-    <p>
-      {% blocktranslate trimmed %}The <strong>International Digital Law Moot</strong> is an official competition organized
-      by Tashkent State University of Law (TSUL), bringing together student teams from law
-      schools to argue a simulated digital-law dispute before a panel of practicing and
-      academic judges.{% endblocktranslate %}
-    </p>
-    <p>
-      {% blocktranslate trimmed %}Teams research and draft written memorandums for both sides of a hypothetical case,
-      then argue their positions in live oral rounds. Submissions are evaluated
-      double-blind — judges never see a team's name or home institution, only an
-      anonymous participant code — so that every argument is assessed strictly on its merits.{% endblocktranslate %}
-    </p>
-    <p>
-      {% blocktranslate trimmed %}The competition aims to strengthen participants' skills in legal research, written
-      advocacy and oral argumentation in the fast-evolving field of digital and technology
-      law, and to connect the next generation of lawyers across institutions.{% endblocktranslate %}
-    </p>
-    {% url 'content:rules' as rules_url %}
-    {% url 'content:calendar' as calendar_url %}
-    <p>
-      {% blocktranslate trimmed %}For the full set of rules, see the
-      <a href="{{ rules_url }}" class="font-medium text-primary-700 hover:underline">Rules and Regulations</a>
-      page. For key dates, see the
-      <a href="{{ calendar_url }}" class="font-medium text-primary-700 hover:underline">Calendar</a>.{% endblocktranslate %}
-    </p>
+  {# ── Asosiy matn — admin panelidan tahrirlanadi ───────────────────────── #}
+  <div class="card mt-6">
+    <div class="prose-page text-gray-600">{{ page.body|markdown }}</div>
+    <div class="mt-5">{% edit_link 'content_mgmt:page_edit' 'about' %}</div>
   </div>
 
-  {# ── Tanlovning belgilari ──────────────────────────────────────────────── #}
+  {# ── Tanlovning belgilari — tuzilma, kodda qoladi ──────────────────────── #}
   <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
     <div class="card">
       <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
@@ -72,6 +47,9 @@
   <div class="mt-6 flex flex-wrap gap-3">
     <a href="{% url 'content:rules' %}" class="btn btn-primary">
       {% icon "document-text" "h-5 w-5" %}{% translate "Rules and Regulations" %}
+    </a>
+    <a href="{% url 'content:faq' %}" class="btn btn-outline">
+      {% icon "information-circle" "h-5 w-5" %}{% translate "Frequently Asked Questions" %}
     </a>
     <a href="{% url 'content:calendar' %}" class="btn btn-outline">
       {% icon "calendar" "h-5 w-5" %}{% translate "Calendar" %}

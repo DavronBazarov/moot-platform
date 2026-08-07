@@ -52,6 +52,16 @@ Reja va progress: `PLAN.md` (100 vazifa, 12 faza) — vazifa bajarilganda checkb
 - `choices`/`verbose_name` tarjimasi migratsiya to'polon qilmasin deb
   `apps/common/management/commands/makemigrations.py` tarjimalarni o'chirib ishlaydi — o'chirma.
 - Testlar `LANGUAGE_CODE = "en"` bilan ishlaydi (manba matnlar bo'yicha assert qiladi).
+- **DB kontenti ham 3 tilli**: `title_uz`/`title_ru`/`title_en` ustunlari + o'qish
+  uchun `title = TranslatedText("title")` deskriptori (`apps/common/i18n_fields.py`).
+  Shablon o'zgarmaydi (`{{ news.title }}`), lekin `title` endi ustun EMAS —
+  `filter(title=…)` va `NewsPost(title=…)` xato beradi. Qidiruv uchun
+  `translated_search_fields("title")`. Fallback: faol til → uz → birinchi to'ldirilgan.
+- Maydonni bo'luvchi migratsiya **qo'lda yoziladi** — `makemigrations` uni
+  `RemoveField`+`AddField` deb ko'radi va butun matnni o'chiradi. Namuna:
+  `apps/content/migrations/0003_translated_content_fields.py`.
+- Admin yozgan uzun matn — markdown, `{{ value|markdown }}` bilan chiqariladi
+  (`nh3` tozalaydi). `|safe` hech qachon ishlatilmaydi.
 
 ## Ish tartibi
 
