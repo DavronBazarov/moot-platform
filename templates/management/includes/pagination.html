@@ -8,13 +8,13 @@
       {% if page_obj.has_previous %}
         <a href="?page={{ page_obj.previous_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}"
            class="btn btn-outline btn-sm">
-          {% icon "chevron-left" "h-4 w-4" %}{% translate "Previous" %}
+          {% icon "chevron-left" "h-5 w-5" %}{% translate "Previous" %}
         </a>
       {% endif %}
       {% if page_obj.has_next %}
         <a href="?page={{ page_obj.next_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}"
            class="btn btn-outline btn-sm">
-          {% translate "Next" %}{% icon "chevron-right" "h-4 w-4" %}
+          {% translate "Next" %}{% icon "chevron-right" "h-5 w-5" %}
         </a>
       {% endif %}
     </div>

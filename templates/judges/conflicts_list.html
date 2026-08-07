@@ -10,7 +10,7 @@
     <a href="{% url 'judges:dashboard' %}"
        class="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500
               transition hover:text-primary-600">
-      {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+      {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to dashboard" %}
     </a>
     <h1 class="page-title">{% translate "Conflict of interest declarations" %}</h1>
     {% if season %}<p class="mt-1.5 text-sm font-semibold text-gray-500">{{ season.name }}</p>{% endif %}
@@ -74,7 +74,7 @@
                           action="{% url 'judges:conflict-confirm' declaration.pk %}" class="inline">
                       {% csrf_token %}
                       <button type="submit" class="btn btn-outline btn-sm">
-                        {% icon "check" "h-4 w-4" %}{% translate "Confirm" %}
+                        {% icon "check" "h-5 w-5" %}{% translate "Confirm" %}
                       </button>
                     </form>
                   {% endif %}
@@ -84,7 +84,7 @@
               <tr>
                 <td colspan="6">
                   <div class="empty-state">
-                    {% icon "shield-check" "h-9 w-9" %}
+                    {% icon "shield-check" "h-10 w-10" %}
                     <span class="empty-state-text">{% translate "No declarations yet." %}</span>
                   </div>
                 </td>

@@ -77,7 +77,7 @@
       <form method="post" action="{% url 'teams_mgmt:start-review' team.pk %}" class="mt-4">
         {% csrf_token %}
         <button type="submit" class="btn btn-primary">
-          {% icon "eye" "h-4 w-4" %}{% translate "Start review" %}
+          {% icon "eye" "h-5 w-5" %}{% translate "Start review" %}
         </button>
       </form>
     {% endif %}
@@ -86,7 +86,7 @@
       <form method="post" action="{% url 'teams_mgmt:approve' team.pk %}" class="mt-4">
         {% csrf_token %}
         <button type="submit" class="btn btn-primary">
-          {% icon "check-circle" "h-4 w-4" %}{% translate "Approve" %}
+          {% icon "check-circle" "h-5 w-5" %}{% translate "Approve" %}
         </button>
       </form>
 
@@ -97,7 +97,7 @@
           <label for="team-correction-comment" class="label">{% translate "Comment for the team" %}</label>
           <textarea id="team-correction-comment" name="comment" rows="3" required class="input"></textarea>
           <button type="submit" class="btn btn-outline mt-3 w-full">
-            {% icon "refresh" "h-4 w-4" %}{% translate "Needs correction" %}
+            {% icon "refresh" "h-5 w-5" %}{% translate "Needs correction" %}
           </button>
         </form>
 
@@ -107,7 +107,7 @@
           <label for="team-reject-reason" class="label">{% translate "Rejection reason" %}</label>
           <textarea id="team-reject-reason" name="reason" rows="3" required class="input"></textarea>
           <button type="submit" class="btn btn-danger mt-3 w-full">
-            {% icon "x-circle" "h-4 w-4" %}{% translate "Reject" %}
+            {% icon "x-circle" "h-5 w-5" %}{% translate "Reject" %}
           </button>
         </form>
       </div>
@@ -121,7 +121,7 @@
           <label for="team-withdraw-reason" class="label">{% translate "Withdrawal reason (optional)" %}</label>
           <textarea id="team-withdraw-reason" name="reason" rows="2" class="input"></textarea>
           <button type="submit" class="btn btn-outline mt-3 w-full">
-            {% icon "arrow-left" "h-4 w-4" %}{% translate "Withdraw" %}
+            {% icon "arrow-left" "h-5 w-5" %}{% translate "Withdraw" %}
           </button>
         </form>
 
@@ -131,7 +131,7 @@
           <label for="team-disqualify-reason" class="label">{% translate "Disqualification reason" %}</label>
           <textarea id="team-disqualify-reason" name="reason" rows="2" required class="input"></textarea>
           <button type="submit" class="btn btn-danger mt-3 w-full">
-            {% icon "ban" "h-4 w-4" %}{% translate "Disqualify" %}
+            {% icon "ban" "h-5 w-5" %}{% translate "Disqualify" %}
           </button>
         </form>
       </div>
@@ -220,13 +220,13 @@
                     {% if member.student_document %}
                       <a class="btn btn-outline btn-sm"
                          href="{% url 'team_files:member-document' member.pk 'student' %}">
-                        {% icon "document-download" "h-4 w-4" %}{% translate "Student doc" %}
+                        {% icon "document-download" "h-5 w-5" %}{% translate "Student doc" %}
                       </a>
                     {% endif %}
                     {% if member.translated_document %}
                       <a class="btn btn-outline btn-sm"
                          href="{% url 'team_files:member-document' member.pk 'translated' %}">
-                        {% icon "document-download" "h-4 w-4" %}{% translate "Translated doc" %}
+                        {% icon "document-download" "h-5 w-5" %}{% translate "Translated doc" %}
                       </a>
                     {% endif %}
                     {% if not member.student_document and not member.translated_document %}
@@ -239,7 +239,7 @@
               <tr>
                 <td colspan="6">
                   <div class="empty-state">
-                    {% icon "user-group" "h-9 w-9" %}
+                    {% icon "user-group" "h-10 w-10" %}
                     <span class="empty-state-text">{% translate "No members." %}</span>
                   </div>
                 </td>
@@ -279,7 +279,7 @@
       </dl>
     {% else %}
       <div class="empty-state">
-        {% icon "academic-cap" "h-9 w-9" %}
+        {% icon "academic-cap" "h-10 w-10" %}
         <span class="empty-state-text">{% translate "No coach registered." %}</span>
       </div>
     {% endif %}
@@ -304,7 +304,7 @@
         {% if cr.document %}
           <a class="btn btn-outline btn-sm mt-3"
              href="{% url 'team_files:change-request-document' cr.pk %}">
-            {% icon "paper-clip" "h-4 w-4" %}{% translate "Attached document" %}
+            {% icon "paper-clip" "h-5 w-5" %}{% translate "Attached document" %}
           </a>
         {% endif %}
         {% if cr.admin_comment %}
@@ -329,7 +329,7 @@
       </div>
     {% empty %}
       <div class="empty-state">
-        {% icon "annotation" "h-9 w-9" %}
+        {% icon "annotation" "h-10 w-10" %}
         <span class="empty-state-text">{% translate "No change requests." %}</span>
       </div>
     {% endfor %}
@@ -350,7 +350,7 @@
         <textarea id="team-code-reason" name="reason" rows="2" required class="input"></textarea>
       </div>
       <button type="submit" class="btn btn-outline">
-        {% icon "pencil-alt" "h-4 w-4" %}{% translate "Override code" %}
+        {% icon "pencil-alt" "h-5 w-5" %}{% translate "Override code" %}
       </button>
     </form>
   </section>

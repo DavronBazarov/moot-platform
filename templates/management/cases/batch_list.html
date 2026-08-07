@@ -9,10 +9,10 @@
 
 <div class="mb-6 flex flex-wrap items-center justify-end gap-3">
   <a href="{% url 'cases_mgmt:questions' %}" class="btn btn-outline">
-    {% icon "annotation" "h-4 w-4" %}{% translate "Review questions" %}
+    {% icon "annotation" "h-5 w-5" %}{% translate "Review questions" %}
   </a>
   <a href="{% url 'cases_mgmt:batch-add' %}" class="btn btn-primary">
-    {% icon "plus" "h-4 w-4" %}{% translate "New batch" %}
+    {% icon "plus" "h-5 w-5" %}{% translate "New batch" %}
   </a>
 </div>
 
@@ -50,7 +50,7 @@
           <tr>
             <td colspan="5">
               <div class="empty-state">
-                {% icon "annotation" "h-9 w-9" %}
+                {% icon "annotation" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No batches yet." %}</span>
               </div>
             </td>

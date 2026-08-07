@@ -22,14 +22,14 @@
       <label for="verify-code" class="label">{% translate "Certificate" %}</label>
       <div class="relative">
         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-          {% icon "qrcode" "h-4 w-4 text-gray-400" %}
+          {% icon "qrcode" "h-5 w-5 text-gray-400" %}
         </div>
         <input type="text" name="code" id="verify-code" value="{{ code }}"
                placeholder="{% translate 'e.g. IDL-2026-C00001' %}" class="input pl-10">
       </div>
     </div>
     <button type="submit" class="btn btn-primary shrink-0">
-      {% icon "search" "h-4 w-4" %}{% translate "Verify" %}
+      {% icon "search" "h-5 w-5" %}{% translate "Verify" %}
     </button>
   </form>
 
@@ -40,7 +40,7 @@
         <div class="flex items-center gap-5">
           <span class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-signature-sm
                        bg-gradient-success text-white shadow-soft">
-            {% icon "check-circle" "h-8 w-8" %}
+            {% icon "check-circle" "h-9 w-9" %}
           </span>
           <div class="min-w-0">
             <p class="text-2xl font-extrabold tracking-tight text-green-800 sm:text-3xl">
@@ -76,7 +76,7 @@
         </dl>
 
         <a href="{% url 'certificates:download' certificate.verification_code %}" class="btn btn-primary mt-7">
-          {% icon "download" "h-4 w-4" %}{% translate "Download PDF" %}
+          {% icon "download" "h-5 w-5" %}{% translate "Download PDF" %}
         </a>
       </div>
     {% elif certificate %}
@@ -85,7 +85,7 @@
         <div class="flex items-center gap-5">
           <span class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-signature-sm
                        bg-gradient-danger text-white shadow-soft">
-            {% icon "x-circle" "h-8 w-8" %}
+            {% icon "x-circle" "h-9 w-9" %}
           </span>
           <div class="min-w-0">
             <p class="text-2xl font-extrabold tracking-tight text-red-800 sm:text-3xl">
@@ -104,7 +104,7 @@
         <div class="flex items-center gap-5">
           <span class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-signature-sm
                        bg-red-100 text-red-700">
-            {% icon "exclamation-circle" "h-8 w-8" %}
+            {% icon "exclamation-circle" "h-9 w-9" %}
           </span>
           <div class="min-w-0">
             <p class="text-2xl font-extrabold tracking-tight text-red-800 sm:text-3xl">

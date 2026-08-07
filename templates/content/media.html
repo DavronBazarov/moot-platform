@@ -29,7 +29,7 @@
                    class="h-40 w-full object-cover transition duration-300 hover:scale-105">
             {% else %}
               <div class="flex h-40 w-full items-center justify-center bg-primary-50 text-primary-300">
-                {% icon "photograph" "h-9 w-9" %}
+                {% icon "photograph" "h-10 w-10" %}
               </div>
             {% endif %}
           </div>
@@ -72,11 +72,11 @@
             {% if item.external_url %}
               <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
                  class="btn btn-outline btn-sm">
-                {% icon "external-link" "h-4 w-4" %}{% translate "Watch" %}
+                {% icon "external-link" "h-5 w-5" %}{% translate "Watch" %}
               </a>
             {% elif item.file %}
               <a href="{{ item.file.url }}" class="btn btn-outline btn-sm">
-                {% icon "play" "h-4 w-4" %}{% translate "Open" %}
+                {% icon "play" "h-5 w-5" %}{% translate "Open" %}
               </a>
             {% endif %}
           </div>
@@ -115,11 +115,11 @@
             {% if item.external_url %}
               <a href="{{ item.external_url }}" target="_blank" rel="noopener noreferrer"
                  class="btn btn-outline btn-sm">
-                {% icon "external-link" "h-4 w-4" %}{% translate "View" %}
+                {% icon "external-link" "h-5 w-5" %}{% translate "View" %}
               </a>
             {% elif item.file %}
               <a href="{{ item.file.url }}" class="btn btn-outline btn-sm">
-                {% icon "download" "h-4 w-4" %}{% translate "Download" %}
+                {% icon "download" "h-5 w-5" %}{% translate "Download" %}
               </a>
             {% endif %}
           </div>

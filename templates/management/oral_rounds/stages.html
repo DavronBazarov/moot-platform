@@ -25,11 +25,11 @@
   <div class="flex flex-wrap items-center gap-2">
     <a href="{% url 'rounds_mgmt:rounds' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
        class="btn btn-outline btn-sm">
-      {% icon "scale" "h-4 w-4" %}{% translate "All rounds" %}
+      {% icon "scale" "h-5 w-5" %}{% translate "All rounds" %}
     </a>
     <a href="{% url 'rounds_mgmt:venues' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
        class="btn btn-outline btn-sm">
-      {% icon "office-building" "h-4 w-4" %}{% translate "Venues" %}
+      {% icon "office-building" "h-5 w-5" %}{% translate "Venues" %}
     </a>
   </div>
 </div>
@@ -52,11 +52,11 @@
               {% blocktranslate count counter=stage.rounds_count %}{{ counter }} round{% plural %}{{ counter }} rounds{% endblocktranslate %}
             </span>
             <a href="?season={{ selected_season }}&edit={{ stage.pk }}" class="btn btn-outline btn-sm">
-              {% icon "pencil-alt" "h-4 w-4" %}{% translate "Edit" %}
+              {% icon "pencil-alt" "h-5 w-5" %}{% translate "Edit" %}
             </a>
             <a href="{% url 'rounds_mgmt:rounds' %}?season={{ selected_season }}&stage={{ stage.pk }}"
                class="btn btn-outline btn-sm">
-              {% translate "View rounds" %}{% icon "arrow-right" "h-4 w-4" %}
+              {% translate "View rounds" %}{% icon "arrow-right" "h-5 w-5" %}
             </a>
           </div>
         </div>
@@ -68,13 +68,13 @@
             <form method="post" action="{% url 'rounds_mgmt:stage-generate-random' stage.pk %}">
               {% csrf_token %}
               <button type="submit" class="btn btn-primary">
-                {% icon "sparkles" "h-4 w-4" %}{% translate "Generate pairings (random draw)" %}
+                {% icon "sparkles" "h-5 w-5" %}{% translate "Generate pairings (random draw)" %}
               </button>
             </form>
           {% elif stage.pairing_method == "seed" %}
             <details class="group">
               <summary class="flex cursor-pointer items-center gap-2 text-sm font-bold text-gray-900">
-                {% icon "chevron-right" "h-4 w-4 text-gray-400 transition group-open:rotate-90" %}
+                {% icon "chevron-right" "h-5 w-5 text-gray-400 transition group-open:rotate-90" %}
                 {% translate "Generate pairings (seeded)" %}
               </summary>
               <form method="post" action="{% url 'rounds_mgmt:stage-generate-seed' stage.pk %}" class="mt-4 space-y-3">
@@ -86,14 +86,14 @@
                           placeholder="IDL-2026-A0001&#10;IDL-2026-A0002"
                           class="input font-mono"></textarea>
                 <button type="submit" class="btn btn-primary">
-                  {% icon "sparkles" "h-4 w-4" %}{% translate "Generate pairings" %}
+                  {% icon "sparkles" "h-5 w-5" %}{% translate "Generate pairings" %}
                 </button>
               </form>
             </details>
           {% elif stage.pairing_method == "manual" %}
             <a href="{% url 'rounds_mgmt:round-add' %}?season={{ selected_season }}&stage={{ stage.pk }}"
                class="btn btn-outline">
-              {% icon "plus" "h-4 w-4" %}{% translate "Add round manually" %}
+              {% icon "plus" "h-5 w-5" %}{% translate "Add round manually" %}
             </a>
           {% endif %}
         </div>
@@ -101,7 +101,7 @@
     {% empty %}
       <div class="card">
         <div class="empty-state">
-          {% icon "collection" "h-9 w-9" %}
+          {% icon "collection" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No stages yet for this season." %}</span>
         </div>
       </div>

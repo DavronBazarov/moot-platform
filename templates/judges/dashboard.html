@@ -18,7 +18,7 @@
           {% if season %}<p class="eyebrow">{{ season.name }}</p>{% endif %}
           <h1 class="page-title {% if season %}mt-1{% endif %}">{% translate "Judge dashboard" %}</h1>
           <p class="mt-2 flex items-center gap-2 break-all text-sm font-semibold text-gray-500">
-            {% icon "mail" "h-4 w-4 flex-shrink-0 text-gray-400" %}{{ profile.user.email }}
+            {% icon "mail" "h-5 w-5 flex-shrink-0 text-gray-400" %}{{ profile.user.email }}
           </p>
         </div>
       </div>
@@ -46,7 +46,7 @@
                    {% if item.done %}border-green-200 bg-green-50{% else %}border-gray-200 bg-gray-50{% endif %}">
           <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold
                        {% if item.done %}bg-green-500 text-white{% else %}border border-gray-300 bg-white text-gray-500{% endif %}">
-            {% if item.done %}{% icon "check" "h-5 w-5" %}{% else %}{{ forloop.counter }}{% endif %}
+            {% if item.done %}{% icon "check" "h-6 w-6" %}{% else %}{{ forloop.counter }}{% endif %}
           </span>
           <span class="flex-1 text-sm font-bold
                        {% if item.done %}text-green-800{% else %}text-gray-900{% endif %}">
@@ -65,7 +65,7 @@
       <form method="post" action="{% url 'judges:submit' %}" class="mt-6">
         {% csrf_token %}
         <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto">
-          {% icon "check-circle" "h-5 w-5" %}{% translate "Submit application" %}
+          {% icon "check-circle" "h-6 w-6" %}{% translate "Submit application" %}
         </button>
       </form>
     {% endif %}
@@ -82,12 +82,12 @@
         <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-signature-sm
                      bg-primary-100 text-primary-700 transition group-hover:bg-gradient-primary
                      group-hover:text-white">
-          {% icon "user-circle" "h-5 w-5" %}
+          {% icon "user-circle" "h-6 w-6" %}
         </span>
         <span class="flex-1 text-sm font-bold text-gray-900 transition group-hover:text-primary-700">
           {% translate "Profile" %}
         </span>
-        {% icon "chevron-right" "h-4 w-4 flex-shrink-0 text-gray-300 transition group-hover:text-primary-500" %}
+        {% icon "chevron-right" "h-5 w-5 flex-shrink-0 text-gray-300 transition group-hover:text-primary-500" %}
       </a>
 
       <a href="{% url 'judges:expertise' %}"
@@ -96,12 +96,12 @@
         <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-signature-sm
                      bg-primary-100 text-primary-700 transition group-hover:bg-gradient-primary
                      group-hover:text-white">
-          {% icon "academic-cap" "h-5 w-5" %}
+          {% icon "academic-cap" "h-6 w-6" %}
         </span>
         <span class="flex-1 text-sm font-bold text-gray-900 transition group-hover:text-primary-700">
           {% translate "Expertise" %}
         </span>
-        {% icon "chevron-right" "h-4 w-4 flex-shrink-0 text-gray-300 transition group-hover:text-primary-500" %}
+        {% icon "chevron-right" "h-5 w-5 flex-shrink-0 text-gray-300 transition group-hover:text-primary-500" %}
       </a>
 
       <a href="{% url 'judges:documents' %}"
@@ -110,12 +110,12 @@
         <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-signature-sm
                      bg-primary-100 text-primary-700 transition group-hover:bg-gradient-primary
                      group-hover:text-white">
-          {% icon "paper-clip" "h-5 w-5" %}
+          {% icon "paper-clip" "h-6 w-6" %}
         </span>
         <span class="flex-1 text-sm font-bold text-gray-900 transition group-hover:text-primary-700">
           {% translate "Documents" %}
         </span>
-        {% icon "chevron-right" "h-4 w-4 flex-shrink-0 text-gray-300 transition group-hover:text-primary-500" %}
+        {% icon "chevron-right" "h-5 w-5 flex-shrink-0 text-gray-300 transition group-hover:text-primary-500" %}
       </a>
 
       <a href="{% url 'judges:availability' %}"
@@ -124,12 +124,12 @@
         <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-signature-sm
                      bg-primary-100 text-primary-700 transition group-hover:bg-gradient-primary
                      group-hover:text-white">
-          {% icon "clock" "h-5 w-5" %}
+          {% icon "clock" "h-6 w-6" %}
         </span>
         <span class="flex-1 text-sm font-bold text-gray-900 transition group-hover:text-primary-700">
           {% translate "Availability" %}
         </span>
-        {% icon "chevron-right" "h-4 w-4 flex-shrink-0 text-gray-300 transition group-hover:text-primary-500" %}
+        {% icon "chevron-right" "h-5 w-5 flex-shrink-0 text-gray-300 transition group-hover:text-primary-500" %}
       </a>
 
       <a href="{% url 'judges:conflicts' %}"
@@ -138,7 +138,7 @@
         <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-signature-sm
                      {% if pending_conflicts_count %}bg-amber-100 text-amber-800{% else %}bg-primary-100 text-primary-700{% endif %}
                      transition group-hover:bg-gradient-primary group-hover:text-white">
-          {% icon "shield-check" "h-5 w-5" %}
+          {% icon "shield-check" "h-6 w-6" %}
         </span>
         <span class="flex-1 text-sm font-bold text-gray-900 transition group-hover:text-primary-700">
           {% translate "Conflict declarations" %}
@@ -148,7 +148,7 @@
             {% blocktranslate count counter=pending_conflicts_count %}{{ counter }} pending{% plural %}{{ counter }} pending{% endblocktranslate %}
           </span>
         {% endif %}
-        {% icon "chevron-right" "h-4 w-4 flex-shrink-0 text-gray-300 transition group-hover:text-primary-500" %}
+        {% icon "chevron-right" "h-5 w-5 flex-shrink-0 text-gray-300 transition group-hover:text-primary-500" %}
       </a>
 
     </div>

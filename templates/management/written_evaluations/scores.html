@@ -22,7 +22,7 @@
   </form>
   <a href="{% url 'wev_mgmt:list' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
      class="btn btn-outline">
-    {% icon "clipboard-list" "h-4 w-4" %}{% translate "Written Evaluations" %}
+    {% icon "clipboard-list" "h-5 w-5" %}{% translate "Written Evaluations" %}
   </a>
 </div>
 
@@ -68,7 +68,7 @@
           <tr>
             <td colspan="8">
               <div class="empty-state">
-                {% icon "chart-bar" "h-9 w-9" %}
+                {% icon "chart-bar" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No submitted memorandums yet." %}</span>
               </div>
             </td>

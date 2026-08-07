@@ -10,7 +10,7 @@
     <a href="{% url 'judges:dashboard' %}"
        class="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500
               transition hover:text-primary-600">
-      {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+      {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to dashboard" %}
     </a>
     <h1 class="page-title">{% translate "Areas of expertise" %}</h1>
   </div>
@@ -47,7 +47,7 @@
                     {% csrf_token %}
                     <button type="submit" class="btn-icon btn-icon-danger" title="{% translate 'Remove' %}">
                       <span class="sr-only">{% translate "Remove" %}</span>
-                      {% icon "trash" "h-4 w-4" %}
+                      {% icon "trash" "h-5 w-5" %}
                     </button>
                   </form>
                 </td>
@@ -57,7 +57,7 @@
             <tr>
               <td colspan="{% if can_edit %}3{% else %}2{% endif %}">
                 <div class="empty-state">
-                  {% icon "academic-cap" "h-9 w-9" %}
+                  {% icon "academic-cap" "h-10 w-10" %}
                   <span class="empty-state-text">{% translate "No expertise areas added yet." %}</span>
                 </div>
               </td>
@@ -88,7 +88,7 @@
           {% include "judges/_form_field.html" %}
         {% endfor %}
         <button type="submit" class="btn btn-primary">
-          {% icon "plus" "h-4 w-4" %}{% translate "Add" %}
+          {% icon "plus" "h-5 w-5" %}{% translate "Add" %}
         </button>
       </form>
     </div>

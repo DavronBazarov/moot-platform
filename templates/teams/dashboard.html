@@ -19,7 +19,7 @@
         {% endif %}
       </p>
       <a href="{% url 'teams:apply' %}" class="btn btn-primary btn-lg mt-6">
-        {% icon "plus" "h-4 w-4" %}{% translate "Create application" %}
+        {% icon "plus" "h-5 w-5" %}{% translate "Create application" %}
       </a>
     </div>
   </div>
@@ -104,7 +104,7 @@
             <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold
                          {% if item.done %}bg-gradient-success text-white
                          {% else %}border-2 border-gray-200 bg-white text-gray-400{% endif %}">
-              {% if item.done %}{% icon "check" "h-4 w-4" %}{% else %}{{ forloop.counter }}{% endif %}
+              {% if item.done %}{% icon "check" "h-5 w-5" %}{% else %}{{ forloop.counter }}{% endif %}
             </span>
             <span class="flex-1 text-sm font-semibold
                          {% if item.done %}text-gray-900{% else %}text-gray-500{% endif %}">
@@ -118,7 +118,7 @@
         <form method="post" action="{% url 'teams:submit' %}" class="mt-6 border-t border-gray-100 pt-5">
           {% csrf_token %}
           <button type="submit" class="btn btn-primary btn-lg w-full sm:w-auto">
-            {% icon "check" "h-4 w-4" %}{% translate "Submit application" %}
+            {% icon "check" "h-5 w-5" %}{% translate "Submit application" %}
           </button>
         </form>
       {% endif %}
@@ -129,7 +129,7 @@
       <section class="card">
         <div class="flex items-center justify-between gap-3">
           <h2 class="section-title">{% translate "Deadlines" %}</h2>
-          {% icon "calendar" "h-6 w-6 text-gray-300" %}
+          {% icon "calendar" "h-7 w-7 text-gray-300" %}
         </div>
         <ul class="mt-4 divide-y divide-gray-100">
           {% for deadline in deadlines %}
@@ -137,7 +137,7 @@
               <span class="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full
                            {% if deadline.is_hard_deadline %}bg-red-50 text-red-700
                            {% else %}bg-primary-50 text-primary-700{% endif %}">
-                {% icon "clock" "h-4 w-4" %}
+                {% icon "clock" "h-5 w-5" %}
               </span>
               <div class="min-w-0 flex-1">
                 <p class="text-sm font-bold text-gray-900">{{ deadline.get_type_display }}</p>
@@ -150,7 +150,7 @@
         </ul>
         <a href="{% url 'content:calendar' %}"
            class="mt-4 inline-flex items-center gap-1 text-sm font-bold text-primary-600 hover:underline">
-          {% translate "View full calendar" %}{% icon "arrow-right" "h-4 w-4" %}
+          {% translate "View full calendar" %}{% icon "arrow-right" "h-5 w-5" %}
         </a>
       </section>
     {% endif %}
@@ -168,7 +168,7 @@
                   hover:text-primary-700 hover:shadow-lift">
           <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
                        transition group-hover:bg-gradient-primary group-hover:text-white">
-            {% icon "pencil-alt" "h-4 w-4" %}
+            {% icon "pencil-alt" "h-5 w-5" %}
           </span>
           {% translate "Edit profile" %}
         </a>
@@ -179,7 +179,7 @@
                 hover:text-primary-700 hover:shadow-lift">
         <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
                      transition group-hover:bg-gradient-primary group-hover:text-white">
-          {% icon "user-group" "h-4 w-4" %}
+          {% icon "user-group" "h-5 w-5" %}
         </span>
         {% translate "Members" %}
       </a>
@@ -189,7 +189,7 @@
                 hover:text-primary-700 hover:shadow-lift">
         <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
                      transition group-hover:bg-gradient-primary group-hover:text-white">
-          {% icon "academic-cap" "h-4 w-4" %}
+          {% icon "academic-cap" "h-5 w-5" %}
         </span>
         {% translate "Coach" %}
       </a>
@@ -200,7 +200,7 @@
                   hover:text-primary-700 hover:shadow-lift">
           <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
                        transition group-hover:bg-gradient-primary group-hover:text-white">
-            {% icon "refresh" "h-4 w-4" %}
+            {% icon "refresh" "h-5 w-5" %}
           </span>
           {% translate "Change requests" %}
         </a>

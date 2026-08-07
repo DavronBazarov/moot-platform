@@ -33,7 +33,7 @@
               {{ user.email|first|upper }}
             </span>
             <span class="hidden max-w-40 truncate sm:block">{{ user.email }}</span>
-            {% icon "chevron-down" "h-4 w-4 text-gray-400" %}
+            {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
           </button>
           <div id="user-menu" class="z-50 hidden w-60 divide-y divide-gray-100 rounded-2xl bg-white shadow-lift">
             <div class="truncate px-4 py-3 text-sm font-semibold text-gray-900">{{ user.email }}</div>
@@ -68,7 +68,7 @@
         <button type="button" data-collapse-toggle="navbar-menu" aria-controls="navbar-menu"
                 aria-expanded="false" class="btn-icon lg:hidden">
           <span class="sr-only">{% translate "Open main menu" %}</span>
-          {% icon "menu" "h-6 w-6" %}
+          {% icon "menu" "h-7 w-7" %}
         </button>
       </div>
 

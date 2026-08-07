@@ -53,7 +53,7 @@
               <td class="whitespace-nowrap text-right">
                 <a href="{% url 'written_evaluations:evaluate' row.assignment.pk %}"
                    class="btn btn-outline btn-sm">
-                  {% translate "Open" %}{% icon "arrow-right" "h-4 w-4" %}
+                  {% translate "Open" %}{% icon "arrow-right" "h-5 w-5" %}
                 </a>
               </td>
             </tr>
@@ -65,7 +65,7 @@
 {% else %}
   <div class="card">
     <div class="empty-state">
-      {% icon "clipboard-list" "h-9 w-9" %}
+      {% icon "clipboard-list" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "No written evaluation assignments yet." %}</span>
     </div>
   </div>
@@ -73,7 +73,7 @@
 
 <p class="mt-8">
   <a href="{% url 'judges:dashboard' %}" class="btn btn-ghost btn-sm">
-    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+    {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

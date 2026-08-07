@@ -9,7 +9,7 @@
     <a href="{% url 'teams:dashboard' %}"
        class="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-gray-500 transition
               hover:text-primary-600">
-      {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+      {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to dashboard" %}
     </a>
     <h1 class="page-title">{% translate "Team members" %}</h1>
     <p class="mt-1.5 text-sm text-gray-500">
@@ -18,7 +18,7 @@
   </div>
   {% if can_edit %}
     <a href="{% url 'teams:member-add' %}" class="btn btn-primary">
-      {% icon "plus" "h-4 w-4" %}{% translate "Add member" %}
+      {% icon "plus" "h-5 w-5" %}{% translate "Add member" %}
     </a>
   {% endif %}
 </div>
@@ -57,13 +57,13 @@
                 {% if member.student_document %}
                   <a href="{% url 'team_files:member-document' member.pk 'student' %}"
                      class="inline-flex items-center gap-1 font-bold text-primary-600 hover:underline">
-                    {% icon "document-text" "h-4 w-4" %}{% translate "Student doc" %}
+                    {% icon "document-text" "h-5 w-5" %}{% translate "Student doc" %}
                   </a>
                 {% endif %}
                 {% if member.translated_document %}
                   <a href="{% url 'team_files:member-document' member.pk 'translated' %}"
                      class="inline-flex items-center gap-1 font-bold text-primary-600 hover:underline">
-                    {% icon "translate" "h-4 w-4" %}{% translate "Translation" %}
+                    {% icon "translate" "h-5 w-5" %}{% translate "Translation" %}
                   </a>
                 {% endif %}
                 {% if not member.student_document and not member.translated_document %}
@@ -74,11 +74,11 @@
             {% if can_edit %}
               <td class="whitespace-nowrap text-right">
                 <a href="{% url 'teams:member-edit' member.pk %}" class="btn-icon"
-                   title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-4 w-4" %}</a>
+                   title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-5 w-5" %}</a>
                 <form method="post" action="{% url 'teams:member-remove' member.pk %}" class="inline">
                   {% csrf_token %}
                   <button type="submit" class="btn-icon btn-icon-danger"
-                          title="{% translate 'Remove' %}">{% icon "trash" "h-4 w-4" %}</button>
+                          title="{% translate 'Remove' %}">{% icon "trash" "h-5 w-5" %}</button>
                 </form>
               </td>
             {% endif %}
@@ -87,11 +87,11 @@
           <tr>
             <td colspan="{% if can_edit %}5{% else %}4{% endif %}">
               <div class="empty-state">
-                {% icon "user-group" "h-9 w-9" %}
+                {% icon "user-group" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No members added yet." %}</span>
                 {% if can_edit %}
                   <a href="{% url 'teams:member-add' %}" class="btn btn-primary btn-sm">
-                    {% icon "plus" "h-4 w-4" %}{% translate "Add member" %}
+                    {% icon "plus" "h-5 w-5" %}{% translate "Add member" %}
                   </a>
                 {% endif %}
               </div>

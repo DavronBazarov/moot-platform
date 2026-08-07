@@ -9,7 +9,7 @@
 
 <div class="mb-6 flex justify-end">
   <a href="{% url 'judges_mgmt:conflicts' %}" class="btn btn-outline">
-    {% icon "shield-check" "h-4 w-4" %}{% translate "Conflict declarations" %}{% icon "chevron-right" "h-4 w-4" %}
+    {% icon "shield-check" "h-5 w-5" %}{% translate "Conflict declarations" %}{% icon "chevron-right" "h-5 w-5" %}
   </a>
 </div>
 
@@ -18,7 +18,7 @@
     <label for="filter-q" class="label">{% translate "Search" %}</label>
     <div class="relative">
       <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-        {% icon "search" "h-4 w-4 text-gray-400" %}
+        {% icon "search" "h-5 w-5 text-gray-400" %}
       </div>
       <input type="search" name="q" id="filter-q" value="{{ q }}"
              placeholder="{% translate 'Email, organization, country…' %}"
@@ -37,7 +37,7 @@
     </select>
   </div>
   <button type="submit" class="btn btn-primary">
-    {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
+    {% icon "filter" "h-5 w-5" %}{% translate "Filter" %}
   </button>
 </form>
 
@@ -95,7 +95,7 @@
           <tr>
             <td colspan="8">
               <div class="empty-state">
-                {% icon "scale" "h-9 w-9" %}
+                {% icon "scale" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No judges found." %}</span>
               </div>
             </td>

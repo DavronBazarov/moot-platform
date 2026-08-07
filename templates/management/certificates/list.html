@@ -9,10 +9,10 @@
 
 <div class="mb-6 flex flex-wrap items-center justify-end gap-3">
   <a href="{% url 'certs_mgmt:templates' %}" class="btn btn-outline">
-    {% icon "cog" "h-4 w-4" %}{% translate "Templates" %}
+    {% icon "cog" "h-5 w-5" %}{% translate "Templates" %}
   </a>
   <a href="{% url 'certs_mgmt:generate' %}" class="btn btn-primary">
-    {% icon "plus" "h-4 w-4" %}{% translate "Generate certificate" %}
+    {% icon "plus" "h-5 w-5" %}{% translate "Generate certificate" %}
   </a>
 </div>
 
@@ -28,7 +28,7 @@
     {% csrf_token %}
     {% include "management/includes/form_fields.html" with form=bulk_form %}
     <button type="submit" class="btn btn-primary">
-      {% icon "sparkles" "h-4 w-4" %}{% translate "Start bulk generation" %}
+      {% icon "sparkles" "h-5 w-5" %}{% translate "Start bulk generation" %}
     </button>
   </form>
 </section>
@@ -64,7 +64,7 @@
     </select>
   </div>
   <button type="submit" class="btn btn-primary">
-    {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
+    {% icon "filter" "h-5 w-5" %}{% translate "Filter" %}
   </button>
 </form>
 
@@ -103,12 +103,12 @@
             <td>
               <div class="flex items-start gap-2">
                 <a href="{% url 'certificates:download' cert.verification_code %}" class="btn btn-outline btn-sm">
-                  {% icon "download" "h-3.5 w-3.5" %}{% translate "Download" %}
+                  {% icon "download" "h-4 w-4" %}{% translate "Download" %}
                 </a>
                 {% if cert.is_valid %}
                   <details class="inline-block">
                     <summary class="btn btn-ghost btn-sm cursor-pointer text-red-700">
-                      {% icon "ban" "h-3.5 w-3.5" %}{% translate "Revoke" %}
+                      {% icon "ban" "h-4 w-4" %}{% translate "Revoke" %}
                     </summary>
                     <form method="post" action="{% url 'certs_mgmt:revoke' cert.pk %}" class="mt-2 w-56 space-y-2">
                       {% csrf_token %}
@@ -128,7 +128,7 @@
           <tr>
             <td colspan="6">
               <div class="empty-state">
-                {% icon "badge-check" "h-9 w-9" %}
+                {% icon "badge-check" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No certificates found." %}</span>
               </div>
             </td>

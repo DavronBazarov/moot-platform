@@ -22,7 +22,7 @@
     </div>
   </form>
   <a href="{% url 'reports:statistics' %}" class="btn btn-outline">
-    {% icon "chart-bar" "h-4 w-4" %}{% translate "Cross-season statistics" %}
+    {% icon "chart-bar" "h-5 w-5" %}{% translate "Cross-season statistics" %}
   </a>
 </div>
 
@@ -32,7 +32,7 @@
       <div class="flex items-start gap-3.5">
         <span class="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-signature-sm
                      bg-gradient-primary text-white">
-          {% icon "document-download" "h-5 w-5" %}
+          {% icon "document-download" "h-6 w-6" %}
         </span>
         <div class="min-w-0 flex-1">
           <h2 class="text-base font-bold tracking-tight text-gray-900">{{ report.label }}</h2>
@@ -48,13 +48,13 @@
       <div class="mt-5 flex-1"></div>
       {% if report.requires_season and not selected_season %}
         <div class="alert alert-warning" role="status">
-          <span class="mt-px flex-shrink-0">{% icon "exclamation" "h-4 w-4" %}</span>
+          <span class="mt-px flex-shrink-0">{% icon "exclamation" "h-5 w-5" %}</span>
           <div class="flex-1">{% translate "Select a season to download." %}</div>
         </div>
       {% else %}
         <a href="{% url 'reports:download' report.slug %}?season={{ selected_season.pk }}"
            class="btn btn-primary btn-sm w-full">
-          {% icon "download" "h-4 w-4" %}{% translate "Download .xlsx" %}
+          {% icon "download" "h-5 w-5" %}{% translate "Download .xlsx" %}
         </a>
       {% endif %}
     </div>
@@ -62,7 +62,7 @@
     <div class="sm:col-span-2 xl:col-span-3">
       <div class="card">
         <div class="empty-state">
-          {% icon "document-download" "h-9 w-9" %}
+          {% icon "document-download" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No reports registered." %}</span>
         </div>
       </div>

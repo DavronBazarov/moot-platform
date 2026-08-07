@@ -23,7 +23,7 @@
       <div class="mt-4 flex items-start gap-3 rounded-2xl bg-gray-50 p-4">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-signature-sm
                      {% if card.is_past %}bg-red-100 text-red-700{% else %}bg-primary-100 text-primary-700{% endif %}">
-          {% icon "clock" "h-5 w-5" %}
+          {% icon "clock" "h-6 w-6" %}
         </span>
         <div class="min-w-0 flex-1 text-sm">
           <p class="dl-label">{% translate "Deadline" %}</p>
@@ -56,11 +56,11 @@
           <div class="mt-3 flex flex-col gap-2">
             <a href="{% url 'memorandum_files:version-file' card.active_version.pk 'pdf' %}"
                class="inline-flex items-center gap-2 font-semibold text-primary-600 hover:underline">
-              {% icon "download" "h-4 w-4" %}{{ card.active_version.original_pdf_name }}
+              {% icon "download" "h-5 w-5" %}{{ card.active_version.original_pdf_name }}
             </a>
             <a href="{% url 'memorandum_files:version-file' card.active_version.pk 'editable' %}"
                class="inline-flex items-center gap-2 font-semibold text-primary-600 hover:underline">
-              {% icon "download" "h-4 w-4" %}{{ card.active_version.original_editable_name }}
+              {% icon "download" "h-5 w-5" %}{{ card.active_version.original_editable_name }}
             </a>
           </div>
           <p class="mt-3">
@@ -78,7 +78,7 @@
       {% else %}
         <div class="mt-4 rounded-2xl border border-dashed border-gray-300 bg-gray-50">
           <div class="empty-state py-8">
-            {% icon "cloud-upload" "h-9 w-9" %}
+            {% icon "cloud-upload" "h-10 w-10" %}
             <span class="empty-state-text">{% translate "No version uploaded yet." %}</span>
           </div>
         </div>
@@ -105,15 +105,15 @@
       {# ── Amallar ──────────────────────────────────────────────────────── #}
       <div class="mt-6 flex flex-wrap gap-3 border-t border-gray-100 pt-5">
         <a href="{% url 'memorandums:upload' card.side %}" class="btn btn-primary btn-sm">
-          {% icon "cloud-upload" "h-4 w-4" %}{% translate "Upload new version" %}
+          {% icon "cloud-upload" "h-5 w-5" %}{% translate "Upload new version" %}
         </a>
         {% if card.memorandum %}
           <a href="{% url 'memorandums:versions' card.side %}" class="btn btn-outline btn-sm">
-            {% icon "collection" "h-4 w-4" %}{% translate "Version history" %}
+            {% icon "collection" "h-5 w-5" %}{% translate "Version history" %}
           </a>
         {% endif %}
         <a href="{% url 'memorandums:ai-declaration' card.side %}" class="btn btn-outline btn-sm">
-          {% icon "sparkles" "h-4 w-4" %}{% translate "AI declaration" %}
+          {% icon "sparkles" "h-5 w-5" %}{% translate "AI declaration" %}
           {% if not card.has_ai_declaration %}<span class="text-amber-700">{% translate "(not filed)" %}</span>{% endif %}
         </a>
       </div>
@@ -123,7 +123,7 @@
 
 <p class="mt-8">
   <a href="{% url 'teams:dashboard' %}" class="btn btn-ghost btn-sm">
-    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+    {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

@@ -7,7 +7,7 @@
 <div class="mb-6 flex flex-wrap items-end justify-between gap-3">
   <h1 class="page-title">{% translate "Appeals" %}</h1>
   <a href="{% url 'appeals:create' %}" class="btn btn-primary">
-    {% icon "plus" "h-4 w-4" %}{% translate "New appeal" %}
+    {% icon "plus" "h-5 w-5" %}{% translate "New appeal" %}
   </a>
 </div>
 
@@ -54,7 +54,7 @@
           <ul class="mt-2 space-y-1.5 text-sm">
             {% for item in row.appeal.evidence.all %}
               <li class="flex items-center gap-2 text-gray-900">
-                {% icon "paper-clip" "h-4 w-4 text-gray-400" %}
+                {% icon "paper-clip" "h-5 w-5 text-gray-400" %}
                 <span class="min-w-0 truncate">{{ item.description|default:item.file.name }}</span>
               </li>
             {% empty %}
@@ -78,7 +78,7 @@
 {% else %}
   <div class="card">
     <div class="empty-state">
-      {% icon "annotation" "h-9 w-9" %}
+      {% icon "annotation" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "You have not submitted any appeals yet." %}</span>
     </div>
   </div>
@@ -86,7 +86,7 @@
 
 <p class="mt-8">
   <a href="{% url 'teams:dashboard' %}" class="btn btn-ghost btn-sm">
-    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+    {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to dashboard" %}
   </a>
 </p>
 {% endblock %}

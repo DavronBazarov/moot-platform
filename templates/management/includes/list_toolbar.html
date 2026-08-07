@@ -5,7 +5,7 @@
     <label for="toolbar-search" class="sr-only">{% translate "Search" %}</label>
     <div class="relative">
       <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-        {% icon "search" "h-4 w-4 text-gray-400" %}
+        {% icon "search" "h-5 w-5 text-gray-400" %}
       </div>
       <input type="search" name="q" id="toolbar-search" value="{{ q }}"
              placeholder="{{ search_placeholder|default:default_search_placeholder }}"
@@ -14,7 +14,7 @@
   </form>
   {% if create_url %}
     <a href="{{ create_url }}" class="btn btn-primary">
-      {% icon "plus" "h-4 w-4" %}{{ create_label }}
+      {% icon "plus" "h-5 w-5" %}{{ create_label }}
     </a>
   {% endif %}
 </div>

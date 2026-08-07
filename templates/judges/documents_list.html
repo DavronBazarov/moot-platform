@@ -10,7 +10,7 @@
     <a href="{% url 'judges:dashboard' %}"
        class="mb-3 inline-flex items-center gap-1.5 text-sm font-semibold text-gray-500
               transition hover:text-primary-600">
-      {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+      {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to dashboard" %}
     </a>
     <h1 class="page-title">{% translate "Supporting documents" %}</h1>
   </div>
@@ -51,7 +51,7 @@
               </td>
               <td class="whitespace-nowrap">
                 <a href="{% url 'judge_files:judge-document' document.pk %}" class="btn btn-outline btn-sm">
-                  {% icon "download" "h-4 w-4" %}{% translate "Download" %}
+                  {% icon "download" "h-5 w-5" %}{% translate "Download" %}
                 </a>
               </td>
               {% if can_edit %}
@@ -61,7 +61,7 @@
                     {% csrf_token %}
                     <button type="submit" class="btn-icon btn-icon-danger" title="{% translate 'Remove' %}">
                       <span class="sr-only">{% translate "Remove" %}</span>
-                      {% icon "trash" "h-4 w-4" %}
+                      {% icon "trash" "h-5 w-5" %}
                     </button>
                   </form>
                 </td>
@@ -71,7 +71,7 @@
             <tr>
               <td colspan="{% if can_edit %}4{% else %}3{% endif %}">
                 <div class="empty-state">
-                  {% icon "paper-clip" "h-9 w-9" %}
+                  {% icon "paper-clip" "h-10 w-10" %}
                   <span class="empty-state-text">{% translate "No documents uploaded yet." %}</span>
                 </div>
               </td>
@@ -102,7 +102,7 @@
           {% include "judges/_form_field.html" %}
         {% endfor %}
         <button type="submit" class="btn btn-primary">
-          {% icon "cloud-upload" "h-4 w-4" %}{% translate "Upload" %}
+          {% icon "cloud-upload" "h-5 w-5" %}{% translate "Upload" %}
         </button>
       </form>
     </div>

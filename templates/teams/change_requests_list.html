@@ -9,12 +9,12 @@
     <a href="{% url 'teams:dashboard' %}"
        class="mb-2 inline-flex items-center gap-1 text-sm font-semibold text-gray-500 transition
               hover:text-primary-600">
-      {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+      {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to dashboard" %}
     </a>
     <h1 class="page-title">{% translate "Change requests" %}</h1>
   </div>
   <a href="{% url 'teams:change-request-new' %}" class="btn btn-primary">
-    {% icon "plus" "h-4 w-4" %}{% translate "New request" %}
+    {% icon "plus" "h-5 w-5" %}{% translate "New request" %}
   </a>
 </div>
 
@@ -31,7 +31,7 @@
             <span class="{% badge_class 'amber' %}">{{ cr.get_status_display }}</span>
           {% endif %}
           <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-gray-500">
-            {% icon "clock" "h-4 w-4 text-gray-300" %}{{ cr.created_at|date:"Y-m-d H:i" }}
+            {% icon "clock" "h-5 w-5 text-gray-300" %}{{ cr.created_at|date:"Y-m-d H:i" }}
           </span>
         </div>
 
@@ -41,7 +41,7 @@
           <a href="{% url 'team_files:change-request-document' cr.pk %}"
              class="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-bold text-primary-600
                     hover:underline">
-            {% icon "paper-clip" "h-4 w-4" %}{% translate "Attached document" %}
+            {% icon "paper-clip" "h-5 w-5" %}{% translate "Attached document" %}
           </a>
         {% endif %}
 
@@ -59,10 +59,10 @@
 {% else %}
   <div class="card">
     <div class="empty-state">
-      {% icon "pencil-alt" "h-9 w-9" %}
+      {% icon "pencil-alt" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "No change requests yet." %}</span>
       <a href="{% url 'teams:change-request-new' %}" class="btn btn-primary btn-sm">
-        {% icon "plus" "h-4 w-4" %}{% translate "New request" %}
+        {% icon "plus" "h-5 w-5" %}{% translate "New request" %}
       </a>
     </div>
   </div>

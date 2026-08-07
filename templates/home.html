@@ -4,8 +4,8 @@
 {% block content %}
 
 {# ── Hero — gradient panel, imzo burchak ──────────────────────────────── #}
-<section class="rounded-signature bg-gradient-primary px-6 py-12 text-white shadow-lift sm:px-10 sm:py-16">
-  <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+<section class="rounded-signature bg-gradient-primary px-6 py-9 text-white shadow-lift sm:px-9 sm:py-11">
+  <div class="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
     <div>
       {% if current_season %}
         <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5
@@ -15,16 +15,16 @@
         </span>
       {% endif %}
 
-      <h1 class="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl xl:text-6xl">
+      <h1 class="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl xl:text-5xl">
         International<br>Digital Law Moot
       </h1>
 
-      <p class="mt-5 max-w-xl text-lg text-white/85">
+      <p class="mt-4 max-w-xl text-white/85">
         {% blocktranslate trimmed %}Official electronic platform of the international moot competition in digital law,
         organized by Tashkent State University of Law.{% endblocktranslate %}
       </p>
 
-      <div class="mt-8 flex flex-wrap items-center gap-3">
+      <div class="mt-7 flex flex-wrap items-center gap-3">
         <a href="{% url 'teams:signup' %}" class="btn btn-secondary btn-lg">
           {% icon "user-group" %}{% translate "Team Registration" %}
         </a>
@@ -35,15 +35,15 @@
         </a>
       </div>
 
-      <div class="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold text-white/80">
+      <div class="mt-7 flex flex-wrap items-center gap-x-7 gap-y-3 text-sm font-semibold text-white/80">
         <span class="inline-flex items-center gap-2">
-          {% icon "shield-check" "h-4 w-4" %}{% translate "Anonymous evaluation" %}
+          {% icon "shield-check" "h-5 w-5" %}{% translate "Anonymous evaluation" %}
         </span>
         <span class="inline-flex items-center gap-2">
-          {% icon "clock" "h-4 w-4" %}{% translate "Server-side round timer" %}
+          {% icon "clock" "h-5 w-5" %}{% translate "Server-side round timer" %}
         </span>
         <span class="inline-flex items-center gap-2">
-          {% icon "badge-check" "h-4 w-4" %}{% translate "Verifiable certificates" %}
+          {% icon "badge-check" "h-5 w-5" %}{% translate "Verifiable certificates" %}
         </span>
       </div>
     </div>
@@ -53,18 +53,15 @@
       <div class="flex items-center justify-between gap-3">
         <h2 class="card-title">{% translate "Key Upcoming Deadlines" %}</h2>
         <span class="flex h-10 w-10 items-center justify-center rounded-signature-sm
-                     bg-primary-100 text-primary-700">{% icon "calendar" "h-5 w-5" %}</span>
+                     bg-primary-100 text-primary-700">{% icon "calendar" "h-6 w-6" %}</span>
       </div>
 
       {% if upcoming_deadlines %}
         <ol class="mt-5 space-y-4">
           {% for deadline in upcoming_deadlines|slice:":4" %}
-            <li class="flex items-start gap-4">
-              <span class="mt-0.5 flex h-9 w-9 flex-shrink-0 items-center justify-center
-                           rounded-signature-sm
-                           {% if deadline.is_hard_deadline %}bg-red-100 text-red-800{% else %}bg-primary-100 text-primary-700{% endif %}">
-                {% icon "clock" "h-4 w-4" %}
-              </span>
+            {# Qat'iy muddat chap chiziq bilan belgilanadi, nishon bilan emas #}
+            <li class="flex items-baseline gap-3 border-l-2 py-1 pl-4
+                       {% if deadline.is_hard_deadline %}border-red-400{% else %}border-gray-200{% endif %}">
               <div class="min-w-0 flex-1">
                 <p class="text-sm font-bold text-gray-900">{{ deadline.get_type_display }}</p>
                 <p class="mt-0.5 text-sm text-gray-500">
@@ -73,14 +70,16 @@
                 </p>
               </div>
               {% if deadline.is_hard_deadline %}
-                <span class="{% badge_class 'red' %}">{% translate "Hard deadline" %}</span>
+                <span class="flex-shrink-0 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                  {% translate "Hard deadline" %}
+                </span>
               {% endif %}
             </li>
           {% endfor %}
         </ol>
         <a href="{% url 'content:calendar' %}"
            class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary-600 hover:underline">
-          {% translate "View full calendar" %}{% icon "arrow-right" "h-4 w-4" %}
+          {% translate "View full calendar" %}{% icon "arrow-right" "h-5 w-5" %}
         </a>
       {% else %}
         <p class="mt-5 text-sm text-gray-500">
@@ -98,7 +97,7 @@
       <h2 class="section-title">{% translate "Latest News" %}</h2>
       <a href="{% url 'content:news_list' %}"
          class="inline-flex items-center gap-1.5 text-sm font-bold text-primary-600 hover:underline">
-        {% translate "All news" %}{% icon "arrow-right" "h-4 w-4" %}
+        {% translate "All news" %}{% icon "arrow-right" "h-5 w-5" %}
       </a>
     </div>
     <div class="grid gap-6 md:grid-cols-3">
@@ -108,9 +107,8 @@
           {% if news.cover_image %}
             <img src="{{ news.cover_image.url }}" alt="{{ news.title }}" class="h-44 w-full object-cover">
           {% else %}
-            <div class="flex h-44 w-full items-center justify-center bg-primary-50 text-primary-200">
-              {% icon "newspaper" "h-10 w-10" %}
-            </div>
+            {# Rasm bo'lmasa bo'sh quti emas, yupqa rangli chiziq #}
+            <div class="h-1.5 w-full bg-gradient-primary"></div>
           {% endif %}
           <div class="flex flex-1 flex-col p-5">
             <p class="eyebrow">{{ news.published_at|date:"D, d M Y" }}</p>
@@ -135,7 +133,7 @@
       <h2 class="section-title">{% translate "Sponsors & Partners" %}</h2>
       <a href="{% url 'content:sponsors' %}"
          class="inline-flex items-center gap-1.5 text-sm font-bold text-primary-600 hover:underline">
-        {% translate "All sponsors" %}{% icon "arrow-right" "h-4 w-4" %}
+        {% translate "All sponsors" %}{% icon "arrow-right" "h-5 w-5" %}
       </a>
     </div>
     <div class="card flex flex-wrap items-center justify-center gap-x-12 gap-y-8 py-8">
@@ -154,7 +152,7 @@
 <section class="mt-14">
   <div class="card-signature flex flex-col items-center gap-3 py-9 text-center">
     <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
-                 bg-primary-100 text-primary-700">{% icon "mail" "h-5 w-5" %}</span>
+                 bg-primary-100 text-primary-700">{% icon "mail" "h-6 w-6" %}</span>
     <p class="text-lg font-bold text-gray-900">{% translate "Questions about the competition?" %}</p>
     <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-bold">
       <a href="mailto:moot@tsul.uz" class="text-primary-600 hover:underline">moot@tsul.uz</a>

@@ -43,7 +43,7 @@
                 {% csrf_token %}
                 <button type="submit" class="btn-icon btn-icon-danger" title="{% translate 'Remove' %}">
                   <span class="sr-only">{% translate "Remove" %}</span>
-                  {% icon "trash" "h-4 w-4" %}
+                  {% icon "trash" "h-5 w-5" %}
                 </button>
               </form>
             {% endif %}
@@ -51,7 +51,7 @@
         </div>
       {% empty %}
         <div class="empty-state">
-          {% icon "annotation" "h-9 w-9" %}
+          {% icon "annotation" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No clarifications added yet." %}</span>
         </div>
       {% endfor %}
@@ -64,7 +64,7 @@
           {% csrf_token %}
           {% include "management/includes/form_fields.html" with form=clarification_form %}
           <button type="submit" class="btn btn-primary">
-            {% icon "plus" "h-4 w-4" %}{% translate "Add clarification" %}
+            {% icon "plus" "h-5 w-5" %}{% translate "Add clarification" %}
           </button>
         </form>
       </section>
@@ -94,7 +94,7 @@
               onsubmit="return confirm('{{ publish_confirm|escapejs }}');">
           {% csrf_token %}
           <button type="submit" class="btn btn-danger w-full">
-            {% icon "speakerphone" "h-4 w-4" %}{% translate "Publish batch" %}
+            {% icon "speakerphone" "h-5 w-5" %}{% translate "Publish batch" %}
           </button>
         </form>
       {% endif %}

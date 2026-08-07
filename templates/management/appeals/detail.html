@@ -76,18 +76,18 @@
             <li class="flex items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
               <span class="flex min-w-0 items-center gap-2.5">
                 <span class="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full
-                             bg-gray-100 text-gray-500">{% icon "paper-clip" "h-4 w-4" %}</span>
+                             bg-gray-100 text-gray-500">{% icon "paper-clip" "h-5 w-5" %}</span>
                 <span class="truncate font-semibold text-gray-900">{{ item.description|default:item.file.name }}</span>
               </span>
               <a href="{% url 'appeals_mgmt:evidence-download' item.pk %}" class="btn btn-outline btn-sm">
-                {% icon "download" "h-3.5 w-3.5" %}{% translate "Download" %}
+                {% icon "download" "h-4 w-4" %}{% translate "Download" %}
               </a>
             </li>
           {% endfor %}
         </ul>
       {% else %}
         <div class="empty-state">
-          {% icon "paper-clip" "h-9 w-9" %}
+          {% icon "paper-clip" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No evidence files attached." %}</span>
         </div>
       {% endif %}
@@ -154,7 +154,7 @@
         </div>
       {% else %}
         <div class="empty-state">
-          {% icon "shield-check" "h-9 w-9" %}
+          {% icon "shield-check" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No penalties on this appeal." %}</span>
         </div>
       {% endif %}
@@ -189,7 +189,7 @@
         </form>
       {% else %}
         <div class="empty-state">
-          {% icon "ban" "h-9 w-9" %}
+          {% icon "ban" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No transitions available from this status." %}</span>
         </div>
       {% endif %}
@@ -202,7 +202,7 @@
         {% csrf_token %}
         {% include "management/includes/form_fields.html" with form=penalty_form %}
         <button type="submit" class="btn btn-danger w-full">
-          {% icon "exclamation" "h-4 w-4" %}{% translate "Apply penalty" %}
+          {% icon "exclamation" "h-5 w-5" %}{% translate "Apply penalty" %}
         </button>
       </form>
     </section>

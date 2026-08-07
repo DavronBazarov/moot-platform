@@ -28,7 +28,7 @@
           </div>
           {% if group.batch.file %}
             <a href="{{ group.batch.file.url }}" class="btn btn-outline btn-sm shrink-0">
-              {% icon "download" "h-4 w-4" %}{% translate "Download batch file" %}
+              {% icon "download" "h-5 w-5" %}{% translate "Download batch file" %}
             </a>
           {% endif %}
         </div>
@@ -52,7 +52,7 @@
 {% else %}
   <div class="card">
     <div class="empty-state">
-      {% icon "annotation" "h-9 w-9" %}
+      {% icon "annotation" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "No clarifications have been published yet." %}</span>
     </div>
   </div>

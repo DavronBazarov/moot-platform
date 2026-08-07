@@ -9,7 +9,7 @@
 
 <div class="mb-6 flex flex-wrap items-center justify-end gap-3">
   <a href="{% url 'cases_mgmt:batches' %}" class="btn btn-outline">
-    {% icon "collection" "h-4 w-4" %}{% translate "Clarification batches" %}
+    {% icon "collection" "h-5 w-5" %}{% translate "Clarification batches" %}
   </a>
 </div>
 
@@ -35,7 +35,7 @@
     </select>
   </div>
   <button type="submit" class="btn btn-primary">
-    {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
+    {% icon "filter" "h-5 w-5" %}{% translate "Filter" %}
   </button>
 </form>
 
@@ -84,7 +84,7 @@
                 <textarea name="note" rows="2" placeholder="{% translate 'Admin note (optional)' %}"
                           class="input"></textarea>
                 <button type="submit" class="btn btn-primary btn-sm w-fit">
-                  {% icon "check" "h-3.5 w-3.5" %}{% translate "Apply" %}
+                  {% icon "check" "h-4 w-4" %}{% translate "Apply" %}
                 </button>
               </form>
             </td>
@@ -93,7 +93,7 @@
           <tr>
             <td colspan="6">
               <div class="empty-state">
-                {% icon "annotation" "h-9 w-9" %}
+                {% icon "annotation" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No questions found." %}</span>
               </div>
             </td>

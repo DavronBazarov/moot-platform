@@ -133,7 +133,7 @@
         {% for award in awards %}
           <li class="card flex items-center gap-4">
             <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-signature-sm
-                         bg-secondary-500 text-gray-900">{% icon "star" "h-5 w-5" %}</span>
+                         bg-secondary-500 text-gray-900">{% icon "star" "h-6 w-6" %}</span>
             <div class="min-w-0">
               <p class="card-title">{{ award.title }}</p>
               <p class="mt-0.5 text-sm text-gray-500">
@@ -154,7 +154,7 @@
 {% else %}
   <div class="card">
     <div class="empty-state">
-      {% icon "chart-bar" "h-9 w-9" %}
+      {% icon "chart-bar" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "Results have not been published yet." %}</span>
     </div>
   </div>

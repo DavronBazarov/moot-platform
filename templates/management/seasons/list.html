@@ -44,9 +44,9 @@
             <td>
               <div class="flex items-center justify-end gap-1">
                 <a href="{% url 'competitions:season_detail' season.pk %}" class="btn-icon"
-                   title="{% translate 'View' %}">{% icon "eye" "h-4 w-4" %}</a>
+                   title="{% translate 'View' %}">{% icon "eye" "h-5 w-5" %}</a>
                 <a href="{% url 'competitions:season_edit' season.pk %}" class="btn-icon"
-                   title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-4 w-4" %}</a>
+                   title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-5 w-5" %}</a>
               </div>
             </td>
           </tr>
@@ -54,7 +54,7 @@
           <tr>
             <td colspan="6">
               <div class="empty-state">
-                {% icon "collection" "h-9 w-9" %}
+                {% icon "collection" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No seasons yet." %}</span>
               </div>
             </td>

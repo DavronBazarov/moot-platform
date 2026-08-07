@@ -16,7 +16,8 @@ from apps.common.templatetags.icons import ICON_VIEWBOX, ICONS
 
 register = template.Library()
 
-DEFAULT_ICON_CLASS = "h-5 w-5"
+# Iconsax 24-to'rda ichki bo'shliqqa ega — Heroicons 20-to'ridan kichikroq ko'rinadi
+DEFAULT_ICON_CLASS = "h-6 w-6"
 
 
 @register.simple_tag
@@ -29,9 +30,11 @@ def icon(name: str, css: str = DEFAULT_ICON_CLASS) -> str:
     body = ICONS.get(name)
     if body is None:
         return ""
+    # Iconsax chiziqli (linear) uslubda: to'ldirish yo'q, rang chiziqda.
     return mark_safe(  # noqa: S308 — `body` ishlab chiquvchi nazoratidagi doimiy, `css` ekranlangan
-        f'<svg class="{escape(css)}" fill="currentColor" viewBox="{ICON_VIEWBOX}" '
-        f'xmlns="http://www.w3.org/2000/svg" aria-hidden="true">{body}</svg>'
+        f'<svg class="{escape(css)}" fill="none" stroke="currentColor" stroke-width="1.6" '
+        f'viewBox="{ICON_VIEWBOX}" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
+        f"{body}</svg>"
     )
 
 

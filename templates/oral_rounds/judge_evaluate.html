@@ -14,7 +14,7 @@
     </h1>
   </div>
   <a href="{% url 'oral_rounds:judge-rounds' %}" class="btn btn-outline btn-sm">
-    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to oral rounds" %}
+    {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to oral rounds" %}
   </a>
 </div>
 
@@ -114,7 +114,7 @@
       </div>
     {% else %}
       <div class="empty-state">
-        {% icon "user-group" "h-9 w-9" %}
+        {% icon "user-group" "h-10 w-10" %}
         <span class="empty-state-text">{% translate "No active team members." %}</span>
       </div>
     {% endif %}
@@ -207,7 +207,7 @@
         </div>
       {% else %}
         <div class="empty-state">
-          {% icon "user-group" "h-9 w-9" %}
+          {% icon "user-group" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No active team members to score." %}</span>
         </div>
       {% endif %}
@@ -218,7 +218,7 @@
       <button type="submit"
               onclick="return confirm('{{ submit_confirm|escapejs }}');"
               class="btn btn-primary btn-lg">
-        {% icon "check-circle" "h-5 w-5" %}{% translate "Submit evaluation" %}
+        {% icon "check-circle" "h-6 w-6" %}{% translate "Submit evaluation" %}
       </button>
       <a href="{% url 'oral_rounds:judge-rounds' %}" class="btn btn-outline">{% translate "Cancel" %}</a>
     </div>

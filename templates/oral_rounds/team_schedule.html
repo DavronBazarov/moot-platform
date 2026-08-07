@@ -11,14 +11,14 @@
     <p class="mt-2 text-sm text-gray-500">{% translate "Opponents are shown by anonymous code only." %}</p>
   </div>
   <a href="{% url 'teams:dashboard' %}" class="btn btn-outline btn-sm">
-    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+    {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to dashboard" %}
   </a>
 </div>
 
 {% if not team %}
   <div class="card">
     <div class="empty-state">
-      {% icon "user-group" "h-9 w-9" %}
+      {% icon "user-group" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "No team application found for the current season." %}</span>
     </div>
   </div>
@@ -58,7 +58,7 @@
                   {% if row.round.venue.meeting_url %}
                     <a href="{{ row.round.venue.meeting_url }}" target="_blank" rel="noopener"
                        class="mt-1 flex items-center gap-1 text-xs font-bold text-primary-600 hover:underline">
-                      {% icon "external-link" "h-3.5 w-3.5" %}{% translate "Join link" %}
+                      {% icon "external-link" "h-4 w-4" %}{% translate "Join link" %}
                     </a>
                   {% endif %}
                 {% else %}
@@ -87,7 +87,7 @@
 {% else %}
   <div class="card">
     <div class="empty-state">
-      {% icon "calendar" "h-9 w-9" %}
+      {% icon "calendar" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "No oral rounds scheduled yet." %}</span>
     </div>
   </div>

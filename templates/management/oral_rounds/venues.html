@@ -29,7 +29,7 @@
   </form>
   <a href="{% url 'rounds_mgmt:venue-add' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
      class="btn btn-primary">
-    {% icon "plus" "h-4 w-4" %}{% translate "Add venue" %}
+    {% icon "plus" "h-5 w-5" %}{% translate "Add venue" %}
   </a>
 </div>
 
@@ -55,7 +55,7 @@
               {% if venue.meeting_url %}
                 <a href="{{ venue.meeting_url }}" target="_blank" rel="noopener"
                    class="inline-flex items-center gap-1 font-bold text-primary-600 hover:underline">
-                  {% icon "external-link" "h-4 w-4" %}{% translate "Link" %}
+                  {% icon "external-link" "h-5 w-5" %}{% translate "Link" %}
                 </a>
               {% else %}
                 —
@@ -63,7 +63,7 @@
             </td>
             <td>
               <a href="{% url 'rounds_mgmt:venue-edit' venue.pk %}" class="btn btn-outline btn-sm">
-                {% icon "pencil-alt" "h-4 w-4" %}{% translate "Edit" %}
+                {% icon "pencil-alt" "h-5 w-5" %}{% translate "Edit" %}
               </a>
             </td>
           </tr>
@@ -71,7 +71,7 @@
           <tr>
             <td colspan="5">
               <div class="empty-state">
-                {% icon "office-building" "h-9 w-9" %}
+                {% icon "office-building" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No venues yet." %}</span>
               </div>
             </td>

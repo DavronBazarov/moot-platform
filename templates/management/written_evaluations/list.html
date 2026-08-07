@@ -22,7 +22,7 @@
   </form>
   <a href="{% url 'wev_mgmt:scores' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
      class="btn btn-outline">
-    {% icon "chart-bar" "h-4 w-4" %}{% translate "Scores overview" %}
+    {% icon "chart-bar" "h-5 w-5" %}{% translate "Scores overview" %}
   </a>
 </div>
 
@@ -35,7 +35,7 @@
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ needing_judges_count }}</p>
       </div>
       <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
-                   bg-secondary-500 text-gray-900">{% icon "user-group" "h-5 w-5" %}</span>
+                   bg-secondary-500 text-gray-900">{% icon "user-group" "h-6 w-6" %}</span>
     </div>
   </div>
   <div class="card">
@@ -45,7 +45,7 @@
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ active_assignments_count }}</p>
       </div>
       <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
-                   bg-gradient-primary text-white">{% icon "clipboard-list" "h-5 w-5" %}</span>
+                   bg-gradient-primary text-white">{% icon "clipboard-list" "h-6 w-6" %}</span>
     </div>
   </div>
   <div class="card">
@@ -55,7 +55,7 @@
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ submitted_count }}</p>
       </div>
       <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
-                   bg-green-100 text-green-800">{% icon "check-circle" "h-5 w-5" %}</span>
+                   bg-green-100 text-green-800">{% icon "check-circle" "h-6 w-6" %}</span>
     </div>
   </div>
   <div class="card">
@@ -65,7 +65,7 @@
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ pending_count }}</p>
       </div>
       <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
-                   bg-amber-100 text-amber-800">{% icon "clock" "h-5 w-5" %}</span>
+                   bg-amber-100 text-amber-800">{% icon "clock" "h-6 w-6" %}</span>
     </div>
   </div>
   <div class="card">
@@ -75,7 +75,7 @@
         <p class="mt-2 text-4xl font-extrabold tracking-tight text-red-700">{{ overdue_count }}</p>
       </div>
       <span class="flex h-12 w-12 items-center justify-center rounded-signature-sm
-                   bg-red-100 text-red-800">{% icon "exclamation" "h-5 w-5" %}</span>
+                   bg-red-100 text-red-800">{% icon "exclamation" "h-6 w-6" %}</span>
     </div>
   </div>
 </div>
@@ -94,7 +94,7 @@
     {% csrf_token %}
     <input type="hidden" name="season" value="{{ selected_season }}">
     <button type="submit" class="btn btn-primary">
-      {% icon "switch-horizontal" "h-4 w-4" %}{% translate "Assign judges" %}
+      {% icon "switch-horizontal" "h-5 w-5" %}{% translate "Assign judges" %}
     </button>
   </form>
 </section>
@@ -123,7 +123,7 @@
     </select>
   </div>
   <button type="submit" class="btn btn-primary">
-    {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
+    {% icon "filter" "h-5 w-5" %}{% translate "Filter" %}
   </button>
 </form>
 
@@ -181,7 +181,7 @@
               <a href="{% url 'wev_mgmt:assignment' assignment.pk %}" class="btn-icon"
                  title="{% translate 'View' %}">
                 <span class="sr-only">{% translate "View" %}</span>
-                {% icon "eye" "h-4 w-4" %}
+                {% icon "eye" "h-5 w-5" %}
               </a>
             </td>
           </tr>
@@ -189,7 +189,7 @@
           <tr>
             <td colspan="7">
               <div class="empty-state">
-                {% icon "clipboard-list" "h-9 w-9" %}
+                {% icon "clipboard-list" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No assignments found." %}</span>
               </div>
             </td>

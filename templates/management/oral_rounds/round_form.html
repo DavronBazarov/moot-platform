@@ -28,7 +28,7 @@
       {% include "management/includes/form_fields.html" with form=form %}
       <div class="flex flex-wrap gap-3 pt-1">
         <button type="submit" class="btn btn-primary">
-          {% icon "plus" "h-4 w-4" %}{% translate "Create round" %}
+          {% icon "plus" "h-5 w-5" %}{% translate "Create round" %}
         </button>
         <a href="{% url 'rounds_mgmt:rounds' %}{% if selected_season %}?season={{ selected_season }}{% endif %}"
            class="btn btn-ghost">{% translate "Cancel" %}</a>

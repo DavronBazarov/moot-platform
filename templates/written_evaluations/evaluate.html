@@ -14,11 +14,11 @@
       <h1 class="page-title mt-1.5">{% translate "Written evaluation" %}</h1>
       <p class="mt-3 inline-flex items-center gap-2 rounded-full bg-primary-50 px-4 py-1.5
                 font-mono text-base font-bold tracking-wide text-primary-800">
-        {% icon "identification" "h-4 w-4" %}{{ assignment.memorandum.team.anonymous_code }}
+        {% icon "identification" "h-5 w-5" %}{{ assignment.memorandum.team.anonymous_code }}
       </p>
     </div>
     <a href="{% url 'evaluation_files:assigned-memorandum' assignment.pk %}" class="btn btn-outline shrink-0">
-      {% icon "download" "h-4 w-4" %}{% translate "Download memorandum (PDF)" %}
+      {% icon "download" "h-5 w-5" %}{% translate "Download memorandum (PDF)" %}
     </a>
   </div>
 
@@ -137,7 +137,7 @@
         </p>
       </div>
       <span class="flex h-14 w-14 items-center justify-center rounded-signature-sm
-                   bg-gradient-primary text-white">{% icon "scale" "h-6 w-6" %}</span>
+                   bg-gradient-primary text-white">{% icon "scale" "h-7 w-7" %}</span>
     </section>
 
     <div class="card space-y-5">
@@ -150,7 +150,7 @@
       <button type="submit" name="action" value="submit"
               onclick="return confirm('{{ submit_confirm|escapejs }}');"
               class="btn btn-primary btn-lg">
-        {% icon "check-circle" "h-5 w-5" %}{% translate "Submit final evaluation" %}
+        {% icon "check-circle" "h-6 w-6" %}{% translate "Submit final evaluation" %}
       </button>
       <button type="submit" name="action" value="draft" class="btn btn-outline btn-lg">
         {% translate "Save draft" %}
@@ -161,7 +161,7 @@
 
 <p class="mt-8">
   <a href="{% url 'written_evaluations:assignments' %}" class="btn btn-ghost btn-sm">
-    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to assignments" %}
+    {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to assignments" %}
   </a>
 </p>
 {% endblock %}

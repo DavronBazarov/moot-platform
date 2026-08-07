@@ -26,7 +26,7 @@
     {% csrf_token %}
     <input type="hidden" name="season" value="{{ selected_season }}">
     <button type="submit" class="btn btn-primary">
-      {% icon "chart-bar" "h-4 w-4" %}{% translate "Calculate results" %}
+      {% icon "chart-bar" "h-5 w-5" %}{% translate "Calculate results" %}
     </button>
   </form>
 </div>
@@ -40,7 +40,7 @@
           <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-extrabold
             {% if current_status == "calculated" %}bg-gradient-primary text-white shadow-lift
             {% else %}bg-green-100 text-green-800{% endif %}">
-            {% if current_status == "calculated" %}1{% else %}{% icon "check" "h-5 w-5" %}{% endif %}
+            {% if current_status == "calculated" %}1{% else %}{% icon "check" "h-6 w-6" %}{% endif %}
           </span>
           <span class="text-xs font-bold {% if current_status == "calculated" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Calculated" %}
@@ -54,7 +54,7 @@
             {% if current_status == "under_review" %}bg-gradient-primary text-white shadow-lift
             {% elif current_status == "approved" or current_status == "published" %}bg-green-100 text-green-800
             {% else %}bg-gray-100 text-gray-400{% endif %}">
-            {% if current_status == "approved" or current_status == "published" %}{% icon "check" "h-5 w-5" %}{% else %}2{% endif %}
+            {% if current_status == "approved" or current_status == "published" %}{% icon "check" "h-6 w-6" %}{% else %}2{% endif %}
           </span>
           <span class="text-xs font-bold {% if current_status == "under_review" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Under Review" %}
@@ -68,7 +68,7 @@
             {% if current_status == "approved" %}bg-gradient-primary text-white shadow-lift
             {% elif current_status == "published" %}bg-green-100 text-green-800
             {% else %}bg-gray-100 text-gray-400{% endif %}">
-            {% if current_status == "published" %}{% icon "check" "h-5 w-5" %}{% else %}3{% endif %}
+            {% if current_status == "published" %}{% icon "check" "h-6 w-6" %}{% else %}3{% endif %}
           </span>
           <span class="text-xs font-bold {% if current_status == "approved" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Approved" %}
@@ -108,11 +108,11 @@
               {% translate "I understand this becomes public + teams emailed" %}
             </label>
             <button type="submit" class="btn btn-danger">
-              {% icon "speakerphone" "h-4 w-4" %}{% blocktranslate with target=next_status_label %}Advance to {{ target }}{% endblocktranslate %}
+              {% icon "speakerphone" "h-5 w-5" %}{% blocktranslate with target=next_status_label %}Advance to {{ target }}{% endblocktranslate %}
             </button>
           {% else %}
             <button type="submit" class="btn btn-primary">
-              {% icon "arrow-right" "h-4 w-4" %}{% blocktranslate with target=next_status_label %}Advance to {{ target }}{% endblocktranslate %}
+              {% icon "arrow-right" "h-5 w-5" %}{% blocktranslate with target=next_status_label %}Advance to {{ target }}{% endblocktranslate %}
             </button>
           {% endif %}
         </form>
@@ -176,7 +176,7 @@
           <tr>
             <td colspan="9">
               <div class="empty-state">
-                {% icon "chart-bar" "h-9 w-9" %}
+                {% icon "chart-bar" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No results calculated for this season yet." %}</span>
               </div>
             </td>
@@ -222,11 +222,11 @@
                 <td>
                   <div class="flex items-center justify-end gap-1">
                     <a href="?season={{ selected_season }}&edit={{ award.pk }}" class="btn-icon"
-                       title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-4 w-4" %}</a>
+                       title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-5 w-5" %}</a>
                     <form method="post" action="{% url 'results_mgmt:award-delete' award.pk %}" class="inline">
                       {% csrf_token %}
                       <button type="submit" class="btn-icon btn-icon-danger"
-                              title="{% translate 'Delete' %}">{% icon "trash" "h-4 w-4" %}</button>
+                              title="{% translate 'Delete' %}">{% icon "trash" "h-5 w-5" %}</button>
                     </form>
                   </div>
                 </td>
@@ -235,7 +235,7 @@
               <tr>
                 <td colspan="6">
                   <div class="empty-state">
-                    {% icon "badge-check" "h-9 w-9" %}
+                    {% icon "badge-check" "h-10 w-10" %}
                     <span class="empty-state-text">{% translate "No awards yet." %}</span>
                   </div>
                 </td>
@@ -262,7 +262,7 @@
               <tr>
                 <td>
                   <div class="empty-state">
-                    {% icon "document-text" "h-9 w-9" %}
+                    {% icon "document-text" "h-10 w-10" %}
                     <span class="empty-state-text">{% translate "No written scores yet." %}</span>
                   </div>
                 </td>
@@ -289,7 +289,7 @@
               <tr>
                 <td>
                   <div class="empty-state">
-                    {% icon "chat-alt-2" "h-9 w-9" %}
+                    {% icon "chat-alt-2" "h-10 w-10" %}
                     <span class="empty-state-text">{% translate "No eligible speaker evaluations yet." %}</span>
                   </div>
                 </td>
@@ -313,7 +313,7 @@
         <input type="hidden" name="season" value="{{ selected_season }}">
         {% include "management/includes/form_fields.html" with form=award_form %}
         <button type="submit" class="btn btn-primary w-full">
-          {% icon "check" "h-4 w-4" %}{% if editing_award %}{% translate "Save changes" %}{% else %}{% translate "Create award" %}{% endif %}
+          {% icon "check" "h-5 w-5" %}{% if editing_award %}{% translate "Save changes" %}{% else %}{% translate "Create award" %}{% endif %}
         </button>
         {% if editing_award %}
           <a href="?season={{ selected_season }}" class="btn btn-outline w-full">{% translate "Cancel" %}</a>

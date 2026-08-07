@@ -12,7 +12,7 @@
     <label for="filter-q" class="label">{% translate "Search" %}</label>
     <div class="relative">
       <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-        {% icon "search" "h-4 w-4 text-gray-400" %}
+        {% icon "search" "h-5 w-5 text-gray-400" %}
       </div>
       <input type="search" name="q" id="filter-q" value="{{ q }}" placeholder="{% translate 'Title…' %}"
              class="input pl-10">
@@ -30,10 +30,10 @@
     </select>
   </div>
   <button type="submit" class="btn btn-primary">
-    {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
+    {% icon "filter" "h-5 w-5" %}{% translate "Filter" %}
   </button>
   <a href="{% url 'cases_mgmt:add' %}" class="btn btn-secondary ml-auto whitespace-nowrap">
-    {% icon "plus" "h-4 w-4" %}{% translate "New case file" %}
+    {% icon "plus" "h-5 w-5" %}{% translate "New case file" %}
   </a>
 </form>
 
@@ -82,13 +82,13 @@
               <div class="flex items-center justify-end gap-2">
                 <a href="{% url 'cases_mgmt:edit' case_file.pk %}" class="btn-icon" title="{% translate 'Edit' %}">
                   <span class="sr-only">{% translate "Edit" %}</span>
-                  {% icon "pencil-alt" "h-4 w-4" %}
+                  {% icon "pencil-alt" "h-5 w-5" %}
                 </a>
                 {% if not case_file.published_at %}
                   <form method="post" action="{% url 'cases_mgmt:publish' case_file.pk %}">
                     {% csrf_token %}
                     <button type="submit" class="btn btn-danger btn-sm whitespace-nowrap">
-                      {% icon "speakerphone" "h-3.5 w-3.5" %}{% translate "Publish" %}
+                      {% icon "speakerphone" "h-4 w-4" %}{% translate "Publish" %}
                     </button>
                   </form>
                 {% endif %}
@@ -99,7 +99,7 @@
           <tr>
             <td colspan="6">
               <div class="empty-state">
-                {% icon "document-text" "h-9 w-9" %}
+                {% icon "document-text" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No case files yet." %}</span>
               </div>
             </td>

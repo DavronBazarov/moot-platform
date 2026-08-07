@@ -12,7 +12,7 @@
     <label for="filter-q" class="label">{% translate "Search" %}</label>
     <div class="relative">
       <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
-        {% icon "search" "h-4 w-4 text-gray-400" %}
+        {% icon "search" "h-5 w-5 text-gray-400" %}
       </div>
       <input type="search" name="q" id="filter-q" value="{{ q }}"
              placeholder="{% translate 'Actor email, object id, action…' %}"
@@ -40,7 +40,7 @@
     </select>
   </div>
   <button type="submit" class="btn btn-primary">
-    {% icon "filter" "h-4 w-4" %}{% translate "Filter" %}
+    {% icon "filter" "h-5 w-5" %}{% translate "Filter" %}
   </button>
 </form>
 
@@ -77,7 +77,7 @@
           <tr>
             <td colspan="5">
               <div class="empty-state">
-                {% icon "shield-check" "h-9 w-9" %}
+                {% icon "shield-check" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No audit log entries found." %}</span>
               </div>
             </td>
@@ -98,13 +98,13 @@
       {% if page_obj.has_previous %}
         <a href="?page={{ page_obj.previous_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_action %}&amp;action={{ selected_action|urlencode }}{% endif %}{% if selected_object_type %}&amp;object_type={{ selected_object_type|urlencode }}{% endif %}"
            class="btn btn-outline btn-sm">
-          {% icon "chevron-left" "h-4 w-4" %}{% translate "Previous" %}
+          {% icon "chevron-left" "h-5 w-5" %}{% translate "Previous" %}
         </a>
       {% endif %}
       {% if page_obj.has_next %}
         <a href="?page={{ page_obj.next_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_action %}&amp;action={{ selected_action|urlencode }}{% endif %}{% if selected_object_type %}&amp;object_type={{ selected_object_type|urlencode }}{% endif %}"
            class="btn btn-outline btn-sm">
-          {% translate "Next" %}{% icon "chevron-right" "h-4 w-4" %}
+          {% translate "Next" %}{% icon "chevron-right" "h-5 w-5" %}
         </a>
       {% endif %}
     </div>

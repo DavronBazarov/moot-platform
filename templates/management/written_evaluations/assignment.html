@@ -118,13 +118,13 @@
               {% csrf_token %}
               {% include "management/includes/form_fields.html" with form=reopen_form %}
               <button type="submit" class="btn btn-secondary">
-                {% icon "refresh" "h-4 w-4" %}{% translate "Reopen evaluation (FR-WEV-004)" %}
+                {% icon "refresh" "h-5 w-5" %}{% translate "Reopen evaluation (FR-WEV-004)" %}
               </button>
             </form>
           {% endif %}
         {% else %}
           <div class="empty-state">
-            {% icon "clipboard-list" "h-9 w-9" %}
+            {% icon "clipboard-list" "h-10 w-10" %}
             <span class="empty-state-text">{% translate "No evaluation started yet." %}</span>
           </div>
         {% endif %}
@@ -140,7 +140,7 @@
         {% csrf_token %}
         {% include "management/includes/form_fields.html" with form=reassign_form %}
         <button type="submit" class="btn btn-primary w-full">
-          {% icon "switch-horizontal" "h-4 w-4" %}{% translate "Reassign" %}
+          {% icon "switch-horizontal" "h-5 w-5" %}{% translate "Reassign" %}
         </button>
       </form>
     </section>
@@ -162,7 +162,7 @@
         </ul>
       {% else %}
         <div class="empty-state">
-          {% icon "users" "h-9 w-9" %}
+          {% icon "users" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No assignments found." %}</span>
         </div>
       {% endif %}

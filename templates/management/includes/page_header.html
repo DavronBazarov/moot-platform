@@ -10,17 +10,17 @@ Amallar (tugmalar) sarlavhadan keyin alohida blokda beriladi.
       <li class="inline-flex items-center">
         <a href="{% url 'common:management-dashboard' %}"
            class="inline-flex items-center gap-1.5 text-gray-500 transition hover:text-primary-600">
-          {% icon "home" "h-4 w-4" %}{% translate "Dashboard" %}
+          {% icon "home" "h-5 w-5" %}{% translate "Dashboard" %}
         </a>
       </li>
       {% if parent_url %}
         <li class="flex items-center gap-1">
-          {% icon "chevron-right" "h-4 w-4 text-gray-300" %}
+          {% icon "chevron-right" "h-5 w-5 text-gray-300" %}
           <a href="{{ parent_url }}" class="text-gray-500 transition hover:text-primary-600">{{ parent_label }}</a>
         </li>
       {% endif %}
       <li class="flex items-center gap-1">
-        {% icon "chevron-right" "h-4 w-4 text-gray-300" %}
+        {% icon "chevron-right" "h-5 w-5 text-gray-300" %}
         <span class="text-gray-400" aria-current="page">{{ title }}</span>
       </li>
     </ol>

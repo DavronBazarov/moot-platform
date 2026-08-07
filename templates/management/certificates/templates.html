@@ -24,13 +24,13 @@
             {% endif %}
           </div>
           <a href="?edit={{ template.pk }}" class="btn-icon flex-shrink-0"
-             title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-4 w-4" %}</a>
+             title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-5 w-5" %}</a>
         </div>
       </section>
     {% empty %}
       <div class="card">
         <div class="empty-state">
-          {% icon "document-text" "h-9 w-9" %}
+          {% icon "document-text" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No templates yet — the default built-in template is used until one is created." %}</span>
         </div>
       </div>
@@ -50,10 +50,10 @@
         {% include "management/includes/form_fields.html" with form=template_form %}
         <div class="flex flex-wrap items-center gap-3 border-t border-gray-100 pt-5">
           <button type="submit" class="btn btn-primary">
-            {% icon "check" "h-4 w-4" %}{% if editing_template %}{% translate "Save changes" %}{% else %}{% translate "Create template" %}{% endif %}
+            {% icon "check" "h-5 w-5" %}{% if editing_template %}{% translate "Save changes" %}{% else %}{% translate "Create template" %}{% endif %}
           </button>
           <button type="button" id="preview-pdf-btn" class="btn btn-outline">
-            {% icon "eye" "h-4 w-4" %}{% translate "Preview PDF" %}
+            {% icon "eye" "h-5 w-5" %}{% translate "Preview PDF" %}
           </button>
           {% if editing_template %}
             <a href="{% url 'certs_mgmt:templates' %}" class="btn btn-ghost">{% translate "Cancel" %}</a>

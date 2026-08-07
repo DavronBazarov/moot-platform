@@ -29,9 +29,9 @@
                      {% if deadline.ends_at|date:'c' < now_iso %}bg-gray-400
                      {% elif deadline.is_hard_deadline %}bg-red-500{% else %}bg-primary-500{% endif %}">
           {% if deadline.ends_at|date:"c" < now_iso %}
-            {% icon "check" "h-3.5 w-3.5" %}
+            {% icon "check" "h-4 w-4" %}
           {% else %}
-            {% icon "clock" "h-3.5 w-3.5" %}
+            {% icon "clock" "h-4 w-4" %}
           {% endif %}
         </span>
 

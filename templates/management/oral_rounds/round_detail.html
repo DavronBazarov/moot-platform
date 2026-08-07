@@ -44,7 +44,7 @@
         {% include "management/includes/form_fields.html" with form=schedule_form %}
         <div class="sm:col-span-3">
           <button type="submit" class="btn btn-primary">
-            {% icon "calendar" "h-4 w-4" %}{% translate "Save schedule" %}
+            {% icon "calendar" "h-5 w-5" %}{% translate "Save schedule" %}
           </button>
         </div>
       </form>
@@ -56,7 +56,7 @@
         <form method="post" action="{% url 'rounds_mgmt:round-assign-judges' round.pk %}">
           {% csrf_token %}
           <button type="submit" class="btn btn-primary btn-sm">
-            {% icon "users" "h-4 w-4" %}{% translate "Assign judges" %}
+            {% icon "users" "h-5 w-5" %}{% translate "Assign judges" %}
           </button>
         </form>
       </div>
@@ -72,14 +72,14 @@
             <form method="post" action="{% url 'rounds_mgmt:round-judge-remove' round_judge.pk %}">
               {% csrf_token %}
               <button type="submit" class="btn-icon btn-icon-danger" title="{% translate 'Remove' %}">
-                {% icon "trash" "h-4 w-4" %}<span class="sr-only">{% translate "Remove" %}</span>
+                {% icon "trash" "h-5 w-5" %}<span class="sr-only">{% translate "Remove" %}</span>
               </button>
             </form>
           </li>
         {% empty %}
           <li>
             <div class="empty-state">
-              {% icon "users" "h-9 w-9" %}
+              {% icon "users" "h-10 w-10" %}
               <span class="empty-state-text">{% translate "No judges assigned yet." %}</span>
             </div>
           </li>
@@ -93,7 +93,7 @@
         <form method="post" action="{% url 'rounds_mgmt:round-create-timers' round.pk %}">
           {% csrf_token %}
           <button type="submit" class="btn btn-outline btn-sm">
-            {% icon "clock" "h-4 w-4" %}{% translate "Create timers" %}
+            {% icon "clock" "h-5 w-5" %}{% translate "Create timers" %}
           </button>
         </form>
       </div>
@@ -119,7 +119,7 @@
               <tr>
                 <td colspan="4">
                   <div class="empty-state">
-                    {% icon "clock" "h-9 w-9" %}
+                    {% icon "clock" "h-10 w-10" %}
                     <span class="empty-state-text">{% translate "Timers not created yet." %}</span>
                   </div>
                 </td>
@@ -145,7 +145,7 @@
       <form method="post" action="{% url 'rounds_mgmt:round-operator-link' round.pk %}" class="mt-5">
         {% csrf_token %}
         <button type="submit" class="btn btn-secondary w-full">
-          {% icon "clock" "h-4 w-4" %}{% translate "Issue operator link" %}
+          {% icon "clock" "h-5 w-5" %}{% translate "Issue operator link" %}
         </button>
       </form>
     </section>
@@ -181,7 +181,7 @@
           {% csrf_token %}
           {% include "management/includes/form_fields.html" with form=finalize_form %}
           <button type="submit" class="btn btn-danger w-full">
-            {% icon "flag" "h-4 w-4" %}{% translate "Finalize round" %}
+            {% icon "flag" "h-5 w-5" %}{% translate "Finalize round" %}
           </button>
         </form>
       {% endif %}

@@ -45,9 +45,9 @@
             <td>
               <div class="flex items-center justify-end gap-1">
                 <a href="{% url 'content_mgmt:documents_edit' document.pk %}" class="btn-icon"
-                   title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-4 w-4" %}</a>
+                   title="{% translate 'Edit' %}">{% icon "pencil-alt" "h-5 w-5" %}</a>
                 <a href="{% url 'content_mgmt:documents_delete' document.pk %}" class="btn-icon btn-icon-danger"
-                   title="{% translate 'Delete' %}">{% icon "trash" "h-4 w-4" %}</a>
+                   title="{% translate 'Delete' %}">{% icon "trash" "h-5 w-5" %}</a>
               </div>
             </td>
           </tr>
@@ -55,7 +55,7 @@
           <tr>
             <td colspan="6">
               <div class="empty-state">
-                {% icon "document-text" "h-9 w-9" %}
+                {% icon "document-text" "h-10 w-10" %}
                 <span class="empty-state-text">{% translate "No documents yet." %}</span>
               </div>
             </td>

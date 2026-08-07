@@ -21,7 +21,7 @@
       <li class="card flex flex-wrap items-center gap-5">
         <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-signature-sm
                      {% if case_file.is_final %}bg-gradient-primary text-white{% else %}bg-primary-100 text-primary-700{% endif %}">
-          {% icon "document-text" "h-5 w-5" %}
+          {% icon "document-text" "h-6 w-6" %}
         </span>
 
         <div class="min-w-0 flex-1">
@@ -40,7 +40,7 @@
         </div>
 
         <a href="{{ case_file.file.url }}" class="btn btn-primary shrink-0">
-          {% icon "download" "h-4 w-4" %}{% translate "Download" %}
+          {% icon "download" "h-5 w-5" %}{% translate "Download" %}
         </a>
       </li>
     {% endfor %}
@@ -48,7 +48,7 @@
 {% else %}
   <div class="card">
     <div class="empty-state">
-      {% icon "folder-open" "h-9 w-9" %}
+      {% icon "folder-open" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "No case file has been published yet. Check back later." %}</span>
     </div>
   </div>

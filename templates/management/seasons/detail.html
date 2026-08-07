@@ -17,7 +17,7 @@
     </span>
     {% if season.is_current %}
       <span class="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
-        {% icon "check-circle" "h-3.5 w-3.5" %}{% translate "Current" %}
+        {% icon "check-circle" "h-4 w-4" %}{% translate "Current" %}
       </span>
     {% endif %}
     <span>{{ season.year }}</span>
@@ -25,11 +25,11 @@
 
   <div class="mt-6 flex flex-wrap items-center gap-2">
     <a href="{% url 'competitions:season_edit' season.pk %}" class="btn btn-secondary">
-      {% icon "pencil-alt" "h-4 w-4" %}{% translate "Edit season" %}
+      {% icon "pencil-alt" "h-5 w-5" %}{% translate "Edit season" %}
     </a>
     {% if season.status == "archived" %}
       <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-5 py-2.5 text-sm font-bold text-white">
-        {% icon "archive" "h-4 w-4" %}{% translate "Archived (read-only)" %}
+        {% icon "archive" "h-5 w-5" %}{% translate "Archived (read-only)" %}
       </span>
     {% else %}
       {% translate "Archive this season? The season becomes read-only — no further edits, submissions, or scoring will be possible. This cannot be undone from here." as archive_confirm %}
@@ -37,7 +37,7 @@
             onsubmit="return confirm('{{ archive_confirm|escapejs }}');">
         {% csrf_token %}
         <button type="submit" class="btn btn-danger">
-          {% icon "archive" "h-4 w-4" %}{% translate "Archive season" %}
+          {% icon "archive" "h-5 w-5" %}{% translate "Archive season" %}
         </button>
       </form>
     {% endif %}
@@ -125,7 +125,7 @@
       </dl>
     {% else %}
       <div class="empty-state">
-        {% icon "adjustments" "h-9 w-9" %}
+        {% icon "adjustments" "h-10 w-10" %}
         <span class="empty-state-text">{% translate "No scoring configuration yet." %}</span>
       </div>
     {% endif %}
@@ -137,7 +137,7 @@
   <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
     <h2 class="card-title">{% translate "Deadlines" %}</h2>
     <a href="{% url 'competitions:deadline_create' season.pk %}" class="btn btn-primary btn-sm">
-      {% icon "plus" "h-4 w-4" %}{% translate "Add deadline" %}
+      {% icon "plus" "h-5 w-5" %}{% translate "Add deadline" %}
     </a>
   </div>
 
@@ -146,7 +146,7 @@
       <li class="group mb-8 ms-8 last:mb-0">
         <span class="absolute -start-[1.1rem] flex h-9 w-9 items-center justify-center rounded-full
                      bg-gradient-primary text-white ring-8 ring-white">
-          {% icon "clock" "h-4 w-4" %}
+          {% icon "clock" "h-5 w-5" %}
         </span>
         <p class="text-xs font-bold uppercase tracking-wider text-gray-500">
           {% if deadline.starts_at %}{{ deadline.starts_at }} &ndash; {% endif %}{{ deadline.ends_at }}
@@ -160,13 +160,13 @@
           {% endif %}
         </div>
         <a href="{% url 'competitions:deadline_edit' deadline.pk %}" class="btn btn-outline btn-sm mt-3">
-          {% icon "pencil-alt" "h-3.5 w-3.5" %}{% translate "Edit" %}
+          {% icon "pencil-alt" "h-4 w-4" %}{% translate "Edit" %}
         </a>
       </li>
     {% empty %}
       <li class="ms-8">
         <div class="empty-state">
-          {% icon "clock" "h-9 w-9" %}
+          {% icon "clock" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No deadlines yet." %}</span>
         </div>
       </li>

@@ -6,7 +6,7 @@
 {% block content %}
 <div class="mx-auto max-w-3xl">
   <a href="{% url 'content:news_list' %}" class="btn btn-outline btn-sm">
-    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to news" %}
+    {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to news" %}
   </a>
 
   <article class="mt-6">
@@ -30,10 +30,10 @@
 
   <div class="mt-8 flex flex-wrap gap-3">
     <a href="{% url 'content:news_list' %}" class="btn btn-primary btn-sm">
-      {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to news" %}
+      {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to news" %}
     </a>
     <a href="{% url 'content:calendar' %}" class="btn btn-outline btn-sm">
-      {% icon "calendar" "h-4 w-4" %}{% translate "Calendar" %}
+      {% icon "calendar" "h-5 w-5" %}{% translate "Calendar" %}
     </a>
   </div>
 </div>

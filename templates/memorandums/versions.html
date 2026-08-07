@@ -10,7 +10,7 @@
     <h1 class="mt-1.5 page-title">{% blocktranslate with side=side_label %}{{ side }} — version history{% endblocktranslate %}</h1>
   </div>
   <a href="{% url 'memorandums:upload' side %}" class="btn btn-primary">
-    {% icon "cloud-upload" "h-4 w-4" %}{% translate "Upload new version" %}
+    {% icon "cloud-upload" "h-5 w-5" %}{% translate "Upload new version" %}
   </a>
 </div>
 
@@ -68,7 +68,7 @@
 {% else %}
   <div class="card">
     <div class="empty-state">
-      {% icon "collection" "h-9 w-9" %}
+      {% icon "collection" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "No versions uploaded yet." %}</span>
     </div>
   </div>
@@ -76,7 +76,7 @@
 
 <p class="mt-8">
   <a href="{% url 'memorandums:overview' %}" class="btn btn-ghost btn-sm">
-    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to memorandums" %}
+    {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to memorandums" %}
   </a>
 </p>
 {% endblock %}

@@ -11,7 +11,7 @@
 {% if not team %}
   <div class="card">
     <div class="empty-state">
-      {% icon "user-group" "h-9 w-9" %}
+      {% icon "user-group" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "No team application found for the current season." %}</span>
     </div>
   </div>
@@ -57,7 +57,7 @@
 {% else %}
   <div class="card">
     <div class="empty-state">
-      {% icon "chart-bar" "h-9 w-9" %}
+      {% icon "chart-bar" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "Results are not available yet." %}</span>
     </div>
   </div>
@@ -72,7 +72,7 @@
           <li class="card flex flex-wrap items-center justify-between gap-4">
             <div class="flex min-w-0 items-center gap-4">
               <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-signature-sm
-                           bg-green-100 text-green-800">{% icon "badge-check" "h-5 w-5" %}</span>
+                           bg-green-100 text-green-800">{% icon "badge-check" "h-6 w-6" %}</span>
               <div class="min-w-0">
                 <p class="font-bold text-gray-900">
                   {{ cert.get_recipient_type_display }}
@@ -84,7 +84,7 @@
               </div>
             </div>
             <a href="{% url 'certificates:download' cert.verification_code %}" class="btn btn-outline btn-sm shrink-0">
-              {% icon "download" "h-4 w-4" %}{% translate "Download" %}
+              {% icon "download" "h-5 w-5" %}{% translate "Download" %}
             </a>
           </li>
         {% endfor %}
@@ -92,7 +92,7 @@
     {% else %}
       <div class="card">
         <div class="empty-state">
-          {% icon "badge-check" "h-9 w-9" %}
+          {% icon "badge-check" "h-10 w-10" %}
           <span class="empty-state-text">{% translate "No certificates issued yet." %}</span>
         </div>
       </div>

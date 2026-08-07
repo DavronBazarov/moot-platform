@@ -10,7 +10,7 @@
     <h1 class="page-title mt-1.5">{% translate "Oral rounds" %}</h1>
   </div>
   <a href="{% url 'judges:dashboard' %}" class="btn btn-outline btn-sm">
-    {% icon "arrow-left" "h-4 w-4" %}{% translate "Back to dashboard" %}
+    {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to dashboard" %}
   </a>
 </div>
 
@@ -69,7 +69,7 @@
                       {% if row.round.venue.meeting_url %}
                         <a href="{{ row.round.venue.meeting_url }}" target="_blank" rel="noopener"
                            class="mt-1 flex items-center gap-1 text-xs font-bold text-primary-600 hover:underline">
-                          {% icon "external-link" "h-3.5 w-3.5" %}{% translate "Join link" %}
+                          {% icon "external-link" "h-4 w-4" %}{% translate "Join link" %}
                         </a>
                       {% endif %}
                     {% else %}
@@ -84,12 +84,12 @@
                   {% if t.status == "submitted" %}
                     <a href="{% url 'oral_rounds:judge-evaluate' row.round.pk t.team.pk %}"
                        class="btn btn-outline btn-sm">
-                      {% icon "eye" "h-4 w-4" %}{% translate "View" %}
+                      {% icon "eye" "h-5 w-5" %}{% translate "View" %}
                     </a>
                   {% else %}
                     <a href="{% url 'oral_rounds:judge-evaluate' row.round.pk t.team.pk %}"
                        class="btn btn-primary btn-sm">
-                      {% icon "scale" "h-4 w-4" %}{% translate "Evaluate" %}
+                      {% icon "scale" "h-5 w-5" %}{% translate "Evaluate" %}
                     </a>
                   {% endif %}
                 </td>
@@ -103,7 +103,7 @@
 {% else %}
   <div class="card">
     <div class="empty-state">
-      {% icon "scale" "h-9 w-9" %}
+      {% icon "scale" "h-10 w-10" %}
       <span class="empty-state-text">{% translate "No oral rounds assigned yet." %}</span>
     </div>
   </div>
