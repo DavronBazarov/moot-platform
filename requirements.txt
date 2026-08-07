@@ -13,3 +13,5 @@ openpyxl>=3.1
 pypdf>=5.1
 python-docx>=1.1
 clamd>=1.0.2
+markdown>=3.7
+nh3>=0.2.18
