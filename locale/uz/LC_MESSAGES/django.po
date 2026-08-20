@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 17:19+0500\n"
+"POT-Creation-Date: 2026-08-20 17:27+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Uzbek\n"
@@ -38,6 +38,12 @@ msgid "Leave empty to generate a strong temporary password."
 msgstr "Bo'sh qoldirilsa, kuchli vaqtinchalik parol avtomatik yaratiladi."
 
 #: apps/accounts/management_forms.py:52 apps/accounts/management_forms.py:78
+#: apps/appeals/management_forms.py:31 apps/appeals/management_forms.py:39
+#: apps/memorandums/management_forms.py:35
+#: apps/memorandums/management_forms.py:61
+#: apps/memorandums/management_forms.py:79 apps/teams/management_forms.py:66
+#: apps/written_evaluations/management_forms.py:44
+#: apps/written_evaluations/management_forms.py:54
 #: templates/management/appeals/detail.html:119
 #: templates/management/appeals/detail.html:142
 #: templates/management/audit/detail.html:30
@@ -123,12 +129,10 @@ msgid "phone number"
 msgstr "telefon raqami"
 
 #: apps/accounts/models.py:46 apps/teams/models.py:88 apps/teams/models.py:133
-#| msgid "Edit %(name)s"
 msgid "first name"
 msgstr "Ism"
 
 #: apps/accounts/models.py:47 apps/teams/models.py:89 apps/teams/models.py:134
-#| msgid "Full name"
 msgid "last name"
 msgstr "Familiya"
 
@@ -153,6 +157,26 @@ msgstr "So'ralayotgan chora"
 #: apps/appeals/forms.py:54
 msgid "Related round (optional)"
 msgstr "Tegishli raund (ixtiyoriy)"
+
+#: apps/appeals/management_forms.py:28
+#: templates/management/appeals/detail.html:118
+msgid "Points"
+msgstr "Ball"
+
+#: apps/appeals/management_forms.py:30 templates/judges/conflicts_list.html:33
+#: templates/judges/documents_list.html:33
+#: templates/management/appeals/detail.html:117
+#: templates/management/certificates/list.html:50
+#: templates/management/certificates/list.html:78
+#: templates/management/content/documents_list.html:21
+#: templates/management/content/media_list.html:21
+#: templates/management/judges/conflicts.html:35
+#: templates/management/judges/detail.html:204
+#: templates/management/judges/detail.html:305
+#: templates/management/oral_rounds/venues.html:43
+#: templates/management/results/dashboard.html:200
+msgid "Type"
+msgstr "Turi"
 
 #: apps/appeals/management_views.py:56
 #: apps/certificates/management_views.py:68
@@ -315,6 +339,25 @@ msgstr "E'tiroz topshirildi."
 msgid "Your question"
 msgstr "Savolingiz"
 
+#: apps/cases/management_forms.py:68
+#| msgid "Related round (optional)"
+msgid "Link to accepted question (optional)"
+msgstr "Qabul qilingan savolga bog'lash (ixtiyoriy)"
+
+#: apps/cases/management_forms.py:69
+msgid "— not linked —"
+msgstr "— bog'lanmagan —"
+
+#: apps/cases/management_forms.py:97
+#| msgid "status"
+msgid "New status"
+msgstr "Yangi holat"
+
+#: apps/cases/management_forms.py:99
+#: templates/management/cases/questions_list.html:51
+msgid "Admin note"
+msgstr "Administrator eslatmasi"
+
 #: apps/cases/management_views.py:129
 msgid "This case file version has already been published."
 msgstr "Fabula faylining ushbu versiyasi allaqachon e'lon qilingan."
@@ -356,40 +399,33 @@ msgstr ""
 #: apps/certificates/models.py:26 apps/content/models.py:25
 #: apps/content/models.py:69 apps/content/models.py:117
 #: apps/content/models.py:163 apps/content/models.py:205
-#| msgid "Reason"
 msgid "season"
 msgstr "Mavsum"
 
 #: apps/cases/models.py:20 apps/cases/models.py:81
-#| msgid "Title"
 msgid "title"
 msgstr "Sarlavha"
 
 #: apps/cases/models.py:21 apps/content/models.py:40
-#| msgid "Version"
 msgid "version"
 msgstr "Versiya"
 
 #: apps/cases/models.py:22 apps/competitions/models.py:31
-#| msgid "Language"
 msgid "language"
 msgstr "Til"
 
 #: apps/cases/models.py:23 apps/competitions/models.py:29
 #: apps/teams/models.py:157
-#| msgid "Description"
 msgid "description"
 msgstr "Tavsif"
 
 #: apps/cases/models.py:25 apps/cases/models.py:83 apps/content/models.py:42
 #: apps/content/models.py:130 apps/content/models.py:235
 #: apps/judges/models.py:106
-#| msgid "Profile"
 msgid "file"
 msgstr "Fayl"
 
 #: apps/cases/models.py:29
-#| msgid "Final"
 msgid "final"
 msgstr "Yakuniy versiya"
 
@@ -428,13 +464,11 @@ msgid "public wording of the question"
 msgstr "Savolning ommaviy matni"
 
 #: apps/cases/models.py:122
-#| msgid "Answers"
 msgid "answer"
 msgstr "Javob"
 
 #: apps/cases/models.py:123 apps/content/models.py:178
 #: apps/content/models.py:316
-#| msgid "Display order"
 msgid "display order"
 msgstr "Ko'rsatish tartibi"
 
@@ -487,6 +521,75 @@ msgstr ""
 #: apps/cases/views.py:130
 msgid "Question submitted."
 msgstr "Savol yuborildi."
+
+#: apps/certificates/management_forms.py:28
+#: apps/certificates/management_forms.py:71
+#: apps/memorandums/management_forms.py:72
+#: templates/management/appeals/detail.html:34
+#: templates/management/appeals/list.html:12
+#: templates/management/cases/batch_list.html:27
+#: templates/management/cases/case_list.html:22
+#: templates/management/cases/case_list.html:49
+#: templates/management/cases/questions_list.html:27
+#: templates/management/certificates/list.html:39
+#: templates/management/content/documents_list.html:22
+#: templates/management/content/media_list.html:22
+#: templates/management/content/news_list.html:21
+#: templates/management/memorandums/detail.html:54
+#: templates/management/memorandums/list.html:74
+#: templates/management/oral_rounds/rounds.html:18
+#: templates/management/oral_rounds/stages.html:14
+#: templates/management/oral_rounds/venues.html:19
+#: templates/management/reports/hub.html:14
+#: templates/management/results/dashboard.html:14
+#: templates/management/seasons/detail.html:12
+#: templates/management/teams/detail.html:152
+#: templates/management/teams/list.html:32
+#: templates/management/teams/list.html:54
+#: templates/management/written_evaluations/list.html:13
+#: templates/management/written_evaluations/scores.html:13
+msgid "Season"
+msgstr "Mavsum"
+
+#: apps/certificates/management_forms.py:29
+#| msgid "Recipient"
+msgid "Recipient type"
+msgstr "Oluvchi turi"
+
+#: apps/certificates/management_forms.py:30
+#| msgid "Recipient"
+msgid "Recipient name"
+msgstr "Oluvchining ismi"
+
+#: apps/certificates/management_forms.py:32
+#| msgid "TeamMember/Judge/Coach ID (optional)"
+msgid "Reference (TeamMember / Judge / Coach ID)"
+msgstr "Havola (jamoa a'zosi / hakam / murabbiy ID)"
+
+#: apps/certificates/management_forms.py:34
+#| msgid "institution"
+msgid "Team / institution"
+msgstr "Jamoa / OTM"
+
+#: apps/certificates/management_forms.py:35
+#| msgid "title"
+msgid "Award title"
+msgstr "Mukofot nomi"
+
+#: apps/certificates/management_forms.py:37
+#| msgid "Templates"
+msgid "Template"
+msgstr "Shablon"
+
+#: apps/certificates/management_forms.py:40
+#| msgid "Create template"
+msgid "— default template —"
+msgstr "— standart shablon —"
+
+#: apps/certificates/management_forms.py:49
+#| msgid "Revoked only"
+msgid "Revoke reason"
+msgstr "Bekor qilish sababi"
 
 #: apps/certificates/management_views.py:152
 #, python-format
@@ -545,7 +648,6 @@ msgstr "G'olib / Mukofot"
 #: apps/certificates/models.py:32 apps/competitions/models.py:26
 #: apps/content/models.py:169 apps/oral_rounds/models.py:29
 #: apps/oral_rounds/models.py:62
-#| msgid "Full name"
 msgid "name"
 msgstr "Nomi"
 
@@ -557,7 +659,6 @@ msgid "type"
 msgstr "Turi"
 
 #: apps/certificates/models.py:40
-#| msgid "Templates"
 msgid "HTML template"
 msgstr "HTML shablon"
 
@@ -575,7 +676,6 @@ msgstr "Fon rasmi"
 
 #: apps/certificates/models.py:49 apps/content/models.py:179
 #: apps/content/models.py:241 apps/content/models.py:317
-#| msgid "inactive"
 msgid "active"
 msgstr "Faol"
 
@@ -711,29 +811,25 @@ msgid "slug"
 msgstr "Slug"
 
 #: apps/competitions/models.py:30
-#| msgid "Timezone"
 msgid "timezone"
 msgstr "Vaqt zonasi"
 
 #: apps/competitions/models.py:33 apps/content/models.py:87
-#| msgid "Status"
 msgid "status"
 msgstr "Holat"
 
 #: apps/competitions/models.py:35 apps/competitions/models.py:98
-#: apps/judges/models.py:126 apps/oral_rounds/models.py:95
-#| msgid "Starts at"
+#: apps/judges/forms.py:173 apps/judges/models.py:126
+#: apps/oral_rounds/models.py:95
 msgid "starts at"
 msgstr "Boshlanish vaqti"
 
 #: apps/competitions/models.py:36 apps/competitions/models.py:99
-#: apps/judges/models.py:127
-#| msgid "Ends at"
+#: apps/judges/forms.py:178 apps/judges/models.py:127
 msgid "ends at"
 msgstr "Tugash vaqti"
 
 #: apps/competitions/models.py:37
-#| msgid "Current season"
 msgid "current season"
 msgstr "Joriy mavsum"
 
@@ -794,7 +890,6 @@ msgid "Results Publication"
 msgstr "Natijalarni e'lon qilish"
 
 #: apps/competitions/models.py:100
-#| msgid "Hard deadline"
 msgid "hard deadline"
 msgstr "Qat'iy muddat"
 
@@ -926,12 +1021,10 @@ msgstr "Sarlavha (inglizcha)"
 
 #: apps/content/models.py:44 apps/content/models.py:89
 #: apps/content/models.py:140 apps/content/models.py:242
-#| msgid "Published at"
 msgid "published at"
 msgstr "E'lon qilingan vaqti"
 
 #: apps/content/models.py:45
-#| msgid "Public"
 msgid "public"
 msgstr "Ochiq"
 
@@ -941,7 +1034,6 @@ msgstr "Rejalashtirilgan"
 
 #: apps/content/models.py:60 apps/content/models.py:286
 #: apps/results/models.py:97
-#| msgid "Published"
 msgid "published"
 msgstr "E'lon qilingan"
 
@@ -990,7 +1082,6 @@ msgid "Press Release"
 msgstr "Press-reliz"
 
 #: apps/content/models.py:136 apps/content/models.py:233
-#| msgid "Meeting link"
 msgid "external link"
 msgstr "Tashqi havola"
 
@@ -1019,12 +1110,10 @@ msgid "logo"
 msgstr "Logotip"
 
 #: apps/content/models.py:171
-#| msgid "Visit website"
 msgid "website"
 msgstr "Veb-sayt"
 
 #: apps/content/models.py:176
-#| msgid "Level"
 msgid "level"
 msgstr "Daraja"
 
@@ -1057,7 +1146,6 @@ msgid "Partner Offer"
 msgstr "Hamkor taklifi"
 
 #: apps/content/models.py:215
-#| msgid "Category"
 msgid "category"
 msgstr "Toifa"
 
@@ -1098,7 +1186,6 @@ msgid "Related award (English)"
 msgstr "Tegishli mukofot (inglizcha)"
 
 #: apps/content/models.py:232
-#| msgid "Deadline"
 msgid "deadline"
 msgstr "Muddat"
 
@@ -1273,15 +1360,15 @@ msgstr "Parollar mos kelmadi."
 msgid "CV, diploma or certificate. PDF/DOC/DOCX."
 msgstr "CV, diplom yoki sertifikat. PDF/DOC/DOCX."
 
-#: apps/judges/forms.py:191
+#: apps/judges/forms.py:196
 msgid "End time must be after start time."
 msgstr "Tugash vaqti boshlanish vaqtidan keyin bo'lishi kerak."
 
-#: apps/judges/forms.py:201
+#: apps/judges/forms.py:206
 msgid "(no code assigned)"
 msgstr "(shifr biriktirilmagan)"
 
-#: apps/judges/forms.py:228 templates/management/appeals/list.html:41
+#: apps/judges/forms.py:233 templates/management/appeals/list.html:41
 #: templates/management/cases/questions_list.html:48
 #: templates/management/memorandums/list.html:129
 #: templates/management/results/dashboard.html:133
@@ -1295,12 +1382,38 @@ msgstr "(shifr biriktirilmagan)"
 msgid "Team"
 msgstr "Jamoa"
 
-#: apps/judges/forms.py:233 templates/management/memorandums/detail.html:58
+#: apps/judges/forms.py:238 templates/management/memorandums/detail.html:58
 #: templates/management/teams/detail.html:156
 #: templates/management/teams/detail.html:268
 #: templates/management/teams/list.html:53 templates/teams/team_form.html:42
 msgid "Institution"
 msgstr "OTM"
+
+#: apps/judges/management_forms.py:25 apps/teams/management_forms.py:33
+#: templates/management/judges/detail.html:88
+#: templates/management/teams/detail.html:107
+msgid "Rejection reason"
+msgstr "Rad etish sababi"
+
+#: apps/judges/management_forms.py:35
+#: templates/management/judges/detail.html:100
+msgid "Suspension reason"
+msgstr "To'xtatib turish sababi"
+
+#: apps/judges/management_forms.py:45
+#| msgid "Reinstate"
+msgid "Reinstatement note"
+msgstr "Tiklash izohi"
+
+#: apps/judges/management_forms.py:57
+#: templates/management/judges/detail.html:355
+msgid "Max written assignments"
+msgstr "Maksimal yozma topshiriqlar"
+
+#: apps/judges/management_forms.py:63
+#: templates/management/judges/detail.html:360
+msgid "Max oral rounds"
+msgstr "Maksimal og'zaki raundlar"
 
 #: apps/judges/management_views.py:137
 msgid "Judge application moved to Under Review."
@@ -1356,32 +1469,26 @@ msgid "Suspended"
 msgstr "To'xtatilgan"
 
 #: apps/judges/models.py:32
-#| msgid "Organization"
 msgid "organization"
 msgstr "Tashkilot"
 
 #: apps/judges/models.py:33 apps/teams/models.py:135
-#| msgid "Position"
 msgid "position"
 msgstr "Lavozim"
 
 #: apps/judges/models.py:34
-#| msgid "Country"
 msgid "country"
 msgstr "Mamlakat"
 
 #: apps/judges/models.py:36
-#| msgid "Years of experience"
 msgid "years of experience"
 msgstr "Ish tajribasi (yil)"
 
 #: apps/judges/models.py:38
-#| msgid "Biography"
 msgid "biography"
 msgstr "Tarjimai hol"
 
 #: apps/judges/models.py:39
-#| msgid "Languages"
 msgid "languages"
 msgstr "Tillar"
 
@@ -1410,12 +1517,11 @@ msgid "Commercial Law"
 msgstr "Tijorat huquqi"
 
 #: apps/judges/models.py:74
-#| msgid "Add expertise area"
 msgid "expertise area"
 msgstr "Mutaxassislik yo'nalishi"
 
 #: apps/judges/models.py:75 apps/judges/models.py:129
-#: apps/oral_rounds/models.py:70
+#: apps/oral_rounds/forms.py:88 apps/oral_rounds/models.py:70
 msgid "note"
 msgstr "Eslatma"
 
@@ -1445,12 +1551,10 @@ msgid "Verified"
 msgstr "Tekshirilgan"
 
 #: apps/judges/models.py:103
-#| msgid "document"
 msgid "document type"
 msgstr "Hujjat turi"
 
 #: apps/judges/models.py:128
-#| msgid "Unavailable"
 msgid "available"
 msgstr "Bo'sh"
 
@@ -1471,17 +1575,14 @@ msgid "Specific Institution"
 msgstr "Muayyan OTM"
 
 #: apps/judges/models.py:157
-#| msgid "No declarations yet."
 msgid "declaration type"
 msgstr "Deklaratsiya turi"
 
 #: apps/judges/models.py:162
-#| msgid "Conflicts of interest"
 msgid "conflict of interest exists"
 msgstr "Manfaatlar to'qnashuvi mavjud"
 
 #: apps/judges/models.py:163
-#| msgid "Details"
 msgid "details"
 msgstr "Tafsilotlar"
 
@@ -1606,6 +1707,45 @@ msgstr "AI qanday ishlatilgan?"
 msgid "Optional supporting document."
 msgstr "Ixtiyoriy tasdiqlovchi hujjat."
 
+#: apps/memorandums/management_forms.py:33
+#: templates/management/memorandums/detail.html:33
+msgid "Penalty points"
+msgstr "Jarima ballari"
+
+#: apps/memorandums/management_forms.py:44
+#| msgid "Late exception reason"
+msgid "Exception reason"
+msgstr "Istisno sababi"
+
+#: apps/memorandums/management_forms.py:54
+#: templates/management/memorandums/detail.html:78
+msgid "Anonymity status"
+msgstr "Anonimlik holati"
+
+#: apps/memorandums/management_forms.py:56 apps/memorandums/models.py:29
+msgid "Passed"
+msgstr "O'tdi"
+
+#: apps/memorandums/management_forms.py:57 apps/memorandums/models.py:30
+msgid "Flagged for Review"
+msgstr "Ko'rib chiqish uchun belgilangan"
+
+#: apps/memorandums/management_forms.py:73
+#: templates/management/content/opportunities_list.html:22
+#: templates/management/memorandums/detail.html:70
+#: templates/management/written_evaluations/assignment.html:36
+#: templates/management/written_evaluations/list.html:139
+#: templates/memorandums/overview.html:29 templates/public/calendar.html:61
+#: templates/written_evaluations/assignments_list.html:27
+#: templates/written_evaluations/evaluate.html:31
+msgid "Deadline"
+msgstr "Muddat"
+
+#: apps/memorandums/management_forms.py:75
+#| msgid "New deadline"
+msgid "New deadline (ends at)"
+msgstr "Yangi muddat (tugash vaqti)"
+
 #: apps/memorandums/management_views.py:159
 msgid "Enter valid penalty points and a reason."
 msgstr "To'g'ri jarima ballari va sababni kiriting."
@@ -1656,14 +1796,6 @@ msgstr "Yozma bosqichdan chetlatilgan"
 msgid "Pending Check"
 msgstr "Tekshirish kutilmoqda"
 
-#: apps/memorandums/models.py:29
-msgid "Passed"
-msgstr "O'tdi"
-
-#: apps/memorandums/models.py:30
-msgid "Flagged for Review"
-msgstr "Ko'rib chiqish uchun belgilangan"
-
 #: apps/memorandums/models.py:74
 msgid "Clean"
 msgstr "Toza"
@@ -1677,12 +1809,10 @@ msgid "Scan Error"
 msgstr "Skanlash xatosi"
 
 #: apps/memorandums/models.py:119
-#| msgid "AI tools used"
 msgid "AI tools were used"
 msgstr "Sun'iy intellekt vositalari ishlatilgan"
 
 #: apps/memorandums/models.py:124
-#| msgid "Declaration confirmed."
 msgid "declaration file"
 msgstr "Deklaratsiya fayli"
 
@@ -1893,6 +2023,33 @@ msgstr "Sud odobi"
 msgid "Comments"
 msgstr "Izohlar"
 
+#: apps/oral_rounds/forms.py:80
+#| msgid "Score"
+msgid "score"
+msgstr "Ball"
+
+#: apps/oral_rounds/forms.py:94
+#| msgid "Best-speaker eligible"
+msgid "best-speaker eligible"
+msgstr "Eng yaxshi notiqqa nomzod"
+
+#: apps/oral_rounds/management_forms.py:114
+#: templates/management/oral_rounds/stages.html:83
+msgid "Ranked team codes (one per line, best seed first)"
+msgstr ""
+"Jamoa shifrlari reyting bo'yicha (har qatorda bittadan, eng kuchlisi "
+"birinchi)"
+
+#: apps/oral_rounds/management_forms.py:138
+#| msgid "Admin note (optional)"
+msgid "Winner (optional override)"
+msgstr "G'olib (ixtiyoriy, qo'lda belgilash)"
+
+#: apps/oral_rounds/management_forms.py:139
+#| msgid "Suggested winner"
+msgid "— use suggested winner —"
+msgstr "— taklif qilingan g'olib —"
+
 #: apps/oral_rounds/management_views.py:144
 #: apps/oral_rounds/management_views.py:485
 #: apps/results/management_views.py:166 apps/results/management_views.py:189
@@ -2002,7 +2159,6 @@ msgid "Manual / Admin Draw"
 msgstr "Qo'lda / Administrator qur'asi"
 
 #: apps/oral_rounds/models.py:30
-#| msgid "Order"
 msgid "order"
 msgstr "Tartib"
 
@@ -2035,7 +2191,6 @@ msgid "room"
 msgstr "Xona"
 
 #: apps/oral_rounds/models.py:68
-#| msgid "Meeting link"
 msgid "meeting link"
 msgstr "Uchrashuv havolasi"
 
@@ -2061,27 +2216,22 @@ msgid "Finalized"
 msgstr "Yakuniy tasdiqlangan"
 
 #: apps/oral_rounds/models.py:92
-#| msgid "Stage"
 msgid "stage"
 msgstr "Bosqich"
 
 #: apps/oral_rounds/models.py:94
-#| msgid "Phone number"
 msgid "round number"
 msgstr "Raund raqami"
 
 #: apps/oral_rounds/models.py:102
-#| msgid "Venue"
 msgid "venue"
 msgstr "Zal"
 
 #: apps/oral_rounds/models.py:108
-#| msgid "Claimant Memorandum"
 msgid "claimant team"
 msgstr "Da'vogar jamoa"
 
 #: apps/oral_rounds/models.py:114
-#| msgid "Respondent Memorandum"
 msgid "respondent team"
 msgstr "Javobgar jamoa"
 
@@ -2292,7 +2442,6 @@ msgid "team"
 msgstr "Jamoa"
 
 #: apps/results/models.py:85
-#| msgid "Team members"
 msgid "team member"
 msgstr "Jamoa a'zosi"
 
@@ -2350,6 +2499,48 @@ msgstr "Talabalik maqomini tasdiqlovchi hujjat. PDF/DOC/DOCX."
 #: apps/teams/forms.py:197
 msgid "Certified translation, for foreign-language documents."
 msgstr "Chet tilidagi hujjatlar uchun tasdiqlangan tarjima."
+
+#: apps/teams/management_forms.py:23 templates/management/teams/detail.html:97
+msgid "Comment for the team"
+msgstr "Jamoa uchun izoh"
+
+#: apps/teams/management_forms.py:43
+#: templates/management/teams/detail.html:131
+msgid "Disqualification reason"
+msgstr "Chetlatish sababi"
+
+#: apps/teams/management_forms.py:53
+#| msgid "Withdrawal reason (optional)"
+msgid "Withdrawal reason"
+msgstr "Musobaqadan chiqish sababi"
+
+#: apps/teams/management_forms.py:64
+#: templates/management/teams/detail.html:340
+msgid "New code"
+msgstr "Yangi shifr"
+
+#: apps/teams/management_forms.py:76
+#| msgid "Decision"
+msgid "decision"
+msgstr "Qaror"
+
+#: apps/teams/management_forms.py:78
+#: templates/management/judges/detail.html:81
+#: templates/management/teams/detail.html:89
+msgid "Approve"
+msgstr "Tasdiqlash"
+
+#: apps/teams/management_forms.py:79
+#: templates/management/judges/detail.html:91
+#: templates/management/judges/detail.html:237
+#: templates/management/teams/detail.html:110
+msgid "Reject"
+msgstr "Rad etish"
+
+#: apps/teams/management_forms.py:83
+#| msgid "Comments"
+msgid "Comment"
+msgstr "Izoh"
 
 #: apps/teams/management_views.py:134
 msgid "Team moved to Under Review."
@@ -2424,7 +2615,6 @@ msgid "Master"
 msgstr "Magistr"
 
 #: apps/teams/models.py:90
-#| msgid "Full name"
 msgid "middle name"
 msgstr "Otasining ismi"
 
@@ -2433,27 +2623,22 @@ msgid "date of birth"
 msgstr "Tug'ilgan sana"
 
 #: apps/teams/models.py:101
-#| msgid "Study level"
 msgid "study level"
 msgstr "Ta'lim bosqichi"
 
 #: apps/teams/models.py:103
-#| msgid "Course"
 msgid "course"
 msgstr "Kurs"
 
 #: apps/teams/models.py:105
-#| msgid "Student doc"
 msgid "student document"
 msgstr "Talabalik hujjati"
 
 #: apps/teams/models.py:113
-#| msgid "Translated doc"
 msgid "translated document"
 msgstr "Hujjat tarjimasi"
 
 #: apps/teams/models.py:136
-#| msgid "Institution"
 msgid "institution"
 msgstr "OTM"
 
@@ -2668,6 +2853,11 @@ msgstr "Rasmiylashtirish"
 #: apps/written_evaluations/forms.py:37
 msgid "The document reveals the team's identity"
 msgstr "Hujjat jamoa shaxsini oshkor qiladi"
+
+#: apps/written_evaluations/management_forms.py:39
+#| msgid "New code"
+msgid "New judge"
+msgstr "Yangi hakam"
 
 #: apps/written_evaluations/management_views.py:163
 #, python-format
@@ -3734,21 +3924,6 @@ msgstr "Manfaatlar to'qnashuvi deklaratsiyalari"
 msgid "Scope"
 msgstr "Qamrov"
 
-#: templates/judges/conflicts_list.html:33
-#: templates/judges/documents_list.html:33
-#: templates/management/appeals/detail.html:117
-#: templates/management/certificates/list.html:50
-#: templates/management/certificates/list.html:78
-#: templates/management/content/documents_list.html:21
-#: templates/management/content/media_list.html:21
-#: templates/management/judges/conflicts.html:35
-#: templates/management/judges/detail.html:204
-#: templates/management/judges/detail.html:305
-#: templates/management/oral_rounds/venues.html:43
-#: templates/management/results/dashboard.html:200
-msgid "Type"
-msgstr "Turi"
-
 #: templates/judges/conflicts_list.html:34
 msgid "Conflict?"
 msgstr "To'qnashuv?"
@@ -4162,32 +4337,6 @@ msgstr "E'tiroz"
 msgid "Appeal — %(code)s"
 msgstr "E'tiroz — %(code)s"
 
-#: templates/management/appeals/detail.html:34
-#: templates/management/appeals/list.html:12
-#: templates/management/cases/batch_list.html:27
-#: templates/management/cases/case_list.html:22
-#: templates/management/cases/case_list.html:49
-#: templates/management/cases/questions_list.html:27
-#: templates/management/certificates/list.html:39
-#: templates/management/content/documents_list.html:22
-#: templates/management/content/media_list.html:22
-#: templates/management/content/news_list.html:21
-#: templates/management/memorandums/detail.html:54
-#: templates/management/memorandums/list.html:74
-#: templates/management/oral_rounds/rounds.html:18
-#: templates/management/oral_rounds/stages.html:14
-#: templates/management/oral_rounds/venues.html:19
-#: templates/management/reports/hub.html:14
-#: templates/management/results/dashboard.html:14
-#: templates/management/seasons/detail.html:12
-#: templates/management/teams/detail.html:152
-#: templates/management/teams/list.html:32
-#: templates/management/teams/list.html:54
-#: templates/management/written_evaluations/list.html:13
-#: templates/management/written_evaluations/scores.html:13
-msgid "Season"
-msgstr "Mavsum"
-
 #: templates/management/appeals/detail.html:38
 #: templates/management/appeals/list.html:44
 #: templates/management/cases/questions_list.html:50
@@ -4212,10 +4361,6 @@ msgstr "Qaror"
 #, python-format
 msgid "Penalties (%(count)s)"
 msgstr "Jarimalar (%(count)s)"
-
-#: templates/management/appeals/detail.html:118
-msgid "Points"
-msgstr "Ball"
 
 #: templates/management/appeals/detail.html:132
 #: templates/management/memorandums/detail.html:42
@@ -4525,10 +4670,6 @@ msgstr "Hozircha fabula fayllari yo'q."
 msgid "Question"
 msgstr "Savol"
 
-#: templates/management/cases/questions_list.html:51
-msgid "Admin note"
-msgstr "Administrator eslatmasi"
-
 #: templates/management/cases/questions_list.html:52
 msgid "Update status"
 msgstr "Holatni yangilash"
@@ -4817,16 +4958,6 @@ msgstr "Yangi imkoniyat"
 #: templates/management/content/opportunities_list.html:21
 msgid "Category"
 msgstr "Toifa"
-
-#: templates/management/content/opportunities_list.html:22
-#: templates/management/memorandums/detail.html:70
-#: templates/management/written_evaluations/assignment.html:36
-#: templates/management/written_evaluations/list.html:139
-#: templates/memorandums/overview.html:29 templates/public/calendar.html:61
-#: templates/written_evaluations/assignments_list.html:27
-#: templates/written_evaluations/evaluate.html:31
-msgid "Deadline"
-msgstr "Muddat"
 
 #: templates/management/content/opportunities_list.html:57
 msgid "No opportunities yet."
@@ -5207,26 +5338,6 @@ msgstr "Holat izohlari"
 msgid "Start review"
 msgstr "Ko'rib chiqishni boshlash"
 
-#: templates/management/judges/detail.html:81
-#: templates/management/teams/detail.html:89
-msgid "Approve"
-msgstr "Tasdiqlash"
-
-#: templates/management/judges/detail.html:88
-#: templates/management/teams/detail.html:107
-msgid "Rejection reason"
-msgstr "Rad etish sababi"
-
-#: templates/management/judges/detail.html:91
-#: templates/management/judges/detail.html:237
-#: templates/management/teams/detail.html:110
-msgid "Reject"
-msgstr "Rad etish"
-
-#: templates/management/judges/detail.html:100
-msgid "Suspension reason"
-msgstr "To'xtatib turish sababi"
-
 #: templates/management/judges/detail.html:103
 msgid "Suspend"
 msgstr "To'xtatib turish"
@@ -5284,14 +5395,6 @@ msgstr "Manfaatlar to'qnashuvi deklaratsiyalari yo'q."
 msgid "Workload limits"
 msgstr "Yuklama chegaralari"
 
-#: templates/management/judges/detail.html:355
-msgid "Max written assignments"
-msgstr "Maksimal yozma topshiriqlar"
-
-#: templates/management/judges/detail.html:360
-msgid "Max oral rounds"
-msgstr "Maksimal og'zaki raundlar"
-
 #: templates/management/judges/detail.html:366
 msgid "Update workload"
 msgstr "Yuklamani yangilash"
@@ -5339,10 +5442,6 @@ msgstr "Barcha tasdiqlangan jamoalar uchun muddatni uzaytirish"
 msgid "Late minutes"
 msgstr "Kechikish daqiqalari"
 
-#: templates/management/memorandums/detail.html:33
-msgid "Penalty points"
-msgstr "Jarima ballari"
-
 #: templates/management/memorandums/detail.html:36
 #: templates/management/memorandums/list.html:165
 msgid "overridden"
@@ -5365,10 +5464,6 @@ msgstr "Memorandum"
 #: templates/written_evaluations/evaluate.html:27
 msgid "Side"
 msgstr "Tomon"
-
-#: templates/management/memorandums/detail.html:78
-msgid "Anonymity status"
-msgstr "Anonimlik holati"
 
 #: templates/management/memorandums/detail.html:83
 msgid "Late exception reason"
@@ -5733,12 +5828,6 @@ msgstr "Juftlik belgilash (tasodifiy tanlov)"
 msgid "Generate pairings (seeded)"
 msgstr "Juftlik belgilash (reyting bo'yicha)"
 
-#: templates/management/oral_rounds/stages.html:83
-msgid "Ranked team codes (one per line, best seed first)"
-msgstr ""
-"Jamoa shifrlari reyting bo'yicha (har qatorda bittadan, eng kuchlisi "
-"birinchi)"
-
 #: templates/management/oral_rounds/stages.html:89
 msgid "Generate pairings"
 msgstr "Juftlik belgilash"
@@ -6092,10 +6181,6 @@ msgstr "A'zolar"
 msgid "Admin comment:"
 msgstr "Administrator izohi:"
 
-#: templates/management/teams/detail.html:97
-msgid "Comment for the team"
-msgstr "Jamoa uchun izoh"
-
 #: templates/management/teams/detail.html:100
 msgid "Needs correction"
 msgstr "Tuzatish talab etiladi"
@@ -6107,10 +6192,6 @@ msgstr "Tanlovdan chiqish sababi (ixtiyoriy)"
 #: templates/management/teams/detail.html:124
 msgid "Withdraw"
 msgstr "Tanlovdan chiqarish"
-
-#: templates/management/teams/detail.html:131
-msgid "Disqualification reason"
-msgstr "Chetlatish sababi"
 
 #: templates/management/teams/detail.html:134
 msgid "Disqualify"
@@ -6197,10 +6278,6 @@ msgstr "O'zgartirish so'rovlari yo'q."
 #: templates/management/teams/detail.html:336
 msgid "Anonymous code override"
 msgstr "Shifrni qo'lda o'zgartirish"
-
-#: templates/management/teams/detail.html:340
-msgid "New code"
-msgstr "Yangi shifr"
 
 #: templates/management/teams/detail.html:349
 msgid "Override code"

@@ -77,6 +77,7 @@ class SpeakerScoreForm(forms.Form):
         queryset=TeamMember.objects.none(), widget=forms.HiddenInput
     )
     score = forms.DecimalField(
+        label=_("score"),
         required=False,
         min_value=0,
         max_digits=5,
@@ -84,11 +85,13 @@ class SpeakerScoreForm(forms.Form):
         widget=forms.NumberInput(attrs={"step": "0.5", "min": "0", "class": INPUT_CLASSES}),
     )
     notes = forms.CharField(
+        label=_("note"),
         required=False,
         max_length=255,
         widget=forms.TextInput(attrs={"class": INPUT_CLASSES}),
     )
     eligible = forms.BooleanField(
+        label=_("best-speaker eligible"),
         required=False,
         initial=True,
         widget=forms.CheckboxInput(attrs={"class": CHECKBOX_CLASSES}),

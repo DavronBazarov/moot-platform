@@ -12,6 +12,7 @@ these forms only shape the raw input.
 from __future__ import annotations
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.competitions.forms import TailwindFormMixin
 from apps.judges.models import JudgeProfile, JudgeStatus
@@ -35,12 +36,12 @@ class ReassignForm(TailwindFormMixin, forms.Form):
     checks are enforced by `services.reassign`, not here."""
 
     judge = JudgeChoiceField(
-        label="New judge",
+        label=_("New judge"),
         queryset=JudgeProfile.objects.filter(status=JudgeStatus.APPROVED)
         .select_related("user")
         .order_by("user__phone"),
     )
-    reason = forms.CharField(label="Reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
+    reason = forms.CharField(label=_("Reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -50,7 +51,7 @@ class ReassignForm(TailwindFormMixin, forms.Form):
 class ReopenForm(TailwindFormMixin, forms.Form):
     """FR-WEV-004: reason emptiness is enforced by `services.reopen_evaluation`."""
 
-    reason = forms.CharField(label="Reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
+    reason = forms.CharField(label=_("Reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

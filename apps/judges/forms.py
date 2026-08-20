@@ -166,11 +166,16 @@ class JudgeDocumentForm(ModelForm):
 class JudgeAvailabilityForm(ModelForm):
     """Add an availability window (FR-JUD-003). `judge` is set by the view."""
 
+    # Declaring the field here replaces the model's, so the label has to be
+    # restated — otherwise Django falls back to the field name and the form
+    # shows "Start at" in every language.
     start_at = DateTimeField(
+        label=_("starts at"),
         input_formats=DATETIME_LOCAL_FORMATS,
         widget=DateTimeInput(attrs={"type": "datetime-local"}),
     )
     end_at = DateTimeField(
+        label=_("ends at"),
         input_formats=DATETIME_LOCAL_FORMATS,
         widget=DateTimeInput(attrs={"type": "datetime-local"}),
     )

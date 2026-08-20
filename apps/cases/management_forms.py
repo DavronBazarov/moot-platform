@@ -9,6 +9,7 @@ forms only shape the raw input.
 from __future__ import annotations
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.cases.models import (
     CaseFile,
@@ -64,8 +65,8 @@ class ClarificationForm(TailwindFormMixin, forms.ModelForm):
     question = AcceptedQuestionChoiceField(
         queryset=ClarificationQuestion.objects.none(),
         required=False,
-        label="Link to accepted question (optional)",
-        empty_label="— not linked —",
+        label=_("Link to accepted question (optional)"),
+        empty_label=_("— not linked —"),
     )
 
     class Meta:
@@ -93,9 +94,9 @@ class QuestionStatusForm(TailwindFormMixin, forms.Form):
     form only carries the raw admin input.
     """
 
-    status = forms.ChoiceField(choices=QuestionStatus.choices, label="New status")
+    status = forms.ChoiceField(choices=QuestionStatus.choices, label=_("New status"))
     note = forms.CharField(
-        label="Admin note", widget=forms.Textarea(attrs=TEXTAREA_ROWS_2), required=False
+        label=_("Admin note"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_2), required=False
     )
 
     def __init__(self, *args, **kwargs):

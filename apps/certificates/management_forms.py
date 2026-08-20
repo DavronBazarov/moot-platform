@@ -11,6 +11,7 @@ mirroring `apps.oral_rounds.management_forms.StageForm`/`VenueForm`).
 from __future__ import annotations
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.certificates.models import CertificateTemplate, CertificateType
 from apps.competitions.forms import TailwindFormMixin
@@ -24,19 +25,19 @@ class CertificateGenerateForm(TailwindFormMixin, forms.Form):
     """FR-CER-002,003: a single certificate. Recipient-name emptiness is
     re-validated by `apps.certificates.services.generate_certificate`."""
 
-    season = forms.ModelChoiceField(label="Season", queryset=Season.objects.order_by("-year"))
-    recipient_type = forms.ChoiceField(label="Recipient type", choices=CertificateType.choices)
-    recipient_name = forms.CharField(label="Recipient name")
+    season = forms.ModelChoiceField(label=_("Season"), queryset=Season.objects.order_by("-year"))
+    recipient_type = forms.ChoiceField(label=_("Recipient type"), choices=CertificateType.choices)
+    recipient_name = forms.CharField(label=_("Recipient name"))
     recipient_reference = forms.CharField(
-        label="Reference (TeamMember / Judge / Coach ID)", required=False
+        label=_("Reference (TeamMember / Judge / Coach ID)"), required=False
     )
-    team_or_institution = forms.CharField(label="Team / institution", required=False)
-    award_title = forms.CharField(label="Award title", required=False)
+    team_or_institution = forms.CharField(label=_("Team / institution"), required=False)
+    award_title = forms.CharField(label=_("Award title"), required=False)
     template = forms.ModelChoiceField(
-        label="Template",
+        label=_("Template"),
         queryset=CertificateTemplate.objects.filter(is_active=True),
         required=False,
-        empty_label="— default template —",
+        empty_label=_("— default template —"),
     )
 
     def __init__(self, *args, **kwargs):
@@ -45,7 +46,7 @@ class CertificateGenerateForm(TailwindFormMixin, forms.Form):
 
 
 class CertificateRevokeForm(TailwindFormMixin, forms.Form):
-    reason = forms.CharField(label="Revoke reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
+    reason = forms.CharField(label=_("Revoke reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -67,7 +68,7 @@ class CertificateTemplateForm(TailwindFormMixin, forms.ModelForm):
 class BulkGenerateForm(TailwindFormMixin, forms.Form):
     """FR-CER-002, §22: kicks off `apps.certificates.tasks.bulk_generate_certificates`."""
 
-    season = forms.ModelChoiceField(label="Season", queryset=Season.objects.order_by("-year"))
+    season = forms.ModelChoiceField(label=_("Season"), queryset=Season.objects.order_by("-year"))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

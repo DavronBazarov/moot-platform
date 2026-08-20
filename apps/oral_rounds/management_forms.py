@@ -14,6 +14,7 @@ leaves `season`/`batch` to the view.
 from __future__ import annotations
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.competitions.forms import TailwindFormMixin
 from apps.oral_rounds.models import OralRound, RoundStage, Venue
@@ -110,7 +111,7 @@ class SeedPairingForm(TailwindFormMixin, forms.Form):
     """
 
     ranked_codes = forms.CharField(
-        label="Ranked team codes (one per line, best seed first)",
+        label=_("Ranked team codes (one per line, best seed first)"),
         widget=forms.Textarea(
             attrs={"rows": 8, "placeholder": "IDL-2026-A0001\nIDL-2026-A0002\n..."}
         ),
@@ -134,8 +135,8 @@ class FinalizeRoundForm(TailwindFormMixin, forms.Form):
     winner = forms.ModelChoiceField(
         queryset=Team.objects.none(),
         required=False,
-        label="Winner (optional override)",
-        empty_label="— use suggested winner —",
+        label=_("Winner (optional override)"),
+        empty_label=_("— use suggested winner —"),
     )
 
     def __init__(self, *args, oral_round=None, **kwargs):

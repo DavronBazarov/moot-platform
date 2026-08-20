@@ -12,6 +12,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.appeals.models import PenaltyType
 from apps.competitions.forms import TailwindFormMixin
@@ -24,10 +25,10 @@ class PenaltyForm(TailwindFormMixin, forms.Form):
     re-validated by `apps.appeals.services.apply_penalty`, not here."""
 
     points = forms.DecimalField(
-        label="Points", max_digits=6, decimal_places=2, min_value=Decimal("0.01")
+        label=_("Points"), max_digits=6, decimal_places=2, min_value=Decimal("0.01")
     )
-    type = forms.ChoiceField(label="Type", choices=PenaltyType.choices)
-    reason = forms.CharField(label="Reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
+    type = forms.ChoiceField(label=_("Type"), choices=PenaltyType.choices)
+    reason = forms.CharField(label=_("Reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -35,7 +36,7 @@ class PenaltyForm(TailwindFormMixin, forms.Form):
 
 
 class PenaltyDeactivateForm(TailwindFormMixin, forms.Form):
-    reason = forms.CharField(label="Reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
+    reason = forms.CharField(label=_("Reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

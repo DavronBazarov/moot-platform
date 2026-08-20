@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 17:19+0500\n"
+"POT-Creation-Date: 2026-08-20 17:27+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: English\n"
@@ -38,6 +38,12 @@ msgid "Leave empty to generate a strong temporary password."
 msgstr ""
 
 #: apps/accounts/management_forms.py:52 apps/accounts/management_forms.py:78
+#: apps/appeals/management_forms.py:31 apps/appeals/management_forms.py:39
+#: apps/memorandums/management_forms.py:35
+#: apps/memorandums/management_forms.py:61
+#: apps/memorandums/management_forms.py:79 apps/teams/management_forms.py:66
+#: apps/written_evaluations/management_forms.py:44
+#: apps/written_evaluations/management_forms.py:54
 #: templates/management/appeals/detail.html:119
 #: templates/management/appeals/detail.html:142
 #: templates/management/audit/detail.html:30
@@ -146,6 +152,26 @@ msgstr ""
 
 #: apps/appeals/forms.py:54
 msgid "Related round (optional)"
+msgstr ""
+
+#: apps/appeals/management_forms.py:28
+#: templates/management/appeals/detail.html:118
+msgid "Points"
+msgstr ""
+
+#: apps/appeals/management_forms.py:30 templates/judges/conflicts_list.html:33
+#: templates/judges/documents_list.html:33
+#: templates/management/appeals/detail.html:117
+#: templates/management/certificates/list.html:50
+#: templates/management/certificates/list.html:78
+#: templates/management/content/documents_list.html:21
+#: templates/management/content/media_list.html:21
+#: templates/management/judges/conflicts.html:35
+#: templates/management/judges/detail.html:204
+#: templates/management/judges/detail.html:305
+#: templates/management/oral_rounds/venues.html:43
+#: templates/management/results/dashboard.html:200
+msgid "Type"
 msgstr ""
 
 #: apps/appeals/management_views.py:56 apps/certificates/management_views.py:68
@@ -307,6 +333,23 @@ msgstr ""
 msgid "Your question"
 msgstr ""
 
+#: apps/cases/management_forms.py:68
+msgid "Link to accepted question (optional)"
+msgstr ""
+
+#: apps/cases/management_forms.py:69
+msgid "— not linked —"
+msgstr ""
+
+#: apps/cases/management_forms.py:97
+msgid "New status"
+msgstr ""
+
+#: apps/cases/management_forms.py:99
+#: templates/management/cases/questions_list.html:51
+msgid "Admin note"
+msgstr ""
+
 #: apps/cases/management_views.py:129
 msgid "This case file version has already been published."
 msgstr ""
@@ -464,6 +507,67 @@ msgstr ""
 
 #: apps/cases/views.py:130
 msgid "Question submitted."
+msgstr ""
+
+#: apps/certificates/management_forms.py:28
+#: apps/certificates/management_forms.py:71
+#: apps/memorandums/management_forms.py:72
+#: templates/management/appeals/detail.html:34
+#: templates/management/appeals/list.html:12
+#: templates/management/cases/batch_list.html:27
+#: templates/management/cases/case_list.html:22
+#: templates/management/cases/case_list.html:49
+#: templates/management/cases/questions_list.html:27
+#: templates/management/certificates/list.html:39
+#: templates/management/content/documents_list.html:22
+#: templates/management/content/media_list.html:22
+#: templates/management/content/news_list.html:21
+#: templates/management/memorandums/detail.html:54
+#: templates/management/memorandums/list.html:74
+#: templates/management/oral_rounds/rounds.html:18
+#: templates/management/oral_rounds/stages.html:14
+#: templates/management/oral_rounds/venues.html:19
+#: templates/management/reports/hub.html:14
+#: templates/management/results/dashboard.html:14
+#: templates/management/seasons/detail.html:12
+#: templates/management/teams/detail.html:152
+#: templates/management/teams/list.html:32
+#: templates/management/teams/list.html:54
+#: templates/management/written_evaluations/list.html:13
+#: templates/management/written_evaluations/scores.html:13
+msgid "Season"
+msgstr ""
+
+#: apps/certificates/management_forms.py:29
+msgid "Recipient type"
+msgstr ""
+
+#: apps/certificates/management_forms.py:30
+msgid "Recipient name"
+msgstr ""
+
+#: apps/certificates/management_forms.py:32
+msgid "Reference (TeamMember / Judge / Coach ID)"
+msgstr ""
+
+#: apps/certificates/management_forms.py:34
+msgid "Team / institution"
+msgstr ""
+
+#: apps/certificates/management_forms.py:35
+msgid "Award title"
+msgstr ""
+
+#: apps/certificates/management_forms.py:37
+msgid "Template"
+msgstr ""
+
+#: apps/certificates/management_forms.py:40
+msgid "— default template —"
+msgstr ""
+
+#: apps/certificates/management_forms.py:49
+msgid "Revoke reason"
 msgstr ""
 
 #: apps/certificates/management_views.py:152
@@ -691,12 +795,13 @@ msgid "status"
 msgstr ""
 
 #: apps/competitions/models.py:35 apps/competitions/models.py:98
-#: apps/judges/models.py:126 apps/oral_rounds/models.py:95
+#: apps/judges/forms.py:173 apps/judges/models.py:126
+#: apps/oral_rounds/models.py:95
 msgid "starts at"
 msgstr ""
 
 #: apps/competitions/models.py:36 apps/competitions/models.py:99
-#: apps/judges/models.py:127
+#: apps/judges/forms.py:178 apps/judges/models.py:127
 msgid "ends at"
 msgstr ""
 
@@ -1230,15 +1335,15 @@ msgstr ""
 msgid "CV, diploma or certificate. PDF/DOC/DOCX."
 msgstr ""
 
-#: apps/judges/forms.py:191
+#: apps/judges/forms.py:196
 msgid "End time must be after start time."
 msgstr ""
 
-#: apps/judges/forms.py:201
+#: apps/judges/forms.py:206
 msgid "(no code assigned)"
 msgstr ""
 
-#: apps/judges/forms.py:228 templates/management/appeals/list.html:41
+#: apps/judges/forms.py:233 templates/management/appeals/list.html:41
 #: templates/management/cases/questions_list.html:48
 #: templates/management/memorandums/list.html:129
 #: templates/management/results/dashboard.html:133
@@ -1252,11 +1357,36 @@ msgstr ""
 msgid "Team"
 msgstr ""
 
-#: apps/judges/forms.py:233 templates/management/memorandums/detail.html:58
+#: apps/judges/forms.py:238 templates/management/memorandums/detail.html:58
 #: templates/management/teams/detail.html:156
 #: templates/management/teams/detail.html:268
 #: templates/management/teams/list.html:53 templates/teams/team_form.html:42
 msgid "Institution"
+msgstr ""
+
+#: apps/judges/management_forms.py:25 apps/teams/management_forms.py:33
+#: templates/management/judges/detail.html:88
+#: templates/management/teams/detail.html:107
+msgid "Rejection reason"
+msgstr ""
+
+#: apps/judges/management_forms.py:35
+#: templates/management/judges/detail.html:100
+msgid "Suspension reason"
+msgstr ""
+
+#: apps/judges/management_forms.py:45
+msgid "Reinstatement note"
+msgstr ""
+
+#: apps/judges/management_forms.py:57
+#: templates/management/judges/detail.html:355
+msgid "Max written assignments"
+msgstr ""
+
+#: apps/judges/management_forms.py:63
+#: templates/management/judges/detail.html:360
+msgid "Max oral rounds"
 msgstr ""
 
 #: apps/judges/management_views.py:137
@@ -1365,7 +1495,7 @@ msgid "expertise area"
 msgstr ""
 
 #: apps/judges/models.py:75 apps/judges/models.py:129
-#: apps/oral_rounds/models.py:70
+#: apps/oral_rounds/forms.py:88 apps/oral_rounds/models.py:70
 msgid "note"
 msgstr ""
 
@@ -1551,6 +1681,43 @@ msgstr ""
 msgid "Optional supporting document."
 msgstr ""
 
+#: apps/memorandums/management_forms.py:33
+#: templates/management/memorandums/detail.html:33
+msgid "Penalty points"
+msgstr ""
+
+#: apps/memorandums/management_forms.py:44
+msgid "Exception reason"
+msgstr ""
+
+#: apps/memorandums/management_forms.py:54
+#: templates/management/memorandums/detail.html:78
+msgid "Anonymity status"
+msgstr ""
+
+#: apps/memorandums/management_forms.py:56 apps/memorandums/models.py:29
+msgid "Passed"
+msgstr ""
+
+#: apps/memorandums/management_forms.py:57 apps/memorandums/models.py:30
+msgid "Flagged for Review"
+msgstr ""
+
+#: apps/memorandums/management_forms.py:73
+#: templates/management/content/opportunities_list.html:22
+#: templates/management/memorandums/detail.html:70
+#: templates/management/written_evaluations/assignment.html:36
+#: templates/management/written_evaluations/list.html:139
+#: templates/memorandums/overview.html:29 templates/public/calendar.html:61
+#: templates/written_evaluations/assignments_list.html:27
+#: templates/written_evaluations/evaluate.html:31
+msgid "Deadline"
+msgstr ""
+
+#: apps/memorandums/management_forms.py:75
+msgid "New deadline (ends at)"
+msgstr ""
+
 #: apps/memorandums/management_views.py:159
 msgid "Enter valid penalty points and a reason."
 msgstr ""
@@ -1597,14 +1764,6 @@ msgstr ""
 
 #: apps/memorandums/models.py:28
 msgid "Pending Check"
-msgstr ""
-
-#: apps/memorandums/models.py:29
-msgid "Passed"
-msgstr ""
-
-#: apps/memorandums/models.py:30
-msgid "Flagged for Review"
 msgstr ""
 
 #: apps/memorandums/models.py:74
@@ -1816,6 +1975,27 @@ msgstr ""
 #: templates/oral_rounds/judge_evaluate.html:59
 #: templates/written_evaluations/evaluate.html:85
 msgid "Comments"
+msgstr ""
+
+#: apps/oral_rounds/forms.py:80
+msgid "score"
+msgstr ""
+
+#: apps/oral_rounds/forms.py:94
+msgid "best-speaker eligible"
+msgstr ""
+
+#: apps/oral_rounds/management_forms.py:114
+#: templates/management/oral_rounds/stages.html:83
+msgid "Ranked team codes (one per line, best seed first)"
+msgstr ""
+
+#: apps/oral_rounds/management_forms.py:138
+msgid "Winner (optional override)"
+msgstr ""
+
+#: apps/oral_rounds/management_forms.py:139
+msgid "— use suggested winner —"
 msgstr ""
 
 #: apps/oral_rounds/management_views.py:144
@@ -2257,6 +2437,41 @@ msgstr ""
 msgid "Certified translation, for foreign-language documents."
 msgstr ""
 
+#: apps/teams/management_forms.py:23 templates/management/teams/detail.html:97
+msgid "Comment for the team"
+msgstr ""
+
+#: apps/teams/management_forms.py:43 templates/management/teams/detail.html:131
+msgid "Disqualification reason"
+msgstr ""
+
+#: apps/teams/management_forms.py:53
+msgid "Withdrawal reason"
+msgstr ""
+
+#: apps/teams/management_forms.py:64 templates/management/teams/detail.html:340
+msgid "New code"
+msgstr ""
+
+#: apps/teams/management_forms.py:76
+msgid "decision"
+msgstr ""
+
+#: apps/teams/management_forms.py:78 templates/management/judges/detail.html:81
+#: templates/management/teams/detail.html:89
+msgid "Approve"
+msgstr ""
+
+#: apps/teams/management_forms.py:79 templates/management/judges/detail.html:91
+#: templates/management/judges/detail.html:237
+#: templates/management/teams/detail.html:110
+msgid "Reject"
+msgstr ""
+
+#: apps/teams/management_forms.py:83
+msgid "Comment"
+msgstr ""
+
 #: apps/teams/management_views.py:134
 msgid "Team moved to Under Review."
 msgstr ""
@@ -2556,6 +2771,10 @@ msgstr ""
 
 #: apps/written_evaluations/forms.py:37
 msgid "The document reveals the team's identity"
+msgstr ""
+
+#: apps/written_evaluations/management_forms.py:39
+msgid "New judge"
 msgstr ""
 
 #: apps/written_evaluations/management_views.py:163
@@ -3596,21 +3815,6 @@ msgstr ""
 msgid "Scope"
 msgstr ""
 
-#: templates/judges/conflicts_list.html:33
-#: templates/judges/documents_list.html:33
-#: templates/management/appeals/detail.html:117
-#: templates/management/certificates/list.html:50
-#: templates/management/certificates/list.html:78
-#: templates/management/content/documents_list.html:21
-#: templates/management/content/media_list.html:21
-#: templates/management/judges/conflicts.html:35
-#: templates/management/judges/detail.html:204
-#: templates/management/judges/detail.html:305
-#: templates/management/oral_rounds/venues.html:43
-#: templates/management/results/dashboard.html:200
-msgid "Type"
-msgstr ""
-
 #: templates/judges/conflicts_list.html:34
 msgid "Conflict?"
 msgstr ""
@@ -4008,32 +4212,6 @@ msgstr ""
 msgid "Appeal — %(code)s"
 msgstr ""
 
-#: templates/management/appeals/detail.html:34
-#: templates/management/appeals/list.html:12
-#: templates/management/cases/batch_list.html:27
-#: templates/management/cases/case_list.html:22
-#: templates/management/cases/case_list.html:49
-#: templates/management/cases/questions_list.html:27
-#: templates/management/certificates/list.html:39
-#: templates/management/content/documents_list.html:22
-#: templates/management/content/media_list.html:22
-#: templates/management/content/news_list.html:21
-#: templates/management/memorandums/detail.html:54
-#: templates/management/memorandums/list.html:74
-#: templates/management/oral_rounds/rounds.html:18
-#: templates/management/oral_rounds/stages.html:14
-#: templates/management/oral_rounds/venues.html:19
-#: templates/management/reports/hub.html:14
-#: templates/management/results/dashboard.html:14
-#: templates/management/seasons/detail.html:12
-#: templates/management/teams/detail.html:152
-#: templates/management/teams/list.html:32
-#: templates/management/teams/list.html:54
-#: templates/management/written_evaluations/list.html:13
-#: templates/management/written_evaluations/scores.html:13
-msgid "Season"
-msgstr ""
-
 #: templates/management/appeals/detail.html:38
 #: templates/management/appeals/list.html:44
 #: templates/management/cases/questions_list.html:50
@@ -4057,10 +4235,6 @@ msgstr ""
 #: templates/management/appeals/detail.html:110
 #, python-format
 msgid "Penalties (%(count)s)"
-msgstr ""
-
-#: templates/management/appeals/detail.html:118
-msgid "Points"
 msgstr ""
 
 #: templates/management/appeals/detail.html:132
@@ -4366,10 +4540,6 @@ msgstr ""
 msgid "Question"
 msgstr ""
 
-#: templates/management/cases/questions_list.html:51
-msgid "Admin note"
-msgstr ""
-
 #: templates/management/cases/questions_list.html:52
 msgid "Update status"
 msgstr ""
@@ -4650,16 +4820,6 @@ msgstr ""
 
 #: templates/management/content/opportunities_list.html:21
 msgid "Category"
-msgstr ""
-
-#: templates/management/content/opportunities_list.html:22
-#: templates/management/memorandums/detail.html:70
-#: templates/management/written_evaluations/assignment.html:36
-#: templates/management/written_evaluations/list.html:139
-#: templates/memorandums/overview.html:29 templates/public/calendar.html:61
-#: templates/written_evaluations/assignments_list.html:27
-#: templates/written_evaluations/evaluate.html:31
-msgid "Deadline"
 msgstr ""
 
 #: templates/management/content/opportunities_list.html:57
@@ -5035,26 +5195,6 @@ msgstr ""
 msgid "Start review"
 msgstr ""
 
-#: templates/management/judges/detail.html:81
-#: templates/management/teams/detail.html:89
-msgid "Approve"
-msgstr ""
-
-#: templates/management/judges/detail.html:88
-#: templates/management/teams/detail.html:107
-msgid "Rejection reason"
-msgstr ""
-
-#: templates/management/judges/detail.html:91
-#: templates/management/judges/detail.html:237
-#: templates/management/teams/detail.html:110
-msgid "Reject"
-msgstr ""
-
-#: templates/management/judges/detail.html:100
-msgid "Suspension reason"
-msgstr ""
-
 #: templates/management/judges/detail.html:103
 msgid "Suspend"
 msgstr ""
@@ -5112,14 +5252,6 @@ msgstr ""
 msgid "Workload limits"
 msgstr ""
 
-#: templates/management/judges/detail.html:355
-msgid "Max written assignments"
-msgstr ""
-
-#: templates/management/judges/detail.html:360
-msgid "Max oral rounds"
-msgstr ""
-
 #: templates/management/judges/detail.html:366
 msgid "Update workload"
 msgstr ""
@@ -5164,10 +5296,6 @@ msgstr ""
 msgid "Late minutes"
 msgstr ""
 
-#: templates/management/memorandums/detail.html:33
-msgid "Penalty points"
-msgstr ""
-
 #: templates/management/memorandums/detail.html:36
 #: templates/management/memorandums/list.html:165
 msgid "overridden"
@@ -5189,10 +5317,6 @@ msgstr ""
 #: templates/written_evaluations/assignments_list.html:26
 #: templates/written_evaluations/evaluate.html:27
 msgid "Side"
-msgstr ""
-
-#: templates/management/memorandums/detail.html:78
-msgid "Anonymity status"
 msgstr ""
 
 #: templates/management/memorandums/detail.html:83
@@ -5557,10 +5681,6 @@ msgstr ""
 msgid "Generate pairings (seeded)"
 msgstr ""
 
-#: templates/management/oral_rounds/stages.html:83
-msgid "Ranked team codes (one per line, best seed first)"
-msgstr ""
-
 #: templates/management/oral_rounds/stages.html:89
 msgid "Generate pairings"
 msgstr ""
@@ -5905,10 +6025,6 @@ msgstr ""
 msgid "Admin comment:"
 msgstr ""
 
-#: templates/management/teams/detail.html:97
-msgid "Comment for the team"
-msgstr ""
-
 #: templates/management/teams/detail.html:100
 msgid "Needs correction"
 msgstr ""
@@ -5919,10 +6035,6 @@ msgstr ""
 
 #: templates/management/teams/detail.html:124
 msgid "Withdraw"
-msgstr ""
-
-#: templates/management/teams/detail.html:131
-msgid "Disqualification reason"
 msgstr ""
 
 #: templates/management/teams/detail.html:134
@@ -6009,10 +6121,6 @@ msgstr ""
 
 #: templates/management/teams/detail.html:336
 msgid "Anonymous code override"
-msgstr ""
-
-#: templates/management/teams/detail.html:340
-msgid "New code"
 msgstr ""
 
 #: templates/management/teams/detail.html:349

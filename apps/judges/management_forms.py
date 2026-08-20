@@ -9,6 +9,7 @@ truth — these forms only shape the raw input.
 from __future__ import annotations
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.competitions.forms import TailwindFormMixin
 
@@ -20,7 +21,9 @@ MAX_WORKLOAD = 50
 
 
 class RejectJudgeForm(TailwindFormMixin, forms.Form):
-    reason = forms.CharField(label="Rejection reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
+    reason = forms.CharField(
+        label=_("Rejection reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3)
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -29,7 +32,7 @@ class RejectJudgeForm(TailwindFormMixin, forms.Form):
 
 class SuspendJudgeForm(TailwindFormMixin, forms.Form):
     reason = forms.CharField(
-        label="Suspension reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3)
+        label=_("Suspension reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3)
     )
 
     def __init__(self, *args, **kwargs):
@@ -39,7 +42,7 @@ class SuspendJudgeForm(TailwindFormMixin, forms.Form):
 
 class ReinstateJudgeForm(TailwindFormMixin, forms.Form):
     reason = forms.CharField(
-        label="Reinstatement note", widget=forms.Textarea(attrs=TEXTAREA_ROWS_2), required=False
+        label=_("Reinstatement note"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_2), required=False
     )
 
     def __init__(self, *args, **kwargs):
@@ -51,13 +54,13 @@ class WorkloadForm(TailwindFormMixin, forms.Form):
     """FR-JUD-003: assignment limits, both bounded 0-50."""
 
     max_written_assignments = forms.IntegerField(
-        label="Max written assignments",
+        label=_("Max written assignments"),
         min_value=MIN_WORKLOAD,
         max_value=MAX_WORKLOAD,
         widget=forms.NumberInput(attrs={"min": MIN_WORKLOAD, "max": MAX_WORKLOAD}),
     )
     max_oral_rounds = forms.IntegerField(
-        label="Max oral rounds",
+        label=_("Max oral rounds"),
         min_value=MIN_WORKLOAD,
         max_value=MAX_WORKLOAD,
         widget=forms.NumberInput(attrs={"min": MIN_WORKLOAD, "max": MAX_WORKLOAD}),

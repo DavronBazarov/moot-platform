@@ -13,6 +13,7 @@ from __future__ import annotations
 from decimal import Decimal
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.competitions.forms import TailwindFormMixin
 from apps.competitions.models import DeadlineType, Season
@@ -29,9 +30,9 @@ class PenaltyOverrideForm(TailwindFormMixin, forms.Form):
     """Reason emptiness is enforced by `services.override_penalty`, not here."""
 
     points = forms.DecimalField(
-        label="Penalty points", max_digits=6, decimal_places=2, min_value=Decimal("0")
+        label=_("Penalty points"), max_digits=6, decimal_places=2, min_value=Decimal("0")
     )
-    reason = forms.CharField(label="Reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
+    reason = forms.CharField(label=_("Reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -39,7 +40,9 @@ class PenaltyOverrideForm(TailwindFormMixin, forms.Form):
 
 
 class LateExceptionForm(TailwindFormMixin, forms.Form):
-    reason = forms.CharField(label="Exception reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
+    reason = forms.CharField(
+        label=_("Exception reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3)
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -48,14 +51,14 @@ class LateExceptionForm(TailwindFormMixin, forms.Form):
 
 class AnonymityStatusForm(TailwindFormMixin, forms.Form):
     status = forms.ChoiceField(
-        label="Anonymity status",
+        label=_("Anonymity status"),
         choices=[
-            (AnonymityStatus.PASSED, "Passed"),
-            (AnonymityStatus.FLAGGED, "Flagged for Review"),
+            (AnonymityStatus.PASSED, _("Passed")),
+            (AnonymityStatus.FLAGGED, _("Flagged for Review")),
         ],
     )
     reason = forms.CharField(
-        label="Reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3), required=False
+        label=_("Reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3), required=False
     )
 
     def __init__(self, *args, **kwargs):
@@ -66,14 +69,14 @@ class AnonymityStatusForm(TailwindFormMixin, forms.Form):
 class DeadlineExtensionForm(TailwindFormMixin, forms.Form):
     """FR-MEM-009: outage-mode deadline extension for ALL approved teams at once."""
 
-    season = forms.ModelChoiceField(label="Season", queryset=Season.objects.order_by("-year"))
-    deadline_type = forms.ChoiceField(label="Deadline", choices=DeadlineType.choices)
+    season = forms.ModelChoiceField(label=_("Season"), queryset=Season.objects.order_by("-year"))
+    deadline_type = forms.ChoiceField(label=_("Deadline"), choices=DeadlineType.choices)
     new_ends_at = forms.DateTimeField(
-        label="New deadline (ends at)",
+        label=_("New deadline (ends at)"),
         input_formats=DATETIME_LOCAL_INPUT_FORMATS,
         widget=forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
     )
-    reason = forms.CharField(label="Reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
+    reason = forms.CharField(label=_("Reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

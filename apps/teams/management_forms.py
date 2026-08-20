@@ -9,6 +9,7 @@ which is the single source of truth — these forms only shape the raw input.
 from __future__ import annotations
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from apps.competitions.forms import TailwindFormMixin
 from apps.teams.models import ChangeRequestStatus
@@ -19,7 +20,7 @@ TEXTAREA_ROWS_2 = {"rows": 2}
 
 class ReturnForCorrectionForm(TailwindFormMixin, forms.Form):
     comment = forms.CharField(
-        label="Comment for the team", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3)
+        label=_("Comment for the team"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3)
     )
 
     def __init__(self, *args, **kwargs):
@@ -28,7 +29,9 @@ class ReturnForCorrectionForm(TailwindFormMixin, forms.Form):
 
 
 class RejectTeamForm(TailwindFormMixin, forms.Form):
-    reason = forms.CharField(label="Rejection reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
+    reason = forms.CharField(
+        label=_("Rejection reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3)
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -37,7 +40,7 @@ class RejectTeamForm(TailwindFormMixin, forms.Form):
 
 class DisqualifyTeamForm(TailwindFormMixin, forms.Form):
     reason = forms.CharField(
-        label="Disqualification reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3)
+        label=_("Disqualification reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3)
     )
 
     def __init__(self, *args, **kwargs):
@@ -47,7 +50,7 @@ class DisqualifyTeamForm(TailwindFormMixin, forms.Form):
 
 class WithdrawTeamForm(TailwindFormMixin, forms.Form):
     reason = forms.CharField(
-        label="Withdrawal reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_2), required=False
+        label=_("Withdrawal reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_2), required=False
     )
 
     def __init__(self, *args, **kwargs):
@@ -58,9 +61,9 @@ class WithdrawTeamForm(TailwindFormMixin, forms.Form):
 class OverrideCodeForm(TailwindFormMixin, forms.Form):
     """Reason emptiness is enforced by `services.override_anonymous_code`, not here."""
 
-    new_code = forms.CharField(label="New code", max_length=20)
+    new_code = forms.CharField(label=_("New code"), max_length=20)
     reason = forms.CharField(
-        label="Reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_2), required=False
+        label=_("Reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_2), required=False
     )
 
     def __init__(self, *args, **kwargs):
@@ -70,13 +73,14 @@ class OverrideCodeForm(TailwindFormMixin, forms.Form):
 
 class ChangeRequestDecisionForm(TailwindFormMixin, forms.Form):
     status = forms.ChoiceField(
+        label=_("decision"),
         choices=[
-            (ChangeRequestStatus.APPROVED, "Approve"),
-            (ChangeRequestStatus.REJECTED, "Reject"),
-        ]
+            (ChangeRequestStatus.APPROVED, _("Approve")),
+            (ChangeRequestStatus.REJECTED, _("Reject")),
+        ],
     )
     admin_comment = forms.CharField(
-        label="Comment", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3), required=False
+        label=_("Comment"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3), required=False
     )
 
     def __init__(self, *args, **kwargs):

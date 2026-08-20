@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 17:19+0500\n"
+"POT-Creation-Date: 2026-08-20 17:27+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Russian\n"
@@ -38,6 +38,12 @@ msgid "Leave empty to generate a strong temporary password."
 msgstr "Оставьте пустым — будет создан надёжный временный пароль."
 
 #: apps/accounts/management_forms.py:52 apps/accounts/management_forms.py:78
+#: apps/appeals/management_forms.py:31 apps/appeals/management_forms.py:39
+#: apps/memorandums/management_forms.py:35
+#: apps/memorandums/management_forms.py:61
+#: apps/memorandums/management_forms.py:79 apps/teams/management_forms.py:66
+#: apps/written_evaluations/management_forms.py:44
+#: apps/written_evaluations/management_forms.py:54
 #: templates/management/appeals/detail.html:119
 #: templates/management/appeals/detail.html:142
 #: templates/management/audit/detail.html:30
@@ -123,12 +129,10 @@ msgid "phone number"
 msgstr "номер телефона"
 
 #: apps/accounts/models.py:46 apps/teams/models.py:88 apps/teams/models.py:133
-#| msgid "Edit %(name)s"
 msgid "first name"
 msgstr "Имя"
 
 #: apps/accounts/models.py:47 apps/teams/models.py:89 apps/teams/models.py:134
-#| msgid "Full name"
 msgid "last name"
 msgstr "Фамилия"
 
@@ -154,6 +158,26 @@ msgstr "Запрашиваемое действие"
 #: apps/appeals/forms.py:54
 msgid "Related round (optional)"
 msgstr "Связанный раунд (необязательно)"
+
+#: apps/appeals/management_forms.py:28
+#: templates/management/appeals/detail.html:118
+msgid "Points"
+msgstr "Баллы"
+
+#: apps/appeals/management_forms.py:30 templates/judges/conflicts_list.html:33
+#: templates/judges/documents_list.html:33
+#: templates/management/appeals/detail.html:117
+#: templates/management/certificates/list.html:50
+#: templates/management/certificates/list.html:78
+#: templates/management/content/documents_list.html:21
+#: templates/management/content/media_list.html:21
+#: templates/management/judges/conflicts.html:35
+#: templates/management/judges/detail.html:204
+#: templates/management/judges/detail.html:305
+#: templates/management/oral_rounds/venues.html:43
+#: templates/management/results/dashboard.html:200
+msgid "Type"
+msgstr "Тип"
 
 #: apps/appeals/management_views.py:56
 #: apps/certificates/management_views.py:68
@@ -317,6 +341,25 @@ msgstr "Апелляция отправлена."
 msgid "Your question"
 msgstr "Ваш вопрос"
 
+#: apps/cases/management_forms.py:68
+#| msgid "Related round (optional)"
+msgid "Link to accepted question (optional)"
+msgstr "Привязать к принятому вопросу (необязательно)"
+
+#: apps/cases/management_forms.py:69
+msgid "— not linked —"
+msgstr "— не связано —"
+
+#: apps/cases/management_forms.py:97
+#| msgid "status"
+msgid "New status"
+msgstr "Новый статус"
+
+#: apps/cases/management_forms.py:99
+#: templates/management/cases/questions_list.html:51
+msgid "Admin note"
+msgstr "Заметка администратора"
+
 #: apps/cases/management_views.py:129
 msgid "This case file version has already been published."
 msgstr "Эта версия файла фабулы уже опубликована."
@@ -357,40 +400,33 @@ msgstr "Пакет опубликован; утверждённые команд
 #: apps/certificates/models.py:26 apps/content/models.py:25
 #: apps/content/models.py:69 apps/content/models.py:117
 #: apps/content/models.py:163 apps/content/models.py:205
-#| msgid "Reason"
 msgid "season"
 msgstr "Сезон"
 
 #: apps/cases/models.py:20 apps/cases/models.py:81
-#| msgid "Title"
 msgid "title"
 msgstr "Заголовок"
 
 #: apps/cases/models.py:21 apps/content/models.py:40
-#| msgid "Version"
 msgid "version"
 msgstr "Версия"
 
 #: apps/cases/models.py:22 apps/competitions/models.py:31
-#| msgid "Language"
 msgid "language"
 msgstr "Язык"
 
 #: apps/cases/models.py:23 apps/competitions/models.py:29
 #: apps/teams/models.py:157
-#| msgid "Description"
 msgid "description"
 msgstr "Описание"
 
 #: apps/cases/models.py:25 apps/cases/models.py:83 apps/content/models.py:42
 #: apps/content/models.py:130 apps/content/models.py:235
 #: apps/judges/models.py:106
-#| msgid "Profile"
 msgid "file"
 msgstr "Файл"
 
 #: apps/cases/models.py:29
-#| msgid "Final"
 msgid "final"
 msgstr "Окончательная версия"
 
@@ -429,13 +465,11 @@ msgid "public wording of the question"
 msgstr "Публичная формулировка вопроса"
 
 #: apps/cases/models.py:122
-#| msgid "Answers"
 msgid "answer"
 msgstr "Ответ"
 
 #: apps/cases/models.py:123 apps/content/models.py:178
 #: apps/content/models.py:316
-#| msgid "Display order"
 msgid "display order"
 msgstr "Порядок отображения"
 
@@ -488,6 +522,75 @@ msgstr ""
 #: apps/cases/views.py:130
 msgid "Question submitted."
 msgstr "Вопрос отправлен."
+
+#: apps/certificates/management_forms.py:28
+#: apps/certificates/management_forms.py:71
+#: apps/memorandums/management_forms.py:72
+#: templates/management/appeals/detail.html:34
+#: templates/management/appeals/list.html:12
+#: templates/management/cases/batch_list.html:27
+#: templates/management/cases/case_list.html:22
+#: templates/management/cases/case_list.html:49
+#: templates/management/cases/questions_list.html:27
+#: templates/management/certificates/list.html:39
+#: templates/management/content/documents_list.html:22
+#: templates/management/content/media_list.html:22
+#: templates/management/content/news_list.html:21
+#: templates/management/memorandums/detail.html:54
+#: templates/management/memorandums/list.html:74
+#: templates/management/oral_rounds/rounds.html:18
+#: templates/management/oral_rounds/stages.html:14
+#: templates/management/oral_rounds/venues.html:19
+#: templates/management/reports/hub.html:14
+#: templates/management/results/dashboard.html:14
+#: templates/management/seasons/detail.html:12
+#: templates/management/teams/detail.html:152
+#: templates/management/teams/list.html:32
+#: templates/management/teams/list.html:54
+#: templates/management/written_evaluations/list.html:13
+#: templates/management/written_evaluations/scores.html:13
+msgid "Season"
+msgstr "Сезон"
+
+#: apps/certificates/management_forms.py:29
+#| msgid "Recipient"
+msgid "Recipient type"
+msgstr "Тип получателя"
+
+#: apps/certificates/management_forms.py:30
+#| msgid "Recipient"
+msgid "Recipient name"
+msgstr "Имя получателя"
+
+#: apps/certificates/management_forms.py:32
+#| msgid "TeamMember/Judge/Coach ID (optional)"
+msgid "Reference (TeamMember / Judge / Coach ID)"
+msgstr "Ссылка (ID участника / судьи / тренера)"
+
+#: apps/certificates/management_forms.py:34
+#| msgid "institution"
+msgid "Team / institution"
+msgstr "Команда / вуз"
+
+#: apps/certificates/management_forms.py:35
+#| msgid "title"
+msgid "Award title"
+msgstr "Название награды"
+
+#: apps/certificates/management_forms.py:37
+#| msgid "Templates"
+msgid "Template"
+msgstr "Шаблон"
+
+#: apps/certificates/management_forms.py:40
+#| msgid "Create template"
+msgid "— default template —"
+msgstr "— шаблон по умолчанию —"
+
+#: apps/certificates/management_forms.py:49
+#| msgid "Revoked only"
+msgid "Revoke reason"
+msgstr "Причина отзыва"
 
 #: apps/certificates/management_views.py:152
 #, python-format
@@ -546,7 +649,6 @@ msgstr "Победитель / Награда"
 #: apps/certificates/models.py:32 apps/competitions/models.py:26
 #: apps/content/models.py:169 apps/oral_rounds/models.py:29
 #: apps/oral_rounds/models.py:62
-#| msgid "Full name"
 msgid "name"
 msgstr "Название"
 
@@ -558,7 +660,6 @@ msgid "type"
 msgstr "Тип"
 
 #: apps/certificates/models.py:40
-#| msgid "Templates"
 msgid "HTML template"
 msgstr "HTML-шаблон"
 
@@ -576,7 +677,6 @@ msgstr "Фоновое изображение"
 
 #: apps/certificates/models.py:49 apps/content/models.py:179
 #: apps/content/models.py:241 apps/content/models.py:317
-#| msgid "inactive"
 msgid "active"
 msgstr "Активен"
 
@@ -712,29 +812,25 @@ msgid "slug"
 msgstr "Slug"
 
 #: apps/competitions/models.py:30
-#| msgid "Timezone"
 msgid "timezone"
 msgstr "Часовой пояс"
 
 #: apps/competitions/models.py:33 apps/content/models.py:87
-#| msgid "Status"
 msgid "status"
 msgstr "Статус"
 
 #: apps/competitions/models.py:35 apps/competitions/models.py:98
-#: apps/judges/models.py:126 apps/oral_rounds/models.py:95
-#| msgid "Starts at"
+#: apps/judges/forms.py:173 apps/judges/models.py:126
+#: apps/oral_rounds/models.py:95
 msgid "starts at"
 msgstr "Начало"
 
 #: apps/competitions/models.py:36 apps/competitions/models.py:99
-#: apps/judges/models.py:127
-#| msgid "Ends at"
+#: apps/judges/forms.py:178 apps/judges/models.py:127
 msgid "ends at"
 msgstr "Окончание"
 
 #: apps/competitions/models.py:37
-#| msgid "Current season"
 msgid "current season"
 msgstr "Текущий сезон"
 
@@ -795,7 +891,6 @@ msgid "Results Publication"
 msgstr "Публикация результатов"
 
 #: apps/competitions/models.py:100
-#| msgid "Hard deadline"
 msgid "hard deadline"
 msgstr "Жёсткий срок"
 
@@ -927,12 +1022,10 @@ msgstr "Заголовок (английский)"
 
 #: apps/content/models.py:44 apps/content/models.py:89
 #: apps/content/models.py:140 apps/content/models.py:242
-#| msgid "Published at"
 msgid "published at"
 msgstr "Время публикации"
 
 #: apps/content/models.py:45
-#| msgid "Public"
 msgid "public"
 msgstr "Публичный"
 
@@ -942,7 +1035,6 @@ msgstr "Запланировано"
 
 #: apps/content/models.py:60 apps/content/models.py:286
 #: apps/results/models.py:97
-#| msgid "Published"
 msgid "published"
 msgstr "Опубликовано"
 
@@ -991,7 +1083,6 @@ msgid "Press Release"
 msgstr "Пресс-релиз"
 
 #: apps/content/models.py:136 apps/content/models.py:233
-#| msgid "Meeting link"
 msgid "external link"
 msgstr "Внешняя ссылка"
 
@@ -1020,12 +1111,10 @@ msgid "logo"
 msgstr "Логотип"
 
 #: apps/content/models.py:171
-#| msgid "Visit website"
 msgid "website"
 msgstr "Веб-сайт"
 
 #: apps/content/models.py:176
-#| msgid "Level"
 msgid "level"
 msgstr "Уровень"
 
@@ -1058,7 +1147,6 @@ msgid "Partner Offer"
 msgstr "Предложение партнёра"
 
 #: apps/content/models.py:215
-#| msgid "Category"
 msgid "category"
 msgstr "Категория"
 
@@ -1099,7 +1187,6 @@ msgid "Related award (English)"
 msgstr "Связанная награда (английский)"
 
 #: apps/content/models.py:232
-#| msgid "Deadline"
 msgid "deadline"
 msgstr "Срок"
 
@@ -1274,15 +1361,15 @@ msgstr "Пароли не совпадают."
 msgid "CV, diploma or certificate. PDF/DOC/DOCX."
 msgstr "Резюме, диплом или сертификат. PDF/DOC/DOCX."
 
-#: apps/judges/forms.py:191
+#: apps/judges/forms.py:196
 msgid "End time must be after start time."
 msgstr "Время окончания должно быть позже времени начала."
 
-#: apps/judges/forms.py:201
+#: apps/judges/forms.py:206
 msgid "(no code assigned)"
 msgstr "(шифр не присвоен)"
 
-#: apps/judges/forms.py:228 templates/management/appeals/list.html:41
+#: apps/judges/forms.py:233 templates/management/appeals/list.html:41
 #: templates/management/cases/questions_list.html:48
 #: templates/management/memorandums/list.html:129
 #: templates/management/results/dashboard.html:133
@@ -1296,12 +1383,38 @@ msgstr "(шифр не присвоен)"
 msgid "Team"
 msgstr "Команда"
 
-#: apps/judges/forms.py:233 templates/management/memorandums/detail.html:58
+#: apps/judges/forms.py:238 templates/management/memorandums/detail.html:58
 #: templates/management/teams/detail.html:156
 #: templates/management/teams/detail.html:268
 #: templates/management/teams/list.html:53 templates/teams/team_form.html:42
 msgid "Institution"
 msgstr "Вуз"
+
+#: apps/judges/management_forms.py:25 apps/teams/management_forms.py:33
+#: templates/management/judges/detail.html:88
+#: templates/management/teams/detail.html:107
+msgid "Rejection reason"
+msgstr "Причина отклонения"
+
+#: apps/judges/management_forms.py:35
+#: templates/management/judges/detail.html:100
+msgid "Suspension reason"
+msgstr "Причина приостановки"
+
+#: apps/judges/management_forms.py:45
+#| msgid "Reinstate"
+msgid "Reinstatement note"
+msgstr "Примечание о восстановлении"
+
+#: apps/judges/management_forms.py:57
+#: templates/management/judges/detail.html:355
+msgid "Max written assignments"
+msgstr "Максимум письменных назначений"
+
+#: apps/judges/management_forms.py:63
+#: templates/management/judges/detail.html:360
+msgid "Max oral rounds"
+msgstr "Максимум устных раундов"
 
 #: apps/judges/management_views.py:137
 msgid "Judge application moved to Under Review."
@@ -1357,32 +1470,26 @@ msgid "Suspended"
 msgstr "Отстранён"
 
 #: apps/judges/models.py:32
-#| msgid "Organization"
 msgid "organization"
 msgstr "Организация"
 
 #: apps/judges/models.py:33 apps/teams/models.py:135
-#| msgid "Position"
 msgid "position"
 msgstr "Должность"
 
 #: apps/judges/models.py:34
-#| msgid "Country"
 msgid "country"
 msgstr "Страна"
 
 #: apps/judges/models.py:36
-#| msgid "Years of experience"
 msgid "years of experience"
 msgstr "Стаж работы (лет)"
 
 #: apps/judges/models.py:38
-#| msgid "Biography"
 msgid "biography"
 msgstr "Биография"
 
 #: apps/judges/models.py:39
-#| msgid "Languages"
 msgid "languages"
 msgstr "Языки"
 
@@ -1411,12 +1518,11 @@ msgid "Commercial Law"
 msgstr "Коммерческое право"
 
 #: apps/judges/models.py:74
-#| msgid "Add expertise area"
 msgid "expertise area"
 msgstr "Область специализации"
 
 #: apps/judges/models.py:75 apps/judges/models.py:129
-#: apps/oral_rounds/models.py:70
+#: apps/oral_rounds/forms.py:88 apps/oral_rounds/models.py:70
 msgid "note"
 msgstr "Примечание"
 
@@ -1446,12 +1552,10 @@ msgid "Verified"
 msgstr "Проверено"
 
 #: apps/judges/models.py:103
-#| msgid "document"
 msgid "document type"
 msgstr "Тип документа"
 
 #: apps/judges/models.py:128
-#| msgid "Unavailable"
 msgid "available"
 msgstr "Доступен"
 
@@ -1472,17 +1576,14 @@ msgid "Specific Institution"
 msgstr "Конкретный вуз"
 
 #: apps/judges/models.py:157
-#| msgid "No declarations yet."
 msgid "declaration type"
 msgstr "Тип декларации"
 
 #: apps/judges/models.py:162
-#| msgid "Conflicts of interest"
 msgid "conflict of interest exists"
 msgstr "Имеется конфликт интересов"
 
 #: apps/judges/models.py:163
-#| msgid "Details"
 msgid "details"
 msgstr "Подробности"
 
@@ -1607,6 +1708,45 @@ msgstr "Как использовался ИИ?"
 msgid "Optional supporting document."
 msgstr "Необязательный подтверждающий документ."
 
+#: apps/memorandums/management_forms.py:33
+#: templates/management/memorandums/detail.html:33
+msgid "Penalty points"
+msgstr "Штрафные баллы"
+
+#: apps/memorandums/management_forms.py:44
+#| msgid "Late exception reason"
+msgid "Exception reason"
+msgstr "Причина исключения"
+
+#: apps/memorandums/management_forms.py:54
+#: templates/management/memorandums/detail.html:78
+msgid "Anonymity status"
+msgstr "Статус анонимности"
+
+#: apps/memorandums/management_forms.py:56 apps/memorandums/models.py:29
+msgid "Passed"
+msgstr "Пройдено"
+
+#: apps/memorandums/management_forms.py:57 apps/memorandums/models.py:30
+msgid "Flagged for Review"
+msgstr "Отмечено для проверки"
+
+#: apps/memorandums/management_forms.py:73
+#: templates/management/content/opportunities_list.html:22
+#: templates/management/memorandums/detail.html:70
+#: templates/management/written_evaluations/assignment.html:36
+#: templates/management/written_evaluations/list.html:139
+#: templates/memorandums/overview.html:29 templates/public/calendar.html:61
+#: templates/written_evaluations/assignments_list.html:27
+#: templates/written_evaluations/evaluate.html:31
+msgid "Deadline"
+msgstr "Срок"
+
+#: apps/memorandums/management_forms.py:75
+#| msgid "New deadline"
+msgid "New deadline (ends at)"
+msgstr "Новый срок (окончание)"
+
 #: apps/memorandums/management_views.py:159
 msgid "Enter valid penalty points and a reason."
 msgstr "Введите корректные штрафные баллы и причину."
@@ -1655,14 +1795,6 @@ msgstr "Дисквалифицирован на письменном этапе"
 msgid "Pending Check"
 msgstr "Ожидает проверки"
 
-#: apps/memorandums/models.py:29
-msgid "Passed"
-msgstr "Пройдено"
-
-#: apps/memorandums/models.py:30
-msgid "Flagged for Review"
-msgstr "Отмечено для проверки"
-
 #: apps/memorandums/models.py:74
 msgid "Clean"
 msgstr "Чисто"
@@ -1676,12 +1808,10 @@ msgid "Scan Error"
 msgstr "Ошибка сканирования"
 
 #: apps/memorandums/models.py:119
-#| msgid "AI tools used"
 msgid "AI tools were used"
 msgstr "Использовались инструменты ИИ"
 
 #: apps/memorandums/models.py:124
-#| msgid "Declaration confirmed."
 msgid "declaration file"
 msgstr "Файл декларации"
 
@@ -1889,6 +2019,31 @@ msgstr "Судебный этикет"
 msgid "Comments"
 msgstr "Комментарии"
 
+#: apps/oral_rounds/forms.py:80
+#| msgid "Score"
+msgid "score"
+msgstr "Балл"
+
+#: apps/oral_rounds/forms.py:94
+#| msgid "Best-speaker eligible"
+msgid "best-speaker eligible"
+msgstr "Претендент на лучшего оратора"
+
+#: apps/oral_rounds/management_forms.py:114
+#: templates/management/oral_rounds/stages.html:83
+msgid "Ranked team codes (one per line, best seed first)"
+msgstr "Шифры команд по рейтингу (по одному в строке, сильнейшая первой)"
+
+#: apps/oral_rounds/management_forms.py:138
+#| msgid "Admin note (optional)"
+msgid "Winner (optional override)"
+msgstr "Победитель (необязательно, вручную)"
+
+#: apps/oral_rounds/management_forms.py:139
+#| msgid "Suggested winner"
+msgid "— use suggested winner —"
+msgstr "— предложенный победитель —"
+
 #: apps/oral_rounds/management_views.py:144
 #: apps/oral_rounds/management_views.py:485
 #: apps/results/management_views.py:166 apps/results/management_views.py:189
@@ -1998,7 +2153,6 @@ msgid "Manual / Admin Draw"
 msgstr "Ручная / административная жеребьёвка"
 
 #: apps/oral_rounds/models.py:30
-#| msgid "Order"
 msgid "order"
 msgstr "Порядок"
 
@@ -2031,7 +2185,6 @@ msgid "room"
 msgstr "Аудитория"
 
 #: apps/oral_rounds/models.py:68
-#| msgid "Meeting link"
 msgid "meeting link"
 msgstr "Ссылка на встречу"
 
@@ -2057,27 +2210,22 @@ msgid "Finalized"
 msgstr "Финализирован"
 
 #: apps/oral_rounds/models.py:92
-#| msgid "Stage"
 msgid "stage"
 msgstr "Этап"
 
 #: apps/oral_rounds/models.py:94
-#| msgid "Phone number"
 msgid "round number"
 msgstr "Номер раунда"
 
 #: apps/oral_rounds/models.py:102
-#| msgid "Venue"
 msgid "venue"
 msgstr "Площадка"
 
 #: apps/oral_rounds/models.py:108
-#| msgid "Claimant Memorandum"
 msgid "claimant team"
 msgstr "Команда истца"
 
 #: apps/oral_rounds/models.py:114
-#| msgid "Respondent Memorandum"
 msgid "respondent team"
 msgstr "Команда ответчика"
 
@@ -2287,7 +2435,6 @@ msgid "team"
 msgstr "Команда"
 
 #: apps/results/models.py:85
-#| msgid "Team members"
 msgid "team member"
 msgstr "Участник команды"
 
@@ -2344,6 +2491,48 @@ msgstr "Документ, подтверждающий статус студен
 #: apps/teams/forms.py:197
 msgid "Certified translation, for foreign-language documents."
 msgstr "Заверенный перевод — для документов на иностранном языке."
+
+#: apps/teams/management_forms.py:23 templates/management/teams/detail.html:97
+msgid "Comment for the team"
+msgstr "Комментарий для команды"
+
+#: apps/teams/management_forms.py:43
+#: templates/management/teams/detail.html:131
+msgid "Disqualification reason"
+msgstr "Причина дисквалификации"
+
+#: apps/teams/management_forms.py:53
+#| msgid "Withdrawal reason (optional)"
+msgid "Withdrawal reason"
+msgstr "Причина выхода из конкурса"
+
+#: apps/teams/management_forms.py:64
+#: templates/management/teams/detail.html:340
+msgid "New code"
+msgstr "Новый шифр"
+
+#: apps/teams/management_forms.py:76
+#| msgid "Decision"
+msgid "decision"
+msgstr "Решение"
+
+#: apps/teams/management_forms.py:78
+#: templates/management/judges/detail.html:81
+#: templates/management/teams/detail.html:89
+msgid "Approve"
+msgstr "Утвердить"
+
+#: apps/teams/management_forms.py:79
+#: templates/management/judges/detail.html:91
+#: templates/management/judges/detail.html:237
+#: templates/management/teams/detail.html:110
+msgid "Reject"
+msgstr "Отклонить"
+
+#: apps/teams/management_forms.py:83
+#| msgid "Comments"
+msgid "Comment"
+msgstr "Комментарий"
 
 #: apps/teams/management_views.py:134
 msgid "Team moved to Under Review."
@@ -2418,7 +2607,6 @@ msgid "Master"
 msgstr "Магистр"
 
 #: apps/teams/models.py:90
-#| msgid "Full name"
 msgid "middle name"
 msgstr "Отчество"
 
@@ -2427,27 +2615,22 @@ msgid "date of birth"
 msgstr "Дата рождения"
 
 #: apps/teams/models.py:101
-#| msgid "Study level"
 msgid "study level"
 msgstr "Уровень обучения"
 
 #: apps/teams/models.py:103
-#| msgid "Course"
 msgid "course"
 msgstr "Курс"
 
 #: apps/teams/models.py:105
-#| msgid "Student doc"
 msgid "student document"
 msgstr "Студенческий документ"
 
 #: apps/teams/models.py:113
-#| msgid "Translated doc"
 msgid "translated document"
 msgstr "Перевод документа"
 
 #: apps/teams/models.py:136
-#| msgid "Institution"
 msgid "institution"
 msgstr "Вуз"
 
@@ -2662,6 +2845,11 @@ msgstr "Оформление"
 #: apps/written_evaluations/forms.py:37
 msgid "The document reveals the team's identity"
 msgstr "Документ раскрывает личность команды"
+
+#: apps/written_evaluations/management_forms.py:39
+#| msgid "New code"
+msgid "New judge"
+msgstr "Новый судья"
 
 #: apps/written_evaluations/management_views.py:163
 #, python-format
@@ -3726,21 +3914,6 @@ msgstr "Декларации о конфликте интересов"
 msgid "Scope"
 msgstr "Область действия"
 
-#: templates/judges/conflicts_list.html:33
-#: templates/judges/documents_list.html:33
-#: templates/management/appeals/detail.html:117
-#: templates/management/certificates/list.html:50
-#: templates/management/certificates/list.html:78
-#: templates/management/content/documents_list.html:21
-#: templates/management/content/media_list.html:21
-#: templates/management/judges/conflicts.html:35
-#: templates/management/judges/detail.html:204
-#: templates/management/judges/detail.html:305
-#: templates/management/oral_rounds/venues.html:43
-#: templates/management/results/dashboard.html:200
-msgid "Type"
-msgstr "Тип"
-
 #: templates/judges/conflicts_list.html:34
 msgid "Conflict?"
 msgstr "Конфликт?"
@@ -4158,32 +4331,6 @@ msgstr "Апелляция"
 msgid "Appeal — %(code)s"
 msgstr "Апелляция — %(code)s"
 
-#: templates/management/appeals/detail.html:34
-#: templates/management/appeals/list.html:12
-#: templates/management/cases/batch_list.html:27
-#: templates/management/cases/case_list.html:22
-#: templates/management/cases/case_list.html:49
-#: templates/management/cases/questions_list.html:27
-#: templates/management/certificates/list.html:39
-#: templates/management/content/documents_list.html:22
-#: templates/management/content/media_list.html:22
-#: templates/management/content/news_list.html:21
-#: templates/management/memorandums/detail.html:54
-#: templates/management/memorandums/list.html:74
-#: templates/management/oral_rounds/rounds.html:18
-#: templates/management/oral_rounds/stages.html:14
-#: templates/management/oral_rounds/venues.html:19
-#: templates/management/reports/hub.html:14
-#: templates/management/results/dashboard.html:14
-#: templates/management/seasons/detail.html:12
-#: templates/management/teams/detail.html:152
-#: templates/management/teams/list.html:32
-#: templates/management/teams/list.html:54
-#: templates/management/written_evaluations/list.html:13
-#: templates/management/written_evaluations/scores.html:13
-msgid "Season"
-msgstr "Сезон"
-
 #: templates/management/appeals/detail.html:38
 #: templates/management/appeals/list.html:44
 #: templates/management/cases/questions_list.html:50
@@ -4208,10 +4355,6 @@ msgstr "Решение"
 #, python-format
 msgid "Penalties (%(count)s)"
 msgstr "Штрафы (%(count)s)"
-
-#: templates/management/appeals/detail.html:118
-msgid "Points"
-msgstr "Баллы"
 
 #: templates/management/appeals/detail.html:132
 #: templates/management/memorandums/detail.html:42
@@ -4521,10 +4664,6 @@ msgstr "Файлов фабулы пока нет."
 msgid "Question"
 msgstr "Вопрос"
 
-#: templates/management/cases/questions_list.html:51
-msgid "Admin note"
-msgstr "Заметка администратора"
-
 #: templates/management/cases/questions_list.html:52
 msgid "Update status"
 msgstr "Обновить статус"
@@ -4811,16 +4950,6 @@ msgstr "Новая возможность"
 #: templates/management/content/opportunities_list.html:21
 msgid "Category"
 msgstr "Категория"
-
-#: templates/management/content/opportunities_list.html:22
-#: templates/management/memorandums/detail.html:70
-#: templates/management/written_evaluations/assignment.html:36
-#: templates/management/written_evaluations/list.html:139
-#: templates/memorandums/overview.html:29 templates/public/calendar.html:61
-#: templates/written_evaluations/assignments_list.html:27
-#: templates/written_evaluations/evaluate.html:31
-msgid "Deadline"
-msgstr "Срок"
 
 #: templates/management/content/opportunities_list.html:57
 msgid "No opportunities yet."
@@ -5204,26 +5333,6 @@ msgstr "Примечания к статусу"
 msgid "Start review"
 msgstr "Начать проверку"
 
-#: templates/management/judges/detail.html:81
-#: templates/management/teams/detail.html:89
-msgid "Approve"
-msgstr "Утвердить"
-
-#: templates/management/judges/detail.html:88
-#: templates/management/teams/detail.html:107
-msgid "Rejection reason"
-msgstr "Причина отклонения"
-
-#: templates/management/judges/detail.html:91
-#: templates/management/judges/detail.html:237
-#: templates/management/teams/detail.html:110
-msgid "Reject"
-msgstr "Отклонить"
-
-#: templates/management/judges/detail.html:100
-msgid "Suspension reason"
-msgstr "Причина приостановки"
-
 #: templates/management/judges/detail.html:103
 msgid "Suspend"
 msgstr "Приостановить"
@@ -5281,14 +5390,6 @@ msgstr "Деклараций о конфликте интересов нет."
 msgid "Workload limits"
 msgstr "Ограничения нагрузки"
 
-#: templates/management/judges/detail.html:355
-msgid "Max written assignments"
-msgstr "Максимум письменных назначений"
-
-#: templates/management/judges/detail.html:360
-msgid "Max oral rounds"
-msgstr "Максимум устных раундов"
-
 #: templates/management/judges/detail.html:366
 msgid "Update workload"
 msgstr "Обновить нагрузку"
@@ -5335,10 +5436,6 @@ msgstr "Продлить срок для всех утверждённых ко�
 msgid "Late minutes"
 msgstr "Минуты опоздания"
 
-#: templates/management/memorandums/detail.html:33
-msgid "Penalty points"
-msgstr "Штрафные баллы"
-
 #: templates/management/memorandums/detail.html:36
 #: templates/management/memorandums/list.html:165
 msgid "overridden"
@@ -5361,10 +5458,6 @@ msgstr "Меморандум"
 #: templates/written_evaluations/evaluate.html:27
 msgid "Side"
 msgstr "Сторона"
-
-#: templates/management/memorandums/detail.html:78
-msgid "Anonymity status"
-msgstr "Статус анонимности"
 
 #: templates/management/memorandums/detail.html:83
 msgid "Late exception reason"
@@ -5737,10 +5830,6 @@ msgstr "Провести жеребьёвку (случайный выбор)"
 msgid "Generate pairings (seeded)"
 msgstr "Провести жеребьёвку (по рейтингу)"
 
-#: templates/management/oral_rounds/stages.html:83
-msgid "Ranked team codes (one per line, best seed first)"
-msgstr "Шифры команд по рейтингу (по одному в строке, сильнейшая первой)"
-
 #: templates/management/oral_rounds/stages.html:89
 msgid "Generate pairings"
 msgstr "Провести жеребьёвку"
@@ -6090,10 +6179,6 @@ msgstr "Участники"
 msgid "Admin comment:"
 msgstr "Комментарий администратора:"
 
-#: templates/management/teams/detail.html:97
-msgid "Comment for the team"
-msgstr "Комментарий для команды"
-
 #: templates/management/teams/detail.html:100
 msgid "Needs correction"
 msgstr "Требует исправления"
@@ -6105,10 +6190,6 @@ msgstr "Причина снятия с участия (необязательн�
 #: templates/management/teams/detail.html:124
 msgid "Withdraw"
 msgstr "Снять с участия"
-
-#: templates/management/teams/detail.html:131
-msgid "Disqualification reason"
-msgstr "Причина дисквалификации"
 
 #: templates/management/teams/detail.html:134
 msgid "Disqualify"
@@ -6195,10 +6276,6 @@ msgstr "Запросов на изменение нет."
 #: templates/management/teams/detail.html:336
 msgid "Anonymous code override"
 msgstr "Изменение шифра вручную"
-
-#: templates/management/teams/detail.html:340
-msgid "New code"
-msgstr "Новый шифр"
 
 #: templates/management/teams/detail.html:349
 msgid "Override code"
