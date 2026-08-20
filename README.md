@@ -64,6 +64,8 @@ Detailed guides live under [`docs/`](docs/):
 
 - [`docs/deploy.md`](docs/deploy.md) — production deployment, environment variables, Nginx/TLS, CI
 - [`docs/backup-restore.md`](docs/backup-restore.md) — backup script, cron setup, restore procedure
+- [`docs/tanishuv.md`](docs/tanishuv.md) — **o'zbekcha**: what the platform is and a hands-on tour of a full
+  season from all four seats; start here if you are new to the project
 - [`docs/admin-guide.md`](docs/admin-guide.md) — full season lifecycle walkthrough for organizers
 - [`docs/judge-guide.md`](docs/judge-guide.md) — judge registration, written and oral evaluation
 - [`docs/team-guide.md`](docs/team-guide.md) — team registration, memoranda, schedule, results
