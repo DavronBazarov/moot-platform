@@ -1,10 +1,25 @@
+import zoneinfo
+
 from django import forms
+from django.conf import settings
+from django.utils.text import slugify
+from django.utils.translation import gettext_lazy as _
 
 from apps.common.form_styles import CHECKBOX_CLASSES, INPUT_CLASSES
 from apps.common.i18n_fields import translated_field_names
 from apps.competitions.models import Season, SeasonDeadline
 
 DATETIME_LOCAL_ATTRS = {"type": "datetime-local"}
+
+# A competition year outside this range is a typo, not a plan. The lower bound
+# predates the first edition; the upper one is far enough away that nobody
+# alive will hit it by accident.
+MIN_SEASON_YEAR = 2020
+MAX_SEASON_YEAR = 2100
+# How far the calendar window may drift from the declared year. A season may
+# legitimately open in December and close the next spring, so one year either
+# way is allowed — more than that means the year and the dates disagree.
+YEAR_DRIFT = 1
 
 
 class TailwindFormMixin:
@@ -41,7 +56,79 @@ class SeasonForm(TailwindFormMixin, forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        # `language` is the language the case and the season are run in, so the
+        # choices are the ones the site itself speaks — free text here means a
+        # typo silently becomes the season's language forever.
+        self.fields["language"] = forms.ChoiceField(
+            label=self.fields["language"].label,
+            choices=settings.LANGUAGES,
+            initial=self.instance.language or settings.LANGUAGE_CODE,
+        )
+        self.fields["year"].widget.attrs.update({"min": MIN_SEASON_YEAR, "max": MAX_SEASON_YEAR})
+        self.fields["slug"].required = False
+        self.fields["slug"].help_text = _("Leave empty to build it from the name and the year.")
+        self.fields["timezone"].help_text = _("IANA name, for example Asia/Tashkent.")
         self._apply_tailwind_widgets()
+
+    def clean_year(self) -> int:
+        year = self.cleaned_data["year"]
+        if not MIN_SEASON_YEAR <= year <= MAX_SEASON_YEAR:
+            raise forms.ValidationError(
+                _("Enter a year between %(min)s and %(max)s.")
+                % {"min": MIN_SEASON_YEAR, "max": MAX_SEASON_YEAR}
+            )
+        return year
+
+    def clean_timezone(self) -> str:
+        name = (self.cleaned_data.get("timezone") or "").strip()
+        if name not in zoneinfo.available_timezones():
+            raise forms.ValidationError(
+                _("Unknown time zone. Use an IANA name such as Asia/Tashkent.")
+            )
+        return name
+
+    def clean(self) -> dict:
+        """Cross-field rules: the window must run forwards and match the year.
+
+        Each of these was reachable before: a season could end before it began,
+        and its dates could sit in a different year than the one on the badge.
+        Neither breaks anything loudly — they just make the calendar and the
+        rankings quietly wrong.
+        """
+        cleaned = super().clean()
+        starts_at, ends_at = cleaned.get("starts_at"), cleaned.get("ends_at")
+        year = cleaned.get("year")
+
+        if starts_at and ends_at and ends_at <= starts_at:
+            self.add_error("ends_at", _("The season must end after it starts."))
+
+        if year:
+            for field in ("starts_at", "ends_at"):
+                moment = cleaned.get(field)
+                if moment and abs(moment.year - year) > YEAR_DRIFT:
+                    self.add_error(
+                        field,
+                        _("This date is in %(actual)s but the season year is %(year)s.")
+                        % {"actual": moment.year, "year": year},
+                    )
+
+        # A blank slug is filled in rather than rejected: it is derived data,
+        # and asking a person to invent a unique identifier is asking for a
+        # collision.
+        if not cleaned.get("slug") and cleaned.get("name") and year:
+            candidate = slugify(f"{cleaned['name']}-{year}")[:255]
+            taken = Season.objects.filter(slug=candidate)
+            if self.instance.pk:
+                taken = taken.exclude(pk=self.instance.pk)
+            if taken.exists():
+                self.add_error(
+                    "slug",
+                    _("Enter an address for this season — %(slug)s is taken.")
+                    % {"slug": candidate},
+                )
+            else:
+                cleaned["slug"] = candidate
+        return cleaned
 
 
 class SeasonDeadlineForm(TailwindFormMixin, forms.ModelForm):
@@ -66,3 +153,23 @@ class SeasonDeadlineForm(TailwindFormMixin, forms.ModelForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         self._apply_tailwind_widgets()
+
+    def clean(self) -> dict:
+        """A deadline runs forwards and falls inside its own season.
+
+        The season is set by the view, not by this form, so `self.instance`
+        already carries it on both create and edit.
+        """
+        cleaned = super().clean()
+        starts_at, ends_at = cleaned.get("starts_at"), cleaned.get("ends_at")
+
+        if starts_at and ends_at and ends_at <= starts_at:
+            self.add_error("ends_at", _("The deadline must end after it opens."))
+
+        season = getattr(self.instance, "season", None)
+        if season and ends_at:
+            if season.starts_at and ends_at < season.starts_at:
+                self.add_error("ends_at", _("This is before the season starts."))
+            if season.ends_at and ends_at > season.ends_at:
+                self.add_error("ends_at", _("This is after the season ends."))
+        return cleaned

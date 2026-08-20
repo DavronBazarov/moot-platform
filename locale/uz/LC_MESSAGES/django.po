@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 12:49+0500\n"
+"POT-Creation-Date: 2026-08-20 16:35+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Uzbek\n"
@@ -16,12 +16,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: apps/accounts/forms.py:29 templates/management/accounts/detail.html:31
+#: apps/accounts/forms.py:31 apps/teams/forms.py:130 apps/teams/forms.py:211
+#: templates/management/accounts/detail.html:31
 #: templates/management/accounts/list.html:49
 msgid "Phone number"
 msgstr "Telefon raqami"
 
-#: apps/accounts/forms.py:42 apps/judges/forms.py:60 apps/teams/forms.py:49
+#: apps/accounts/forms.py:38 apps/judges/forms.py:59 apps/teams/forms.py:48
 msgid "Password"
 msgstr "Parol"
 
@@ -29,7 +30,6 @@ msgstr "Parol"
 #: templates/management/accounts/password_result.html:4
 #: templates/management/accounts/password_result.html:7
 #: templates/management/accounts/password_result.html:24
-#| msgid "Set new password"
 msgid "New password"
 msgstr "Yangi parol"
 
@@ -65,7 +65,6 @@ msgstr ""
 "Tashkiliy qo'mitaga murojaat qiling."
 
 #: apps/accounts/management_views.py:202
-#| msgid "Reason is required."
 msgid "A reason is required."
 msgstr "Sabab ko'rsatilishi shart."
 
@@ -94,7 +93,6 @@ msgid "An administrator restored access to your account."
 msgstr "Administrator hisobingizga kirishni tikladi."
 
 #: apps/accounts/management_views.py:238
-#| msgid "Document uploaded."
 msgid "Account unblocked."
 msgstr "Hisob blokdan chiqarildi."
 
@@ -503,15 +501,11 @@ msgstr "Sertifikatni bekor qilish uchun sabab ko'rsatilishi shart."
 msgid "Too many requests. Please try again later."
 msgstr "So'rovlar juda ko'p. Iltimos, keyinroq qayta urinib ko'ring."
 
-#: templates/common/widgets/uz_phone.html:16
-msgid "Country code +998 is already filled in. Enter the remaining nine digits."
-msgstr "Mamlakat kodi +998 allaqachon kiritilgan. Qolgan to'qqizta raqamni kiriting."
-
 #: apps/common/phone.py:28
 msgid "Enter an Uzbek phone number, for example +998 90 123 45 67."
 msgstr "O'zbekiston telefon raqamini kiriting, masalan +998 90 123 45 67."
 
-#: apps/common/templatetags/ui.py:108
+#: apps/common/templatetags/ui.py:110
 #: templates/management/cases/case_list.html:83
 #: templates/management/cases/case_list.html:84
 #: templates/management/certificates/templates.html:27
@@ -547,6 +541,51 @@ msgstr ""
 msgid "File exceeds the %(max_mb)s MB limit: %(name)s"
 msgstr "Fayl %(max_mb)s MB cheklovidan oshib ketdi: %(name)s"
 
+#: apps/competitions/forms.py:69
+msgid "Leave empty to build it from the name and the year."
+msgstr "Bo'sh qoldirilsa, nom va yildan avtomatik yasaladi."
+
+#: apps/competitions/forms.py:70
+msgid "IANA name, for example Asia/Tashkent."
+msgstr "IANA nomi, masalan Asia/Tashkent."
+
+#: apps/competitions/forms.py:77
+#, python-format
+#| msgid "%(field)s must be between 0 and %(max)s."
+msgid "Enter a year between %(min)s and %(max)s."
+msgstr "%(min)s va %(max)s orasidagi yilni kiriting."
+
+#: apps/competitions/forms.py:86
+msgid "Unknown time zone. Use an IANA name such as Asia/Tashkent."
+msgstr "Noma'lum vaqt mintaqasi. IANA nomini kiriting, masalan Asia/Tashkent."
+
+#: apps/competitions/forms.py:103
+#| msgid "End time must be after start time."
+msgid "The season must end after it starts."
+msgstr "Mavsum boshlanishidan keyin tugashi kerak."
+
+#: apps/competitions/forms.py:111
+#, python-format
+msgid "This date is in %(actual)s but the season year is %(year)s."
+msgstr "Bu sana %(actual)s yilda, mavsum yili esa %(year)s."
+
+#: apps/competitions/forms.py:126
+#, python-format
+msgid "Enter an address for this season — %(slug)s is taken."
+msgstr "Mavsum uchun manzil kiriting — %(slug)s band."
+
+#: apps/competitions/forms.py:167
+msgid "The deadline must end after it opens."
+msgstr "Muddat ochilishidan keyin tugashi kerak."
+
+#: apps/competitions/forms.py:172
+msgid "This is before the season starts."
+msgstr "Bu sana mavsum boshlanishidan oldin."
+
+#: apps/competitions/forms.py:174
+msgid "This is after the season ends."
+msgstr "Bu sana mavsum tugaganidan keyin."
+
 #: apps/competitions/models.py:14
 msgid "Registration Open"
 msgstr "Ro'yxatdan o'tish ochiq"
@@ -571,12 +610,12 @@ msgstr "Natijalar kutilmoqda"
 msgid "Archived"
 msgstr "Arxivlangan"
 
-#: apps/competitions/models.py:60 templates/accounts/login.html:54
+#: apps/competitions/models.py:60 templates/accounts/login.html:58
 #: templates/home.html:29
 msgid "Team Registration"
 msgstr "Jamoalarni ro'yxatdan o'tkazish"
 
-#: apps/competitions/models.py:61 templates/accounts/login.html:58
+#: apps/competitions/models.py:61 templates/accounts/login.html:62
 #: templates/home.html:34
 msgid "Judge Registration"
 msgstr "Hakamlarni ro'yxatdan o'tkazish"
@@ -1048,36 +1087,35 @@ msgstr "\"%(duplicate)s\" \"%(primary)s\" tarkibiga birlashtirildi."
 msgid "Cannot merge an institution into itself."
 msgstr "OTMni o'zi bilan birlashtirib bo'lmaydi."
 
-#: apps/judges/forms.py:65 apps/teams/forms.py:54
+#: apps/judges/forms.py:64 apps/teams/forms.py:53
 msgid "Confirm password"
 msgstr "Parolni tasdiqlang"
 
-#: apps/judges/forms.py:68 apps/teams/forms.py:57
+#: apps/judges/forms.py:67 apps/teams/forms.py:56
 msgid "Enter the same password again for confirmation."
 msgstr "Tasdiqlash uchun xuddi shu parolni qayta kiriting."
 
-#: apps/judges/forms.py:94 apps/teams/forms.py:83
-#| msgid "An account with this email already exists."
+#: apps/judges/forms.py:84 apps/teams/forms.py:73
 msgid "An account with this phone number already exists."
 msgstr "Bu telefon raqami bilan hisob allaqachon mavjud."
 
-#: apps/judges/forms.py:101 apps/teams/forms.py:90
+#: apps/judges/forms.py:91 apps/teams/forms.py:80
 msgid "Passwords do not match."
 msgstr "Parollar mos kelmadi."
 
-#: apps/judges/forms.py:172
+#: apps/judges/forms.py:162
 msgid "CV, diploma or certificate. PDF/DOC/DOCX."
 msgstr "CV, diplom yoki sertifikat. PDF/DOC/DOCX."
 
-#: apps/judges/forms.py:201
+#: apps/judges/forms.py:191
 msgid "End time must be after start time."
 msgstr "Tugash vaqti boshlanish vaqtidan keyin bo'lishi kerak."
 
-#: apps/judges/forms.py:211
+#: apps/judges/forms.py:201
 msgid "(no code assigned)"
 msgstr "(shifr biriktirilmagan)"
 
-#: apps/judges/forms.py:238 templates/management/appeals/list.html:41
+#: apps/judges/forms.py:228 templates/management/appeals/list.html:41
 #: templates/management/cases/questions_list.html:48
 #: templates/management/memorandums/list.html:129
 #: templates/management/results/dashboard.html:133
@@ -1091,7 +1129,7 @@ msgstr "(shifr biriktirilmagan)"
 msgid "Team"
 msgstr "Jamoa"
 
-#: apps/judges/forms.py:243 templates/management/memorandums/detail.html:58
+#: apps/judges/forms.py:233 templates/management/memorandums/detail.html:58
 #: templates/management/teams/detail.html:156
 #: templates/management/teams/detail.html:268
 #: templates/management/teams/list.html:53 templates/teams/team_form.html:42
@@ -1226,7 +1264,6 @@ msgid "At least one supporting document is required."
 msgstr "Kamida bitta tasdiqlovchi hujjat talab qilinadi."
 
 #: apps/judges/views.py:77 apps/teams/views.py:84
-#| msgid "Results published — International Digital Law Moot"
 msgid "Welcome to the International Digital Law Moot"
 msgstr "International Digital Law Moot ga xush kelibsiz"
 
@@ -1529,17 +1566,14 @@ msgid "venue to be announced"
 msgstr "joyi e'lon qilinadi"
 
 #: apps/notifications/services.py:108
-#| msgid "(no code assigned)"
 msgid "code not assigned"
 msgstr "shifr biriktirilmagan"
 
 #: apps/notifications/services.py:131
-#| msgid "Round schedule updated."
 msgid "Round schedule updated"
 msgstr "Raund jadvali yangilandi"
 
 #: apps/notifications/services.py:131
-#| msgid "Round schedule updated."
 msgid "Round schedule published"
 msgstr "Raund jadvali e'lon qilindi"
 
@@ -1572,18 +1606,15 @@ msgid "not determined"
 msgstr "aniqlanmagan"
 
 #: apps/notifications/services.py:188
-#| msgid "Consent confirmed"
 msgid "Round result confirmed"
 msgstr "Raund natijasi tasdiqlandi"
 
 #: apps/notifications/services.py:210
-#| msgid "No certificates issued yet."
 msgid "Your certificate is ready"
 msgstr "Sertifikatingiz tayyor"
 
 #: apps/notifications/services.py:211
 #, python-format
-#| msgid "Certificate %(serial)s was issued but has been revoked."
 msgid ""
 "Certificate %(serial)s has been issued to you. You can download it as a PDF."
 msgstr ""
@@ -1678,7 +1709,6 @@ msgstr "Bu raundda hakamlar hay'ati allaqachon to'liq."
 
 #: apps/oral_rounds/management_views.py:393
 #, python-format
-#| msgid "Removed judge %(email)s from the round."
 msgid "Removed judge %(phone)s from the round."
 msgstr "%(phone)s hakami raunddan chiqarildi."
 
@@ -1918,9 +1948,6 @@ msgid " %(count)s team(s) have incomplete scores (final score pending)."
 msgstr " %(count)s ta jamoada ballar to'liq emas (yakuniy ball kutilmoqda)."
 
 #: apps/results/management_views.py:196
-#| msgid ""
-#| "Confirm that publishing becomes public and teams are emailed before "
-#| "continuing."
 msgid ""
 "Confirm that publishing becomes public and teams are notified before "
 "continuing."
@@ -1992,22 +2019,22 @@ msgid "The final results have been published. Your team ranked #%(rank)s."
 msgstr ""
 "Yakuniy natijalar e'lon qilindi. Jamoangiz #%(rank)s o'rinni egalladi."
 
-#: apps/teams/forms.py:120
+#: apps/teams/forms.py:110
 msgid "Institution name"
 msgstr "OTM nomi"
 
-#: apps/teams/forms.py:121 templates/judges/profile_form.html:44
+#: apps/teams/forms.py:111 templates/judges/profile_form.html:44
 #: templates/management/institutions/list.html:40
 #: templates/management/judges/detail.html:145
 #: templates/management/judges/list.html:53
 msgid "Country"
 msgstr "Mamlakat"
 
-#: apps/teams/forms.py:122 templates/management/institutions/list.html:41
+#: apps/teams/forms.py:112 templates/management/institutions/list.html:41
 msgid "City"
 msgstr "Shahar"
 
-#: apps/teams/forms.py:125
+#: apps/teams/forms.py:115
 msgid ""
 "I confirm that the team and its members consent to the processing of their "
 "personal data for the purposes of this competition."
@@ -2015,11 +2042,11 @@ msgstr ""
 "Jamoa va uning a'zolari ushbu tanlov maqsadida shaxsiy ma'lumotlarini qayta "
 "ishlashga rozilik berishini tasdiqlayman."
 
-#: apps/teams/forms.py:203
+#: apps/teams/forms.py:195
 msgid "Proof of student status. PDF/DOC/DOCX."
 msgstr "Talabalik maqomini tasdiqlovchi hujjat. PDF/DOC/DOCX."
 
-#: apps/teams/forms.py:205
+#: apps/teams/forms.py:197
 msgid "Certified translation, for foreign-language documents."
 msgstr "Chet tilidagi hujjatlar uchun tasdiqlangan tarjima."
 
@@ -2117,14 +2144,11 @@ msgid "Member %(name)s has an invalid phone number."
 msgstr "%(name)s a'zosining telefon raqami noto'g'ri."
 
 #: apps/teams/services.py:97
-#| msgid "Duplicate member emails inside the team."
 msgid "Duplicate member phone numbers inside the team."
 msgstr "Jamoa ichida a'zolarning telefon raqamlari takrorlangan."
 
 #: apps/teams/services.py:111
 #, python-format
-#| msgid ""
-#| "Student %(email)s is already registered in another team this season."
 msgid "Student %(phone)s is already registered in another team this season."
 msgstr ""
 "%(phone)s raqamli talaba bu mavsumda boshqa jamoada allaqachon ro'yxatdan "
@@ -2475,7 +2499,7 @@ msgid "Draft saved"
 msgstr "Qoralama saqlandi"
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:12
-#: templates/accounts/login.html:47 templates/judges/signup.html:36
+#: templates/accounts/login.html:51 templates/judges/signup.html:36
 #: templates/teams/signup.html:54
 msgid "Sign in"
 msgstr "Kirish"
@@ -2488,7 +2512,7 @@ msgstr "Kirish"
 msgid "Tashkent State University of Law"
 msgstr "Toshkent davlat yuridik universiteti"
 
-#: templates/accounts/login.html:39
+#: templates/accounts/login.html:43
 msgid ""
 "Forgot your password? Contact the Organizing Committee — an administrator "
 "will reset it for you."
@@ -2496,7 +2520,7 @@ msgstr ""
 "Parolni unutdingizmi? Tashkiliy qo'mitaga murojaat qiling — administrator "
 "uni tiklab beradi."
 
-#: templates/accounts/login.html:52
+#: templates/accounts/login.html:56
 msgid "Not registered yet?"
 msgstr "Hali ro'yxatdan o'tmadingizmi?"
 
@@ -2506,12 +2530,10 @@ msgid "Password updated"
 msgstr "Parol yangilandi"
 
 #: templates/accounts/password_change_done.html:18
-#| msgid "Your password has been changed successfully."
 msgid "Your password has been changed successfully. You are still signed in."
 msgstr "Parolingiz muvaffaqiyatli o'zgartirildi. Siz tizimda qolyapsiz."
 
 #: templates/accounts/password_change_done.html:21
-#| msgid "Back to news"
 msgid "Back to home"
 msgstr "Bosh sahifaga qaytish"
 
@@ -2521,7 +2543,6 @@ msgid "Change password"
 msgstr "Parolni o'zgartirish"
 
 #: templates/accounts/password_change_form.html:12
-#| msgid "Change password"
 msgid "Change your password"
 msgstr "Parolni o'zgartirish"
 
@@ -2956,6 +2977,12 @@ msgstr "Topilmadi"
 #: templates/certificates/verify.html:113
 msgid "No certificate matches this number or code."
 msgstr "Bu raqam yoki kodga mos sertifikat topilmadi."
+
+#: templates/common/widgets/uz_phone.html:16
+msgid ""
+"Country code +998 is already filled in. Enter the remaining nine digits."
+msgstr ""
+"Mamlakat kodi +998 allaqachon kiritilgan. Qolgan to'qqizta raqamni kiriting."
 
 #: templates/content/documents.html:4 templates/content/documents.html:16
 msgid "Official Documents"
@@ -3674,12 +3701,10 @@ msgstr "To'liq ism"
 
 #: templates/management/accounts/detail.html:39
 #: templates/management/accounts/list.html:53
-#| msgid "Last reopened"
 msgid "Last login"
 msgstr "Oxirgi kirish"
 
 #: templates/management/accounts/detail.html:43
-#| msgid "Register your team"
 msgid "Registered"
 msgstr "Ro'yxatdan o'tgan"
 
@@ -3734,7 +3759,6 @@ msgid "Search"
 msgstr "Qidirish"
 
 #: templates/management/accounts/list.html:18
-#| msgid "Search by name…"
 msgid "Phone or name…"
 msgstr "Telefon yoki ism…"
 
@@ -3744,7 +3768,6 @@ msgid "Role"
 msgstr "Rol"
 
 #: templates/management/accounts/list.html:84
-#| msgid "No judges found."
 msgid "No users found."
 msgstr "Foydalanuvchi topilmadi."
 
@@ -3771,7 +3794,6 @@ msgstr ""
 "kirib, uni profilidan o'zgartirishni so'rang."
 
 #: templates/management/accounts/password_result.html:34
-#| msgid "Create account"
 msgid "Back to the account"
 msgstr "Hisobga qaytish"
 
@@ -3948,7 +3970,6 @@ msgid "User agent"
 msgstr "User agent"
 
 #: templates/management/audit/list.html:18
-#| msgid "Actor email, object id, action…"
 msgid "Actor phone, object id, action…"
 msgstr "Bajaruvchi telefoni, obyekt ID, amal…"
 
@@ -4020,9 +4041,6 @@ msgid "This batch has already been published."
 msgstr "Bu to'plam allaqachon e'lon qilingan."
 
 #: templates/management/cases/batch_detail.html:88
-#| msgid ""
-#| "Publishing sends an email to ALL approved teams for this season, simultaneously.\n"
-#| "          This cannot be undone."
 msgid ""
 "Publishing notifies ALL approved teams for this season, simultaneously.\n"
 "          This cannot be undone."
@@ -4031,8 +4049,6 @@ msgstr ""
 "o'zida bildirishnoma yuboradi. Buni bekor qilib bo'lmaydi."
 
 #: templates/management/cases/batch_detail.html:92
-#| msgid ""
-#| "Publish this batch now? All approved teams will be emailed simultaneously."
 msgid ""
 "Publish this batch now? All approved teams will be notified simultaneously."
 msgstr ""
@@ -4926,7 +4942,6 @@ msgid "Update workload"
 msgstr "Yuklamani yangilash"
 
 #: templates/management/judges/list.html:24
-#| msgid "Email, organization, country…"
 msgid "Phone, organization, country…"
 msgstr "Telefon, tashkilot, davlat…"
 
@@ -4951,10 +4966,6 @@ msgstr ""
 "    har bir jamoa uchun tanlangan muddatni darhol o'zgartiradi, faqat bittasi uchun emas."
 
 #: templates/management/memorandums/deadline_extension.html:16
-#| msgid ""
-#| "Warning: submitting this form emails <strong>every approved team</strong> in the selected\n"
-#| "    season simultaneously to notify them of the new deadline. This action is logged and cannot\n"
-#| "    be undone automatically."
 msgid ""
 "Warning: submitting this form notifies <strong>every approved team</strong> in the selected\n"
 "    season simultaneously about the new deadline. This action is logged and cannot\n"
@@ -5488,7 +5499,6 @@ msgid "Mixed states — recalculate before advancing."
 msgstr "Holatlar aralash — keyingi bosqichga o'tishdan oldin qayta hisoblang."
 
 #: templates/management/results/dashboard.html:108
-#| msgid "I understand this becomes public + teams emailed"
 msgid "I understand this becomes public + teams notified"
 msgstr ""
 "Bu ma'lumot ommaga oshkor bo'lishini va jamoalarga bildirishnoma "
@@ -5760,7 +5770,6 @@ msgid "Representative"
 msgstr "Vakil"
 
 #: templates/management/teams/detail.html:164
-#| msgid "Representative"
 msgid "Representative phone"
 msgstr "Vakil telefoni"
 
@@ -5843,7 +5852,6 @@ msgid "Override code"
 msgstr "Shifrni o'zgartirish"
 
 #: templates/management/teams/list.html:18
-#| msgid "Name, institution, representative email…"
 msgid "Name, institution, representative phone…"
 msgstr "Nomi, OTM, vakil telefoni…"
 

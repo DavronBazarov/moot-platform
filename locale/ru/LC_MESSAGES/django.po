@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 12:49+0500\n"
+"POT-Creation-Date: 2026-08-20 16:35+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Russian\n"
@@ -16,12 +16,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: apps/accounts/forms.py:29 templates/management/accounts/detail.html:31
+#: apps/accounts/forms.py:31 apps/teams/forms.py:130 apps/teams/forms.py:211
+#: templates/management/accounts/detail.html:31
 #: templates/management/accounts/list.html:49
 msgid "Phone number"
 msgstr "Номер телефона"
 
-#: apps/accounts/forms.py:42 apps/judges/forms.py:60 apps/teams/forms.py:49
+#: apps/accounts/forms.py:38 apps/judges/forms.py:59 apps/teams/forms.py:48
 msgid "Password"
 msgstr "Пароль"
 
@@ -29,7 +30,6 @@ msgstr "Пароль"
 #: templates/management/accounts/password_result.html:4
 #: templates/management/accounts/password_result.html:7
 #: templates/management/accounts/password_result.html:24
-#| msgid "Set new password"
 msgid "New password"
 msgstr "Новый пароль"
 
@@ -65,7 +65,6 @@ msgstr ""
 "свяжитесь с Оргкомитетом."
 
 #: apps/accounts/management_views.py:202
-#| msgid "Reason is required."
 msgid "A reason is required."
 msgstr "Необходимо указать причину."
 
@@ -94,7 +93,6 @@ msgid "An administrator restored access to your account."
 msgstr "Администратор восстановил доступ к вашей учётной записи."
 
 #: apps/accounts/management_views.py:238
-#| msgid "Document uploaded."
 msgid "Account unblocked."
 msgstr "Учётная запись разблокирована."
 
@@ -504,15 +502,11 @@ msgstr "Для аннулирования сертификата требует�
 msgid "Too many requests. Please try again later."
 msgstr "Слишком много запросов. Пожалуйста, повторите попытку позже."
 
-#: templates/common/widgets/uz_phone.html:16
-msgid "Country code +998 is already filled in. Enter the remaining nine digits."
-msgstr "Код страны +998 уже указан. Введите оставшиеся девять цифр."
-
 #: apps/common/phone.py:28
 msgid "Enter an Uzbek phone number, for example +998 90 123 45 67."
 msgstr "Введите узбекский номер телефона, например +998 90 123 45 67."
 
-#: apps/common/templatetags/ui.py:108
+#: apps/common/templatetags/ui.py:110
 #: templates/management/cases/case_list.html:83
 #: templates/management/cases/case_list.html:84
 #: templates/management/certificates/templates.html:27
@@ -547,6 +541,52 @@ msgstr "Тип файла '%(suffix)s' не допускается. Допуст
 msgid "File exceeds the %(max_mb)s MB limit: %(name)s"
 msgstr "Файл превышает лимит в %(max_mb)s МБ: %(name)s"
 
+#: apps/competitions/forms.py:69
+msgid "Leave empty to build it from the name and the year."
+msgstr "Оставьте пустым — будет создан из названия и года."
+
+#: apps/competitions/forms.py:70
+msgid "IANA name, for example Asia/Tashkent."
+msgstr "Название IANA, например Asia/Tashkent."
+
+#: apps/competitions/forms.py:77
+#, python-format
+#| msgid "%(field)s must be between 0 and %(max)s."
+msgid "Enter a year between %(min)s and %(max)s."
+msgstr "Введите год между %(min)s и %(max)s."
+
+#: apps/competitions/forms.py:86
+msgid "Unknown time zone. Use an IANA name such as Asia/Tashkent."
+msgstr ""
+"Неизвестный часовой пояс. Используйте название IANA, например Asia/Tashkent."
+
+#: apps/competitions/forms.py:103
+#| msgid "End time must be after start time."
+msgid "The season must end after it starts."
+msgstr "Сезон должен заканчиваться позже, чем начинается."
+
+#: apps/competitions/forms.py:111
+#, python-format
+msgid "This date is in %(actual)s but the season year is %(year)s."
+msgstr "Эта дата относится к %(actual)s году, а год сезона — %(year)s."
+
+#: apps/competitions/forms.py:126
+#, python-format
+msgid "Enter an address for this season — %(slug)s is taken."
+msgstr "Укажите адрес сезона — %(slug)s уже занят."
+
+#: apps/competitions/forms.py:167
+msgid "The deadline must end after it opens."
+msgstr "Срок должен заканчиваться позже, чем открывается."
+
+#: apps/competitions/forms.py:172
+msgid "This is before the season starts."
+msgstr "Эта дата раньше начала сезона."
+
+#: apps/competitions/forms.py:174
+msgid "This is after the season ends."
+msgstr "Эта дата позже окончания сезона."
+
 #: apps/competitions/models.py:14
 msgid "Registration Open"
 msgstr "Регистрация открыта"
@@ -571,12 +611,12 @@ msgstr "Ожидание результатов"
 msgid "Archived"
 msgstr "В архиве"
 
-#: apps/competitions/models.py:60 templates/accounts/login.html:54
+#: apps/competitions/models.py:60 templates/accounts/login.html:58
 #: templates/home.html:29
 msgid "Team Registration"
 msgstr "Регистрация команд"
 
-#: apps/competitions/models.py:61 templates/accounts/login.html:58
+#: apps/competitions/models.py:61 templates/accounts/login.html:62
 #: templates/home.html:34
 msgid "Judge Registration"
 msgstr "Регистрация судей"
@@ -1048,36 +1088,35 @@ msgstr "«%(duplicate)s» объединён с «%(primary)s»."
 msgid "Cannot merge an institution into itself."
 msgstr "Нельзя объединить вуз с самим собой."
 
-#: apps/judges/forms.py:65 apps/teams/forms.py:54
+#: apps/judges/forms.py:64 apps/teams/forms.py:53
 msgid "Confirm password"
 msgstr "Подтвердите пароль"
 
-#: apps/judges/forms.py:68 apps/teams/forms.py:57
+#: apps/judges/forms.py:67 apps/teams/forms.py:56
 msgid "Enter the same password again for confirmation."
 msgstr "Введите тот же пароль ещё раз для подтверждения."
 
-#: apps/judges/forms.py:94 apps/teams/forms.py:83
-#| msgid "An account with this email already exists."
+#: apps/judges/forms.py:84 apps/teams/forms.py:73
 msgid "An account with this phone number already exists."
 msgstr "Учётная запись с этим номером телефона уже существует."
 
-#: apps/judges/forms.py:101 apps/teams/forms.py:90
+#: apps/judges/forms.py:91 apps/teams/forms.py:80
 msgid "Passwords do not match."
 msgstr "Пароли не совпадают."
 
-#: apps/judges/forms.py:172
+#: apps/judges/forms.py:162
 msgid "CV, diploma or certificate. PDF/DOC/DOCX."
 msgstr "Резюме, диплом или сертификат. PDF/DOC/DOCX."
 
-#: apps/judges/forms.py:201
+#: apps/judges/forms.py:191
 msgid "End time must be after start time."
 msgstr "Время окончания должно быть позже времени начала."
 
-#: apps/judges/forms.py:211
+#: apps/judges/forms.py:201
 msgid "(no code assigned)"
 msgstr "(шифр не присвоен)"
 
-#: apps/judges/forms.py:238 templates/management/appeals/list.html:41
+#: apps/judges/forms.py:228 templates/management/appeals/list.html:41
 #: templates/management/cases/questions_list.html:48
 #: templates/management/memorandums/list.html:129
 #: templates/management/results/dashboard.html:133
@@ -1091,7 +1130,7 @@ msgstr "(шифр не присвоен)"
 msgid "Team"
 msgstr "Команда"
 
-#: apps/judges/forms.py:243 templates/management/memorandums/detail.html:58
+#: apps/judges/forms.py:233 templates/management/memorandums/detail.html:58
 #: templates/management/teams/detail.html:156
 #: templates/management/teams/detail.html:268
 #: templates/management/teams/list.html:53 templates/teams/team_form.html:42
@@ -1226,7 +1265,6 @@ msgid "At least one supporting document is required."
 msgstr "Требуется как минимум один подтверждающий документ."
 
 #: apps/judges/views.py:77 apps/teams/views.py:84
-#| msgid "Results published — International Digital Law Moot"
 msgid "Welcome to the International Digital Law Moot"
 msgstr "Добро пожаловать на International Digital Law Moot"
 
@@ -1527,17 +1565,14 @@ msgid "venue to be announced"
 msgstr "место будет объявлено"
 
 #: apps/notifications/services.py:108
-#| msgid "(no code assigned)"
 msgid "code not assigned"
 msgstr "шифр не присвоен"
 
 #: apps/notifications/services.py:131
-#| msgid "Round schedule updated."
 msgid "Round schedule updated"
 msgstr "Расписание раунда обновлено"
 
 #: apps/notifications/services.py:131
-#| msgid "Round schedule updated."
 msgid "Round schedule published"
 msgstr "Расписание раунда опубликовано"
 
@@ -1569,18 +1604,15 @@ msgid "not determined"
 msgstr "не определён"
 
 #: apps/notifications/services.py:188
-#| msgid "Consent confirmed"
 msgid "Round result confirmed"
 msgstr "Результат раунда подтверждён"
 
 #: apps/notifications/services.py:210
-#| msgid "No certificates issued yet."
 msgid "Your certificate is ready"
 msgstr "Ваш сертификат готов"
 
 #: apps/notifications/services.py:211
 #, python-format
-#| msgid "Certificate %(serial)s was issued but has been revoked."
 msgid ""
 "Certificate %(serial)s has been issued to you. You can download it as a PDF."
 msgstr "Вам выдан сертификат %(serial)s. Вы можете скачать его в формате PDF."
@@ -1673,7 +1705,6 @@ msgstr "У этого раунда уже полный состав судейс
 
 #: apps/oral_rounds/management_views.py:393
 #, python-format
-#| msgid "Removed judge %(email)s from the round."
 msgid "Removed judge %(phone)s from the round."
 msgstr "Судья %(phone)s удалён из раунда."
 
@@ -1912,9 +1943,6 @@ msgid " %(count)s team(s) have incomplete scores (final score pending)."
 msgstr " У %(count)s команд(ы) неполные баллы (итоговый балл ожидается)."
 
 #: apps/results/management_views.py:196
-#| msgid ""
-#| "Confirm that publishing becomes public and teams are emailed before "
-#| "continuing."
 msgid ""
 "Confirm that publishing becomes public and teams are notified before "
 "continuing."
@@ -1985,22 +2013,22 @@ msgid "The final results have been published. Your team ranked #%(rank)s."
 msgstr ""
 "Итоговые результаты опубликованы. Ваша команда заняла #%(rank)s место."
 
-#: apps/teams/forms.py:120
+#: apps/teams/forms.py:110
 msgid "Institution name"
 msgstr "Название вуза"
 
-#: apps/teams/forms.py:121 templates/judges/profile_form.html:44
+#: apps/teams/forms.py:111 templates/judges/profile_form.html:44
 #: templates/management/institutions/list.html:40
 #: templates/management/judges/detail.html:145
 #: templates/management/judges/list.html:53
 msgid "Country"
 msgstr "Страна"
 
-#: apps/teams/forms.py:122 templates/management/institutions/list.html:41
+#: apps/teams/forms.py:112 templates/management/institutions/list.html:41
 msgid "City"
 msgstr "Город"
 
-#: apps/teams/forms.py:125
+#: apps/teams/forms.py:115
 msgid ""
 "I confirm that the team and its members consent to the processing of their "
 "personal data for the purposes of this competition."
@@ -2008,11 +2036,11 @@ msgstr ""
 "Подтверждаю, что команда и её участники дают согласие на обработку своих "
 "персональных данных в целях настоящего конкурса."
 
-#: apps/teams/forms.py:203
+#: apps/teams/forms.py:195
 msgid "Proof of student status. PDF/DOC/DOCX."
 msgstr "Документ, подтверждающий статус студента. PDF/DOC/DOCX."
 
-#: apps/teams/forms.py:205
+#: apps/teams/forms.py:197
 msgid "Certified translation, for foreign-language documents."
 msgstr "Заверенный перевод — для документов на иностранном языке."
 
@@ -2109,14 +2137,11 @@ msgid "Member %(name)s has an invalid phone number."
 msgstr "У участника %(name)s неверный номер телефона."
 
 #: apps/teams/services.py:97
-#| msgid "Duplicate member emails inside the team."
 msgid "Duplicate member phone numbers inside the team."
 msgstr "Внутри команды повторяются номера телефонов участников."
 
 #: apps/teams/services.py:111
 #, python-format
-#| msgid ""
-#| "Student %(email)s is already registered in another team this season."
 msgid "Student %(phone)s is already registered in another team this season."
 msgstr ""
 "Студент с номером %(phone)s уже зарегистрирован в другой команде в этом "
@@ -2467,7 +2492,7 @@ msgid "Draft saved"
 msgstr "Черновик сохранён"
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:12
-#: templates/accounts/login.html:47 templates/judges/signup.html:36
+#: templates/accounts/login.html:51 templates/judges/signup.html:36
 #: templates/teams/signup.html:54
 msgid "Sign in"
 msgstr "Вход"
@@ -2480,14 +2505,14 @@ msgstr "Вход"
 msgid "Tashkent State University of Law"
 msgstr "Ташкентский государственный юридический университет"
 
-#: templates/accounts/login.html:39
+#: templates/accounts/login.html:43
 msgid ""
 "Forgot your password? Contact the Organizing Committee — an administrator "
 "will reset it for you."
 msgstr ""
 "Забыли пароль? Обратитесь в Оргкомитет — администратор сбросит его для вас."
 
-#: templates/accounts/login.html:52
+#: templates/accounts/login.html:56
 msgid "Not registered yet?"
 msgstr "Ещё не зарегистрированы?"
 
@@ -2497,12 +2522,10 @@ msgid "Password updated"
 msgstr "Пароль обновлён"
 
 #: templates/accounts/password_change_done.html:18
-#| msgid "Your password has been changed successfully."
 msgid "Your password has been changed successfully. You are still signed in."
 msgstr "Ваш пароль успешно изменён. Вы остаётесь в системе."
 
 #: templates/accounts/password_change_done.html:21
-#| msgid "Back to news"
 msgid "Back to home"
 msgstr "На главную"
 
@@ -2512,7 +2535,6 @@ msgid "Change password"
 msgstr "Изменить пароль"
 
 #: templates/accounts/password_change_form.html:12
-#| msgid "Change password"
 msgid "Change your password"
 msgstr "Смена пароля"
 
@@ -2947,6 +2969,11 @@ msgstr "Не найдено"
 #: templates/certificates/verify.html:113
 msgid "No certificate matches this number or code."
 msgstr "Сертификат с таким номером или кодом не найден."
+
+#: templates/common/widgets/uz_phone.html:16
+msgid ""
+"Country code +998 is already filled in. Enter the remaining nine digits."
+msgstr "Код страны +998 уже указан. Введите оставшиеся девять цифр."
 
 #: templates/content/documents.html:4 templates/content/documents.html:16
 msgid "Official Documents"
@@ -3671,12 +3698,10 @@ msgstr "Полное имя"
 
 #: templates/management/accounts/detail.html:39
 #: templates/management/accounts/list.html:53
-#| msgid "Last reopened"
 msgid "Last login"
 msgstr "Последний вход"
 
 #: templates/management/accounts/detail.html:43
-#| msgid "Register your team"
 msgid "Registered"
 msgstr "Зарегистрирован"
 
@@ -3730,7 +3755,6 @@ msgid "Search"
 msgstr "Поиск"
 
 #: templates/management/accounts/list.html:18
-#| msgid "Search by name…"
 msgid "Phone or name…"
 msgstr "Телефон или имя…"
 
@@ -3740,7 +3764,6 @@ msgid "Role"
 msgstr "Роль"
 
 #: templates/management/accounts/list.html:84
-#| msgid "No judges found."
 msgid "No users found."
 msgstr "Пользователи не найдены."
 
@@ -3767,7 +3790,6 @@ msgstr ""
 "паролем и сменить его в профиле."
 
 #: templates/management/accounts/password_result.html:34
-#| msgid "Create account"
 msgid "Back to the account"
 msgstr "Назад к учётной записи"
 
@@ -3944,7 +3966,6 @@ msgid "User agent"
 msgstr "User agent"
 
 #: templates/management/audit/list.html:18
-#| msgid "Actor email, object id, action…"
 msgid "Actor phone, object id, action…"
 msgstr "Телефон исполнителя, ID объекта, действие…"
 
@@ -4016,9 +4037,6 @@ msgid "This batch has already been published."
 msgstr "Этот пакет уже опубликован."
 
 #: templates/management/cases/batch_detail.html:88
-#| msgid ""
-#| "Publishing sends an email to ALL approved teams for this season, simultaneously.\n"
-#| "          This cannot be undone."
 msgid ""
 "Publishing notifies ALL approved teams for this season, simultaneously.\n"
 "          This cannot be undone."
@@ -4027,8 +4045,6 @@ msgstr ""
 "Отменить это невозможно."
 
 #: templates/management/cases/batch_detail.html:92
-#| msgid ""
-#| "Publish this batch now? All approved teams will be emailed simultaneously."
 msgid ""
 "Publish this batch now? All approved teams will be notified simultaneously."
 msgstr ""
@@ -4923,7 +4939,6 @@ msgid "Update workload"
 msgstr "Обновить нагрузку"
 
 #: templates/management/judges/list.html:24
-#| msgid "Email, organization, country…"
 msgid "Phone, organization, country…"
 msgstr "Телефон, организация, страна…"
 
@@ -4948,10 +4963,6 @@ msgstr ""
 "    сдвигает выбранный срок для каждой команды сезона, а не для одной."
 
 #: templates/management/memorandums/deadline_extension.html:16
-#| msgid ""
-#| "Warning: submitting this form emails <strong>every approved team</strong> in the selected\n"
-#| "    season simultaneously to notify them of the new deadline. This action is logged and cannot\n"
-#| "    be undone automatically."
 msgid ""
 "Warning: submitting this form notifies <strong>every approved team</strong> in the selected\n"
 "    season simultaneously about the new deadline. This action is logged and cannot\n"
@@ -5489,7 +5500,6 @@ msgid "Mixed states — recalculate before advancing."
 msgstr "Смешанные статусы — пересчитайте перед переходом дальше."
 
 #: templates/management/results/dashboard.html:108
-#| msgid "I understand this becomes public + teams emailed"
 msgid "I understand this becomes public + teams notified"
 msgstr "Понимаю: это станет общедоступным и командам придёт уведомление"
 
@@ -5758,7 +5768,6 @@ msgid "Representative"
 msgstr "Представитель"
 
 #: templates/management/teams/detail.html:164
-#| msgid "Representative"
 msgid "Representative phone"
 msgstr "Телефон представителя"
 
@@ -5841,7 +5850,6 @@ msgid "Override code"
 msgstr "Изменить шифр"
 
 #: templates/management/teams/list.html:18
-#| msgid "Name, institution, representative email…"
 msgid "Name, institution, representative phone…"
 msgstr "Название, вуз, телефон представителя…"
 

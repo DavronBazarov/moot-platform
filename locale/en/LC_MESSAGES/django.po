@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 12:49+0500\n"
+"POT-Creation-Date: 2026-08-20 16:35+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: English\n"
@@ -16,12 +16,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/forms.py:29 templates/management/accounts/detail.html:31
+#: apps/accounts/forms.py:31 apps/teams/forms.py:130 apps/teams/forms.py:211
+#: templates/management/accounts/detail.html:31
 #: templates/management/accounts/list.html:49
 msgid "Phone number"
 msgstr ""
 
-#: apps/accounts/forms.py:42 apps/judges/forms.py:60 apps/teams/forms.py:49
+#: apps/accounts/forms.py:38 apps/judges/forms.py:59 apps/teams/forms.py:48
 msgid "Password"
 msgstr ""
 
@@ -487,15 +488,11 @@ msgstr ""
 msgid "Too many requests. Please try again later."
 msgstr ""
 
-#: templates/common/widgets/uz_phone.html:16
-msgid "Country code +998 is already filled in. Enter the remaining nine digits."
-msgstr ""
-
 #: apps/common/phone.py:28
 msgid "Enter an Uzbek phone number, for example +998 90 123 45 67."
 msgstr ""
 
-#: apps/common/templatetags/ui.py:108
+#: apps/common/templatetags/ui.py:110
 #: templates/management/cases/case_list.html:83
 #: templates/management/cases/case_list.html:84
 #: templates/management/certificates/templates.html:27
@@ -530,6 +527,49 @@ msgstr ""
 msgid "File exceeds the %(max_mb)s MB limit: %(name)s"
 msgstr ""
 
+#: apps/competitions/forms.py:69
+msgid "Leave empty to build it from the name and the year."
+msgstr ""
+
+#: apps/competitions/forms.py:70
+msgid "IANA name, for example Asia/Tashkent."
+msgstr ""
+
+#: apps/competitions/forms.py:77
+#, python-format
+msgid "Enter a year between %(min)s and %(max)s."
+msgstr ""
+
+#: apps/competitions/forms.py:86
+msgid "Unknown time zone. Use an IANA name such as Asia/Tashkent."
+msgstr ""
+
+#: apps/competitions/forms.py:103
+msgid "The season must end after it starts."
+msgstr ""
+
+#: apps/competitions/forms.py:111
+#, python-format
+msgid "This date is in %(actual)s but the season year is %(year)s."
+msgstr ""
+
+#: apps/competitions/forms.py:126
+#, python-format
+msgid "Enter an address for this season — %(slug)s is taken."
+msgstr ""
+
+#: apps/competitions/forms.py:167
+msgid "The deadline must end after it opens."
+msgstr ""
+
+#: apps/competitions/forms.py:172
+msgid "This is before the season starts."
+msgstr ""
+
+#: apps/competitions/forms.py:174
+msgid "This is after the season ends."
+msgstr ""
+
 #: apps/competitions/models.py:14
 msgid "Registration Open"
 msgstr ""
@@ -554,12 +594,12 @@ msgstr ""
 msgid "Archived"
 msgstr ""
 
-#: apps/competitions/models.py:60 templates/accounts/login.html:54
+#: apps/competitions/models.py:60 templates/accounts/login.html:58
 #: templates/home.html:29
 msgid "Team Registration"
 msgstr ""
 
-#: apps/competitions/models.py:61 templates/accounts/login.html:58
+#: apps/competitions/models.py:61 templates/accounts/login.html:62
 #: templates/home.html:34
 msgid "Judge Registration"
 msgstr ""
@@ -1030,35 +1070,35 @@ msgstr ""
 msgid "Cannot merge an institution into itself."
 msgstr ""
 
-#: apps/judges/forms.py:65 apps/teams/forms.py:54
+#: apps/judges/forms.py:64 apps/teams/forms.py:53
 msgid "Confirm password"
 msgstr ""
 
-#: apps/judges/forms.py:68 apps/teams/forms.py:57
+#: apps/judges/forms.py:67 apps/teams/forms.py:56
 msgid "Enter the same password again for confirmation."
 msgstr ""
 
-#: apps/judges/forms.py:94 apps/teams/forms.py:83
+#: apps/judges/forms.py:84 apps/teams/forms.py:73
 msgid "An account with this phone number already exists."
 msgstr ""
 
-#: apps/judges/forms.py:101 apps/teams/forms.py:90
+#: apps/judges/forms.py:91 apps/teams/forms.py:80
 msgid "Passwords do not match."
 msgstr ""
 
-#: apps/judges/forms.py:172
+#: apps/judges/forms.py:162
 msgid "CV, diploma or certificate. PDF/DOC/DOCX."
 msgstr ""
 
-#: apps/judges/forms.py:201
+#: apps/judges/forms.py:191
 msgid "End time must be after start time."
 msgstr ""
 
-#: apps/judges/forms.py:211
+#: apps/judges/forms.py:201
 msgid "(no code assigned)"
 msgstr ""
 
-#: apps/judges/forms.py:238 templates/management/appeals/list.html:41
+#: apps/judges/forms.py:228 templates/management/appeals/list.html:41
 #: templates/management/cases/questions_list.html:48
 #: templates/management/memorandums/list.html:129
 #: templates/management/results/dashboard.html:133
@@ -1072,7 +1112,7 @@ msgstr ""
 msgid "Team"
 msgstr ""
 
-#: apps/judges/forms.py:243 templates/management/memorandums/detail.html:58
+#: apps/judges/forms.py:233 templates/management/memorandums/detail.html:58
 #: templates/management/teams/detail.html:156
 #: templates/management/teams/detail.html:268
 #: templates/management/teams/list.html:53 templates/teams/team_form.html:42
@@ -1935,32 +1975,32 @@ msgstr ""
 msgid "The final results have been published. Your team ranked #%(rank)s."
 msgstr ""
 
-#: apps/teams/forms.py:120
+#: apps/teams/forms.py:110
 msgid "Institution name"
 msgstr ""
 
-#: apps/teams/forms.py:121 templates/judges/profile_form.html:44
+#: apps/teams/forms.py:111 templates/judges/profile_form.html:44
 #: templates/management/institutions/list.html:40
 #: templates/management/judges/detail.html:145
 #: templates/management/judges/list.html:53
 msgid "Country"
 msgstr ""
 
-#: apps/teams/forms.py:122 templates/management/institutions/list.html:41
+#: apps/teams/forms.py:112 templates/management/institutions/list.html:41
 msgid "City"
 msgstr ""
 
-#: apps/teams/forms.py:125
+#: apps/teams/forms.py:115
 msgid ""
 "I confirm that the team and its members consent to the processing of their "
 "personal data for the purposes of this competition."
 msgstr ""
 
-#: apps/teams/forms.py:203
+#: apps/teams/forms.py:195
 msgid "Proof of student status. PDF/DOC/DOCX."
 msgstr ""
 
-#: apps/teams/forms.py:205
+#: apps/teams/forms.py:197
 msgid "Certified translation, for foreign-language documents."
 msgstr ""
 
@@ -2393,7 +2433,7 @@ msgid "Draft saved"
 msgstr ""
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:12
-#: templates/accounts/login.html:47 templates/judges/signup.html:36
+#: templates/accounts/login.html:51 templates/judges/signup.html:36
 #: templates/teams/signup.html:54
 msgid "Sign in"
 msgstr ""
@@ -2406,13 +2446,13 @@ msgstr ""
 msgid "Tashkent State University of Law"
 msgstr ""
 
-#: templates/accounts/login.html:39
+#: templates/accounts/login.html:43
 msgid ""
 "Forgot your password? Contact the Organizing Committee — an administrator "
 "will reset it for you."
 msgstr ""
 
-#: templates/accounts/login.html:52
+#: templates/accounts/login.html:56
 msgid "Not registered yet?"
 msgstr ""
 
@@ -2860,6 +2900,11 @@ msgstr ""
 
 #: templates/certificates/verify.html:113
 msgid "No certificate matches this number or code."
+msgstr ""
+
+#: templates/common/widgets/uz_phone.html:16
+msgid ""
+"Country code +998 is already filled in. Enter the remaining nine digits."
 msgstr ""
 
 #: templates/content/documents.html:4 templates/content/documents.html:16
