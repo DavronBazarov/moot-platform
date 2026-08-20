@@ -40,12 +40,27 @@ class Season(BaseModel):
 
     class Meta:
         ordering = ["-year"]
+        constraints = [
+            # `save()` below already clears the flag elsewhere, but that only
+            # holds for code that goes through it. `update()`, `bulk_create()`
+            # and raw SQL do not, and two current seasons make the public site
+            # pick one at random. The database refuses instead.
+            models.UniqueConstraint(
+                fields=["is_current"],
+                condition=models.Q(is_current=True),
+                name="one_current_season",
+            )
+        ]
 
     def __str__(self) -> str:
         return self.name
 
     def save(self, *args, **kwargs) -> None:
-        """Bitta `is_current=True` mavsum invariantini saqlaydi (atomik)."""
+        """Bitta `is_current=True` mavsum invariantini saqlaydi (atomik).
+
+        Cheklov `Meta.constraints` da ham bor — bu yerdagi tozalash uni
+        buzmaydi, chunki boshqa mavsumlar AVVAL `False` ga o'tkaziladi.
+        """
         if self.is_current:
             with transaction.atomic():
                 Season.objects.exclude(pk=self.pk).filter(is_current=True).update(is_current=False)
