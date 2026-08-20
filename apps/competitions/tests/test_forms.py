@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import pytest
 from django.utils import timezone
+from django.utils.timezone import localdate
 
 from apps.competitions.forms import (
     MAX_SEASON_YEAR,
@@ -59,6 +60,22 @@ def test_year_outside_the_plausible_range_is_rejected(year):
 @pytest.mark.parametrize("year", [MIN_SEASON_YEAR, MAX_SEASON_YEAR])
 def test_year_at_the_boundary_is_accepted(year):
     assert SeasonForm(season_payload(year=year, slug=f"edge-{year}")).is_valid()
+
+
+def test_new_season_defaults_to_the_current_year():
+    assert SeasonForm()["year"].value() == localdate().year
+
+
+def test_editing_a_season_keeps_its_own_year():
+    """The default must not overwrite a season that already has a year.
+
+    `Season.pk` is a UUID with a default, so an unsaved instance already
+    carries one — `if not self.instance.pk` would never fire and the default
+    would leak into every edit form.
+    """
+    season = Season.objects.create(name="Older", year=2033, slug="older-2033")
+
+    assert SeasonForm(instance=season)["year"].value() == 2033
 
 
 def test_unknown_time_zone_is_rejected():

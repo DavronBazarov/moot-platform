@@ -3,6 +3,7 @@ import zoneinfo
 from django import forms
 from django.conf import settings
 from django.utils.text import slugify
+from django.utils.timezone import localdate
 from django.utils.translation import gettext_lazy as _
 
 from apps.common.form_styles import CHECKBOX_CLASSES, INPUT_CLASSES
@@ -65,6 +66,14 @@ class SeasonForm(TailwindFormMixin, forms.ModelForm):
             initial=self.instance.language or settings.LANGUAGE_CODE,
         )
         self.fields["year"].widget.attrs.update({"min": MIN_SEASON_YEAR, "max": MAX_SEASON_YEAR})
+        # `_state.adding`, not `pk`: the primary key is a UUID with a default,
+        # so an unsaved instance already carries one and `if not pk` would
+        # never fire.
+        if self.instance._state.adding:
+            # A new season is nearly always this year's; read the year in the
+            # competition's own zone rather than the server's, so a season
+            # opened late on 31 December is not filed under the wrong one.
+            self.fields["year"].initial = localdate().year
         self.fields["slug"].required = False
         self.fields["slug"].help_text = _("Leave empty to build it from the name and the year.")
         self.fields["timezone"].help_text = _("IANA name, for example Asia/Tashkent.")
