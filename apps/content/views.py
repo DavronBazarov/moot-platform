@@ -1,7 +1,7 @@
-from collections import defaultdict
+from collections import Counter
 from typing import Any
 
-from django.db.models import QuerySet
+from django.db.models import Case, F, IntegerField, QuerySet, Value, When
 from django.utils import timezone
 from django.views.generic import DetailView, ListView, TemplateView
 
@@ -11,7 +11,6 @@ from apps.content.models import (
     FaqItem,
     MediaType,
     NewsPost,
-    OfficialDocument,
     Opportunity,
     SitePage,
     SitePageSlug,
@@ -29,6 +28,10 @@ RULES_DOCUMENT_TYPES = [
     DocumentType.COMPETITION_RULES,
     DocumentType.EVALUATION_CRITERIA,
 ]
+
+# `/documents/` filtr chiplari shundan ko'p hujjat bo'lgandagina chiqadi — undan
+# kam bo'lsa har chip bitta yolg'iz kartaga olib borardi.
+DOCUMENT_FILTER_THRESHOLD = 6
 
 
 def site_page(slug: str) -> SitePage:
@@ -94,17 +97,46 @@ class NewsDetailView(DetailView):
 
 
 class DocumentListView(TemplateView):
-    """TZ FR-PUB-002: ochiq rasmiy hujjatlar, turi bo'yicha guruhlangan."""
+    """TZ FR-PUB-002: ochiq rasmiy hujjatlar — bitta tekis grid.
+
+    Turi bo'yicha guruhlash olib tashlandi: har turda odatda bitta hujjat
+    bo'lgani uchun har guruhning gridi bitta karta bilan qolar va sahifa keng
+    ekranda ro'yxatdek ko'rinardi. Tur endi kartadagi nishonda, tartib esa shu
+    yerda `DocumentType.choices` ketma-ketligi bo'yicha saqlanadi (Nizom →
+    Qoidalar → Mezonlar → Taqvim → Boshqa), tur ichida yangi hujjat birinchi.
+    """
 
     template_name = "content/documents.html"
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        grouped: dict[str, list[OfficialDocument]] = defaultdict(list)
-        for document in public_documents():
-            grouped[document.type].append(document)
-        context["document_groups"] = [
-            (label, grouped[value]) for value, label in DocumentType.choices if grouped[value]
+        type_rank = Case(
+            *[
+                When(type=value, then=Value(rank))
+                for rank, (value, _label) in enumerate(DocumentType.choices)
+            ],
+            default=Value(len(DocumentType.choices)),
+            output_field=IntegerField(),
+        )
+        # `Meta.ordering` DESC da sanasiz hujjatni birinchi qo'yadi — oxirida tursin.
+        documents = (
+            public_documents()
+            .annotate(type_rank=type_rank)
+            .order_by("type_rank", F("published_at").desc(nulls_last=True))
+        )
+        counts = Counter(documents.values_list("type", flat=True))
+        total = sum(counts.values())
+        selected_type = self.request.GET.get("type", "")
+        if selected_type not in counts:
+            selected_type = ""
+        context["documents"] = documents.filter(type=selected_type) if selected_type else documents
+        context["total_documents"] = total
+        context["selected_type"] = selected_type
+        context["show_type_filter"] = total > DOCUMENT_FILTER_THRESHOLD and len(counts) > 1
+        context["document_filters"] = [
+            {"value": value, "label": label, "count": counts[value]}
+            for value, label in DocumentType.choices
+            if counts[value]
         ]
         return context
 

@@ -4,51 +4,83 @@
 {% block title %}{% translate "Official Documents" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
+{% comment %}
+  Bitta tekis grid. Turi bo'yicha alohida <section> lar ataylab olib tashlandi:
+  har turda odatda bitta hujjat bo'lgani uchun har guruhning gridi bitta karta
+  bilan qolar va sahifa keng ekranda ro'yxatdek ko'rinardi. Tur ma'lumoti
+  yo'qolmadi — u kartaning yuqori o'ng burchagidagi nishonda, tartib esa
+  view'da DocumentType.choices ketma-ketligi bo'yicha saqlanadi.
+{% endcomment %}
+
 <div class="mb-8 max-w-2xl">
   <h1 class="page-title">{% translate "Official Documents" %}</h1>
   <p class="mt-3 text-gray-500">{% translate "Regulations, rules, evaluation criteria and other official files." %}</p>
 </div>
 
-{% if document_groups %}
-  <div class="space-y-10">
-    {% for label, documents in document_groups %}
-      <section>
-        <div class="mb-4 flex items-center gap-3">
-          <h2 class="section-title">{{ label }}</h2>
-          <span class="{% badge_class 'gray' %}">{{ documents|length }}</span>
+{% if documents or selected_type %}
+  {% if show_type_filter %}
+    {% comment %}
+      Tur bo'yicha filtr — sof server tomonda (`?type=…`), JS yo'q. Hujjatlar
+      kamayib ketsa view `show_type_filter` ni False qiladi va bu blok umuman
+      chiqmaydi (bitta chip = bitta yolg'iz karta holati oldini olinadi).
+    {% endcomment %}
+    <nav class="mb-6 flex flex-wrap items-center gap-2" aria-label="{% translate 'Filter' %}">
+      <a href="{% url 'content:documents' %}"
+         aria-current="{% if selected_type %}false{% else %}page{% endif %}"
+         class="btn btn-sm {% if selected_type %}btn-outline{% else %}btn-primary{% endif %}">
+        {% translate "All" %}
+        <span class="text-xs font-bold opacity-70">{{ total_documents }}</span>
+      </a>
+      {% for option in document_filters %}
+        <a href="?type={{ option.value }}"
+           aria-current="{% if selected_type == option.value %}page{% else %}false{% endif %}"
+           class="btn btn-sm {% if selected_type == option.value %}btn-primary{% else %}btn-outline{% endif %}">
+          {{ option.label }}
+          <span class="text-xs font-bold opacity-70">{{ option.count }}</span>
+        </a>
+      {% endfor %}
+    </nav>
+  {% endif %}
+
+  <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+    {% for document in documents %}
+      <article class="card flex flex-col transition hover:shadow-lift">
+        <div class="flex items-start justify-between gap-3">
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl
+                       bg-primary-100 text-primary-700">
+            {% comment %}
+              Ikonka tur KODI bo'yicha tanlanadi (tarjima qilingan yorliq bo'yicha emas).
+              Nomlar literal — `scripts/check_icons.py` ularni registrdan tekshira oladi.
+            {% endcomment %}
+            {% if document.type == "regulation" %}{% icon "scale" %}
+            {% elif document.type == "competition_rules" %}{% icon "clipboard-list" %}
+            {% elif document.type == "evaluation_criteria" %}{% icon "badge-check" %}
+            {% elif document.type == "calendar" %}{% icon "calendar" %}
+            {% else %}{% icon "document-text" %}{% endif %}
+          </span>
+          <span class="{% badge_class 'primary' %}">{{ document.get_type_display }}</span>
         </div>
 
-        <div class="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {% for document in documents %}
-            <article class="card flex flex-col">
-              <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl
-                           bg-primary-100 text-primary-700">
-                {% icon "document-text" %}
-              </span>
+        <h2 class="card-title mt-4">{{ document.title }}</h2>
+        {% if document.description %}
+          <p class="card-sub line-clamp-3">{{ document.description }}</p>
+        {% endif %}
+        <p class="mt-3 text-xs font-semibold text-gray-400">
+          {% if document.version %}{% blocktranslate with version=document.version %}Version {{ version }}{% endblocktranslate %} &middot; {% endif %}
+          {% if document.published_at %}
+            {% blocktranslate with pub_date=document.published_at|date:"d M Y" %}Published {{ pub_date }}{% endblocktranslate %}
+          {% else %}
+            {% translate "Publication date not set" %}
+          {% endif %}
+        </p>
 
-              <h3 class="card-title mt-4">{{ document.title }}</h3>
-              {% if document.description %}
-                <p class="card-sub">{{ document.description }}</p>
-              {% endif %}
-              <p class="mt-3 text-xs font-semibold text-gray-400">
-                {% if document.version %}{% blocktranslate with version=document.version %}Version {{ version }}{% endblocktranslate %} &middot; {% endif %}
-                {% if document.published_at %}
-                  {% blocktranslate with pub_date=document.published_at|date:"d M Y" %}Published {{ pub_date }}{% endblocktranslate %}
-                {% else %}
-                  {% translate "Publication date not set" %}
-                {% endif %}
-              </p>
-
-              <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
-                <a href="{{ document.file.url }}" class="btn btn-primary btn-sm">
-                  {% icon "download" "h-5 w-5" %}{% translate "Download" %}
-                </a>
-                {% edit_link 'content_mgmt:documents_edit' document.pk %}
-              </div>
-            </article>
-          {% endfor %}
+        <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
+          <a href="{{ document.file.url }}" class="btn btn-primary btn-sm">
+            {% icon "download" "h-5 w-5" %}{% translate "Download" %}
+          </a>
+          {% edit_link 'content_mgmt:documents_edit' document.pk %}
         </div>
-      </section>
+      </article>
     {% endfor %}
   </div>
 {% else %}
