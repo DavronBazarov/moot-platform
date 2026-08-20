@@ -402,6 +402,38 @@
         @apply mt-1 text-xs font-bold text-red-700;
     }
 
+    /* ═══ Telefon maydoni ════════════════════════════════════════════════
+       `+998` maydonning ICHIDA emas — ustiga chizilgan yorliq
+       (`apps/common/form_fields.py`). Ya'ni uni o'chirib bo'lmaydi, chunki u
+       `value` ning bir qismi emas. Naqsh `list_toolbar.html` dagi qidiruv
+       ikonkasi bilan bir xil: yorliq `pl-3.5` da, maydon esa unga `pl-14`
+       joy ajratadi. Ikkalasi ham rem'da — foydalanuvchi shriftni
+       kattalashtirsa birga o'sadi, ustma-ust tushmaydi.
+       DIQQAT: bu blok `.input` dan KEYIN turishi SHART — `pl-14` uning
+       `p-2.5` ini bosib o'tishi manba tartibi bilan hal bo'ladi.           */
+    .phone-field {
+        @apply relative;
+    }
+    .phone-prefix {
+        @apply pointer-events-none absolute inset-y-0 left-0 flex select-none items-center
+               pl-3.5 text-sm font-semibold tabular-nums tracking-wide text-gray-500;
+    }
+    .input-phone {
+        @apply pl-14 tabular-nums tracking-wide;
+    }
+    .phone-field:has(.input-phone:focus) .phone-prefix {
+        @apply text-gray-900;
+    }
+    /* Jonli xato belgisi. Belgini `static/js/uz-phone.js` `setCustomValidity`
+       bilan qo'yadi — ya'ni serverning qoidasi bu yerda TAKRORLANMAYDI.
+       `:user-invalid` faqat maydonga tegilgandan keyin yonadi, bo'sh formada
+       hech narsa qizarmaydi. Barcha formalarda `novalidate` bor, shuning
+       uchun bu hech qachon yuborishni to'xtatmaydi. JS bo'lmasa qoida ishga
+       tushmaydi va hech narsa buzilmaydi.                                   */
+    .input-phone:user-invalid {
+        @apply border-red-500 bg-red-50 focus:border-red-500 focus:ring-red-100;
+    }
+
     /* ═══ Ma'lumot ro'yxati (detal sahifalar) ════════════════════════════ */
     .dl {
         @apply grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2;

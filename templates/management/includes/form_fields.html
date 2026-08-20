@@ -19,7 +19,14 @@
       <label for="{{ field.id_for_label }}" class="label">{{ field.label }}</label>
       {{ field }}
     {% endif %}
-    {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
-    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    {% if field.help_text %}
+      {# Vidjetlar shu id'larga `aria-describedby` orqali ulanadi #}
+      <p class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>
+    {% endif %}
+    {% if field.errors %}
+      <div id="{{ field.auto_id }}_error">
+        {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </div>
+    {% endif %}
   </div>
 {% endfor %}

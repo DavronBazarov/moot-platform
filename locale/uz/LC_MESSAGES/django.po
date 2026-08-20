@@ -503,6 +503,10 @@ msgstr "Sertifikatni bekor qilish uchun sabab ko'rsatilishi shart."
 msgid "Too many requests. Please try again later."
 msgstr "So'rovlar juda ko'p. Iltimos, keyinroq qayta urinib ko'ring."
 
+#: templates/common/widgets/uz_phone.html:16
+msgid "Country code +998 is already filled in. Enter the remaining nine digits."
+msgstr "Mamlakat kodi +998 allaqachon kiritilgan. Qolgan to'qqizta raqamni kiriting."
+
 #: apps/common/phone.py:28
 msgid "Enter an Uzbek phone number, for example +998 90 123 45 67."
 msgstr "O'zbekiston telefon raqamini kiriting, masalan +998 90 123 45 67."

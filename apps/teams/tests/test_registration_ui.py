@@ -8,6 +8,7 @@ pytest-django's `urls` marker, pointing at this module itself.
 """
 
 import pytest
+from django.core.cache import cache
 from django.urls import reverse
 
 from apps.accounts.models import Roles, User
@@ -322,3 +323,141 @@ def test_coach_create_and_update(client, season, rep):
     response = client.post(reverse("teams:coach"), coach_data)
     assert response.status_code == 302
     assert Coach.objects.filter(team=team).count() == 1
+
+
+# -- Telefon maydoni (UzPhoneField) ---------------------------------------------
+#
+# `+998` endi maydonning qiymati emas — yonida chizilgan yorliq
+# (`apps/common/form_fields.py`). Shuning uchun bu yerda ikki narsa qulflanadi:
+# ekranda prefiks bir marta ko'rinadi, bazaga esa raqam DOIM normallashgan
+# holda tushadi — foydalanuvchi uni qanday yozganidan qat'i nazar.
+
+
+def test_team_contact_phone_is_stored_normalized(client, season, rep):
+    """Ilgari `Team.phone` xom holda saqlanardi; endi u ham boshqa raqamlar
+    kabi yagona ko'rinishda."""
+    response = client.post(
+        reverse("teams:apply"),
+        {
+            "name": "Team Alpha",
+            "institution": "Tashkent State University of Law",
+            "phone": "+998 71 200 00 00",
+            "consent_confirmed": "on",
+        },
+    )
+
+    assert response.status_code == 302
+    team = Team.objects.get(representative_user=rep, season=season)
+    assert team.phone == "+998712000000"
+
+
+def test_team_contact_phone_may_be_left_empty(client, season, rep):
+    """Ixtiyoriy maydon — bo'sh qoldirilsa forma yiqilmaydi."""
+    response = client.post(
+        reverse("teams:apply"),
+        {
+            "name": "Team Alpha",
+            "institution": "Tashkent State University of Law",
+            "phone": "",
+            "consent_confirmed": "on",
+        },
+    )
+
+    assert response.status_code == 302
+    assert Team.objects.get(representative_user=rep, season=season).phone == ""
+
+
+def test_team_form_rejects_a_foreign_contact_phone(client, season, rep):
+    response = client.post(
+        reverse("teams:apply"),
+        {
+            "name": "Team Alpha",
+            "institution": "Tashkent State University of Law",
+            "phone": "+7 701 123 45 67",
+            "consent_confirmed": "on",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.context["form"].errors["phone"]
+    assert not Team.objects.filter(representative_user=rep).exists()
+
+
+def test_coach_phone_is_stored_normalized(client, season, rep):
+    Team.objects.create(season=season, name="Team Alpha", representative_user=rep)
+
+    response = client.post(
+        reverse("teams:coach"),
+        {
+            "first_name": "Coach",
+            "last_name": "One",
+            "position": "",
+            "institution": "",
+            "phone": "93 123 45 67",
+        },
+    )
+
+    assert response.status_code == 302
+    assert Coach.objects.get().phone == "+998931234567"
+
+
+@pytest.fixture
+def fresh_rate_limit():
+    """`/register/` uchun soatiga 10 ta POST (`apps.common.middleware`), va
+    hisoblagich butun test sessiyasi bo'ylab bitta — jamoa va hakam
+    ro'yxatlari bir prefiksni bo'lishadi. Bu yerdagi testlar rate limitni emas,
+    telefon maydonini sinaydi, shuning uchun hisoblagich oldindan tozalanadi.
+    """
+    cache.clear()
+    yield
+
+
+def test_signup_page_paints_a_country_code_that_cannot_be_typed_over(client, season):
+    """Prefiks — `pointer-events-none` yorliq, `value` ning bir qismi emas:
+    o'chiriladigan narsaning o'zi yo'q."""
+    content = client.get(reverse("teams:signup")).content.decode()
+
+    assert content.count('class="phone-prefix"') == 1
+    assert 'value="+998' not in content
+    assert 'placeholder="90 123 45 67"' in content
+
+
+def test_signup_without_javascript_accepts_a_pasted_international_number(
+    client, season, fresh_rate_limit
+):
+    """Maska bezak: JS o'chirilgan brauzerda ham to'liq raqam ishlaydi."""
+    response = client.post(
+        reverse("teams:signup"),
+        {
+            "phone": "+998901112233",
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "password1": "a-very-strong-passw0rd",
+            "password2": "a-very-strong-passw0rd",
+        },
+    )
+
+    assert response.status_code == 302
+    assert User.objects.filter(phone="+998901112233").exists()
+
+
+def test_a_rejected_signup_shows_the_number_back_without_the_painted_prefix(
+    client, season, fresh_rate_limit
+):
+    """Xato bo'lganda yozilgani yo'qolmaydi — lekin `+998` ikkinchi marta
+    qiymatga tushib qolmaydi."""
+    response = client.post(
+        reverse("teams:signup"),
+        {
+            "phone": "90 111 22 33",
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "password1": "a-very-strong-passw0rd",
+            "password2": "different-passw0rd",
+        },
+    )
+
+    content = response.content.decode()
+    assert response.status_code == 200
+    assert 'value="90 111 22 33"' in content
+    assert 'value="+998' not in content

@@ -9,6 +9,7 @@ at this module itself.
 """
 
 import pytest
+from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 
@@ -141,6 +142,45 @@ def test_signup_rejects_duplicate_phone(client, judge_user):
     assert response.status_code == 200
     assert response.context["form"].errors["phone"]
     assert User.objects.filter(phone=JUDGE_PHONE).count() == 1
+
+
+@pytest.fixture
+def fresh_rate_limit():
+    """`/register/` uchun soatiga 10 ta POST (`apps.common.middleware`), va
+    hisoblagich butun test sessiyasi bo'ylab bitta — jamoa va hakam
+    ro'yxatlari bir prefiksni bo'lishadi. Bu yerdagi testlar rate limitni emas,
+    telefon maydonini sinaydi, shuning uchun hisoblagich oldindan tozalanadi.
+    """
+    cache.clear()
+    yield
+
+
+def test_signup_rejects_a_foreign_phone(client, fresh_rate_limit):
+    """Maska xorijiy raqamni jimgina "o'zbekcha" qilib qo'ymaydi — server uni
+    rad etadi (`apps/common/form_fields.py`)."""
+    response = client.post(
+        reverse("judges:signup"),
+        {
+            "phone": "+7 701 123 45 67",
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "password1": "a-very-strong-passw0rd",
+            "password2": "a-very-strong-passw0rd",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.context["form"].errors["phone"]
+    assert not User.objects.filter(first_name="Ada").exists()
+
+
+def test_signup_page_paints_a_country_code_that_cannot_be_typed_over(client):
+    """`+998` — chizilgan yorliq, `value` emas: o'chiriladigan narsa yo'q."""
+    content = client.get(reverse("judges:signup")).content.decode()
+
+    assert content.count('class="phone-prefix"') == 1
+    assert 'value="+998' not in content
+    assert 'placeholder="90 123 45 67"' in content
 
 
 def test_signup_form_has_no_email_field(client):

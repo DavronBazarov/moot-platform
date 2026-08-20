@@ -18,6 +18,13 @@
       <p class="help">{% blocktranslate with filename=field.value %}Current file: {{ filename }}{% endblocktranslate %}</p>
     {% endif %}
   {% endif %}
-  {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
-  {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+  {% if field.help_text %}
+    {# Vidjetlar shu id'larga `aria-describedby` orqali ulanadi #}
+    <p class="help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>
+  {% endif %}
+  {% if field.errors %}
+    <div id="{{ field.auto_id }}_error">
+      {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+    </div>
+  {% endif %}
 </div>

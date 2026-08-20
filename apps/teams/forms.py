@@ -12,13 +12,12 @@ from django.forms import (
     ModelForm,
     PasswordInput,
     Textarea,
-    TextInput,
 )
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
+from apps.common.form_fields import UzPhoneField
 from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
-from apps.common.phone import INVALID_PHONE_MESSAGE, normalize_uz_phone
 from apps.institutions.models import Institution
 from apps.teams.models import Coach, Team, TeamChangeRequest, TeamMember
 
@@ -60,25 +59,16 @@ class RepresentativeSignupForm(ModelForm):
     class Meta:
         model = User
         fields = ("phone", "first_name", "last_name")
-        widgets = {
-            "phone": TextInput(
-                attrs={
-                    "autocomplete": "tel",
-                    "inputmode": "tel",
-                    "placeholder": "+998 90 123 45 67",
-                }
-            )
-        }
+        field_classes = {"phone": UzPhoneField}
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         _style(self.fields)
 
     def clean_phone(self) -> str:
-        try:
-            phone = normalize_uz_phone(self.cleaned_data.get("phone", ""))
-        except ValidationError:
-            raise ValidationError(INVALID_PHONE_MESSAGE, code="invalid_phone") from None
+        # `UzPhoneField` has already normalized it; only identity is left, and
+        # the lookup may compare stored values directly.
+        phone = self.cleaned_data["phone"]
         if User.objects.filter(phone=phone).exists():
             raise ValidationError(_("An account with this phone number already exists."))
         return phone
@@ -131,6 +121,13 @@ class TeamForm(ModelForm):
     class Meta:
         model = Team
         fields = ("name", "phone", "consent_confirmed")
+        # Ixtiyoriy, lekin to'ldirilsa loyihadagi boshqa raqamlar kabi
+        # normallashgan holda saqlanadi. `Team.phone` da model validatori
+        # yo'q, shuning uchun kafolatni AYNAN shu maydon beradi.
+        field_classes = {"phone": UzPhoneField}
+        # `Team.phone` da `verbose_name` yo'q — avtomatik "Phone" yorlig'i
+        # tarjima qilinmasdi.
+        labels = {"phone": _("Phone number")}
 
     field_order = [
         "name",
@@ -166,9 +163,10 @@ class MemberForm(ModelForm):
     """Team member form (FR-TEAM-004).
 
     The member's phone number is the identity key behind FR-TEAM-005 ("one
-    student — one team per season", `apps.teams.services`), so it is normalized
-    here: the check compares stored values directly and would otherwise let the
-    same student in twice under two spellings of the same number.
+    student — one team per season", `apps.teams.services`), so it uses
+    `UzPhoneField`, which normalizes it: the check compares stored values
+    directly and would otherwise let the same student in twice under two
+    spellings of the same number.
     """
 
     class Meta:
@@ -186,16 +184,10 @@ class MemberForm(ModelForm):
         )
         widgets = {
             "birth_date": DateInput(attrs={"type": "date"}),
-            "phone": TextInput(
-                attrs={
-                    "autocomplete": "tel",
-                    "inputmode": "tel",
-                    "placeholder": "+998 90 123 45 67",
-                }
-            ),
             "student_document": ClearableFileInput(attrs={"accept": DOCUMENT_ACCEPT}),
             "translated_document": ClearableFileInput(attrs={"accept": DOCUMENT_ACCEPT}),
         }
+        field_classes = {"phone": UzPhoneField}
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
@@ -205,12 +197,6 @@ class MemberForm(ModelForm):
         translated_field.help_text = _("Certified translation, for foreign-language documents.")
         _style(self.fields)
 
-    def clean_phone(self) -> str:
-        try:
-            return normalize_uz_phone(self.cleaned_data.get("phone", ""))
-        except ValidationError:
-            raise ValidationError(INVALID_PHONE_MESSAGE, code="invalid_phone") from None
-
 
 class CoachForm(ModelForm):
     """Coach form — at most one per team, OneToOne (FR-TEAM-003)."""
@@ -218,6 +204,11 @@ class CoachForm(ModelForm):
     class Meta:
         model = Coach
         fields = ("first_name", "last_name", "position", "institution", "phone")
+        # Ixtiyoriy maydon, lekin to'ldirilsa normallashgan holda saqlanadi.
+        field_classes = {"phone": UzPhoneField}
+        # `Coach.phone` da `verbose_name` yo'q — avtomatik "Phone" yorlig'i
+        # tarjima qilinmasdi.
+        labels = {"phone": _("Phone number")}
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)

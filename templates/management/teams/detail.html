@@ -166,7 +166,7 @@
       </div>
       <div>
         <dt class="dl-label">{% translate "Contact phone" %}</dt>
-        <dd class="dl-value">{{ team.phone|default:"—" }}</dd>
+        <dd class="dl-value">{{ team.phone|uz_phone|default:"—" }}</dd>
       </div>
       <div>
         <dt class="dl-label">{% translate "Consent confirmed" %}</dt>
@@ -211,7 +211,7 @@
             {% for member in members %}
               <tr>
                 <td class="cell-strong">{{ member.last_name }} {{ member.first_name }}</td>
-                <td class="whitespace-nowrap">{{ member.phone }}</td>
+                <td class="whitespace-nowrap">{{ member.phone|uz_phone }}</td>
                 <td>{{ member.get_study_level_display }}</td>
                 <td>{{ member.course|default:"—" }}</td>
                 <td>{{ member.is_active|yesno:yesno_labels }}</td>
@@ -270,7 +270,7 @@
         </div>
         <div>
           <dt class="dl-label">{% translate "Phone" %}</dt>
-          <dd class="dl-value">{{ coach.phone|default:"—" }}</dd>
+          <dd class="dl-value">{{ coach.phone|uz_phone|default:"—" }}</dd>
         </div>
       </dl>
     {% else %}

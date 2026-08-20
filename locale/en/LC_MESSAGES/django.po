@@ -487,6 +487,10 @@ msgstr ""
 msgid "Too many requests. Please try again later."
 msgstr ""
 
+#: templates/common/widgets/uz_phone.html:16
+msgid "Country code +998 is already filled in. Enter the remaining nine digits."
+msgstr ""
+
 #: apps/common/phone.py:28
 msgid "Enter an Uzbek phone number, for example +998 90 123 45 67."
 msgstr ""

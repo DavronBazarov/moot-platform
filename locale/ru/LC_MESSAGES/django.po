@@ -504,6 +504,10 @@ msgstr "Для аннулирования сертификата требует�
 msgid "Too many requests. Please try again later."
 msgstr "Слишком много запросов. Пожалуйста, повторите попытку позже."
 
+#: templates/common/widgets/uz_phone.html:16
+msgid "Country code +998 is already filled in. Enter the remaining nine digits."
+msgstr "Код страны +998 уже указан. Введите оставшиеся девять цифр."
+
 #: apps/common/phone.py:28
 msgid "Enter an Uzbek phone number, for example +998 90 123 45 67."
 msgstr "Введите узбекский номер телефона, например +998 90 123 45 67."

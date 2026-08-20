@@ -7,12 +7,12 @@ all. A user who forgets the password asks an administrator to reset it
 """
 
 from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
-from django.core.exceptions import ValidationError
-from django.forms import CharField, PasswordInput, TextInput
+from django.forms import CharField, PasswordInput
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.form_fields import UzPhoneField, UzPhoneInput
 from apps.common.form_styles import INPUT_CLASSES
-from apps.common.phone import INVALID_PHONE_MESSAGE, PHONE_MAX_LENGTH, normalize_uz_phone
+from apps.common.phone import PHONE_MAX_LENGTH
 
 
 class PhoneAuthenticationForm(AuthenticationForm):
@@ -20,35 +20,25 @@ class PhoneAuthenticationForm(AuthenticationForm):
 
     The field is deliberately still called `username`: both
     `AuthenticationForm.clean()` and django-axes' `AXES_USERNAME_FORM_FIELD`
-    default rely on that name. Normalization happens in `clean_username`,
+    default rely on that name. Normalization happens inside `UzPhoneField`,
     because the database stores `+998901234567` while a person may well type
-    `90 123 45 67`.
+    `90 123 45 67`. django-axes counts lockouts through
+    `apps.accounts.auth_hooks.axes_username`, which normalizes the raw POST
+    value independently — the two are not the same path and both are needed.
     """
 
-    username = CharField(
+    username = UzPhoneField(
         label=_("Phone number"),
+        # `AuthenticationForm.__init__` overwrites this from the model field
+        # (32) anyway; stating it keeps the field correct on its own.
         max_length=PHONE_MAX_LENGTH,
-        widget=TextInput(
-            attrs={
-                "autofocus": True,
-                "autocomplete": "tel",
-                "inputmode": "tel",
-                "placeholder": "+998 90 123 45 67",
-                "class": INPUT_CLASSES,
-            }
-        ),
+        widget=UzPhoneInput(attrs={"autofocus": True}),
     )
     password = CharField(
         label=_("Password"),
         strip=False,
         widget=PasswordInput(attrs={"autocomplete": "current-password", "class": INPUT_CLASSES}),
     )
-
-    def clean_username(self) -> str:
-        try:
-            return normalize_uz_phone(self.cleaned_data.get("username", ""))
-        except ValidationError:
-            raise ValidationError(INVALID_PHONE_MESSAGE, code="invalid_phone") from None
 
 
 class StyledPasswordChangeForm(PasswordChangeForm):

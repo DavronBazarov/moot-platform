@@ -15,13 +15,12 @@ from django.forms import (
     ModelForm,
     PasswordInput,
     Textarea,
-    TextInput,
 )
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
+from apps.common.form_fields import UzPhoneField
 from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
-from apps.common.phone import INVALID_PHONE_MESSAGE, normalize_uz_phone
 from apps.institutions.models import Institution
 from apps.judges.models import (
     ConflictDeclaration,
@@ -71,25 +70,16 @@ class JudgeSignupForm(ModelForm):
     class Meta:
         model = User
         fields = ("phone", "first_name", "last_name")
-        widgets = {
-            "phone": TextInput(
-                attrs={
-                    "autocomplete": "tel",
-                    "inputmode": "tel",
-                    "placeholder": "+998 90 123 45 67",
-                }
-            )
-        }
+        field_classes = {"phone": UzPhoneField}
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         _style(self.fields)
 
     def clean_phone(self) -> str:
-        try:
-            phone = normalize_uz_phone(self.cleaned_data.get("phone", ""))
-        except ValidationError:
-            raise ValidationError(INVALID_PHONE_MESSAGE, code="invalid_phone") from None
+        # `UzPhoneField` has already normalized it; only identity is left, and
+        # the lookup may compare stored values directly.
+        phone = self.cleaned_data["phone"]
         if User.objects.filter(phone=phone).exists():
             raise ValidationError(_("An account with this phone number already exists."))
         return phone

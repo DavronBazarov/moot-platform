@@ -14,7 +14,9 @@ from apps.common.phone import (
     UZ_PHONE_PATTERN,
     UzPhoneValidator,
     format_uz_phone,
+    group_uz_national,
     normalize_uz_phone,
+    uz_national_digits,
 )
 
 NORMALIZED = "+998901234567"
@@ -124,3 +126,70 @@ def test_pattern_matches_only_the_stored_form():
 
     assert re.match(UZ_PHONE_PATTERN, NORMALIZED)
     assert not re.match(UZ_PHONE_PATTERN, "998901234567")
+
+
+# -- Ko'rsatish yordamchilari (vidjet va maska uchun) --------------------------
+#
+# `uz_national_digits` — `normalize_uz_phone` ning AYNAN o'sha shartlari, lekin
+# xato bermaydi: u faqat KO'RSATISHGA qaror qiladi. Shu ikkisi bir-biridan
+# ajralib ketsa maydon ekranda bir narsani ko'rsatib, serverga boshqasini
+# yuborardi. `static/js/uz-phone.js` dagi `nationalDigits()` ham shu funksiya
+# — brauzerda test qilinmagani uchun mantiq shu yerda qulflanadi.
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "901234567",
+        "90 123 45 67",
+        "90-123-45-67",
+        "(90) 123 45 67",
+        "998901234567",
+        "998 90 123 45 67",
+        "+998901234567",
+        "+998 90 123-45-67",
+        "8 90 123 45 67",
+        "8901234567",
+        "00998901234567",
+        "  +998 90 123 45 67  ",
+        "+998(90)123.45.67",
+    ],
+)
+def test_national_digits_strips_every_accepted_country_prefix(raw):
+    """Maydonda faqat 9 ta milliy raqam turadi — qanday yozilganidan qat'i nazar."""
+    assert uz_national_digits(raw) == "901234567"
+
+
+def test_national_digits_leaves_a_nine_digit_number_alone():
+    """`998 12 34 56` — operator kodi 99 bilan haqiqiy milliy raqam, mamlakat
+    kodi emas. Uni kesish raqamni jimgina buzardi."""
+    assert uz_national_digits("998123456") == "998123456"
+    assert normalize_uz_phone("998123456") == "+998998123456"
+
+
+def test_national_digits_invents_nothing_for_a_foreign_number():
+    """Xorijiy raqam kesilmaydi ham, guruhlanmaydi ham — server uni rad etadi
+    (`test_registration_ui.py` shu xulqni himoyalaydi)."""
+    assert uz_national_digits("+7 701 123 45 67") == "77011234567"
+    with pytest.raises(ValidationError):
+        normalize_uz_phone("+7 701 123 45 67")
+
+
+@pytest.mark.parametrize("raw", ["", "   ", None, "abc"])
+def test_national_digits_never_raises(raw):
+    assert uz_national_digits(raw) == ""
+
+
+def test_group_splits_exactly_nine_digits():
+    assert group_uz_national("901234567") == "90 123 45 67"
+
+
+@pytest.mark.parametrize("digits", ["", "9012", "9012345678", "abc"])
+def test_group_returns_unreadable_input_unchanged(digits):
+    """Vidjet o'zi o'qiy olmagan qiymatga ko'rinish o'ylab topmaydi."""
+    assert group_uz_national(digits) == digits
+
+
+def test_grouped_national_number_still_normalizes():
+    """Ekranda ko'rsatilgan ko'rinish qaytib kelganda ham o'sha raqam bo'ladi."""
+    assert normalize_uz_phone(group_uz_national(uz_national_digits(NORMALIZED))) == NORMALIZED

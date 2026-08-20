@@ -118,6 +118,46 @@ def test_login_page_offers_no_self_service_reset(client):
     assert "Organizing Committee" in content
 
 
+# -- The phone box itself (apps/common/form_fields.py) ---------------------------
+
+
+def test_login_page_paints_a_country_code_that_cannot_be_deleted(client):
+    """`+998` is drawn beside the box, not inside its value — so there is
+    nothing for a person to delete, with or without JavaScript."""
+    content = client.get(reverse("accounts:login")).content.decode()
+
+    assert content.count('class="phone-prefix"') == 1
+    assert 'value="+998' not in content
+    assert 'placeholder="90 123 45 67"' in content
+    assert 'autocomplete="tel-national"' in content  # the code is a separate control
+
+
+def test_login_box_shows_only_the_national_part_after_a_wrong_password(client, user):
+    """A number the server could read comes back grouped and without the
+    country code, so the painted `+998` is never doubled on screen."""
+    response = client.post(
+        reverse("accounts:login"),
+        {"username": "+998 90 000 00 01", "password": "wrong-password"},
+    )
+    content = response.content.decode()
+
+    assert response.status_code == 200
+    assert 'value="90 000 00 01"' in content
+    assert 'value="+998' not in content
+
+
+def test_login_box_echoes_an_unreadable_number_exactly_as_typed(client, user):
+    """A value the server refused is redisplayed untouched: reshaping it would
+    hide the mistake the person has to fix."""
+    response = client.post(
+        reverse("accounts:login"), {"username": "+7 701 123 45 67", "password": PASSWORD}
+    )
+
+    assert response.status_code == 200
+    assert 'value="+7 701 123 45 67"' in response.content.decode()
+    assert client.session.get("_auth_user_id") is None
+
+
 # -- Password change (FR-AUTH-003, D7) -------------------------------------------
 
 
