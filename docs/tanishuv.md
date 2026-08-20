@@ -773,5 +773,6 @@ deyish — noto'g'ri raqam aytishdan yaxshiroq:
 | Qaysi manzil qaysi rolga ochiq | `docs/url-map.md` |
 | Uch tillilik qanday ishlaydi | `docs/i18n.md` |
 | Zaxira nusxa va tiklash | `docs/backup-restore.md` |
+| Har rol ostida o'zim sinab ko'rishim | `docs/rollar-boyicha-sinov.md` |
 | Serverga o'rnatish | `docs/deploy.md` |
 | Texnik topshiriqdan qaysi bandlarda chetlashdik va nega | `docs/tz-chetlashish.md` |

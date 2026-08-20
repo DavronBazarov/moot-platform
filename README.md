@@ -65,6 +65,8 @@ Detailed guides live under [`docs/`](docs/):
 
 - [`docs/deploy.md`](docs/deploy.md) — production deployment, environment variables, Nginx/TLS, CI
 - [`docs/backup-restore.md`](docs/backup-restore.md) — backup script, cron setup, restore procedure
+- [`docs/rollar-boyicha-sinov.md`](docs/rollar-boyicha-sinov.md) — **o'zbekcha**: build a season from
+  scratch and walk it from every seat, with copy-paste mock data for every form
 - [`docs/tanishuv.md`](docs/tanishuv.md) — **o'zbekcha**: what the platform is and a hands-on tour of a full
   season from all four seats; start here if you are new to the project
 - [`docs/admin-guide.md`](docs/admin-guide.md) — full season lifecycle walkthrough for organizers
