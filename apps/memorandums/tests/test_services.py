@@ -2,18 +2,19 @@ from datetime import timedelta
 from decimal import Decimal
 
 import pytest
-from django.core import mail
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
+from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, member_phone, next_phone
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.memorandums import services
 from apps.memorandums.models import AnonymityStatus, MemorandumStatus, Side
+from apps.notifications.models import Notification
 from apps.teams.models import Team, TeamMember, TeamStatus
 
 pytestmark = pytest.mark.django_db
@@ -28,24 +29,23 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@example.com", password="x", role=Roles.ADMIN)
+    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
 
 
 @pytest.fixture
 def team(season):
-    rep = User.objects.create_user(email="rep@example.com", password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
     uni = Institution.get_or_create_by_name("Tashkent State University of Law")
     team = Team.objects.create(
         season=season,
         name="Digital Eagles",
         representative_user=rep,
-        contact_email="rep@example.com",
         institution=uni,
         status=TeamStatus.APPROVED,
         anonymous_code=CODE,
     )
     TeamMember.objects.create(
-        team=team, first_name="Aziz", last_name="Karimov", email="aziz@example.com"
+        team=team, first_name="Aziz", last_name="Karimov", phone=member_phone()
     )
     return team
 
@@ -101,7 +101,9 @@ def test_upload_on_time(team, admin, monkeypatch):
     assert version.is_active
     assert memorandum.active_version == version
     assert memorandum.anonymity_status == AnonymityStatus.PASSED
-    assert any("Memorandum received" in m.subject for m in mail.outbox)
+    assert Notification.objects.filter(
+        user=team.representative_user, title__icontains="Memorandum received"
+    ).exists()
 
 
 def test_reupload_increments_version(team):
@@ -149,10 +151,8 @@ def test_wrong_extension_rejected(team):
 
 
 def test_unapproved_team_blocked(season):
-    rep = User.objects.create_user(email="d@example.com", password="x", role=Roles.TEAM)
-    draft = Team.objects.create(
-        season=season, name="Draft", representative_user=rep, contact_email="d@example.com"
-    )
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+    draft = Team.objects.create(season=season, name="Draft", representative_user=rep)
     with pytest.raises(ValidationError, match="approved"):
         services.get_or_create_memorandum(draft, Side.CLAIMANT)
 
@@ -216,7 +216,7 @@ def test_penalty_override_requires_reason(team, admin):
 
 def test_extend_deadline_for_all_notifies_teams(team, admin):
     deadline = set_deadline(team.season, -30)
-    mail.outbox.clear()
+    Notification.objects.all().delete()
     new_end = timezone.now() + timedelta(hours=6)
     services.extend_deadline_for_all(
         team.season,
@@ -228,7 +228,7 @@ def test_extend_deadline_for_all_notifies_teams(team, admin):
     deadline.refresh_from_db()
     assert deadline.ends_at == new_end
     assert AuditLog.objects.filter(action="deadline.extended_for_all").exists()
-    assert len(mail.outbox) == 1  # bitta approved jamoa
+    assert Notification.objects.count() == 1  # bitta approved jamoa
 
 
 # -- Metadata tekshiruvi -------------------------------------------------------

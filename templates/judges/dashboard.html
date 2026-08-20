@@ -12,13 +12,13 @@
       <div class="flex items-start gap-4">
         <span class="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-xl
                      bg-gradient-primary text-xl font-extrabold text-white">
-          {{ profile.user.email|first|upper }}
+          {{ profile.user.display_name|first|upper }}
         </span>
         <div class="min-w-0">
           {% if season %}<p class="eyebrow">{{ season.name }}</p>{% endif %}
           <h1 class="page-title {% if season %}mt-1{% endif %}">{% translate "Judge dashboard" %}</h1>
           <p class="mt-2 flex items-center gap-2 break-all text-sm font-semibold text-gray-500">
-            {% icon "mail" "h-5 w-5 flex-shrink-0 text-gray-400" %}{{ profile.user.email }}
+            {% icon "phone" "h-5 w-5 flex-shrink-0 text-gray-400" %}{{ profile.user.phone_display }}
           </p>
         </div>
       </div>

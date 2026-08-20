@@ -21,7 +21,7 @@ TDYU uchun "International Digital Law Moot" xalqaro tanlovining rasmiy elektron 
 
 Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir app = bir agent, fayl to'qnashuvisiz), faza oxirida barrier → migratsiya tekshiruvi + pytest + adversarial code-review (Opus verify). Fazalar ketma-ket — shoshilmasdan, har faza tasdiqlangach keyingisiga o'tiladi.
 
-## Vazifalar (100 ta, 12 faza)
+## Vazifalar (112 ta, 13 faza)
 
 ### F0 — Poydevor (1–8) [ketma-ket, keyin 5–8 parallel]
 - [ ] **1.** GitHub private repo `moot-platform` + lokal klon `/home/dev1/moot-platform`
@@ -147,14 +147,35 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 - [x] **99.** LAN deploy `:8350` + seed data + demo mavsum
 - [x] **100.** Hujjatlar: README, deploy/backup yo'riqnoma, admin/hakam/jamoa qo'llanmalari + 25 ta qabul mezoni checklist (§25, §30)
 
+### F12 — Email → telefon: identifikator almashtirish (101–112)
+
+TZ dan chetlashish. Buyurtmachi qarori: ro'yxatdan o'tish sodda bo'lsin, email
+loyihadan **butunlay** olib tashlansin. Rasmiy qayd: `docs/tz-chetlashish.md`
+(FR-AUTH-001/002/003, FR-NOT-001, FR-TEAM-005 + `Team.contact_email`,
+`TeamMember.email`, `Coach.email`, `Certificate.recipient_email` maydonlari).
+Yagona istisno — `SiteSetting.contact_email` (tashkilotning ochiq rekviziti).
+
+- [ ] **101.** `apps/common/phone.py` — yagona normalizatsiya nuqtasi (`normalize_uz_phone`, `UzPhoneValidator`, `format_uz_phone`) + testlar
+- [ ] **102.** `User.phone` (`USERNAME_FIELD`, `unique`, DB `CheckConstraint`), `email`/`email_verified_at` o'chadi + migratsiyalar
+- [ ] **103.** django-axes `AXES_USERNAME_CALLABLE` — cheklov normalizatsiyadan keyingi raqam bo'yicha hisoblanadi (FR-AUTH-006 buzilmasin)
+- [ ] **104.** Kirish va ro'yxatdan o'tish formalari telefonga o'tadi; email tasdiqlash to'sig'i olib tashlanadi — foydalanuvchi darhol kabinetga kiradi (FR-AUTH-002 bekor)
+- [ ] **105.** `/accounts/password/` — foydalanuvchi o'z parolini o'zgartiradi (loyihada umuman yo'q edi)
+- [ ] **106.** `/management/users/` + administrator parol tiklashi (sabab majburiy, audit, bir martalik parol, axes blokini tozalash, imtiyoz oshirishga qarshi tekshiruv) (FR-AUTH-003 o'rniga) **+ hisobni bloklash/blokdan chiqarish — FR-AUTH-005 shu paytgacha umuman bajarilmagan edi**
+- [ ] **107.** Email infratuzilmasini olib tashlash: `EmailLog`, `send_email_task`, `/management/emails/`, `EMAIL_*` sozlamalari, mailpit, `templates/emails/`
+- [ ] **108.** FR-NOT-001 dagi ochiq bo'shliqlarni yopish: "raund jadvali e'lon qilindi/o'zgardi" va "sertifikat tayyor" bildirishnomalari (`docs/tz-chetlashish.md` §5.2)
+- [ ] **109.** Aloqa maydonlari: `TeamMember.email` → `phone`, `Team.contact_email`/`Coach.email`/`Certificate.recipient_email` o'chadi; `JudgeProfile.phone` dublikati olib tashlanadi
+- [ ] **110.** FR-TEAM-005 takroriylik tekshiruvi telefon bo'yicha (normalizatsiyadan keyin) + sertifikat qidiruvi `recipient_reference` orqali
+- [ ] **111.** Seed, hisobotlar, shablonlar va 439 testni telefonga o'tkazish (`apps/common/tests/helpers.py` — yagona `make_user` manbai)
+- [ ] **112.** Hujjatlar: `docs/tz-chetlashish.md` (YANGI), CLAUDE.md, README, url-map, deploy, jamoa/hakam/admin qo'llanmalari, qabul checklisti (21-mezon qayta ta'riflandi + 26-band), `docs/tanishuv.md`
+
 ## Verifikatsiya
 
 - Har faza oxirida: `pytest` + `makemigrations --check` + Opus code-review (adversarial verify)
 - F11 yakunida TZ §24.5 E2E senariysi jonli muhitda qo'lda o'tkaziladi: mavsum→registratsiya→shifr→fabula→memorandum→taqsimot→baholash→raundlar→natija→sertifikat
-- Qabul: TZ §25 dagi 25 mezon bo'yicha checklist
+- Qabul: TZ §25 dagi 25 mezon bo'yicha checklist + 26-band (administrator parol tiklashi). 21-mezon boshqacha tekshiriladi — `docs/tz-chetlashish.md` §7
 
 ## Eslatmalar
 
-- TZ §26 dagi "MVP emas" ro'yxatiga kirmaymiz (SPA, WebSocket, chat, to'lov, SMS...)
+- TZ §26 dagi "MVP emas" ro'yxatiga kirmaymiz (SPA, WebSocket, chat, to'lov, SMS...). SMS qamrovdan tashqarida bo'lgani uchun telefon raqami TASDIQLANMAYDI — u faqat identifikator (`docs/tz-chetlashish.md` §4.2)
 - Nizom ustuvorligi: TZ ziddiyatida Nizom qoidasi olinadi
 - Har fazadan keyin GitHub'ga push + qisqa hisobot; xohlasangiz fazalararo pauza qilamiz ("shoshmasdan")

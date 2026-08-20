@@ -8,17 +8,18 @@ into it. Read-only aggregation lives in `apps.judges.selectors`.
 from typing import Any
 
 from django.contrib import messages
+from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
 from django.utils.translation import gettext as _
 from django.views import View
 from django.views.generic import FormView, TemplateView
 
 from apps.accounts.models import Roles
-from apps.accounts.services import send_verification_email
 from apps.common.badges import badge
 from apps.competitions.selectors import get_current_season
 from apps.judges import services
@@ -38,6 +39,7 @@ from apps.judges.models import (
     JudgeProfile,
     JudgeStatus,
 )
+from apps.notifications.services import ACCOUNT, notify_user
 
 EDITABLE_STATUSES = (JudgeStatus.DRAFT,)
 
@@ -56,7 +58,7 @@ DEFAULT_BADGE_CLASS = badge("gray")
 
 
 class JudgeSignupView(FormView):
-    """Public sign-up for a judge (FR-JUD-001, FR-AUTH-002)."""
+    """Public sign-up for a judge (FR-JUD-001)."""
 
     template_name = "judges/signup.html"
     form_class = JudgeSignupForm
@@ -64,23 +66,37 @@ class JudgeSignupView(FormView):
     def form_valid(self, form: JudgeSignupForm) -> HttpResponse:
         user = form.save()
         JudgeProfile.objects.create(user=user)
-        send_verification_email(user, self.request)
-        return render(self.request, "judges/signup_done.html", {"user": user})
+        # No verification step (FR-AUTH-002 dropped, docs/tz-chetlashish.md):
+        # the judge lands in the cabinet immediately and the application is
+        # moderated by hand afterwards.
+        # `backend=` is required: AUTHENTICATION_BACKENDS holds two backends
+        # (axes + ModelBackend) and `login()` cannot pick one on its own.
+        login(self.request, user, backend="django.contrib.auth.backends.ModelBackend")
+        notify_user(
+            user,
+            _("Welcome to the International Digital Law Moot"),
+            _("Your account has been created. Complete your judge profile here."),
+            url=reverse("judges:dashboard"),
+            notification_type=ACCOUNT,
+        )
+        messages.success(self.request, _("Your account has been created."))
+        return redirect("judges:dashboard")
 
 
 # -- Cabinet access control -----------------------------------------------------
 
 
 class JudgeRequiredMixin(LoginRequiredMixin):
-    """CBV mixin: only verified judges may access `/judge/*` views.
+    """CBV mixin: only judges may access `/judge/*` views.
 
     - Anonymous users are redirected to login (standard `LoginRequiredMixin`).
     - Authenticated users with a role other than `Roles.JUDGE` get a 403 (permission
       checks always happen server-side — TZ security invariant #3).
-    - Authenticated `JUDGE` users whose email is not verified see a dedicated page
-      instead of a 403, since this is an expected, self-resolving state.
     - On success, `self.profile` is set to the caller's `JudgeProfile`, created on
       the fly if it is somehow missing (it is normally created at sign-up time).
+
+    There is no verification gate: the identifier is a phone number and no
+    confirmation channel exists (`docs/tz-chetlashish.md`).
     """
 
     def _judge_guard(self, request: HttpRequest) -> HttpResponse | None:
@@ -88,8 +104,6 @@ class JudgeRequiredMixin(LoginRequiredMixin):
             return self.handle_no_permission()
         if request.user.role != Roles.JUDGE:
             raise PermissionDenied
-        if not request.user.email_verified:
-            return render(request, "judges/verify_required.html", status=403)
         self.profile, __ = JudgeProfile.objects.get_or_create(user=request.user)
         return None
 

@@ -215,7 +215,7 @@ def assign_round_judges(oral_round: OralRound, actor, request=None) -> list:
             actor=actor,
             action="rounds.judges_assigned",
             obj=oral_round,
-            after={"judges": [j.user.email for j in picked]},
+            after={"judges": [j.user.phone for j in picked]},
             request=request,
         )
     return created

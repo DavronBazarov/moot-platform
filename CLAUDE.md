@@ -2,7 +2,7 @@
 
 TDYU "International Digital Law Moot" xalqaro tanlovining rasmiy platformasi.
 Manba hujjatlar ustuvorligi: **Nizom > TZ (`/home/dev1/international_digital_law_moot_texnik_topshiriq (1).md`) > PLAN.md**.
-Reja va progress: `PLAN.md` (100 vazifa, 12 faza) — vazifa bajarilganda checkboxni `[x]` qil.
+Reja va progress: `PLAN.md` (112 vazifa, 13 faza) — vazifa bajarilganda checkboxni `[x]` qil.
 
 ## Qat'iy stack (o'zgartirilmaydi)
 
@@ -25,6 +25,29 @@ Reja va progress: `PLAN.md` (100 vazifa, 12 faza) — vazifa bajarilganda checkb
 - Qatlamlar: views (HTTP) → services (biznes amallar) → selectors (murakkab o'qish) → models. **Biznes logika view yoki template ichida yozilmaydi**
 - Barcha hisob-kitoblar serverda, `Decimal` bilan; frontenddan kelgan jami/reytingga ishonilmaydi (§10.18-19)
 - PK: UUID. Sanalar: timezone-aware, default `Asia/Tashkent`. Ballar: `DecimalField`
+
+## Identifikator va xabar kanali (TZ dan chetlashish)
+
+- **Foydalanuvchi identifikatori — telefon raqami**, email emas.
+  `USERNAME_FIELD = "phone"`, bazada doim `+998XXXXXXXXX` (13 belgi) —
+  buni `User` dagi `CheckConstraint` kafolatlaydi, `max_length` esa 32
+  (foydalanuvchi probel/defis bilan yozgan xom qiymat formaga sig'ishi kerak).
+- **Yagona normalizatsiya nuqtasi — `apps/common/phone.py`**
+  (`normalize_uz_phone`, `uz_phone_validator`, `format_uz_phone`).
+  Forma, menejer, django-axes hook'i — hammasi aynan shu funksiyani chaqiradi.
+  Boshqa joyda raqamni "qo'lda" tozalash TAQIQLANADI: bitta joy chetlab
+  o'tsa kirish jimgina uzilib qoladi.
+- **Loyihada email YO'Q.** Xat yuborilmaydi, `EmailLog` yo'q, SMTP sozlamasi
+  yo'q. Yagona xabar kanali — `Notification` (`notify_user`, FR-NOT-002).
+  Yangi hodisa qo'shsang, unga `notify_user` chaqiruvi ham qo'sh.
+  Yagona istisno — `SiteSetting.contact_email`: bu tashkilotning ochiq
+  aloqa rekviziti, foydalanuvchi identifikatori emas.
+- Email tasdiqlash va o'z-o'zidan parol tiklash **yo'q**: parolni administrator
+  `/management/users/<pk>/reset-password/` orqali tiklaydi, foydalanuvchi esa
+  `/accounts/password/` da o'zgartiradi.
+- **Chetlashishlar rasmiy qayd:** `docs/tz-chetlashish.md` — TZ ning qaysi
+  bandi o'zgardi, nega va qanday xavf qabul qilindi. Autentifikatsiya,
+  bildirishnoma yoki aloqa maydonlariga tegadigan har o'zgarishda uni yangila.
 
 ## Xavfsizlik invariantlari (har o'zgarishda tekshir)
 
@@ -74,7 +97,7 @@ Reja va progress: `PLAN.md` (100 vazifa, 12 faza) — vazifa bajarilganda checkb
 
 ## Buyruqlar
 
-- `make up` — dev muhitni ko'tarish (web :8350, mailpit UI :8351)
+- `make up` — dev muhitni ko'tarish (web :8350)
 - `make check` — ruff + format + migration check + pytest (docker ichida)
 - `make test` — faqat pytest
 - `make sh` — web konteyner shell

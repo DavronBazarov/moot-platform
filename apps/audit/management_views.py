@@ -43,13 +43,13 @@ def _pretty_json(data: dict | None) -> str | None:
 
 
 class AuditLogListView(SearchableListView):
-    """`management/audit/` — search actor email/object_id/action, filter
+    """`management/audit/` — search actor phone/object_id/action, filter
     `?action=` (populated from distinct actions) and `?object_type=`."""
 
     model = AuditLog
     template_name = "management/audit/list.html"
     context_object_name = "audit_logs"
-    search_fields = ("actor__email", "object_id", "action")
+    search_fields = ("actor__phone", "object_id", "action")
 
     def get_queryset(self) -> QuerySet[AuditLog]:
         queryset = super().get_queryset().select_related("actor")

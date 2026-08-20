@@ -30,7 +30,7 @@
       <dl class="dl">
         <div>
           <dt class="dl-label">{% translate "Phone" %}</dt>
-          <dd class="dl-value">{{ profile.phone|default:"—" }}</dd>
+          <dd class="dl-value">{{ profile.user.phone_display }}</dd>
         </div>
         <div>
           <dt class="dl-label">{% translate "Organization" %}</dt>

@@ -15,6 +15,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import REP_PREFIX, next_phone
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
@@ -44,15 +45,13 @@ def season():
     return create_season_with_defaults(name="S26", year=2026, slug="s26", is_current=True)
 
 
-def _make_team(season, *, email: str, code: str, name: str, status=TeamStatus.APPROVED) -> Team:
-    rep = User.objects.create_user(email=email, password=PASSWORD, role=Roles.TEAM)
-    rep.mark_email_verified()
+def _make_team(season, *, code: str, name: str, status=TeamStatus.APPROVED) -> Team:
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
     uni = Institution.get_or_create_by_name(f"University of {name}")
     return Team.objects.create(
         season=season,
         name=name,
         representative_user=rep,
-        contact_email=email,
         institution=uni,
         status=status,
         anonymous_code=code,
@@ -61,7 +60,7 @@ def _make_team(season, *, email: str, code: str, name: str, status=TeamStatus.AP
 
 @pytest.fixture
 def team(season):
-    return _make_team(season, email="rep-a@example.com", code=CODE_A, name="Eagles")
+    return _make_team(season, code=CODE_A, name="Eagles")
 
 
 @pytest.fixture
@@ -92,7 +91,6 @@ def docx(code=CODE_A, name=None):
 def test_overview_requires_approved_team(client, season):
     team = _make_team(
         season,
-        email="rep-draft@example.com",
         code="IDL-2026-C0003",
         name="Draft",
         status=TeamStatus.SUBMITTED,
@@ -255,8 +253,8 @@ def test_ai_declaration_create_and_update(client, logged_in):
 
 
 def test_two_teams_upload_independently_under_the_same_url(client, season):
-    team_a = _make_team(season, email="rep-a2@example.com", code=CODE_A, name="Eagles2")
-    team_b = _make_team(season, email="rep-b@example.com", code=CODE_B, name="Falcons")
+    team_a = _make_team(season, code=CODE_A, name="Eagles2")
+    team_b = _make_team(season, code=CODE_B, name="Falcons")
     set_deadline(season, 60)
 
     client.force_login(team_a.representative_user)
@@ -285,8 +283,8 @@ def test_two_teams_upload_independently_under_the_same_url(client, season):
 
 
 def test_foreign_team_cannot_download_another_teams_version(client, season):
-    team_a = _make_team(season, email="rep-a3@example.com", code=CODE_A, name="Eagles3")
-    team_b = _make_team(season, email="rep-b2@example.com", code=CODE_B, name="Falcons2")
+    team_a = _make_team(season, code=CODE_A, name="Eagles3")
+    team_b = _make_team(season, code=CODE_B, name="Falcons2")
     set_deadline(season, 60)
 
     client.force_login(team_a.representative_user)

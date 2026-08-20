@@ -14,6 +14,7 @@ import pytest
 from django.urls import reverse
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import member_phone, phone_for_role
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.teams import services as team_services
@@ -30,8 +31,8 @@ pytestmark = [
 PASSWORD = "correct-horse-battery"
 
 
-def _make_user(role: str, email: str) -> User:
-    return User.objects.create_user(email=email, password=PASSWORD, role=role)
+def _make_user(role: str) -> User:
+    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
 
 
 @pytest.fixture
@@ -41,28 +42,26 @@ def season():
 
 @pytest.fixture
 def admin(client) -> User:
-    user = _make_user(Roles.ADMIN, "admin@example.com")
+    user = _make_user(Roles.ADMIN)
     client.force_login(user)
     return user
 
 
-def make_submitted_team(season, name: str = "Team Alpha", email: str = "rep@example.com") -> Team:
+def make_submitted_team(season, name: str = "Team Alpha") -> Team:
     """Draft team with 2 consented members, submitted (TZ FR-TEAM-001..002)."""
-    rep = _make_user(Roles.TEAM, email)
+    rep = _make_user(Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name=name,
         representative_user=rep,
-        contact_email=email,
         consent_confirmed=True,
     )
-    slug = name.lower().replace(" ", "")
     for i in range(2):
         TeamMember.objects.create(
             team=team,
             first_name=f"Name{i}",
             last_name=f"Surname{i}",
-            email=f"{slug}-student{i}@example.com",
+            phone=member_phone(),
         )
     team_services.submit_team(team, actor=rep)
     return team
@@ -81,7 +80,7 @@ def test_admin_sees_team_list(client, admin, season):
 
 
 def test_team_role_forbidden_on_list(client):
-    team_user = _make_user(Roles.TEAM, "team@example.com")
+    team_user = _make_user(Roles.TEAM)
     client.force_login(team_user)
 
     response = client.get(reverse("teams_mgmt:list"))
@@ -91,7 +90,7 @@ def test_team_role_forbidden_on_list(client):
 
 def test_team_role_forbidden_on_detail(client, season):
     team = make_submitted_team(season)
-    other = _make_user(Roles.TEAM, "other@example.com")
+    other = _make_user(Roles.TEAM)
     client.force_login(other)
 
     response = client.get(reverse("teams_mgmt:detail", args=[team.pk]))
@@ -213,7 +212,7 @@ def test_code_override_without_reason_errors(client, admin, season):
 
 def test_detail_page_renders_members_coach_and_change_requests(client, admin, season):
     team = make_submitted_team(season)
-    Coach.objects.create(team=team, first_name="Jane", last_name="Doe", email="coach@example.com")
+    Coach.objects.create(team=team, first_name="Jane", last_name="Doe")
     TeamChangeRequest.objects.create(
         team=team, requested_by=team.representative_user, description="Swap a member"
     )

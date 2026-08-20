@@ -22,6 +22,13 @@ from apps.accounts.models import Roles, User
 from apps.certificates import services
 from apps.certificates.models import Certificate, CertificateType
 from apps.certificates.tasks import bulk_generate_certificates
+from apps.common.tests.helpers import (
+    ADMIN_PREFIX,
+    JUDGE_PREFIX,
+    REP_PREFIX,
+    member_phone,
+    next_phone,
+)
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import JudgeProfile, JudgeStatus
 from apps.teams.models import Coach, Team, TeamMember, TeamStatus
@@ -38,18 +45,19 @@ def season():
 
 @pytest.fixture
 def admin(client) -> User:
-    user = User.objects.create_user(email="admin@example.com", password=PASSWORD, role=Roles.ADMIN)
+    user = User.objects.create_user(
+        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+    )
     client.force_login(user)
     return user
 
 
 def make_team(season, idx: int = 1) -> Team:
-    rep = User.objects.create_user(email=f"rep{idx}@e.com", password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=f"Team {idx}",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code=f"IDL-2026-A{idx:04d}",
     )
@@ -60,7 +68,7 @@ def make_team(season, idx: int = 1) -> Team:
 
 def test_team_role_forbidden(client, season):
     team_user = User.objects.create_user(
-        email="team@example.com", password=PASSWORD, role=Roles.TEAM
+        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 
@@ -79,7 +87,6 @@ def test_generate_view_creates_pdf_row(client, admin, season):
             "season": str(season.pk),
             "recipient_type": CertificateType.PARTICIPANT,
             "recipient_name": "Aziz Karimov",
-            "recipient_email": "",
             "recipient_reference": "",
             "team_or_institution": "IDL-2026-A0001",
             "award_title": "",
@@ -121,7 +128,7 @@ def test_revoke_view(client, admin, season):
 def test_bulk_generate_view_starts_background_task(client, admin, season):
     team = make_team(season, 1)
     TeamMember.objects.create(
-        team=team, first_name="Aziz", last_name="Karimov", email="aziz@example.com"
+        team=team, first_name="Aziz", last_name="Karimov", phone=member_phone()
     )
 
     response = client.post(
@@ -140,14 +147,14 @@ def test_bulk_generate_view_starts_background_task(client, admin, season):
 def test_bulk_generate_certificates_task(admin, season):
     team = make_team(season, 1)
     TeamMember.objects.create(
-        team=team, first_name="Aziz", last_name="Karimov", email="aziz@example.com"
+        team=team, first_name="Aziz", last_name="Karimov", phone=member_phone()
     )
     TeamMember.objects.create(
-        team=team, first_name="Malika", last_name="Yusupova", email="malika@example.com"
+        team=team, first_name="Malika", last_name="Yusupova", phone=member_phone()
     )
-    Coach.objects.create(team=team, first_name="Coach", last_name="Rustamov", email="coach@e.com")
+    Coach.objects.create(team=team, first_name="Coach", last_name="Rustamov")
     judge_user = User.objects.create_user(
-        email="judge1@example.com", password=PASSWORD, role=Roles.JUDGE
+        phone=next_phone(JUDGE_PREFIX), password=PASSWORD, role=Roles.JUDGE
     )
     JudgeProfile.objects.create(user=judge_user, status=JudgeStatus.APPROVED)
 
@@ -171,7 +178,7 @@ def test_bulk_generate_certificates_task(admin, season):
 def test_bulk_generate_reissues_after_revoke(admin, season):
     team = make_team(season, 1)
     TeamMember.objects.create(
-        team=team, first_name="Aziz", last_name="Karimov", email="aziz@example.com"
+        team=team, first_name="Aziz", last_name="Karimov", phone=member_phone()
     )
 
     bulk_generate_certificates.delay(season_id=str(season.pk), actor_id=str(admin.pk)).get()

@@ -27,7 +27,8 @@ class JudgeProfile(BaseModel):
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="judge_profile"
     )
-    phone = models.CharField(max_length=50, blank=True)
+    # D4: hakamning raqami — `judge.user.phone`. Bu yerda ikkinchi nusxa
+    # saqlanmaydi, aks holda ikki qiymat vaqt o'tib ajralib ketardi.
     organization = models.CharField(max_length=255, blank=True)
     position = models.CharField(max_length=255, blank=True)
     country = models.CharField(max_length=100, blank=True)
@@ -53,7 +54,7 @@ class JudgeProfile(BaseModel):
         ordering = ["-created_at"]
 
     def __str__(self) -> str:
-        return f"Judge {self.user.email}"
+        return f"Judge {self.user}"
 
 
 class ExpertiseArea(models.TextChoices):

@@ -378,18 +378,19 @@ class RoundJudgeRemoveView(ManagementRoleMixin, View):
             RoundJudge.objects.select_related("oral_round", "judge__user"), pk=pk
         )
         round_pk = round_judge.oral_round_id
-        judge_email = round_judge.judge.user.email
+        judge_phone = round_judge.judge.user.phone
+        judge_phone_display = round_judge.judge.user.phone_display
         log_action(
             actor=request.user,
             action="rounds.judge_removed",
             obj=round_judge.oral_round,
-            after={"judge": judge_email},
+            after={"judge": judge_phone},
             request=request,
         )
         round_judge.delete()
         messages.success(
             request,
-            _("Removed judge %(email)s from the round.") % {"email": judge_email},
+            _("Removed judge %(phone)s from the round.") % {"phone": judge_phone_display},
         )
         return redirect("rounds_mgmt:round", pk=round_pk)
 

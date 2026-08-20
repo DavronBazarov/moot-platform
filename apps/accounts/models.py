@@ -1,10 +1,15 @@
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.db import models
-from django.utils import timezone
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.managers import UserManager
 from apps.common.models import UUIDModel
+from apps.common.phone import (
+    PHONE_MAX_LENGTH,
+    UZ_PHONE_PATTERN,
+    format_uz_phone,
+    uz_phone_validator,
+)
 
 
 class Roles(models.TextChoices):
@@ -20,32 +25,69 @@ class Roles(models.TextChoices):
 
 
 class User(UUIDModel, AbstractBaseUser, PermissionsMixin):
-    email = models.EmailField(unique=True)
+    """Foydalanuvchi identifikatori — TELEFON RAQAMI (email emas).
+
+    TZ dan chetlashish (hujjat: `docs/tz-chetlashish.md`): FR-AUTH-001 email
+    o'rniga telefon, FR-AUTH-002 (email tasdiqlash) bekor, FR-AUTH-003 parolni
+    administrator tiklaydi. Telefon TASDIQLANMAYDI — SMS TZ §11 da qamrovga
+    kirmaydi; ariza baribir qo'lda moderatsiyadan o'tadi.
+
+    `max_length` ATAYLAB 32 (13 emas): `AuthenticationForm.__init__` kirish
+    maydonining `maxlength` atributini AYNAN shu qiymatdan oladi, 13 bo'lsa
+    `+998 90 123 45 67` (17 belgi) brauzerda yozib bo'lmas edi.
+    """
+
+    phone = models.CharField(
+        _("phone number"),
+        max_length=PHONE_MAX_LENGTH,
+        unique=True,
+        validators=[uz_phone_validator],
+    )
     first_name = models.CharField(max_length=150, blank=True)
     last_name = models.CharField(max_length=150, blank=True)
     role = models.CharField(max_length=20, choices=Roles.choices)
 
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
-    email_verified_at = models.DateTimeField(null=True, blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
     objects = UserManager()
 
-    USERNAME_FIELD = "email"
+    USERNAME_FIELD = "phone"
     REQUIRED_FIELDS = []
 
     class Meta:
-        ordering = ["email"]
+        ordering = ["phone"]
+        constraints = [
+            # "Bazada bitta normal ko'rinish" — bu invariantni max_length emas,
+            # aynan shu cheklov kafolatlaydi (ORM'ni chetlab o'tgan yozuv ham).
+            models.CheckConstraint(
+                condition=models.Q(phone__regex=UZ_PHONE_PATTERN),
+                name="user_phone_is_normalized_uz",
+            )
+        ]
 
-    def __str__(self):
-        return self.email
+    def __str__(self) -> str:
+        return self.phone
+
+    def get_full_name(self) -> str:
+        """`AbstractBaseUser` da yo'q — o'zimiz beramiz (django-admin ham ishlatadi)."""
+        return f"{self.first_name} {self.last_name}".strip()
+
+    def get_short_name(self) -> str:
+        return self.first_name or self.phone
 
     @property
-    def email_verified(self) -> bool:
-        return self.email_verified_at is not None
+    def display_name(self) -> str:
+        """Ekranda ko'rinadigan nom. Telefon — identifikator, lekin `+` bilan
+        boshlangan raqam sarlavha sifatida ma'nosiz, shuning uchun F.I.Sh. ustun."""
+        return self.get_full_name() or self.phone_display
+
+    @property
+    def phone_display(self) -> str:
+        return format_uz_phone(self.phone)
 
     @property
     def is_management_staff(self) -> bool:
@@ -64,7 +106,3 @@ class User(UUIDModel, AbstractBaseUser, PermissionsMixin):
         shuning uchun oddiy administrator emas, faqat superadministrator.
         """
         return self.is_superuser or self.role == Roles.SUPERADMIN
-
-    def mark_email_verified(self):
-        self.email_verified_at = timezone.now()
-        self.save(update_fields=["email_verified_at", "updated_at"])

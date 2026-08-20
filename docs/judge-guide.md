@@ -1,16 +1,27 @@
 # Judge guide
 
-## 1. Register and verify your email
+## 1. Register
 
-Go to **`/register/judge/`** to create your account (email + password). A verification link is
-emailed to you (`/accounts/verify-email/<token>/`) — you must click it before your application can
-be reviewed. If you ever lose access, use **`/accounts/password-reset/`**.
+Go to **`/register/judge/`** to create your account (**phone number** + password). Write the number
+however you normally would — `90 123 45 67`, `+998 90 123-45-67`, `998901234567` all work; it is
+stored in one canonical form. Only Uzbek (`+998`) numbers are accepted; if you are based abroad,
+contact the organizing committee and an administrator will open the account for you.
+
+There is nothing to confirm and no link to click — **you are signed in immediately** and land in
+your cabinet. Your account is not your accreditation: the application itself is reviewed by hand
+(step 3).
+
+**If you forget your password:** the platform sends no email, so there is no self-service reset.
+Contact the organizing committee (the phone number is on the login page) and an administrator will
+issue you a temporary password. Change it right away at **`/accounts/password/`**.
 
 ## 2. Complete your profile and documents
 
 Log in and go to your dashboard at **`/judge/`**. Before submitting, fill in:
 
-- **`/judge/profile/`** — your professional profile.
+- **`/judge/profile/`** — your professional profile (organization, position, country, experience,
+  biography, languages). Your phone number is **not** here: it is your login identifier and is held
+  on the account itself.
 - **`/judge/expertise/`** — areas of legal expertise (add/remove entries).
 - **`/judge/documents/`** — upload at least one supporting document (CV, diploma, or certificate).
   **At least one document is required before you can submit** — the system will reject submission
@@ -22,7 +33,8 @@ Log in and go to your dashboard at **`/judge/`**. Before submitting, fill in:
 
 Once your profile is complete, go to **`/judge/submit/`**. This moves your application from `Draft`
 to `Submitted`. The organizing committee then moves it to `Under Review` and finally `Approved` or
-`Rejected` — you'll get an email and an in-cabinet notification (`/notifications/`) at each step. If
+`Rejected` — you'll get an in-cabinet notification (`/notifications/`) at each step; that is the
+only channel, so check it regularly, nothing is sent outside the platform. If
 approved, an administrator also sets your workload caps (maximum written assignments and maximum
 oral rounds) — you cannot be assigned more than these limits.
 

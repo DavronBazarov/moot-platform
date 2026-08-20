@@ -3,6 +3,7 @@ from django.core.exceptions import ValidationError
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
+from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.models import SeasonStatus
 from apps.competitions.services import archive_season, create_season_with_defaults
 from apps.teams.models import Team, TeamStatus
@@ -13,19 +14,18 @@ pytestmark = pytest.mark.django_db
 
 def test_archive_season_read_only():
     season = create_season_with_defaults(name="Old", year=2025, slug="old", is_current=True)
-    admin = User.objects.create_user(email="a@e.com", password="x", role=Roles.ADMIN)
+    admin = User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
     archive_season(season, actor=admin)
     season.refresh_from_db()
     assert season.status == SeasonStatus.ARCHIVED
     assert not season.is_current
     assert AuditLog.objects.filter(action="season.archived").exists()
 
-    rep = User.objects.create_user(email="rep@e.com", password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name="Late Team",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.DRAFT,
         consent_confirmed=True,
     )

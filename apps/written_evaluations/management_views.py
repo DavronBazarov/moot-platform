@@ -126,7 +126,7 @@ class AssignmentListView(ManagementRoleMixin, ListView):
             JudgeProfile.objects.filter(written_assignments__memorandum__season=season)
             .select_related("user")
             .distinct()
-            .order_by("user__email")
+            .order_by("user__phone")
             if season is not None
             else JudgeProfile.objects.none()
         )

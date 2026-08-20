@@ -47,7 +47,8 @@ class Certificate(BaseModel):
     season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="certificates")
     recipient_type = models.CharField(max_length=20, choices=CertificateType.choices)
     recipient_name = models.CharField(max_length=255)
-    recipient_email = models.EmailField(blank=True)
+    # Email loyihadan olib tashlangan — qabul qiluvchini `recipient_reference`
+    # (TeamMember/Judge/Coach ID) aniqlaydi, sertifikat esa kabinetdan olinadi.
     recipient_reference = models.CharField(
         max_length=64, blank=True, help_text=_("TeamMember/Judge/Coach ID (optional)")
     )

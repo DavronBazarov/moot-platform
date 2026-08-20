@@ -5,8 +5,14 @@ actually happen, using the real routes under `/management/...`. Every action des
 also written to the audit log (`/management/audit/`) when it changes state. All `/management/...`
 routes require `role=admin` or `role=superadmin` (or Django superuser).
 
-See also: `docs/business-formulas.md` for the exact math behind penalties/scores/ranking, and
-`docs/url-map.md` for the full route table.
+See also: `docs/business-formulas.md` for the exact math behind penalties/scores/ranking,
+`docs/url-map.md` for the full route table, and `docs/tz-chetlashish.md` for the deviations from the
+technical specification that shape this guide.
+
+> **The platform sends no email.** Users log in with a phone number (`+998XXXXXXXXX`) and every
+> message described below is delivered as an in-cabinet notification (`/notifications/`). Two
+> consequences you will feel daily: participants only see a message when they log in, and a
+> forgotten password is **your** job — see [Users and password reset](#users-and-password-reset).
 
 ## 1. Create a season, deadlines, and scoring config
 
@@ -63,7 +69,7 @@ See also: `docs/business-formulas.md` for the exact math behind penalties/scores
 
 - **`/management/cases/add/`** and **`/management/cases/<pk>/edit/`** — create/update `CaseFile`
   versions. **`/management/cases/<pk>/publish/`** (`publish_case_file`) marks it published and
-  emails every approved team at once; the public page is `/case/`. Mark the last version `is_final`
+  notifies every approved team at once; the public page is `/case/`. Mark the last version `is_final`
   once the fabula is locked (FR-CLA-005).
 
 ## 4. Clarifications batches
@@ -75,8 +81,8 @@ See also: `docs/business-formulas.md` for the exact math behind penalties/scores
 - **`/management/cases/batches/add/`** — compose an official-answer batch; add individual
   clarifications with **`/management/cases/batches/<pk>/clarifications/add/`** (optionally linking
   an accepted question, which then flips to `Included`). **`/management/cases/batches/<pk>/
-  publish/`** (`publish_batch`) publishes the whole batch atomically and emails every approved team
-  **at the same time** (FR-CLA-004 — never a rolling release). Public page: `/clarifications/`.
+  publish/`** (`publish_batch`) publishes the whole batch atomically and notifies every approved
+  team **at the same time** (FR-CLA-004 — never a rolling release). Public page: `/clarifications/`.
 
 ## 5. Monitor memoranda
 
@@ -200,11 +206,12 @@ See also: `docs/business-formulas.md` for the exact math behind penalties/scores
 - **`/management/certificates/templates/`** — manage `CertificateTemplate` HTML (with a live
   **`/management/certificates/templates/preview/`**); if none exists, generation falls back to the
   built-in default template.
-- **Delivery is manual, not automatic**: generating a certificate (single or bulk) does not send any
-  email to the recipient — `generate_certificate`/`bulk_generate_certificates` only create the
-  `Certificate` row and PDF. The certificate list page links each row to
+- **Delivery is manual, not automatic**: generating a certificate (single or bulk) notifies nobody —
+  `generate_certificate`/`bulk_generate_certificates` only create the `Certificate` row and PDF.
+  (TZ FR-NOT-001 does list "certificate is ready"; that notification is a known open gap, recorded in
+  `docs/tz-chetlashish.md` §5.2.) The certificate list page links each row to
   `/certificates/download/<verification_code>/`; an administrator downloads it from there and
-  distributes it (email attachment, printout, ceremony, etc.). Keep this in mind when planning the
+  distributes it (printout, ceremony, direct handover, etc.). Keep this in mind when planning the
   certificate-issuance step at the end of a season — it needs a manual follow-up, not just a click.
 
 ## 12. Reports and statistics
@@ -228,10 +235,66 @@ See also: `docs/business-formulas.md` for the exact math behind penalties/scores
   expected — it's the intended long-term state for a finished season, kept for historical/statistics
   purposes rather than deleted (TZ §19).
 
+## Users and password reset
+
+The platform sends no email, so **there is no self-service password reset** (a deviation from TZ
+FR-AUTH-003 — see `docs/tz-chetlashish.md` §4.3). Resetting a password is an administrator action.
+
+- **`/management/users/`** — every account: role, phone number, name, active/blocked status;
+  filter by role and by active/blocked. The search box is a plain substring match against the
+  **stored** value, so type digits without separators — `901234567` finds `+998901234567`, but
+  `90 123 45 67` finds nothing. Names work as you would expect.
+- **`/management/users/<uuid:pk>/`** — the account card.
+- **`/management/users/<uuid:pk>/reset-password/`** — reset the password.
+- **`/management/users/<uuid:pk>/toggle-active/`** — block / unblock the account (FR-AUTH-005).
+
+**How it works.**
+
+1. **Verify who you are talking to first.** A phone number is only an identifier — the platform
+   never confirmed it belongs to that person (no SMS, TZ §26.11). Check the application documents or
+   call the university back before you reset anything. The platform cannot do this for you.
+2. Open the reset form and give a **reason** — it is mandatory and goes into the audit log
+   (FR-AUD-002).
+3. Leave **New password** empty and the system generates a strong temporary password. Fill it in
+   only if the user needs something they can be told over a bad phone line.
+4. The password is shown **once**, on the result page. It is deliberately not stored anywhere: not
+   in the audit entry, not in the application log, not in a flash message (TZ §21 — "no passwords or
+   tokens in logs"). If you navigate away without copying it, reset again.
+5. Read it out to the user over the phone and tell them to change it immediately at
+   **`/accounts/password/`**. The user also gets a *"Your password was reset"* notification.
+
+**Who may reset whom.** An ordinary administrator can reset team and judge passwords, but **not**
+another administrator's or a superadministrator's — that would be a direct route to taking over the
+account, so only a superadministrator can. Nobody resets their own password from this screen; use
+`/accounts/password/`. This is enforced on the server, not by hiding the button.
+
+**Where it shows up.** Every reset appears in `/management/audit/` with the actor, the target
+account, the reason and the timestamp — but never the password itself.
+
+**Side effects worth warning the user about.** Changing a password invalidates Django's
+session-auth hash, so the user is signed out of every device they were logged in on — do not do this
+in the middle of an oral round. On the other hand, a reset also **clears any django-axes lockout**
+on that number: if the user locked themselves out with five wrong attempts, the new password works
+immediately instead of failing for another 15 minutes with no visible reason.
+
+## Blocking an account (FR-AUTH-005)
+
+The same user card carries **Block / Unblock** (`/management/users/<pk>/toggle-active/`). Blocking
+sets `is_active=False`: the account can no longer log in, but all of its data and history are kept —
+this is a suspension, not a deletion.
+
+- A **reason is mandatory** and is written to the audit log as `user.blocked` / `user.unblocked`.
+- The user gets a notification either way (*"Your account was blocked"* / *"…was unblocked"*).
+- Unblocking also clears any accumulated django-axes lockout, so the user can log in right away.
+- The same privilege rule applies as for password reset: an ordinary administrator cannot block
+  another administrator or a superadministrator, and nobody can block themselves (that would lock
+  the panel).
+
+This is the intended answer to "somebody registered with a phone number that isn't theirs": block
+the account, then reject the application with a reason.
+
 ## Other admin-only utilities
 
-- **`/management/emails/`** — every outgoing email as an `EmailLog` row (subject, recipient,
-  status, attempts, error); **`/management/emails/<pk>/retry/`** re-queues a failed send.
 - **`/management/audit/`** — read-only `AuditLog` viewer (actor, action, before/after JSON, reason,
   IP/user-agent, timestamp) — this is the record of every action described above; it cannot be
   edited or deleted (append-only, FR-AUD-003).

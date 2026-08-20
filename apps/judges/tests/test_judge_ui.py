@@ -9,7 +9,6 @@ at this module itself.
 """
 
 import pytest
-from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 
@@ -24,6 +23,7 @@ from apps.judges.models import (
     JudgeProfile,
     JudgeStatus,
 )
+from apps.notifications.models import Notification
 from apps.teams.models import Team, TeamStatus
 
 pytestmark = [
@@ -31,6 +31,7 @@ pytestmark = [
 ]
 
 PASSWORD = "correct-horse-battery"
+JUDGE_PHONE = "+998930000001"
 
 
 # -- Fixtures -------------------------------------------------------------------
@@ -49,13 +50,12 @@ def season():
 
 @pytest.fixture
 def judge_user() -> User:
-    return User.objects.create_user(email="judge@example.com", password=PASSWORD, role=Roles.JUDGE)
+    return User.objects.create_user(phone=JUDGE_PHONE, password=PASSWORD, role=Roles.JUDGE)
 
 
 @pytest.fixture
-def verified_judge(client, judge_user):
-    """A logged-in, email-verified judge with a `JudgeProfile` (as sign-up creates)."""
-    judge_user.mark_email_verified()
+def judge(client, judge_user):
+    """A logged-in judge with a `JudgeProfile` (as sign-up creates)."""
     JudgeProfile.objects.create(user=judge_user)
     client.force_login(judge_user)
     return judge_user
@@ -68,14 +68,69 @@ def add_document(profile: JudgeProfile) -> JudgeDocument:
     )
 
 
-# -- Sign-up (FR-JUD-001, FR-AUTH-002) -------------------------------------------
+# -- Sign-up (FR-JUD-001) ---------------------------------------------------------
 
 
-def test_signup_creates_judge_user_and_profile_and_sends_verification_email(client):
+def test_signup_creates_judge_user_and_profile_and_logs_in_immediately(client):
     response = client.post(
         reverse("judges:signup"),
         {
-            "email": "newjudge@example.com",
+            "phone": "+998931112233",
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "password1": "a-very-strong-passw0rd",
+            "password2": "a-very-strong-passw0rd",
+        },
+    )
+
+    assert response.status_code == 302
+    assert response.url == reverse("judges:dashboard")
+
+    user = User.objects.get(phone="+998931112233")
+    assert user.role == Roles.JUDGE
+    assert user.check_password("a-very-strong-passw0rd")
+    assert JudgeProfile.objects.filter(user=user).exists()
+    # No verification gate: the account is usable at once.
+    assert client.session.get("_auth_user_id") == str(user.pk)
+
+
+def test_signup_creates_a_welcome_notification_instead_of_an_email(client):
+    client.post(
+        reverse("judges:signup"),
+        {
+            "phone": "+998931112233",
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "password1": "a-very-strong-passw0rd",
+            "password2": "a-very-strong-passw0rd",
+        },
+    )
+
+    user = User.objects.get(phone="+998931112233")
+    assert Notification.objects.filter(user=user, type="account").exists()
+
+
+def test_signup_accepts_spaced_phone_and_stores_normalized(client):
+    response = client.post(
+        reverse("judges:signup"),
+        {
+            "phone": "93 111 22 33",
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "password1": "a-very-strong-passw0rd",
+            "password2": "a-very-strong-passw0rd",
+        },
+    )
+
+    assert response.status_code == 302
+    assert User.objects.filter(phone="+998931112233").exists()
+
+
+def test_signup_rejects_duplicate_phone(client, judge_user):
+    response = client.post(
+        reverse("judges:signup"),
+        {
+            "phone": "93 000 00 01",  # same number as `judge_user`, written loosely
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -84,16 +139,13 @@ def test_signup_creates_judge_user_and_profile_and_sends_verification_email(clie
     )
 
     assert response.status_code == 200
-    assert "judges/signup_done.html" in [t.name for t in response.templates if t.name]
+    assert response.context["form"].errors["phone"]
+    assert User.objects.filter(phone=JUDGE_PHONE).count() == 1
 
-    user = User.objects.get(email="newjudge@example.com")
-    assert user.role == Roles.JUDGE
-    assert not user.email_verified
-    assert user.check_password("a-very-strong-passw0rd")
-    assert JudgeProfile.objects.filter(user=user).exists()
 
-    assert len(mail.outbox) == 1
-    assert user.email in mail.outbox[0].to
+def test_signup_form_has_no_email_field(client):
+    response = client.get(reverse("judges:signup"))
+    assert "email" not in response.context["form"].fields
 
 
 # -- Access control ---------------------------------------------------------
@@ -106,30 +158,26 @@ def test_dashboard_requires_login(client):
 
 
 def test_team_user_gets_403_on_judge_dashboard(client):
-    team_user = User.objects.create_user(
-        email="rep@example.com", password=PASSWORD, role=Roles.TEAM
-    )
-    team_user.mark_email_verified()
+    team_user = User.objects.create_user(phone="+998900000001", password=PASSWORD, role=Roles.TEAM)
     client.force_login(team_user)
 
     response = client.get(reverse("judges:dashboard"))
     assert response.status_code == 403
 
 
-def test_unverified_judge_sees_verify_required_page(client, judge_user):
+def test_logged_in_judge_reaches_the_dashboard_without_any_verification_step(client, judge_user):
     JudgeProfile.objects.create(user=judge_user)
     client.force_login(judge_user)
 
     response = client.get(reverse("judges:dashboard"))
-    assert response.status_code == 403
-    assert "judges/verify_required.html" in [t.name for t in response.templates if t.name]
+    assert response.status_code == 200
 
 
 # -- Documents ----------------------------------------------------------------
 
 
-def test_document_upload_works(client, verified_judge):
-    profile = JudgeProfile.objects.get(user=verified_judge)
+def test_document_upload_works(client, judge):
+    profile = JudgeProfile.objects.get(user=judge)
 
     response = client.post(
         reverse("judges:documents"),
@@ -149,19 +197,19 @@ def test_document_upload_works(client, verified_judge):
 # -- Submit (FR-JUD-001) ---------------------------------------------------------
 
 
-def test_submit_without_document_shows_error(client, season, verified_judge):
+def test_submit_without_document_shows_error(client, season, judge):
     response = client.post(reverse("judges:submit"), follow=True)
 
     assert response.status_code == 200
     messages = [str(m) for m in response.context["messages"]]
     assert any("document" in message for message in messages)
 
-    profile = JudgeProfile.objects.get(user=verified_judge)
+    profile = JudgeProfile.objects.get(user=judge)
     assert profile.status == JudgeStatus.DRAFT
 
 
-def test_submit_with_document_succeeds(client, season, verified_judge):
-    profile = JudgeProfile.objects.get(user=verified_judge)
+def test_submit_with_document_succeeds(client, season, judge):
+    profile = JudgeProfile.objects.get(user=judge)
     add_document(profile)
 
     response = client.post(reverse("judges:submit"), follow=True)
@@ -178,8 +226,8 @@ def test_submit_with_document_succeeds(client, season, verified_judge):
 # -- Conflict declarations (FR-JUD-004) ------------------------------------------
 
 
-def test_conflict_declaration_create_and_confirm(client, season, verified_judge):
-    profile = JudgeProfile.objects.get(user=verified_judge)
+def test_conflict_declaration_create_and_confirm(client, season, judge):
+    profile = JudgeProfile.objects.get(user=judge)
     institution = Institution.get_or_create_by_name("TSUL")
 
     response = client.post(
@@ -207,13 +255,12 @@ def test_conflict_declaration_create_and_confirm(client, season, verified_judge)
     assert declaration.confirmed_at is not None
 
 
-def test_conflict_team_choices_show_anonymous_code_not_team_name(client, season, verified_judge):
-    rep = User.objects.create_user(email="rep@example.com", password=PASSWORD, role=Roles.TEAM)
+def test_conflict_team_choices_show_anonymous_code_not_team_name(client, season, judge):
+    rep = User.objects.create_user(phone="+998900000002", password=PASSWORD, role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name="Very Secret Team Name",
         representative_user=rep,
-        contact_email="rep@example.com",
         status=TeamStatus.APPROVED,
         anonymous_code="IDL-2026-A0001",
     )

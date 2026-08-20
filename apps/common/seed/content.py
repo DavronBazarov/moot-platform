@@ -481,8 +481,9 @@ def _seed_news(season: Season, admin: User, now) -> int:
                 "Keyingi bosqichga chiqqan jamoalar chorak final, yarim final va "
                 "katta final raundlari uchun bitta bosqichli chiqarib tashlash "
                 "tizimi bo'yicha jadvallanadi. Jamoa vakillari o'zlarining aniq vaqt "
-                "oraliqlari va video-konferensiya havolalarini elektron pochta orqali "
-                "oladilar; jarayon davomida anonim jamoa kodlari ishlatiladi, shunday "
+                "oraliqlari va video-konferensiya havolalarini shaxsiy kabinetdagi "
+                "bildirishnomalar orqali oladilar; jarayon davomida anonim jamoa "
+                "kodlari ishlatiladi, shunday "
                 "qilib hakamlar jamoa qaysi universitetni vakil qilishini bilmaydi."
             ),
             "body_ru": (
@@ -493,7 +494,8 @@ def _seed_news(season: Season, admin: User, now) -> int:
                 "Команды, прошедшие в следующий этап, распределяются по турнирной "
                 "сетке с прямым выбыванием для четвертьфинала, полуфинала и большого "
                 "финала. Представители команд получат конкретные временные слоты и "
-                "ссылки на видеоконференцию по электронной почте; на протяжении "
+                "ссылки на видеоконференцию в виде уведомлений в личном кабинете; "
+                "на протяжении "
                 "всего процесса используются анонимные коды команд, чтобы судьи не "
                 "знали, какой университет представляет команда."
             ),
@@ -504,8 +506,9 @@ def _seed_news(season: Season, admin: User, now) -> int:
                 "fair comparison of oral advocacy skills.\n\n"
                 "Advancing teams are drawn into a single-elimination bracket for the "
                 "quarterfinal, semifinal and grand final rounds. Team representatives "
-                "will receive their specific time slots and video-conference links by "
-                "email; anonymized team codes are used throughout so that judges are "
+                "will receive their specific time slots and video-conference links as "
+                "notifications in their personal cabinet; anonymized team codes are "
+                "used throughout so that judges are "
                 "not aware of the university a team represents."
             ),
             "status": NewsStatus.PUBLISHED,

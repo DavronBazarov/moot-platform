@@ -20,14 +20,14 @@ TEXTAREA_ROWS_3 = {"rows": 3}
 
 
 class JudgeChoiceField(forms.ModelChoiceField):
-    """Labels each option by email (+ organization, when known) — never a
+    """Labels each option by name/phone (+ organization, when known) — never a
     team/institution name reaches this dropdown, so anonymity isn't at risk
     either way, but the judge picker still needs a human-readable label."""
 
     def label_from_instance(self, obj: JudgeProfile) -> str:
         if obj.organization:
-            return f"{obj.user.email} — {obj.organization}"
-        return obj.user.email
+            return f"{obj.user.display_name} — {obj.organization}"
+        return obj.user.display_name
 
 
 class ReassignForm(TailwindFormMixin, forms.Form):
@@ -38,7 +38,7 @@ class ReassignForm(TailwindFormMixin, forms.Form):
         label="New judge",
         queryset=JudgeProfile.objects.filter(status=JudgeStatus.APPROVED)
         .select_related("user")
-        .order_by("user__email"),
+        .order_by("user__phone"),
     )
     reason = forms.CharField(label="Reason", widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
 

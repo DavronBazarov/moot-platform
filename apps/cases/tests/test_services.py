@@ -1,7 +1,6 @@
 from datetime import timedelta
 
 import pytest
-from django.core import mail
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
@@ -14,8 +13,10 @@ from apps.cases.models import (
     ClarificationBatch,
     QuestionStatus,
 )
+from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
+from apps.notifications.models import Notification
 from apps.teams.models import Team, TeamStatus
 
 pytestmark = pytest.mark.django_db
@@ -28,38 +29,41 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@example.com", password="x", role=Roles.ADMIN)
+    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
 
 
-def approved_team(season, email="rep@example.com", name="Alpha", code="IDL-2026-A0001"):
-    rep = User.objects.create_user(email=email, password="x", role=Roles.TEAM)
+def approved_team(season, name="Alpha", code="IDL-2026-A0001"):
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=name,
         representative_user=rep,
-        contact_email=email,
         status=TeamStatus.APPROVED,
         anonymous_code=code,
     )
 
 
 def test_publish_case_file_notifies_teams(season, admin):
-    approved_team(season)
-    approved_team(season, email="rep2@example.com", name="Beta", code="IDL-2026-B0002")
+    team_a = approved_team(season)
+    team_b = approved_team(season, name="Beta", code="IDL-2026-B0002")
     case = CaseFile.objects.create(
         season=season, title="The Case", file=SimpleUploadedFile("case.pdf", b"%PDF")
     )
     services.publish_case_file(case, actor=admin)
     case.refresh_from_db()
     assert case.published_at is not None
-    assert len(mail.outbox) == 2
+    # Email loyihada yo'q — yagona kanal kabinet bildirishnomasi (FR-NOT-002).
+    recipients = set(
+        Notification.objects.filter(title__icontains="Case published").values_list(
+            "user_id", flat=True
+        )
+    )
+    assert recipients == {team_a.representative_user_id, team_b.representative_user_id}
 
 
 def test_only_approved_team_can_ask(season):
-    rep = User.objects.create_user(email="draft@example.com", password="x", role=Roles.TEAM)
-    draft_team = Team.objects.create(
-        season=season, name="Draft", representative_user=rep, contact_email="draft@example.com"
-    )
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+    draft_team = Team.objects.create(season=season, name="Draft", representative_user=rep)
     with pytest.raises(ValidationError, match="approved"):
         services.submit_question(draft_team, "What is the applicable law?")
 
@@ -97,7 +101,7 @@ def test_question_status_transitions(season, admin):
 
 def test_publish_batch_simultaneous(season, admin):
     team_a = approved_team(season)
-    team_b = approved_team(season, email="rep2@example.com", name="Beta", code="IDL-2026-B0002")
+    team_b = approved_team(season, name="Beta", code="IDL-2026-B0002")
     q = services.submit_question(team_a, "Original question?")
     services.set_question_status(q, QuestionStatus.UNDER_REVIEW, actor=admin)
     services.set_question_status(q, QuestionStatus.ACCEPTED, actor=admin)
@@ -111,7 +115,7 @@ def test_publish_batch_simultaneous(season, admin):
         answer="The law of the fictional state applies.",
         display_order=1,
     )
-    mail.outbox.clear()
+    Notification.objects.all().delete()
     services.publish_batch(batch, actor=admin)
 
     batch.refresh_from_db()
@@ -120,10 +124,10 @@ def test_publish_batch_simultaneous(season, admin):
     assert batch.clarifications.first().published_at == batch.published_at
     assert q.status == QuestionStatus.INCLUDED
     # ikkala jamoa ham BIR VAQTDA xabar oladi
-    recipients = {m.to[0] for m in mail.outbox}
+    recipients = set(Notification.objects.values_list("user_id", flat=True))
     assert recipients == {
-        team_a.representative_user.email,
-        team_b.representative_user.email,
+        team_a.representative_user_id,
+        team_b.representative_user_id,
     }
 
 

@@ -15,18 +15,19 @@ from datetime import timedelta
 from decimal import Decimal
 
 import pytest
-from django.core import mail
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
+from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, member_phone, next_phone
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.memorandums import services
 from apps.memorandums.models import AnonymityStatus, MemorandumStatus, Side
+from apps.notifications.models import Notification
 from apps.teams.models import Team, TeamMember, TeamStatus
 
 pytestmark = pytest.mark.django_db
@@ -42,25 +43,26 @@ def season():
 
 @pytest.fixture
 def admin(client) -> User:
-    user = User.objects.create_user(email="admin@example.com", password=PASSWORD, role=Roles.ADMIN)
+    user = User.objects.create_user(
+        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+    )
     client.force_login(user)
     return user
 
 
-def make_approved_team(season, name="Digital Eagles", email="rep@example.com", code=CODE) -> Team:
-    rep = User.objects.create_user(email=email, password=PASSWORD, role=Roles.TEAM)
+def make_approved_team(season, name="Digital Eagles", code=CODE) -> Team:
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
     uni = Institution.get_or_create_by_name("Tashkent State University of Law")
     team = Team.objects.create(
         season=season,
         name=name,
         representative_user=rep,
-        contact_email=email,
         institution=uni,
         status=TeamStatus.APPROVED,
         anonymous_code=code,
     )
     TeamMember.objects.create(
-        team=team, first_name="Aziz", last_name="Karimov", email="aziz@example.com"
+        team=team, first_name="Aziz", last_name="Karimov", phone=member_phone()
     )
     return team
 
@@ -107,7 +109,7 @@ def test_admin_sees_memorandum_list(client, admin, season, monkeypatch):
 
 def test_team_role_forbidden_on_list(client, season):
     team_user = User.objects.create_user(
-        email="team@example.com", password=PASSWORD, role=Roles.TEAM
+        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 
@@ -119,7 +121,9 @@ def test_team_role_forbidden_on_list(client, season):
 def test_team_role_forbidden_on_detail(client, season):
     team = make_approved_team(season)
     memorandum = services.get_or_create_memorandum(team, Side.CLAIMANT)
-    other = User.objects.create_user(email="other@example.com", password=PASSWORD, role=Roles.TEAM)
+    other = User.objects.create_user(
+        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
+    )
     client.force_login(other)
 
     response = client.get(reverse("memorandums_mgmt:detail", args=[memorandum.pk]))
@@ -274,11 +278,11 @@ def test_deadline_extension_page_renders(client, admin, season):
     assert "every approved team" in response.content.decode()
 
 
-def test_deadline_extension_updates_deadline_and_emails_teams(client, admin, season):
+def test_deadline_extension_updates_deadline_and_notifies_teams(client, admin, season):
     deadline = set_deadline(season, -30)
-    make_approved_team(season, name="Team A", email="a@example.com", code="IDL-2026-A0001")
-    make_approved_team(season, name="Team B", email="b@example.com", code="IDL-2026-B0002")
-    mail.outbox.clear()
+    make_approved_team(season, name="Team A", code="IDL-2026-A0001")
+    make_approved_team(season, name="Team B", code="IDL-2026-B0002")
+    Notification.objects.all().delete()
     new_end = timezone.now() + timedelta(hours=6)
     # The form parses a naive "datetime-local" string in the current (project)
     # timezone, so it must be localized before formatting, not just stringified.
@@ -298,4 +302,4 @@ def test_deadline_extension_updates_deadline_and_emails_teams(client, admin, sea
     deadline.refresh_from_db()
     assert abs((deadline.ends_at - new_end).total_seconds()) < 60
     assert AuditLog.objects.filter(action="deadline.extended_for_all").exists()
-    assert len(mail.outbox) == 2  # both approved teams notified simultaneously
+    assert Notification.objects.count() == 2  # both approved teams notified simultaneously

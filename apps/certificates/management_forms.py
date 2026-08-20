@@ -27,7 +27,6 @@ class CertificateGenerateForm(TailwindFormMixin, forms.Form):
     season = forms.ModelChoiceField(label="Season", queryset=Season.objects.order_by("-year"))
     recipient_type = forms.ChoiceField(label="Recipient type", choices=CertificateType.choices)
     recipient_name = forms.CharField(label="Recipient name")
-    recipient_email = forms.EmailField(label="Email", required=False)
     recipient_reference = forms.CharField(
         label="Reference (TeamMember / Judge / Coach ID)", required=False
     )

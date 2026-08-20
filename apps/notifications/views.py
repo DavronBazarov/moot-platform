@@ -5,8 +5,9 @@ their own notification inbox. There is no role check beyond being logged in:
 the queryset is always scoped to `request.user`, so a foreign notification
 UUID 404s rather than leaking another user's data (TZ security invariant #3).
 
-The admin-facing `EmailLog` viewer lives in `apps.notifications.management_views`
-instead — a different audience and a different `RoleRequiredMixin` policy.
+Email has been removed from the project (`docs/tz-chetlashish.md`), so this
+cabinet is the only channel a user has: every event that used to be mailed is
+written here by `apps.notifications.services`.
 """
 
 from __future__ import annotations

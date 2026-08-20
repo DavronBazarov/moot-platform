@@ -28,7 +28,7 @@ class CoachInline(admin.StackedInline):
 class TeamAdmin(admin.ModelAdmin):
     list_display = ["name", "season", "institution", "status", "anonymous_code", "submitted_at"]
     list_filter = ["season", "status"]
-    search_fields = ["name", "contact_email", "anonymous_code", "institution__name"]
+    search_fields = ["name", "phone", "anonymous_code", "institution__name"]
     readonly_fields = ["anonymous_code"]
     inlines = [TeamMemberInline, CoachInline]
 
@@ -36,15 +36,15 @@ class TeamAdmin(admin.ModelAdmin):
 @admin.register(TeamMember)
 class TeamMemberAdmin(admin.ModelAdmin):
     exclude = ["student_document", "translated_document"]
-    list_display = ["last_name", "first_name", "team", "email", "study_level", "is_active"]
+    list_display = ["last_name", "first_name", "team", "phone", "study_level", "is_active"]
     list_filter = ["study_level", "is_active"]
-    search_fields = ["first_name", "last_name", "email", "team__name"]
+    search_fields = ["first_name", "last_name", "phone", "team__name"]
 
 
 @admin.register(Coach)
 class CoachAdmin(admin.ModelAdmin):
-    list_display = ["last_name", "first_name", "team", "email"]
-    search_fields = ["first_name", "last_name", "email", "team__name"]
+    list_display = ["last_name", "first_name", "team", "phone"]
+    search_fields = ["first_name", "last_name", "phone", "team__name"]
 
 
 @admin.register(TeamChangeRequest)

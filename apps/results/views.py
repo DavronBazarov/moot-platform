@@ -43,13 +43,20 @@ class PublicResultsView(TemplateView):
 
 
 def _certificates_for(team: Team) -> list[Certificate]:
-    """Certificates matching `team`'s anonymous code or a known team email,
-    excluding revoked ones. Mirrors the recipient-matching logic used when
-    certificates are issued, without exposing another team's certificates.
+    """Certificates issued to this team's people or code, excluding revoked ones.
+
+    Recipients are matched by `Certificate.recipient_reference`, which
+    `apps.certificates.tasks.bulk_generate_certificates` fills with the
+    `TeamMember`/`Coach` primary key. That reference — not a name and no longer
+    an e-mail address — is the only stable link between a person and a
+    certificate, so it must stay in sync with the issuing side: if a new issuing
+    path forgets it, a representative silently stops seeing their certificates.
     """
-    emails = {team.representative_user.email}
-    emails |= {member.email for member in team.members.filter(is_active=True) if member.email}
-    query = Q(recipient_email__in=emails)
+    references = {str(member.pk) for member in team.members.filter(is_active=True)}
+    coach = getattr(team, "coach", None)
+    if coach is not None:
+        references.add(str(coach.pk))
+    query = Q(recipient_reference__in=references) if references else Q(pk__in=[])
     if team.anonymous_code:
         query |= Q(team_or_institution=team.anonymous_code)
     return list(

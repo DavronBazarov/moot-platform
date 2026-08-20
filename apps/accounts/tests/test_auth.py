@@ -1,22 +1,26 @@
-"""Tests for the accounts auth slice: login, email verification, password reset
-(TZ FR-AUTH-001..003)."""
+"""Tests for the accounts auth slice: phone login and self-service password
+change (TZ FR-AUTH-001, 003).
+
+Email verification (FR-AUTH-002) and the mail-based password reset are gone —
+see `docs/tz-chetlashish.md`. What replaces them is covered elsewhere:
+administrator-driven reset in `test_management_accounts.py`, sign-up without a
+verification gate in the team/judge UI test modules.
+"""
 
 import pytest
-from django.core import mail
-from django.core.signing import TimestampSigner
-from django.urls import reverse
+from django.urls import NoReverseMatch, reverse
 
 from apps.accounts.models import Roles, User
-from apps.accounts.services import VERIFY_EMAIL_SALT, send_verification_email, verify_email_token
 
 pytestmark = pytest.mark.django_db
 
 PASSWORD = "correct-horse-battery"
+PHONE = "+998900000001"
 
 
 @pytest.fixture
 def user() -> User:
-    return User.objects.create_user(email="rep@example.com", password=PASSWORD, role=Roles.TEAM)
+    return User.objects.create_user(phone=PHONE, password=PASSWORD, role=Roles.TEAM)
 
 
 # -- Login -------------------------------------------------------------------
@@ -28,13 +32,57 @@ def test_login_page_renders(client):
     assert "form" in response.context
 
 
+def test_login_field_is_labelled_as_a_phone_number(client):
+    response = client.get(reverse("accounts:login"))
+    field = response.context["form"].fields["username"]
+    # The form field is still named `username` on purpose — `AuthenticationForm`
+    # and django-axes both key off that name.
+    assert str(field.label) == "Phone number"
+
+
 def test_successful_login_redirects(client, user):
-    response = client.post(
-        reverse("accounts:login"), {"username": user.email, "password": PASSWORD}
-    )
+    response = client.post(reverse("accounts:login"), {"username": PHONE, "password": PASSWORD})
     assert response.status_code == 302
     assert response.url == "/"  # settings.LOGIN_REDIRECT_URL
     assert client.session.get("_auth_user_id") == str(user.pk)
+
+
+def test_login_accepts_unnormalized_phone(client, user):
+    """A person types the number the way they say it; the database holds one form."""
+    response = client.post(
+        reverse("accounts:login"), {"username": "90 000 00 01", "password": PASSWORD}
+    )
+    assert response.status_code == 302
+    assert client.session.get("_auth_user_id") == str(user.pk)
+
+
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "900000001",
+        "90-000-00-01",
+        "998 90 000 00 01",
+        "+998900000001",
+        "8 90 000 00 01",
+        "  +998 90 000 00 01  ",
+    ],
+)
+def test_login_accepts_every_spelling_of_the_same_number(client, user, raw):
+    """All of these are the same number (`+998900000001`) written differently."""
+    response = client.post(reverse("accounts:login"), {"username": raw, "password": PASSWORD})
+
+    assert response.status_code == 302
+    assert client.session.get("_auth_user_id") == str(user.pk)
+
+
+def test_login_rejects_garbage_phone_without_authenticating(client, user):
+    response = client.post(
+        reverse("accounts:login"), {"username": "not-a-phone", "password": PASSWORD}
+    )
+    assert response.status_code == 200
+    assert response.context["form"].errors["username"]
+    assert not response.wsgi_request.user.is_authenticated
+    assert client.session.get("_auth_user_id") is None
 
 
 def test_authenticated_user_is_redirected_away_from_login(client, user):
@@ -46,7 +94,7 @@ def test_authenticated_user_is_redirected_away_from_login(client, user):
 
 def test_wrong_password_rerenders_with_error(client, user):
     response = client.post(
-        reverse("accounts:login"), {"username": user.email, "password": "wrong-password"}
+        reverse("accounts:login"), {"username": PHONE, "password": "wrong-password"}
     )
     assert response.status_code == 200
     assert response.context["form"].errors
@@ -57,99 +105,99 @@ def test_inactive_user_cannot_log_in(client, user):
     user.is_active = False
     user.save(update_fields=["is_active"])
 
-    response = client.post(
-        reverse("accounts:login"), {"username": user.email, "password": PASSWORD}
-    )
+    response = client.post(reverse("accounts:login"), {"username": PHONE, "password": PASSWORD})
     assert response.status_code == 200
     assert response.context["form"].errors
     assert not response.wsgi_request.user.is_authenticated
 
 
-# -- Email verification --------------------------------------------------------
+def test_login_page_offers_no_self_service_reset(client):
+    """Password reset by mail is gone; the page must not link to a dead route."""
+    content = client.get(reverse("accounts:login")).content.decode()
+    assert "password-reset" not in content
+    assert "Organizing Committee" in content
 
 
-def test_send_verification_email_sends_mail(user):
-    send_verification_email(user)
-
-    assert len(mail.outbox) == 1
-    sent = mail.outbox[0]
-    assert user.email in sent.to
-    assert sent.subject == "Verify your email — International Digital Law Moot"
+# -- Password change (FR-AUTH-003, D7) -------------------------------------------
 
 
-def test_send_verification_email_body_contains_token_url(user, rf):
-    request = rf.get("/")
-    send_verification_email(user, request=request)
-
-    sent = mail.outbox[0]
-    assert "verify-email" in sent.body
-    assert request.build_absolute_uri("/")[:-1] in sent.body  # absolute host present
+def test_password_change_requires_login(client):
+    response = client.get(reverse("accounts:password-change"))
+    assert response.status_code == 302
+    assert reverse("accounts:login") in response.url
 
 
-def test_verify_email_token_round_trip(user):
-    assert not user.email_verified
+def test_password_change_updates_password(client, user):
+    client.force_login(user)
 
-    signer = TimestampSigner(salt=VERIFY_EMAIL_SALT)
-    token = signer.sign(str(user.pk))
-
-    result = verify_email_token(token)
-
-    assert result == user
-    user.refresh_from_db()
-    assert user.email_verified
-    assert user.email_verified_at is not None
-
-
-def test_verify_email_token_garbage_returns_none():
-    assert verify_email_token("this-is-not-a-valid-token") is None
-
-
-def test_verify_email_token_unknown_user_returns_none():
-    signer = TimestampSigner(salt=VERIFY_EMAIL_SALT)
-    token = signer.sign("00000000-0000-0000-0000-000000000000")
-    assert verify_email_token(token) is None
-
-
-def test_verify_email_view_success_redirects_to_login(client, user):
-    signer = TimestampSigner(salt=VERIFY_EMAIL_SALT)
-    token = signer.sign(str(user.pk))
-
-    response = client.get(reverse("accounts:verify-email", kwargs={"token": token}))
+    response = client.post(
+        reverse("accounts:password-change"),
+        {
+            "old_password": PASSWORD,
+            "new_password1": "another-strong-passw0rd",
+            "new_password2": "another-strong-passw0rd",
+        },
+    )
 
     assert response.status_code == 302
-    assert response.url == reverse("accounts:login")
+    assert response.url == reverse("accounts:password-change-done")
     user.refresh_from_db()
-    assert user.email_verified
+    assert user.check_password("another-strong-passw0rd")
+    # `PasswordChangeView` refreshes the session auth hash — the caller stays in.
+    assert client.session.get("_auth_user_id") == str(user.pk)
 
 
-def test_verify_email_view_failure_renders_verify_failed(client):
-    response = client.get(reverse("accounts:verify-email", kwargs={"token": "garbage-token"}))
+def test_password_change_rejects_wrong_current_password(client, user):
+    client.force_login(user)
 
-    assert response.status_code == 400
-    assert "accounts/verify_failed.html" in [t.name for t in response.templates if t.name]
+    response = client.post(
+        reverse("accounts:password-change"),
+        {
+            "old_password": "not-my-password",
+            "new_password1": "another-strong-passw0rd",
+            "new_password2": "another-strong-passw0rd",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.context["form"].errors["old_password"]
+    user.refresh_from_db()
+    assert user.check_password(PASSWORD)
 
 
-# -- Password reset ------------------------------------------------------------
+def test_password_change_rejects_password_equal_to_own_phone(client, user):
+    """`UserAttributeSimilarityValidator` must look at `phone` now that `email`
+    is gone — otherwise a user could set their own number as their password."""
+    client.force_login(user)
+
+    response = client.post(
+        reverse("accounts:password-change"),
+        {
+            "old_password": PASSWORD,
+            "new_password1": PHONE,
+            "new_password2": PHONE,
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.context["form"].errors
+    user.refresh_from_db()
+    assert user.check_password(PASSWORD)
 
 
-def test_password_reset_form_renders(client):
-    response = client.get(reverse("accounts:password-reset"))
+def test_password_change_done_page_renders(client, user):
+    client.force_login(user)
+    response = client.get(reverse("accounts:password-change-done"))
     assert response.status_code == 200
 
 
-def test_password_reset_sends_email(client, user):
-    response = client.post(reverse("accounts:password-reset"), {"email": user.email})
-
-    assert response.status_code == 302
-    assert len(mail.outbox) == 1
-    sent = mail.outbox[0]
-    assert user.email in sent.to
-    assert "password-reset" in sent.body
+# -- Removed routes ---------------------------------------------------------------
 
 
-def test_password_reset_unknown_email_does_not_leak(client):
-    """Django's PasswordResetForm silently no-ops for unknown emails (no user enumeration)."""
-    response = client.post(reverse("accounts:password-reset"), {"email": "nobody@example.com"})
-
-    assert response.status_code == 302
-    assert len(mail.outbox) == 0
+@pytest.mark.parametrize(
+    "name",
+    ["verify-email", "password-reset", "password-reset-done", "password-reset-confirm"],
+)
+def test_email_era_routes_are_gone(name):
+    with pytest.raises(NoReverseMatch):
+        reverse(f"accounts:{name}")

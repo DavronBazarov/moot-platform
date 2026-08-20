@@ -19,6 +19,13 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import (
+    ADMIN_PREFIX,
+    JUDGE_PREFIX,
+    REP_PREFIX,
+    member_phone,
+    next_phone,
+)
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.judges.models import JudgeProfile, JudgeStatus
@@ -56,17 +63,17 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@example.com", password=PASSWORD, role=Roles.ADMIN)
+    return User.objects.create_user(
+        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+    )
 
 
 def make_team(season, idx, institution=None, name=None):
-    rep = User.objects.create_user(email=f"rep{idx}@e.com", password=PASSWORD, role=Roles.TEAM)
-    rep.mark_email_verified()
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=name or f"Team {idx}",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code=f"IDL-2026-A{idx:04d}",
         institution=institution,
@@ -75,13 +82,14 @@ def make_team(season, idx, institution=None, name=None):
 
 def make_member(team, idx=1, first="Aziz", last="Karimov"):
     return TeamMember.objects.create(
-        team=team, first_name=first, last_name=last, email=f"member{idx}@e.com"
+        team=team, first_name=first, last_name=last, phone=member_phone()
     )
 
 
 def make_judge(idx, max_oral=4):
-    user = User.objects.create_user(email=f"judge{idx}@e.com", password=PASSWORD, role=Roles.JUDGE)
-    user.mark_email_verified()
+    user = User.objects.create_user(
+        phone=next_phone(JUDGE_PREFIX), password=PASSWORD, role=Roles.JUDGE
+    )
     return JudgeProfile.objects.create(
         user=user, status=JudgeStatus.APPROVED, max_oral_rounds=max_oral
     )
@@ -223,8 +231,9 @@ def test_judge_rounds_requires_login(client):
 
 
 def test_judge_rounds_requires_judge_role(client, season):
-    team_user = User.objects.create_user(email="rep@e.com", password=PASSWORD, role=Roles.TEAM)
-    team_user.mark_email_verified()
+    team_user = User.objects.create_user(
+        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
+    )
     client.force_login(team_user)
 
     response = client.get(reverse("oral_rounds:judge-rounds"))

@@ -7,21 +7,10 @@ app_name = "accounts"
 urlpatterns = [
     path("login/", views.LoginView.as_view(), name="login"),
     path("logout/", views.LogoutView.as_view(), name="logout"),
-    path("verify-email/<str:token>/", views.verify_email, name="verify-email"),
-    path("password-reset/", views.PasswordResetView.as_view(), name="password-reset"),
+    path("password/", views.PasswordChangeView.as_view(), name="password-change"),
     path(
-        "password-reset/done/",
-        views.PasswordResetDoneView.as_view(),
-        name="password-reset-done",
-    ),
-    path(
-        "password-reset/confirm/<uidb64>/<token>/",
-        views.PasswordResetConfirmView.as_view(),
-        name="password-reset-confirm",
-    ),
-    path(
-        "password-reset/complete/",
-        views.PasswordResetCompleteView.as_view(),
-        name="password-reset-complete",
+        "password/done/",
+        views.PasswordChangeDoneView.as_view(),
+        name="password-change-done",
     ),
 ]

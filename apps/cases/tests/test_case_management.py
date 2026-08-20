@@ -22,6 +22,7 @@ from apps.cases.models import (
     ClarificationBatch,
     QuestionStatus,
 )
+from apps.common.tests.helpers import phone_for_role
 from apps.competitions.services import create_season_with_defaults
 from apps.teams.models import Team, TeamStatus
 
@@ -37,8 +38,8 @@ pytestmark = [
 PASSWORD = "correct-horse-battery"  # noqa: S105
 
 
-def _make_user(role: str, email: str) -> User:
-    return User.objects.create_user(email=email, password=PASSWORD, role=role)
+def _make_user(role: str) -> User:
+    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
 
 
 @pytest.fixture
@@ -48,18 +49,17 @@ def season():
 
 @pytest.fixture
 def admin(client) -> User:
-    user = _make_user(Roles.ADMIN, "admin@example.com")
+    user = _make_user(Roles.ADMIN)
     client.force_login(user)
     return user
 
 
-def approved_team(season, email="rep@example.com", name="Alpha", code="IDL-2026-A0001") -> Team:
-    rep = _make_user(Roles.TEAM, email)
+def approved_team(season, name="Alpha", code="IDL-2026-A0001") -> Team:
+    rep = _make_user(Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=name,
         representative_user=rep,
-        contact_email=email,
         status=TeamStatus.APPROVED,
         anonymous_code=code,
     )
@@ -80,7 +80,7 @@ def test_admin_sees_case_file_list(client, admin, season):
 
 
 def test_team_role_forbidden_on_case_file_list(client):
-    team_user = _make_user(Roles.TEAM, "team@example.com")
+    team_user = _make_user(Roles.TEAM)
     client.force_login(team_user)
 
     response = client.get(reverse("cases_mgmt:list"))
@@ -89,7 +89,7 @@ def test_team_role_forbidden_on_case_file_list(client):
 
 
 def test_team_role_forbidden_on_questions_list(client):
-    team_user = _make_user(Roles.TEAM, "team2@example.com")
+    team_user = _make_user(Roles.TEAM)
     client.force_login(team_user)
 
     response = client.get(reverse("cases_mgmt:questions"))
@@ -98,7 +98,7 @@ def test_team_role_forbidden_on_questions_list(client):
 
 
 def test_team_role_forbidden_on_batches_list(client):
-    team_user = _make_user(Roles.TEAM, "team3@example.com")
+    team_user = _make_user(Roles.TEAM)
     client.force_login(team_user)
 
     response = client.get(reverse("cases_mgmt:batches"))

@@ -8,6 +8,13 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import (
+    ADMIN_PREFIX,
+    JUDGE_PREFIX,
+    REP_PREFIX,
+    member_phone,
+    next_phone,
+)
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import JudgeProfile, JudgeStatus
@@ -33,13 +40,11 @@ def season():
 
 
 def make_team(season, idx):
-    rep = User.objects.create_user(email=f"rep{idx}@e.com", password="x", role=Roles.TEAM)
-    rep.mark_email_verified()
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name=f"Secret Team {idx}",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code=f"IDL-2026-A{idx:04d}",
     )
@@ -47,7 +52,7 @@ def make_team(season, idx):
         team=team,
         first_name=f"Student{idx}",
         last_name=f"Surname{idx}",
-        email=f"student{idx}@e.com",
+        phone=member_phone(),
         student_document=SimpleUploadedFile(f"doc{idx}.pdf", b"%PDF"),
     )
     return team
@@ -70,8 +75,7 @@ def upload_memo(team, monkeypatch):
 
 
 def make_judge(idx):
-    user = User.objects.create_user(email=f"judge{idx}@e.com", password="x", role=Roles.JUDGE)
-    user.mark_email_verified()
+    user = User.objects.create_user(phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE)
     return JudgeProfile.objects.create(user=user, status=JudgeStatus.APPROVED)
 
 
@@ -100,7 +104,7 @@ def test_3_judge_never_sees_team_name(client, season, monkeypatch):
     team = make_team(season, 1)
     upload_memo(team, monkeypatch)
     make_judge(1), make_judge(2)
-    admin = User.objects.create_user(email="a@e.com", password="x", role=Roles.ADMIN)
+    admin = User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
     wev_services.assign_judges(season, actor=admin)
     assignment = WrittenAssignment.objects.first()
     client.force_login(assignment.judge.user)
@@ -120,7 +124,7 @@ def test_4_unassigned_judge_cannot_fetch_memorandum(client, season, monkeypatch)
     upload_memo(team, monkeypatch)
     make_judge(1), make_judge(2)
     outsider = make_judge(3)
-    admin = User.objects.create_user(email="a@e.com", password="x", role=Roles.ADMIN)
+    admin = User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
     wev_services.assign_judges(season, actor=admin)
     assignment = WrittenAssignment.objects.exclude(judge=outsider).first()
 
@@ -141,7 +145,7 @@ def test_5_judge_cannot_see_other_judges_evaluation(client, season, monkeypatch)
     team = make_team(season, 1)
     upload_memo(team, monkeypatch)
     make_judge(1), make_judge(2)
-    admin = User.objects.create_user(email="a@e.com", password="x", role=Roles.ADMIN)
+    admin = User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
     wev_services.assign_judges(season, actor=admin)
     a1, a2 = list(WrittenAssignment.objects.all())
     client.force_login(a1.judge.user)
@@ -153,7 +157,7 @@ def test_6_submitted_evaluation_locked(client, season, monkeypatch):
     team = make_team(season, 1)
     upload_memo(team, monkeypatch)
     make_judge(1), make_judge(2)
-    admin = User.objects.create_user(email="a@e.com", password="x", role=Roles.ADMIN)
+    admin = User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
     wev_services.assign_judges(season, actor=admin)
     assignment = WrittenAssignment.objects.first()
     scores = {
@@ -177,7 +181,7 @@ def test_6_submitted_evaluation_locked(client, season, monkeypatch):
 # 7. Raund operatori faqat taymerga kira oladi
 def test_7_operator_token_grants_only_timer(client, season):
     make_team(season, 1), make_team(season, 2)
-    admin = User.objects.create_user(email="a@e.com", password="x", role=Roles.ADMIN)
+    admin = User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
     stage = RoundStage.objects.create(season=season, name="Q", order=1, judge_count=3)
     round_services.generate_qualifying_pairings(stage, actor=admin)
     oral_round = stage.rounds.first()
@@ -196,7 +200,7 @@ def test_7_operator_token_grants_only_timer(client, season):
 
 # 8. Oddiy admin superadmin yaratolmaydi (django-admin faqat is_staff uchun)
 def test_8_regular_admin_cannot_create_superusers(client):
-    admin = User.objects.create_user(email="a@e.com", password="x", role=Roles.ADMIN)
+    admin = User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
     client.force_login(admin)
     response = client.get("/django-admin/accounts/user/add/")
     assert response.status_code == 302  # is_staff=False → admin login sahifasiga

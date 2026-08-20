@@ -13,6 +13,7 @@ from django.utils import translation
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
+from apps.common.tests.helpers import phone_for_role
 from apps.content.context_processors import site_settings
 from apps.content.models import FaqItem, SitePage, SitePageSlug, SiteSetting
 
@@ -22,7 +23,7 @@ PASSWORD = "correct-horse-battery"
 
 
 def make_user(role: str) -> User:
-    return User.objects.create_user(email=f"{role}@example.com", password=PASSWORD, role=role)
+    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
 
 
 @pytest.fixture(autouse=True)

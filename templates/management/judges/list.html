@@ -21,7 +21,7 @@
         {% icon "search" "h-5 w-5 text-gray-400" %}
       </div>
       <input type="search" name="q" id="filter-q" value="{{ q }}"
-             placeholder="{% translate 'Email, organization, country…' %}"
+             placeholder="{% translate 'Phone, organization, country…' %}"
              class="input pl-10">
     </div>
   </div>
@@ -46,7 +46,7 @@
     <table class="table">
       <thead>
         <tr>
-          <th scope="col">{% translate "Email" %}</th>
+          <th scope="col">{% translate "Phone" %}</th>
           <th scope="col">{% translate "Name" %}</th>
           <th scope="col">{% translate "Status" %}</th>
           <th scope="col">{% translate "Organization" %}</th>
@@ -61,7 +61,7 @@
           <tr>
             <td>
               <a href="{% url 'judges_mgmt:detail' judge.pk %}"
-                 class="cell-strong transition hover:text-primary-600">{{ judge.user.email }}</a>
+                 class="cell-strong transition hover:text-primary-600">{{ judge.user.phone_display }}</a>
             </td>
             <td>{{ judge.user.first_name }} {{ judge.user.last_name }}</td>
             <td>

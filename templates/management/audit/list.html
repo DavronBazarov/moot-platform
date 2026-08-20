@@ -15,7 +15,7 @@
         {% icon "search" "h-5 w-5 text-gray-400" %}
       </div>
       <input type="search" name="q" id="filter-q" value="{{ q }}"
-             placeholder="{% translate 'Actor email, object id, action…' %}"
+             placeholder="{% translate 'Actor phone, object id, action…' %}"
              class="input pl-10">
     </div>
   </div>
@@ -66,7 +66,7 @@
                 {{ audit_log.action }}
               </a>
             </td>
-            <td class="cell-strong py-2.5">{{ audit_log.actor.email|default:system_label }}</td>
+            <td class="cell-strong py-2.5">{{ audit_log.actor.display_name|default:system_label }}</td>
             <td class="cell-code py-2.5">
               {{ audit_log.object_type }}{% if audit_log.object_id %}<span class="text-gray-400">#{{ audit_log.object_id }}</span>{% endif %}
             </td>

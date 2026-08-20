@@ -14,6 +14,7 @@ from django.urls import reverse
 
 from apps.accounts.models import Roles, User
 from apps.appeals.models import Appeal, AppealEvidence, AppealStatus
+from apps.common.tests.helpers import REP_PREFIX, next_phone
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.oral_rounds.models import OralRound, RoundStage
@@ -31,15 +32,13 @@ def season():
     return create_season_with_defaults(name="S26", year=2026, slug="s26-appeals", is_current=True)
 
 
-def _make_team(season, *, email: str, code: str, name: str, status=TeamStatus.APPROVED) -> Team:
-    rep = User.objects.create_user(email=email, password=PASSWORD, role=Roles.TEAM)
-    rep.mark_email_verified()
+def _make_team(season, *, code: str, name: str, status=TeamStatus.APPROVED) -> Team:
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
     institution = Institution.get_or_create_by_name(f"University of {name}")
     return Team.objects.create(
         season=season,
         name=name,
         representative_user=rep,
-        contact_email=email,
         institution=institution,
         status=status,
         anonymous_code=code,
@@ -48,7 +47,7 @@ def _make_team(season, *, email: str, code: str, name: str, status=TeamStatus.AP
 
 @pytest.fixture
 def team(season):
-    return _make_team(season, email="rep-a@example.com", code=CODE_A, name="Eagles")
+    return _make_team(season, code=CODE_A, name="Eagles")
 
 
 @pytest.fixture
@@ -78,7 +77,7 @@ def test_create_view_shows_mandatory_warning(client, logged_in):
 
 
 def test_create_appeal_with_evidence(client, season, logged_in):
-    opponent = _make_team(season, email="rep-b@example.com", code=CODE_B, name="Falcons")
+    opponent = _make_team(season, code=CODE_B, name="Falcons")
     oral_round = make_round(season, logged_in, opponent)
 
     response = client.post(
@@ -118,9 +117,9 @@ def test_create_appeal_requires_description(client, season, logged_in):
 
 
 def test_related_round_choices_limited_to_own_team(client, season, logged_in):
-    opponent = _make_team(season, email="rep-b2@example.com", code=CODE_B, name="Falcons2")
-    other_a = _make_team(season, email="rep-c@example.com", code="IDL-2026-C0003", name="Hawks")
-    other_b = _make_team(season, email="rep-d@example.com", code="IDL-2026-D0004", name="Owls")
+    opponent = _make_team(season, code=CODE_B, name="Falcons2")
+    other_a = _make_team(season, code="IDL-2026-C0003", name="Hawks")
+    other_b = _make_team(season, code="IDL-2026-D0004", name="Owls")
     my_round = make_round(season, logged_in, opponent, order=1)
     other_round = make_round(season, other_a, other_b, order=2)
 
@@ -150,7 +149,7 @@ def test_list_shows_own_appeals_with_status_and_decision(client, season, logged_
 
 
 def test_list_never_shows_other_teams_appeals(client, season, logged_in):
-    other = _make_team(season, email="rep-e@example.com", code="IDL-2026-E0005", name="Wolves")
+    other = _make_team(season, code="IDL-2026-E0005", name="Wolves")
     Appeal.objects.create(season=season, team=other, description="Other team's secret appeal.")
 
     response = client.get(reverse("appeals:list"))
@@ -170,7 +169,6 @@ def test_appeals_require_login(client):
 def test_non_approved_team_is_blocked(client, season):
     team = _make_team(
         season,
-        email="rep-draft@example.com",
         code="IDL-2026-F0006",
         name="Draft Team",
         status=TeamStatus.SUBMITTED,

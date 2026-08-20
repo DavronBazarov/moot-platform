@@ -22,6 +22,7 @@ from apps.cases.models import (
     ClarificationBatch,
     ClarificationQuestion,
 )
+from apps.common.tests.helpers import JUDGE_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.teams.models import Team, TeamStatus
@@ -41,14 +42,12 @@ def season():
     return create_season_with_defaults(name="Season 2026", year=2026, slug="s26", is_current=True)
 
 
-def make_team(season, email: str, status: str = TeamStatus.APPROVED, name: str = "") -> Team:
-    rep = User.objects.create_user(email=email, password=PASSWORD, role=Roles.TEAM)
-    rep.mark_email_verified()
+def make_team(season, status: str = TeamStatus.APPROVED, name: str = "Team") -> Team:
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
     return Team.objects.create(
         season=season,
-        name=name or email.split("@")[0],
+        name=name,
         representative_user=rep,
-        contact_email=email,
         status=status,
     )
 
@@ -130,8 +129,9 @@ def test_questions_page_requires_login(client, season):
 
 
 def test_non_team_role_gets_403_on_questions_page(client, season):
-    judge = User.objects.create_user(email="judge@example.com", password=PASSWORD, role=Roles.JUDGE)
-    judge.mark_email_verified()
+    judge = User.objects.create_user(
+        phone=next_phone(JUDGE_PREFIX), password=PASSWORD, role=Roles.JUDGE
+    )
     client.force_login(judge)
 
     response = client.get(reverse("cases:questions"))
@@ -140,8 +140,8 @@ def test_non_team_role_gets_403_on_questions_page(client, season):
 
 def test_own_questions_visible_other_teams_question_hidden(client, season):
     """FR-CLA-003: a team's question is never visible to another team."""
-    team_a = make_team(season, "team-a@example.com")
-    team_b = make_team(season, "team-b@example.com")
+    team_a = make_team(season, name="team-a")
+    team_b = make_team(season, name="team-b")
     ClarificationQuestion.objects.create(
         season=season, team=team_a, question="Team A secret question?"
     )
@@ -158,7 +158,7 @@ def test_own_questions_visible_other_teams_question_hidden(client, season):
 
 
 def test_submit_works_for_approved_team_within_deadline(client, season):
-    team = make_team(season, "team-a@example.com", status=TeamStatus.APPROVED)
+    team = make_team(season, status=TeamStatus.APPROVED, name="team-a")
     SeasonDeadline.objects.create(
         season=season,
         type=DeadlineType.CLARIFICATION_QUESTIONS,
@@ -179,7 +179,7 @@ def test_submit_works_for_approved_team_within_deadline(client, season):
 
 
 def test_submit_blocked_for_draft_team(client, season):
-    team = make_team(season, "team-a@example.com", status=TeamStatus.DRAFT)
+    team = make_team(season, status=TeamStatus.DRAFT, name="team-a")
     client.force_login(team.representative_user)
 
     response = client.post(reverse("cases:questions"), {"question": "Can I ask this?"})

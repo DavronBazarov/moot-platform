@@ -11,10 +11,12 @@ DIQQAT: faqat dev/demo muhiti uchun. `--reset` demo mavsumga bog'liq barcha
 yozuvlarni o'chiradi.
 """
 
+from django.core.exceptions import ValidationError
 from django.core.management.base import BaseCommand, CommandError
 from django.db import transaction
 
 from apps.accounts.models import Roles, User
+from apps.common.phone import normalize_uz_phone
 from apps.common.seed import competition, content, participants
 from apps.competitions.models import Season
 
@@ -27,7 +29,7 @@ class Command(BaseCommand):
 
     def add_arguments(self, parser):
         parser.add_argument("--year", type=int, default=2026)
-        parser.add_argument("--admin-email", default="admin@idlmoot.uz")
+        parser.add_argument("--admin-phone", default="+998900000001")
         parser.add_argument(
             "--reset",
             action="store_true",
@@ -41,7 +43,11 @@ class Command(BaseCommand):
             raise CommandError(
                 f"{options['year']} yilgi mavsum topilmadi — avval `seed_demo` ni ishlating."
             )
-        admin = User.objects.filter(email=options["admin_email"]).first()
+        try:
+            admin_phone = normalize_uz_phone(options["admin_phone"])
+        except ValidationError as exc:
+            raise CommandError(f"--admin-phone: {'; '.join(exc.messages)}") from exc
+        admin = User.objects.filter(phone=admin_phone).first()
         if admin is None:
             admin = User.objects.filter(role=Roles.ADMIN).first()
         if admin is None:
@@ -53,7 +59,7 @@ class Command(BaseCommand):
             participants.reset(season)
             content.reset(season)
         elif participants.demo_people_exist(season):
-            # Ishtirokchi seeder'i `rep<N>@idlmoot.uz` emailini qat'iy ishlatadi, ya'ni
+            # Ishtirokchi seeder'i `+99890123XXXX` raqamlarini qat'iy ishlatadi, ya'ni
             # ikkinchi marta ishga tushirilsa noyoblik cheklovi buziladi. Butun buyruq
             # tranzaksiya ichida, demak baza buzilmaydi — lekin xato yarim yo'lda va
             # tushunarsiz chiqadi. Shuning uchun oldindan to'xtatamiz.
@@ -81,9 +87,11 @@ class Command(BaseCommand):
         self.stdout.write(self.style.MIGRATE_HEADING("Demo hisoblar (parol hammasida bir xil)"))
         self.stdout.write(f"  parol: {DEMO_PASSWORD}")
         self.stdout.write("")
+        self.stdout.write("  (kirish identifikatori — telefon raqami)")
+        self.stdout.write("")
         for role, rows in people["accounts"].items():
             self.stdout.write(self.style.MIGRATE_LABEL(f"  {role}"))
-            for email, note in rows:
-                self.stdout.write(f"    {email:34} {note}")
+            for login_phone, note in rows:
+                self.stdout.write(f"    {login_phone:22} {note}")
         self.stdout.write("")
         self.stdout.write(self.style.SUCCESS("Demo ma'lumotlar tayyor."))

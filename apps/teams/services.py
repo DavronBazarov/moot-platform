@@ -12,6 +12,7 @@ from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from apps.audit.services import log_action
+from apps.common.phone import format_uz_phone, normalize_uz_phone
 from apps.notifications.services import notify_user
 from apps.teams.models import Team, TeamStatus
 
@@ -74,18 +75,32 @@ def validate_team_composition(team: Team) -> None:
 
 
 def validate_student_uniqueness(team: Team) -> None:
-    """FR-TEAM-005: bir talaba bir mavsumda faqat bitta jamoada (email bo'yicha)."""
-    emails = list(team.members.filter(is_active=True).values_list("email", flat=True))
-    lowered = [e.lower() for e in emails]
-    if len(set(lowered)) != len(lowered):
-        raise ValidationError(_("Duplicate member emails inside the team."))
+    """FR-TEAM-005: bir talaba bir mavsumda faqat bitta jamoada (TELEFON bo'yicha).
+
+    Talabaning shaxsini telefon raqami aniqlaydi. Raqam bazada
+    `apps.common.phone` orqali yagona ko'rinishda (`+998XXXXXXXXX`) saqlanadi,
+    shuning uchun solishtirish to'g'ridan-to'g'ri qiymat bo'yicha ketadi —
+    bir odam ikki xil yozuv formati bilan ikki jamoaga yozila olmaydi.
+    """
     from apps.teams.models import TeamMember
+
+    phones = []
+    for member in team.members.filter(is_active=True):
+        try:
+            phones.append(normalize_uz_phone(member.phone))
+        except ValidationError:
+            raise ValidationError(
+                _("Member %(name)s has an invalid phone number.")
+                % {"name": f"{member.last_name} {member.first_name}".strip()}
+            ) from None
+    if len(set(phones)) != len(phones):
+        raise ValidationError(_("Duplicate member phone numbers inside the team."))
 
     clash = (
         TeamMember.objects.filter(
             team__season=team.season,
             is_active=True,
-            email__in=emails,
+            phone__in=phones,
         )
         .exclude(team=team)
         .exclude(team__status__in=[TeamStatus.REJECTED, TeamStatus.WITHDRAWN])
@@ -93,8 +108,8 @@ def validate_student_uniqueness(team: Team) -> None:
     )
     if clash:
         raise ValidationError(
-            _("Student %(email)s is already registered in another team this season.")
-            % {"email": clash.email}
+            _("Student %(phone)s is already registered in another team this season.")
+            % {"phone": format_uz_phone(clash.phone)}
         )
 
 

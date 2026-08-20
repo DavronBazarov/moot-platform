@@ -21,6 +21,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import ADMIN_PREFIX, JUDGE_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import JudgeProfile, JudgeStatus
@@ -68,13 +69,17 @@ def season():
 
 @pytest.fixture
 def admin(client) -> User:
-    user = User.objects.create_user(email="admin@example.com", password=PASSWORD, role=Roles.ADMIN)
+    user = User.objects.create_user(
+        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+    )
     client.force_login(user)
     return user
 
 
-def make_judge(email: str, max_written: int = 4) -> JudgeProfile:
-    user = User.objects.create_user(email=email, password=PASSWORD, role=Roles.JUDGE)
+def make_judge(max_written: int = 4) -> JudgeProfile:
+    user = User.objects.create_user(
+        phone=next_phone(JUDGE_PREFIX), password=PASSWORD, role=Roles.JUDGE
+    )
     return JudgeProfile.objects.create(
         user=user, status=JudgeStatus.APPROVED, max_written_assignments=max_written
     )
@@ -88,12 +93,11 @@ def make_team_with_memo(season, idx: int, monkeypatch):
     monkeypatch.setattr(tasks, "_check_pdf_metadata", lambda f, w: [])
     monkeypatch.setattr(tasks, "_check_docx_metadata", lambda f, w: [])
     code = f"IDL-2026-A{idx:04d}"
-    rep = User.objects.create_user(email=f"rep{idx}@e.com", password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name=f"Team {idx}",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code=code,
     )
@@ -118,7 +122,7 @@ def test_admin_sees_dashboard(client, admin, season):
 
 def test_team_role_forbidden_on_dashboard(client, season):
     team_user = User.objects.create_user(
-        email="team@example.com", password=PASSWORD, role=Roles.TEAM
+        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 
@@ -129,7 +133,7 @@ def test_team_role_forbidden_on_dashboard(client, season):
 
 def test_team_role_forbidden_on_scores(client, season):
     team_user = User.objects.create_user(
-        email="team-scores@example.com", password=PASSWORD, role=Roles.TEAM
+        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 
@@ -144,8 +148,8 @@ def test_team_role_forbidden_on_scores(client, season):
 def test_assign_judges_creates_two_per_memorandum_and_reports(client, admin, season, monkeypatch):
     for i in range(2):
         make_team_with_memo(season, i + 1, monkeypatch)
-    for i in range(3):
-        make_judge(f"judge{i}@e.com")
+    for _i in range(3):
+        make_judge()
 
     response = client.post(reverse("wev_mgmt:assign"), {"season": str(season.pk)}, follow=True)
 
@@ -163,8 +167,8 @@ def test_assign_judges_creates_two_per_memorandum_and_reports(client, admin, sea
 def test_assign_judges_reports_skipped(client, admin, season, monkeypatch):
     make_team_with_memo(season, 1, monkeypatch)
     make_team_with_memo(season, 2, monkeypatch)
-    make_judge("a@e.com", max_written=1)
-    make_judge("b@e.com", max_written=1)
+    make_judge(max_written=1)
+    make_judge(max_written=1)
 
     response = client.post(reverse("wev_mgmt:assign"), {"season": str(season.pk)}, follow=True)
 
@@ -178,8 +182,8 @@ def test_assign_judges_reports_skipped(client, admin, season, monkeypatch):
 
 def test_assignment_detail_renders(client, admin, season, monkeypatch):
     _, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    make_judge("a@e.com")
-    make_judge("b@e.com")
+    make_judge()
+    make_judge()
     services.assign_judges(season, actor=admin)
     assignment = WrittenAssignment.objects.filter(memorandum=memorandum).first()
 
@@ -190,11 +194,11 @@ def test_assignment_detail_renders(client, admin, season, monkeypatch):
 
 def test_reassign_switches_judge_keeping_history(client, admin, season, monkeypatch):
     _, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    make_judge("a@e.com")
-    make_judge("b@e.com")
+    make_judge()
+    make_judge()
     services.assign_judges(season, actor=admin)
     old = WrittenAssignment.objects.filter(memorandum=memorandum).first()
-    new_judge = make_judge("c@e.com")
+    new_judge = make_judge()
 
     response = client.post(
         reverse("wev_mgmt:reassign", args=[old.pk]),
@@ -216,8 +220,8 @@ def test_reassign_switches_judge_keeping_history(client, admin, season, monkeypa
 
 def test_reopen_unlocks_evaluation(client, admin, season, monkeypatch):
     _, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    make_judge("a@e.com")
-    make_judge("b@e.com")
+    make_judge()
+    make_judge()
     services.assign_judges(season, actor=admin)
     assignment = WrittenAssignment.objects.filter(memorandum=memorandum).first()
     evaluation = services.save_evaluation(
@@ -239,8 +243,8 @@ def test_reopen_unlocks_evaluation(client, admin, season, monkeypatch):
 
 def test_reopen_without_reason_errors(client, admin, season, monkeypatch):
     _, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    make_judge("a@e.com")
-    make_judge("b@e.com")
+    make_judge()
+    make_judge()
     services.assign_judges(season, actor=admin)
     assignment = WrittenAssignment.objects.filter(memorandum=memorandum).first()
     evaluation = services.save_evaluation(
@@ -259,8 +263,8 @@ def test_reopen_without_reason_errors(client, admin, season, monkeypatch):
 
 def test_scores_page_shows_average_and_final_for_completed_pair(client, admin, season, monkeypatch):
     _, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    make_judge("a@e.com")
-    make_judge("b@e.com")
+    make_judge()
+    make_judge()
     services.assign_judges(season, actor=admin)
     assignments = list(WrittenAssignment.objects.filter(memorandum=memorandum))
     services.save_evaluation(

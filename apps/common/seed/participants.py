@@ -14,9 +14,10 @@ DIQQAT: faqat dev/demo muhiti uchun.
 
 Idempotency note: unlike ``content.py``, these models have no single season FK to key
 off (``JudgeProfile`` has none at all), so :func:`reset` identifies "its own" rows via
-the predictable emails this module creates (``rep<N>@idlmoot.uz`` / ``judge<N>@idlmoot.uz``),
-scoped to ``season`` wherever the model allows it (teams). Universities are only removed
-once no team, in any season, still references them.
+the predictable phone numbers this module hands out (``+99890123XXXX`` for team
+representatives, ``+99893123XXXX`` for judges), scoped to ``season`` wherever the model
+allows it (teams). Universities are only removed once no team, in any season, still
+references them.
 """
 
 from __future__ import annotations
@@ -28,6 +29,7 @@ from django.core.files.base import ContentFile
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
+from apps.common.phone import format_uz_phone
 from apps.institutions.models import Institution
 from apps.judges import services as judge_services
 from apps.judges.models import (
@@ -54,8 +56,17 @@ from apps.teams.models import (
 if TYPE_CHECKING:
     from apps.competitions.models import Season
 
-TEAM_REP_EMAIL_PATTERN = r"^rep\d+@idlmoot\.uz$"
-JUDGE_EMAIL_PATTERN = r"^judge\d+@idlmoot\.uz$"
+# Demo raqamlar: +998 <operator> 123 XX XX. Operator prefiksi rolni ajratadi va
+# :func:`reset` aynan shu prefiks bo'yicha "o'zi yaratgan" hisoblarni topadi —
+# shuning uchun haqiqiy hisoblar bu oraliqqa tushmasligi kerak.
+REP_PREFIX = "90"
+COACH_PREFIX = "91"
+JUDGE_PREFIX = "93"
+MEMBER_PREFIX = "94"
+TEAM_CONTACT_PREFIX = "95"
+
+TEAM_REP_PHONE_PREFIX = f"+998{REP_PREFIX}123"
+JUDGE_PHONE_PREFIX = f"+998{JUDGE_PREFIX}123"
 
 # --------------------------------------------------------------------------- universities
 
@@ -231,7 +242,7 @@ TEAM_SPECS = [
 
 JUDGE_SPECS = [
     {
-        "email": "judge1@idlmoot.uz",
+        "slug": "judge1",
         "name": ("Sarvar", "Matyakubov"),
         "organization": "Tashkent State University of Law",
         "position": "Associate Professor of IT Law",
@@ -246,7 +257,7 @@ JUDGE_SPECS = [
         "status": JudgeStatus.APPROVED,
     },
     {
-        "email": "judge2@idlmoot.uz",
+        "slug": "judge2",
         "name": ("Aliya", "Nurlanovna"),
         "organization": "International Arbitration Chamber of Central Asia",
         "position": "Counsel",
@@ -258,7 +269,7 @@ JUDGE_SPECS = [
         "status": JudgeStatus.APPROVED,
     },
     {
-        "email": "judge3@idlmoot.uz",
+        "slug": "judge3",
         "name": ("Aiperi", "Dzhumabekova"),
         "organization": "Dentons Central Asia",
         "position": "Senior Associate",
@@ -270,7 +281,7 @@ JUDGE_SPECS = [
         "status": JudgeStatus.APPROVED,
     },
     {
-        "email": "judge4@idlmoot.uz",
+        "slug": "judge4",
         "name": ("Parvina", "Rahmonova"),
         "organization": "Personal Data Protection Agency",
         "position": "Legal Expert",
@@ -282,7 +293,7 @@ JUDGE_SPECS = [
         "status": JudgeStatus.APPROVED,
     },
     {
-        "email": "judge5@idlmoot.uz",
+        "slug": "judge5",
         "name": ("Islom", "Bekchanov"),
         "organization": "IP Chamber of Uzbekistan",
         "position": "Patent Attorney",
@@ -294,7 +305,7 @@ JUDGE_SPECS = [
         "status": JudgeStatus.UNDER_REVIEW,
     },
     {
-        "email": "judge6@idlmoot.uz",
+        "slug": "judge6",
         "name": ("Damira", "Kenzhebekova"),
         "organization": "Kazakhstan Bar Association",
         "position": "Advocate",
@@ -306,7 +317,7 @@ JUDGE_SPECS = [
         "status": JudgeStatus.SUBMITTED,
     },
     {
-        "email": "judge7@idlmoot.uz",
+        "slug": "judge7",
         "name": ("Jasurbek", "Ne'matov"),
         "organization": "Tashkent International University",
         "position": "Lecturer",
@@ -318,7 +329,7 @@ JUDGE_SPECS = [
         "status": JudgeStatus.DRAFT,
     },
     {
-        "email": "judge8@idlmoot.uz",
+        "slug": "judge8",
         "name": ("Elmira", "Toichubekova"),
         "organization": "Bishkek International Arbitration Centre",
         "position": "Arbitrator",
@@ -343,21 +354,33 @@ def _pdf(name: str, label: str) -> ContentFile:
 
 
 def _phone(prefix: str, index: int) -> str:
-    return f"+998 {prefix} {100 + index:03d} {10 + index:02d} {20 + index:02d}"
+    """Normallashtirilgan demo raqam: `+998<prefix>123<index:04d>`.
+
+    `User.phone` va `TeamMember.phone` bazada AYNAN shu ko'rinishda saqlanadi
+    (DB `CheckConstraint` + `uz_phone_validator`), shuning uchun bu yerda
+    probel/defis bo'lishi mumkin emas. Ekranga chiqadigan erkin maydonlar
+    (`Team.phone`, `Coach.phone`) uchun :func:`_phone_display` bor.
+    """
+    return f"+998{prefix}123{index:04d}"
+
+
+def _phone_display(prefix: str, index: int) -> str:
+    """Validatorsiz, erkin ko'rinishdagi aloqa raqami: `+998 95 123 00 01`."""
+    return format_uz_phone(_phone(prefix, index))
 
 
 def demo_people_exist(season: Season) -> bool:
     """Whether this season already carries seeded participants.
 
-    The seeder hands out predictable ``rep<N>@idlmoot.uz`` addresses, so running it
-    twice hits the unique constraint on ``User.email`` half-way through. Callers
-    check this first and stop with a readable message instead.
+    The seeder hands out predictable phone numbers, so running it twice hits the
+    unique constraint on ``User.phone`` half-way through. Callers check this first
+    and stop with a readable message instead.
     """
     return (
         Team.objects.filter(
-            season=season, representative_user__email__iregex=TEAM_REP_EMAIL_PATTERN
+            season=season, representative_user__phone__startswith=TEAM_REP_PHONE_PREFIX
         ).exists()
-        or User.objects.filter(role=Roles.JUDGE, email__iregex=JUDGE_EMAIL_PATTERN).exists()
+        or User.objects.filter(role=Roles.JUDGE, phone__startswith=JUDGE_PHONE_PREFIX).exists()
     )
 
 
@@ -365,12 +388,12 @@ def reset(season: Season) -> None:
     """Remove this season's demo universities/teams/judges and their user accounts.
 
     Team representatives are scoped by ``season`` *and* the predictable
-    ``rep<N>@idlmoot.uz`` email; ``JudgeProfile`` carries no season FK at all, so demo
-    judges are identified purely by their predictable ``judge<N>@idlmoot.uz`` email.
+    ``+99890123XXXX`` phone number; ``JudgeProfile`` carries no season FK at all, so
+    demo judges are identified purely by their predictable ``+99893123XXXX`` number.
     Universities are only deleted once no team, in any season, still references them.
     """
     demo_teams = Team.objects.filter(
-        season=season, representative_user__email__iregex=TEAM_REP_EMAIL_PATTERN
+        season=season, representative_user__phone__startswith=TEAM_REP_PHONE_PREFIX
     )
     institution_ids = list(
         demo_teams.exclude(institution=None).values_list("institution_id", flat=True).distinct()
@@ -380,7 +403,7 @@ def reset(season: Season) -> None:
     User.objects.filter(id__in=rep_ids).delete()
     # Cascades: JudgeProfile -> JudgeExpertise, JudgeDocument, JudgeAvailability,
     # ConflictDeclaration.
-    User.objects.filter(role=Roles.JUDGE, email__iregex=JUDGE_EMAIL_PATTERN).delete()
+    User.objects.filter(role=Roles.JUDGE, phone__startswith=JUDGE_PHONE_PREFIX).delete()
     for institution in Institution.objects.filter(id__in=institution_ids):
         if not institution.teams.exists():
             institution.delete()
@@ -420,33 +443,32 @@ def _seed_team(
     password: str,
 ) -> Team:
     rep_first, rep_last = spec["rep"]
-    rep_email = f"rep{index}@idlmoot.uz"
     rep = User.objects.create_user(
-        email=rep_email,
+        phone=_phone(REP_PREFIX, index),
         password=password,
         role=Roles.TEAM,
         first_name=rep_first,
         last_name=rep_last,
     )
-    rep.mark_email_verified()
 
     team = Team.objects.create(
         season=season,
         institution=institutions[spec["institution"]],
         name=spec["name"],
         representative_user=rep,
-        contact_email=rep_email,
-        phone=_phone("90", index),
+        phone=_phone_display(TEAM_CONTACT_PREFIX, index),
         consent_confirmed=spec["consent"],
     )
 
-    for first, last, study_level, course in spec["members"]:
+    for position, (first, last, study_level, course) in enumerate(spec["members"], start=1):
         slug = f"{first}.{last}".lower().replace(" ", "")
         member = TeamMember.objects.create(
             team=team,
             first_name=first,
             last_name=last,
-            email=f"{slug}@stud.idlmoot.uz",
+            # FR-TEAM-005 aynan shu raqam bo'yicha ishlaydi, ya'ni butun demo
+            # bazada takrorlanmasligi shart — indeks jamoa + o'rindan yig'iladi.
+            phone=_phone(MEMBER_PREFIX, index * 10 + position),
             study_level=study_level,
             course=course,
             student_document=_pdf(f"{slug}-student-id.pdf", f"{first} {last} — student ID"),
@@ -464,8 +486,7 @@ def _seed_team(
         last_name=coach_last,
         position=coach_position,
         institution=institutions[spec["institution"]].name,
-        email=f"coach.{index}@idlmoot.uz",
-        phone=_phone("91", index),
+        phone=_phone_display(COACH_PREFIX, index),
     )
 
     _advance_team(team, rep, admin, spec["status"], spec)
@@ -496,17 +517,15 @@ def _advance_judge(
 def _seed_judge(spec: dict, index: int, admin: User, password: str) -> JudgeProfile:
     first, last = spec["name"]
     user = User.objects.create_user(
-        email=spec["email"],
+        phone=_phone(JUDGE_PREFIX, index),
         password=password,
         role=Roles.JUDGE,
         first_name=first,
         last_name=last,
     )
-    user.mark_email_verified()
 
     profile = JudgeProfile.objects.create(
         user=user,
-        phone=_phone("93", index),
         organization=spec["organization"],
         position=spec["position"],
         country=spec["country"],
@@ -532,7 +551,7 @@ def _seed_judge(spec: dict, index: int, admin: User, password: str) -> JudgeProf
         note="Unavailable — travel",
     )
 
-    slug = spec["email"].split("@")[0]
+    slug = spec["slug"]
     verified = (
         JudgeDocument.VerificationStatus.VERIFIED
         if spec["status"] in (JudgeStatus.APPROVED, JudgeStatus.SUSPENDED)
@@ -555,10 +574,10 @@ def _seed_judge(spec: dict, index: int, admin: User, password: str) -> JudgeProf
 
 
 def _seed_conflict_declarations(
-    season: Season, judges_by_email: dict[str, JudgeProfile], institutions: dict[str, Institution]
+    season: Season, judges_by_slug: dict[str, JudgeProfile], institutions: dict[str, Institution]
 ) -> list[ConflictDeclaration]:
     """At least one judge must be unable to evaluate their own university's team."""
-    conflicted = judges_by_email["judge1@idlmoot.uz"]  # organization == TDYU
+    conflicted = judges_by_slug["judge1"]  # organization == TDYU
     with_conflict = ConflictDeclaration.objects.create(
         season=season,
         judge=conflicted,
@@ -572,7 +591,7 @@ def _seed_conflict_declarations(
     )
     judge_services.confirm_declaration(with_conflict, actor=conflicted.user)
 
-    clean = judges_by_email["judge2@idlmoot.uz"]
+    clean = judges_by_slug["judge2"]
     without_conflict = ConflictDeclaration.objects.create(
         season=season,
         judge=clean,
@@ -630,25 +649,29 @@ def seed_participants(season: Season, admin: User, *, password: str) -> dict:
         teams_by_name[team.name] = team
     all_teams = list(teams_by_name.values())
 
-    judges_by_email: dict[str, JudgeProfile] = {}
+    judges_by_slug: dict[str, JudgeProfile] = {}
     for index, spec in enumerate(JUDGE_SPECS, start=1):
         profile = _seed_judge(spec, index, admin, password)
-        judges_by_email[spec["email"]] = profile
-    all_judges = list(judges_by_email.values())
+        judges_by_slug[spec["slug"]] = profile
+    all_judges = list(judges_by_slug.values())
 
-    _seed_conflict_declarations(season, judges_by_email, institutions)
+    _seed_conflict_declarations(season, judges_by_slug, institutions)
     _seed_change_requests(teams_by_name, admin)
 
     approved_first = [j for j in all_judges if j.status == JudgeStatus.APPROVED]
     rest = [j for j in all_judges if j.status != JudgeStatus.APPROVED]
     ordered_judges = approved_first + rest
 
+    # Kirish identifikatori — telefon; jadval xom emas, o'qiladigan ko'rinishda
+    # chiqadi, chunki foydalanuvchi uni aynan shunday yozadi (forma
+    # `apps.common.phone` orqali baribir normallashtiradi).
     accounts = {
         "Jamoa vakillari": [
-            (team.representative_user.email, f"{team.name} — {team.status}") for team in all_teams
+            (team.representative_user.phone_display, f"{team.name} — {team.status}")
+            for team in all_teams
         ],
         "Hakamlar": [
-            (profile.user.email, f"{profile.status} — {profile.organization}")
+            (profile.user.phone_display, f"{profile.status} — {profile.organization}")
             for profile in ordered_judges
         ],
     }

@@ -69,6 +69,9 @@ AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = 0.25  # soat — 15 daqiqa
 AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
 AXES_RESET_ON_SUCCESS = True
+# Telefon o'nlab ko'rinishda yoziladi — normallashtirmasa bloklashni chetlab
+# o'tish mumkin (apps/accounts/auth_hooks.py dagi izohga qarang).
+AXES_USERNAME_CALLABLE = "apps.accounts.auth_hooks.axes_username"
 
 ROOT_URLCONF = "config.urls"
 
@@ -97,7 +100,13 @@ DATABASES = {"default": env.db("DATABASE_URL")}
 AUTH_USER_MODEL = "accounts.User"
 
 AUTH_PASSWORD_VALIDATORS = [
-    {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
+    {
+        "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
+        # `email` yo'qolgach ro'yxat standart ("username","first_name","last_name","email")
+        # bo'lib qolsa telefon UMUMAN tekshirilmaydi — parolni o'z raqami qilib
+        # qo'yish mumkin bo'lardi.
+        "OPTIONS": {"user_attributes": ("phone", "first_name", "last_name")},
+    },
     {
         "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
         "OPTIONS": {"min_length": 10},
@@ -142,13 +151,6 @@ SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_HTTPONLY = True
 CSRF_COOKIE_SAMESITE = "Lax"
-
-EMAIL_HOST = env("EMAIL_HOST", default="localhost")
-EMAIL_PORT = env.int("EMAIL_PORT", default=25)
-EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
-EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
-EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=False)
-DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@idlmoot.local")
 
 CLAMAV_ENABLED = env.bool("CLAMAV_ENABLED", default=False)
 # Skaner o'chiq bo'lsa fayl "clean" deb hisoblansinmi? Faqat dev/test uchun True.

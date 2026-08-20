@@ -64,7 +64,7 @@
         {% for round_judge in judges %}
           <li class="flex items-center justify-between gap-3 py-2.5">
             <span class="flex flex-wrap items-center gap-2 font-semibold text-gray-900">
-              {{ round_judge.judge.user.email }}
+              {{ round_judge.judge.user.display_name }}
               {% if round_judge.is_presiding %}
                 <span class="{% badge_class 'amber' %}">{% translate "Presiding" %}</span>
               {% endif %}

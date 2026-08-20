@@ -580,7 +580,8 @@ def _opponent(oral_round: OralRound, team: Team) -> Team:
 
 
 def _full_name(user: User) -> str:
-    return f"{user.first_name} {user.last_name}".strip() or user.email
+    """F.I.Sh., bo'lmasa telefon — `User.display_name` ayni shu qoidani beradi."""
+    return user.display_name
 
 
 # -------------------------------------------------------------------------------- reset
@@ -999,7 +1000,6 @@ def _seed_certificates(
             season=season,
             recipient_type=CertificateType.WINNER,
             recipient_name=champion.name,
-            recipient_email=champion.representative_user.email,
             team_or_institution=champion.institution.name if champion.institution else "",
             award_title=AWARD_SPECS[AwardType.CHAMPION]["title_uz"],
             role_label="Winning team",
@@ -1015,7 +1015,6 @@ def _seed_certificates(
                 season=season,
                 recipient_type=CertificateType.WINNER,
                 recipient_name=f"{member.first_name} {member.last_name}",
-                recipient_email=member.email,
                 recipient_reference=str(member.pk),
                 team_or_institution=member.team.name,
                 award_title=AWARD_SPECS[AwardType.BEST_SPEAKER]["title_uz"],
@@ -1033,7 +1032,6 @@ def _seed_certificates(
                 season=season,
                 recipient_type=CertificateType.PARTICIPANT,
                 recipient_name=f"{member.first_name} {member.last_name}",
-                recipient_email=member.email,
                 recipient_reference=str(member.pk),
                 team_or_institution=team.name,
                 role_label="Participant",
@@ -1047,7 +1045,6 @@ def _seed_certificates(
                 season=season,
                 recipient_type=CertificateType.JUDGE,
                 recipient_name=_full_name(judge.user),
-                recipient_email=judge.user.email,
                 recipient_reference=str(judge.pk),
                 team_or_institution=judge.organization,
                 role_label="Member of the panel of judges",

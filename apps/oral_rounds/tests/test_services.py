@@ -6,6 +6,7 @@ from django.core.exceptions import ValidationError
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import ADMIN_PREFIX, JUDGE_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.judges.models import ConflictDeclaration, JudgeProfile, JudgeStatus
@@ -37,16 +38,15 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@example.com", password="x", role=Roles.ADMIN)
+    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
 
 
 def make_team(season, idx, institution=None):
-    rep = User.objects.create_user(email=f"rep{idx}@e.com", password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=f"Team {idx}",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code=f"IDL-2026-A{idx:04d}",
         institution=institution,
@@ -54,7 +54,7 @@ def make_team(season, idx, institution=None):
 
 
 def make_judge(idx, max_oral=4):
-    user = User.objects.create_user(email=f"judge{idx}@e.com", password="x", role=Roles.JUDGE)
+    user = User.objects.create_user(phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE)
     return JudgeProfile.objects.create(
         user=user, status=JudgeStatus.APPROVED, max_oral_rounds=max_oral
     )

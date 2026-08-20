@@ -18,6 +18,13 @@ from apps.cases import services as case_services
 from apps.cases.models import CaseFile, Clarification, ClarificationBatch, QuestionStatus
 from apps.certificates import services as cert_services
 from apps.certificates.models import CertificateType
+from apps.common.tests.helpers import (
+    ADMIN_PREFIX,
+    JUDGE_PREFIX,
+    REP_PREFIX,
+    member_phone,
+    next_phone,
+)
 from apps.competitions.models import DeadlineType, SeasonDeadline, SeasonStatus
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import JudgeProfile, JudgeStatus
@@ -61,7 +68,7 @@ def test_full_season_scenario(client, monkeypatch):
     monkeypatch.setattr(tasks, "_check_docx_metadata", lambda f, w: [])
 
     # 1. Admin mavsum ochadi
-    admin = User.objects.create_user(email="admin@e.com", password="x", role=Roles.ADMIN)
+    admin = User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
     season = create_season_with_defaults(
         name="Season 2026", year=2026, slug="s2026", is_current=True
     )
@@ -73,13 +80,11 @@ def test_full_season_scenario(client, monkeypatch):
     # 2-3. Ikki jamoa ro'yxatdan o'tadi va admin tasdiqlaydi; 4. shifr beriladi
     teams = []
     for i in (1, 2):
-        rep = User.objects.create_user(email=f"rep{i}@e.com", password="x", role=Roles.TEAM)
-        rep.mark_email_verified()
+        rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
         team = Team.objects.create(
             season=season,
             name=f"University Team {i}",
             representative_user=rep,
-            contact_email=rep.email,
             consent_confirmed=True,
         )
         for j in (1, 2):
@@ -87,7 +92,7 @@ def test_full_season_scenario(client, monkeypatch):
                 team=team,
                 first_name=f"Student{i}{j}",
                 last_name=f"Surname{i}{j}",
-                email=f"student{i}{j}@e.com",
+                phone=member_phone(),
             )
         Coach.objects.create(team=team, first_name="Coach", last_name=f"C{i}")
         team_services.submit_team(team, actor=rep)
@@ -134,8 +139,10 @@ def test_full_season_scenario(client, monkeypatch):
 
     # 9. Admin hakamlarni avtomatik taqsimlaydi
     judges = []
-    for i in range(4):
-        user = User.objects.create_user(email=f"judge{i}@e.com", password="x", role=Roles.JUDGE)
+    for _i in range(4):
+        user = User.objects.create_user(
+            phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE
+        )
         judges.append(JudgeProfile.objects.create(user=user, status=JudgeStatus.APPROVED))
     report = wev_services.assign_judges(season, actor=admin)
     assert report["assigned"] == 8 and not report["skipped"]  # 4 memo × 2 hakam

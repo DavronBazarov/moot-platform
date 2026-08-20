@@ -1,0 +1,104 @@
+{% extends "management/base.html" %}
+{% load i18n ui %}
+
+{% block title %}{{ user_obj.display_name }} — {% translate "Management" %}{% endblock %}
+
+{% block management_content %}
+{% translate "Users" as parent_label %}{% url 'accounts_mgmt:list' as parent_url %}
+{% include "management/includes/page_header.html" with title=user_obj.display_name parent_url=parent_url parent_label=parent_label %}
+
+<div class="space-y-6">
+
+  {# ── Hisob ma'lumotlari ─────────────────────────────────────────────── #}
+  <section class="card">
+    <div class="flex flex-wrap items-start justify-between gap-6">
+      <div class="min-w-0">
+        <p class="eyebrow">{% translate "Account" %}</p>
+        <h2 class="section-title mt-2">{{ user_obj.get_full_name|default:user_obj.phone_display }}</h2>
+        <div class="mt-3 flex flex-wrap items-center gap-3">
+          <span class="{% badge_class 'primary' %}">{{ user_obj.get_role_display }}</span>
+          {% if user_obj.is_active %}
+            <span class="{% badge_class 'green' %}">{% translate "Active" %}</span>
+          {% else %}
+            <span class="{% badge_class 'red' %}">{% translate "Blocked" %}</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <dl class="dl mt-6">
+      <div>
+        <dt class="dl-label">{% translate "Phone number" %}</dt>
+        <dd class="dl-value">{{ user_obj.phone_display }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Full name" %}</dt>
+        <dd class="dl-value">{{ user_obj.get_full_name|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Last login" %}</dt>
+        <dd class="dl-value">{{ user_obj.last_login|default:"—" }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Registered" %}</dt>
+        <dd class="dl-value">{{ user_obj.created_at }}</dd>
+      </div>
+    </dl>
+  </section>
+
+  {% if can_manage %}
+    {# ── Parol tiklash ────────────────────────────────────────────────── #}
+    {% comment %}
+    Tugmani yashirish himoya emas — `UserPasswordResetView` va
+    `UserActiveToggleView` baribir `can_manage_account` ni serverda tekshiradi
+    va shart bajarilmasa 403 qaytaradi (TZ §18.2).
+    {% endcomment %}
+    <section class="card">
+      <h2 class="card-title">{% translate "Reset password" %}</h2>
+      <div class="alert alert-warning mt-4" role="alert">
+        <span class="mt-px flex-shrink-0">{% icon "exclamation-circle" %}</span>
+        <div class="flex-1">
+          {% translate "The new password is shown once on the next screen and is never stored in readable form. Pass it to the user by phone; all of their active sessions will be signed out." %}
+        </div>
+      </div>
+      <form method="post" action="{% url 'accounts_mgmt:reset-password' user_obj.pk %}" class="mt-5 space-y-5">
+        {% csrf_token %}
+        {% include "management/includes/form_fields.html" with form=form %}
+        <button type="submit" class="btn btn-danger">
+          {% icon "lock-closed" "h-5 w-5" %}{% translate "Reset password" %}
+        </button>
+      </form>
+    </section>
+
+    {# ── Bloklash / blokdan chiqarish (FR-AUTH-005) ───────────────────── #}
+    <section class="card">
+      <h2 class="card-title">
+        {% if user_obj.is_active %}{% translate "Block account" %}{% else %}{% translate "Unblock account" %}{% endif %}
+      </h2>
+      <form method="post" action="{% url 'accounts_mgmt:toggle-active' user_obj.pk %}" class="mt-5 space-y-5">
+        {% csrf_token %}
+        {% include "management/includes/form_fields.html" with form=toggle_form %}
+        {% if user_obj.is_active %}
+          <button type="submit" class="btn btn-danger">
+            {% icon "ban" "h-5 w-5" %}{% translate "Block account" %}
+          </button>
+        {% else %}
+          <button type="submit" class="btn btn-primary">
+            {% icon "check-circle" "h-5 w-5" %}{% translate "Unblock account" %}
+          </button>
+        {% endif %}
+      </form>
+    </section>
+  {% else %}
+    <section class="card">
+      <div class="alert alert-info" role="alert">
+        <span class="mt-px flex-shrink-0">{% icon "information-circle" %}</span>
+        <div class="flex-1">
+          {% translate "You cannot change this account. Your own password is changed from your profile, and privileged accounts can only be managed by a superadministrator." %}
+        </div>
+      </div>
+    </section>
+  {% endif %}
+
+</div>
+{% endblock %}

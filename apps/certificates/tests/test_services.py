@@ -5,6 +5,7 @@ from django.urls import reverse
 from apps.accounts.models import Roles, User
 from apps.certificates import services
 from apps.certificates.models import Certificate, CertificateType
+from apps.common.tests.helpers import ADMIN_PREFIX, next_phone
 from apps.competitions.services import create_season_with_defaults
 
 pytestmark = pytest.mark.django_db
@@ -17,7 +18,7 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@example.com", password="x", role=Roles.ADMIN)
+    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
 
 
 def test_generate_certificate_pdf(season, admin):

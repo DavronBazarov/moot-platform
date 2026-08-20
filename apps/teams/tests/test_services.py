@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
+from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, member_phone, next_phone
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.teams import services
@@ -20,16 +21,15 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@example.com", password="x", role=Roles.ADMIN)
+    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
 
 
-def make_team(season, name="Team Alpha", email="rep@example.com", institution=None, members=2):
-    rep = User.objects.create_user(email=email, password="x", role=Roles.TEAM)
+def make_team(season, name="Team Alpha", institution=None, members=2):
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name=name,
         representative_user=rep,
-        contact_email=email,
         institution=institution,
         consent_confirmed=True,
     )
@@ -38,7 +38,7 @@ def make_team(season, name="Team Alpha", email="rep@example.com", institution=No
             team=team,
             first_name=f"Name{i}",
             last_name=f"Surname{i}",
-            email=f"{name.lower().replace(' ', '')}-student{i}@example.com",
+            phone=member_phone(),
         )
     return team
 
@@ -120,15 +120,17 @@ def test_max_members_enforced(season):
 
 
 def test_student_cannot_be_in_two_teams(season):
-    team_a = make_team(season, name="Team A", email="rep-a@example.com")
+    team_a = make_team(season, name="Team A")
     services.submit_team(team_a, actor=team_a.representative_user)
 
-    team_b = make_team(season, name="Team B", email="rep-b@example.com")
+    team_b = make_team(season, name="Team B")
+    # FR-TEAM-005 talabani AYNAN telefon raqami bo'yicha taniydi — shuning uchun
+    # dublikat "bir xil ism" emas, "bir xil raqam" bilan yaratiladi.
     TeamMember.objects.create(
         team=team_b,
         first_name="Dup",
         last_name="Student",
-        email=team_a.members.first().email,
+        phone=team_a.members.first().phone,
     )
     with pytest.raises(ValidationError, match="already registered"):
         services.submit_team(team_b, actor=team_b.representative_user)
@@ -136,10 +138,10 @@ def test_student_cannot_be_in_two_teams(season):
 
 def test_university_limit_default_one(season):
     uni = Institution.get_or_create_by_name("Tashkent State University of Law")
-    team_a = make_team(season, name="Team A", email="rep-a@example.com", institution=uni)
+    team_a = make_team(season, name="Team A", institution=uni)
     services.submit_team(team_a, actor=team_a.representative_user)
 
-    team_b = make_team(season, name="Team B", email="rep-b@example.com", institution=uni)
+    team_b = make_team(season, name="Team B", institution=uni)
     with pytest.raises(ValidationError, match="limit"):
         services.submit_team(team_b, actor=team_b.representative_user)
 
@@ -148,9 +150,9 @@ def test_university_limit_overridable(season):
     season.settings = {"max_teams_per_university": 2}
     season.save(update_fields=["settings"])
     uni = Institution.get_or_create_by_name("TSUL")
-    team_a = make_team(season, name="Team A", email="rep-a@example.com", institution=uni)
+    team_a = make_team(season, name="Team A", institution=uni)
     services.submit_team(team_a, actor=team_a.representative_user)
-    team_b = make_team(season, name="Team B", email="rep-b@example.com", institution=uni)
+    team_b = make_team(season, name="Team B", institution=uni)
     services.submit_team(team_b, actor=team_b.representative_user)  # xato bermasligi kerak
 
 

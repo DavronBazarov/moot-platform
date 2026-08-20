@@ -10,17 +10,18 @@ from django.forms import (
     ClearableFileInput,
     DateTimeField,
     DateTimeInput,
-    EmailInput,
     FileInput,
     ModelChoiceField,
     ModelForm,
     PasswordInput,
     Textarea,
+    TextInput,
 )
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
 from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
+from apps.common.phone import INVALID_PHONE_MESSAGE, normalize_uz_phone
 from apps.institutions.models import Institution
 from apps.judges.models import (
     ConflictDeclaration,
@@ -48,11 +49,11 @@ def _style(fields: dict[str, Any]) -> None:
 
 
 class JudgeSignupForm(ModelForm):
-    """Public sign-up for a judge (FR-JUD-001, FR-AUTH-002).
+    """Public sign-up for a judge (FR-JUD-001).
 
-    Creates a `User` with `role=Roles.JUDGE`; the caller is responsible for
-    creating the linked `JudgeProfile` and sending the verification email
-    (`apps.accounts.services.send_verification_email`).
+    Creates a `User` with `role=Roles.JUDGE` identified by phone number; the
+    caller creates the linked `JudgeProfile`. There is no verification step —
+    the application is moderated by hand (`docs/tz-chetlashish.md`).
     """
 
     password1 = CharField(
@@ -69,18 +70,29 @@ class JudgeSignupForm(ModelForm):
 
     class Meta:
         model = User
-        fields = ("email", "first_name", "last_name")
-        widgets = {"email": EmailInput(attrs={"autocomplete": "email"})}
+        fields = ("phone", "first_name", "last_name")
+        widgets = {
+            "phone": TextInput(
+                attrs={
+                    "autocomplete": "tel",
+                    "inputmode": "tel",
+                    "placeholder": "+998 90 123 45 67",
+                }
+            )
+        }
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
         _style(self.fields)
 
-    def clean_email(self) -> str:
-        email = self.cleaned_data["email"].strip().lower()
-        if User.objects.filter(email=email).exists():
-            raise ValidationError(_("An account with this email already exists."))
-        return email
+    def clean_phone(self) -> str:
+        try:
+            phone = normalize_uz_phone(self.cleaned_data.get("phone", ""))
+        except ValidationError:
+            raise ValidationError(INVALID_PHONE_MESSAGE, code="invalid_phone") from None
+        if User.objects.filter(phone=phone).exists():
+            raise ValidationError(_("An account with this phone number already exists."))
+        return phone
 
     def clean_password2(self) -> str:
         password1 = self.cleaned_data.get("password1")
@@ -91,7 +103,7 @@ class JudgeSignupForm(ModelForm):
 
     def _post_clean(self) -> None:
         # `construct_instance` (called by `super()._post_clean()`) has already
-        # populated `self.instance` with email/first_name/last_name, so password
+        # populated `self.instance` with phone/first_name/last_name, so password
         # similarity validation can compare against real user attributes.
         super()._post_clean()
         password = self.cleaned_data.get("password2")
@@ -111,12 +123,16 @@ class JudgeSignupForm(ModelForm):
 
 
 class JudgeProfileForm(ModelForm):
-    """Judge profile form (FR-JUD-001) — editable only while status is draft."""
+    """Judge profile form (FR-JUD-001) — editable only while status is draft.
+
+    There is no `phone` field here: the judge's phone number now lives on
+    `User` as the login identifier (D4), and a second copy on the profile would
+    drift apart from it.
+    """
 
     class Meta:
         model = JudgeProfile
         fields = (
-            "phone",
             "organization",
             "position",
             "country",

@@ -19,7 +19,7 @@ from apps.teams.models import Team, TeamStatus
 
 
 def publish_case_file(case_file: CaseFile, actor, request=None) -> CaseFile:
-    """Fabula e'lon qilish + barcha tasdiqlangan jamoalarga email (FR-CLA-001)."""
+    """Fabula e'lon qilish + barcha tasdiqlangan jamoalarga bildirishnoma (FR-CLA-001)."""
     case_file.published_at = timezone.now()
     case_file.save(update_fields=["published_at", "updated_at"])
     log_action(
@@ -102,7 +102,7 @@ def set_question_status(
 
 
 def publish_batch(batch: ClarificationBatch, actor, request=None) -> ClarificationBatch:
-    """FR-CLA-004: to'plamni BIR VAQTDA e'lon qilish — atomik, keyin ommaviy email."""
+    """FR-CLA-004: to'plamni BIR VAQTDA e'lon qilish — atomik, keyin ommaviy bildirishnoma."""
     if batch.status == ClarificationBatch.Status.PUBLISHED:
         raise ValidationError(_("This batch is already published."))
     if not batch.clarifications.exists() and not batch.file:

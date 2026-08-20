@@ -65,7 +65,7 @@ class OralRoundAdmin(admin.ModelAdmin):
 @admin.register(RoundJudge)
 class RoundJudgeAdmin(admin.ModelAdmin):
     list_display = ["oral_round", "judge", "is_presiding"]
-    search_fields = ["judge__user__email"]
+    search_fields = ["judge__user__phone"]
     readonly_fields = ["oral_round", "judge"]
 
     def has_add_permission(self, request) -> bool:
@@ -101,7 +101,7 @@ class TimerSessionAdmin(admin.ModelAdmin):
 class OralEvaluationAdmin(admin.ModelAdmin):
     list_display = ["oral_round", "judge", "team", "total_score", "submitted_at"]
     list_filter = ["submitted_at"]
-    search_fields = ["team__anonymous_code", "judge__user__email"]
+    search_fields = ["team__anonymous_code", "judge__user__phone"]
     readonly_fields = [
         "oral_round",
         "judge",

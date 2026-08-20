@@ -108,13 +108,13 @@ def members_report(season: Season) -> Workbook:
         [
             member.team.name,
             f"{member.last_name} {member.first_name}".strip(),
-            member.email,
+            member.phone,
             member.get_study_level_display(),
             member.course,
         ]
         for member in members
     ]
-    headers = ["Team", "Full name", "Email", "Level", "Course"]
+    headers = ["Team", "Full name", "Phone", "Level", "Course"]
     return _workbook("Members", headers, rows)
 
 
@@ -126,7 +126,7 @@ def judges_report() -> Workbook:
     judges = (
         JudgeProfile.objects.select_related("user")
         .prefetch_related("expertises")
-        .order_by("user__email")
+        .order_by("user__phone")
     )
     rows = []
     for judge in judges:
@@ -135,7 +135,7 @@ def judges_report() -> Workbook:
         oral_count = judge.oral_rounds.count()
         rows.append(
             [
-                judge.user.email,
+                judge.user.phone,
                 judge.get_status_display(),
                 judge.organization,
                 judge.country,
@@ -145,7 +145,7 @@ def judges_report() -> Workbook:
             ]
         )
     headers = [
-        "Email",
+        "Phone",
         "Status",
         "Organization",
         "Country",
@@ -332,7 +332,6 @@ def certificates_report(season: Season) -> Workbook:
             certificate.serial_number,
             certificate.get_recipient_type_display(),
             certificate.recipient_name,
-            certificate.recipient_email,
             certificate.team_or_institution,
             certificate.award_title,
             certificate.issued_at,
@@ -344,7 +343,6 @@ def certificates_report(season: Season) -> Workbook:
         "Serial",
         "Type",
         "Recipient",
-        "Email",
         "Team/Institution",
         "Award",
         "Issued at",

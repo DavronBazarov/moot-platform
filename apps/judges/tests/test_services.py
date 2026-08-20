@@ -1,10 +1,10 @@
 import pytest
-from django.core import mail
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
+from apps.common.tests.helpers import ADMIN_PREFIX, JUDGE_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.judges import services
@@ -15,6 +15,7 @@ from apps.judges.models import (
     JudgeProfile,
     JudgeStatus,
 )
+from apps.notifications.models import Notification
 from apps.teams.models import Team
 
 pytestmark = pytest.mark.django_db
@@ -22,12 +23,12 @@ pytestmark = pytest.mark.django_db
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@example.com", password="x", role=Roles.ADMIN)
+    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
 
 
 @pytest.fixture
 def judge_profile():
-    user = User.objects.create_user(email="judge@example.com", password="x", role=Roles.JUDGE)
+    user = User.objects.create_user(phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE)
     return JudgeProfile.objects.create(user=user, organization="Law Firm")
 
 
@@ -43,7 +44,7 @@ def test_submit_requires_document(judge_profile):
         services.submit_application(judge_profile, actor=judge_profile.user)
 
 
-def test_full_approval_flow_with_emails(judge_profile, admin):
+def test_full_approval_flow_notifies_the_judge(judge_profile, admin):
     add_document(judge_profile)
     services.submit_application(judge_profile, actor=judge_profile.user)
     assert judge_profile.status == JudgeStatus.SUBMITTED
@@ -55,9 +56,12 @@ def test_full_approval_flow_with_emails(judge_profile, admin):
     assert judge_profile.status == JudgeStatus.APPROVED
     assert judge_profile.approved_by == admin
 
-    subjects = [m.subject for m in mail.outbox]
-    assert any("received" in s for s in subjects)
-    assert any("approved" in s for s in subjects)
+    # Yagona kanal — kabinet bildirishnomasi (email loyihada yo'q).
+    titles = list(
+        Notification.objects.filter(user=judge_profile.user).values_list("title", flat=True)
+    )
+    assert any("received" in title for title in titles)
+    assert any("approved" in title for title in titles)
 
 
 def test_invalid_transition(judge_profile, admin):
@@ -87,12 +91,11 @@ def test_workload_change_audited(judge_profile, admin):
 def test_conflict_detection_by_team_and_institution(judge_profile):
     season = create_season_with_defaults(name="S26", year=2026, slug="s26")
     uni = Institution.get_or_create_by_name("TSUL")
-    rep = User.objects.create_user(email="rep@example.com", password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name="Alpha",
         representative_user=rep,
-        contact_email="rep@example.com",
         institution=uni,
     )
 

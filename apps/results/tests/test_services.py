@@ -5,6 +5,7 @@ from django.core.exceptions import ValidationError
 
 from apps.accounts.models import Roles, User
 from apps.appeals.services import apply_penalty
+from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.services import create_season_with_defaults
 from apps.results import services
 from apps.results.models import ResultStatus, TeamSeasonResult
@@ -20,16 +21,15 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@example.com", password="x", role=Roles.ADMIN)
+    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
 
 
 def make_team(season, idx):
-    rep = User.objects.create_user(email=f"rep{idx}@e.com", password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=f"Team {idx}",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code=f"IDL-2026-A{idx:04d}",
     )

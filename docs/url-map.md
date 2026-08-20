@@ -38,9 +38,12 @@ is never the only protection (TZ §18.2, CLAUDE.md invariant 3).
 
 | Prefix | App / urls file | Purpose |
 |---|---|---|
-| `/accounts/login/`, `/accounts/logout/` | `apps.accounts.urls` | Session login/logout |
-| `/accounts/verify-email/<token>/` | `apps.accounts.urls` | Email verification link |
-| `/accounts/password-reset/...` | `apps.accounts.urls` | Password reset flow (request/done/confirm/complete) |
+| `/accounts/login/`, `/accounts/logout/` | `apps.accounts.urls` | Session login/logout — the username field is the **phone number** (`+998XXXXXXXXX`) |
+| `/accounts/password/`, `/accounts/password/done/` | `apps.accounts.urls` | Change your own password (the only self-service password route) |
+
+> There is no email-verification route and no self-service password reset: the platform sends no
+> email at all. A forgotten password is reset by an administrator at
+> `/management/users/<uuid:pk>/reset-password/`. See `docs/tz-chetlashish.md` (FR-AUTH-002, FR-AUTH-003).
 
 ## Team cabinet (`role=team`)
 
@@ -110,7 +113,13 @@ is never the only protection (TZ §18.2, CLAUDE.md invariant 3).
 | `/management/appeals/...` | `apps.appeals.management_urls` | Appeal review, status decisions, penalties, evidence download |
 | `/management/results/...` | `apps.results.management_urls` | Calculate/advance results workflow, awards |
 | `/management/certificates/...` | `apps.certificates.management_urls` | Certificate generation (single/bulk), revocation, templates |
-| `/management/emails/...` | `apps.notifications.management_urls` | Sent email log + retry |
+| `/management/users/` | `apps.accounts.management_urls` | User list (search by phone/name, filter by role and status) |
+| `/management/users/<uuid:pk>/` | `apps.accounts.management_urls` | User card |
+| `/management/users/<uuid:pk>/reset-password/` | `apps.accounts.management_urls` | Administrator password reset (POST) — reason required, audited (`user.password_reset`), one-time password shown once, django-axes lockout cleared |
+| `/management/users/<uuid:pk>/toggle-active/` | `apps.accounts.management_urls` | Block / unblock an account (POST, FR-AUTH-005) — reason required, audited (`user.blocked` / `user.unblocked`) |
+
+> Both write routes refuse (403) when the actor targets themselves, and an ordinary `admin` may not
+> touch an `admin`/`superadmin`/superuser account — only a `superadmin` may. Enforced server-side.
 | `/management/audit/...` | `apps.audit.management_urls` | Read-only audit log viewer |
 | `/management/reports/...` | `apps.common.report_urls` | Reports hub, XLSX downloads, cross-season statistics |
 

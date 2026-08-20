@@ -17,19 +17,19 @@ reports, a full audit log, and season archiving.
 | Background jobs | Celery + Redis (worker + beat) |
 | File security | ClamAV (antivirus scan), private (non-web-served) storage for all submitted documents |
 | PDF / reports | WeasyPrint (certificates), openpyxl (XLSX exports), qrcode |
-| Auth hardening | django-axes (login rate limiting / lockout) |
+| Auth hardening | django-axes (login rate limiting / lockout), phone-number login (`+998XXXXXXXXX`) |
 | Dev/prod runtime | Docker Compose, Gunicorn, Nginx, Whitenoise |
 
 Architecture is a modular Django monolith (16 apps under `apps/`) with a strict
 views → services → selectors → models layering; all scoring/penalty/ranking math runs server-side
 using `Decimal`. See `CLAUDE.md` for the enforced project rules and `PLAN.md` for the implementation
-roadmap (100 tasks, 12 phases).
+roadmap (112 tasks, 13 phases).
 
 ## Quickstart (local development)
 
 ```bash
 cp .env.example .env          # set DJANGO_SECRET_KEY at minimum
-make up                       # builds & starts db, redis, web, worker, beat, mailpit, tailwind
+make up                       # builds & starts db, redis, web, worker, beat, tailwind
 make migrate                  # apply database migrations
 docker compose run --rm web python manage.py createsuperuser
 ```
@@ -39,17 +39,18 @@ of (or in addition to) `createsuperuser` — it idempotently creates a demo seas
 deadlines and one admin user:
 
 ```bash
-docker compose run --rm web python manage.py seed_demo --admin-email admin@idlmoot.local --admin-password <password>
+docker compose run --rm web python manage.py seed_demo --admin-phone +998900000001 --admin-password <password>
 ```
 
 The app is then available at **http://localhost:8350** (or `http://192.168.100.250:8350` on the
-LAN) and outgoing dev email can be inspected at the Mailpit UI on **http://localhost:8351**.
+LAN). Users sign in with an Uzbek **phone number** (`+998XXXXXXXXX`), not an email address — the
+platform sends no email at all, see [`docs/tz-chetlashish.md`](docs/tz-chetlashish.md).
 
 Useful `make` targets (see `Makefile`):
 
 | Target | Purpose |
 |---|---|
-| `make up` | Build and start the dev stack (web, db, redis, worker, beat, mailpit, tailwind watcher) |
+| `make up` | Build and start the dev stack (web, db, redis, worker, beat, tailwind watcher) |
 | `make down` | Stop the dev stack |
 | `make migrate` / `make makemigrations` | Run/create Django migrations inside the web container |
 | `make sh` | Open a shell in the web container |
@@ -74,6 +75,9 @@ Detailed guides live under [`docs/`](docs/):
 - [`docs/url-map.md`](docs/url-map.md) — URL prefixes, purpose, and required role, by app
 - [`docs/business-formulas.md`](docs/business-formulas.md) — penalty, scoring, 30/70, tie-break formulas with worked examples
 - [`docs/acceptance-checklist.md`](docs/acceptance-checklist.md) — the 25 TZ §25 acceptance criteria and how to verify each
+- [`docs/tz-chetlashish.md`](docs/tz-chetlashish.md) — **o'zbekcha**: the formal record of every deviation from
+  the technical specification (phone login instead of email, no outgoing mail, admin-driven password
+  reset); read it before touching authentication, notifications or contact fields
 
 Project rules: see `CLAUDE.md`. Implementation roadmap: see `PLAN.md`. Requirements source: the
 technical specification (TZ), `international_digital_law_moot_texnik_topshiriq (1).md`.

@@ -57,7 +57,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.results.management_urls")),
     path("", include("apps.certificates.management_urls")),
     path("", include("apps.notifications.urls")),
-    path("", include("apps.notifications.management_urls")),
+    path("", include("apps.accounts.management_urls")),
     path("", include("apps.audit.management_urls")),
     path("", include("apps.common.report_urls")),
     prefix_default_language=False,

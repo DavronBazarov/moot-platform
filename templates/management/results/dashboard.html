@@ -105,7 +105,7 @@
           {% if next_status == "published" %}
             <label class="flex max-w-xs items-start gap-2.5 text-xs font-semibold text-gray-700">
               <input type="checkbox" name="confirm_publish" required class="input-checkbox mt-px">
-              {% translate "I understand this becomes public + teams emailed" %}
+              {% translate "I understand this becomes public + teams notified" %}
             </label>
             <button type="submit" class="btn btn-danger">
               {% icon "speakerphone" "h-5 w-5" %}{% blocktranslate with target=next_status_label %}Advance to {{ target }}{% endblocktranslate %}

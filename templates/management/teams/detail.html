@@ -158,14 +158,14 @@
       </div>
       <div>
         <dt class="dl-label">{% translate "Representative" %}</dt>
-        <dd class="dl-value">{{ team.representative_user.email }}</dd>
+        <dd class="dl-value">{{ team.representative_user.display_name }}</dd>
       </div>
       <div>
-        <dt class="dl-label">{% translate "Contact email" %}</dt>
-        <dd class="dl-value">{{ team.contact_email }}</dd>
+        <dt class="dl-label">{% translate "Representative phone" %}</dt>
+        <dd class="dl-value">{{ team.representative_user.phone_display }}</dd>
       </div>
       <div>
-        <dt class="dl-label">{% translate "Phone" %}</dt>
+        <dt class="dl-label">{% translate "Contact phone" %}</dt>
         <dd class="dl-value">{{ team.phone|default:"—" }}</dd>
       </div>
       <div>
@@ -200,7 +200,7 @@
           <thead>
             <tr>
               <th scope="col">{% translate "Name" %}</th>
-              <th scope="col">{% translate "Email" %}</th>
+              <th scope="col">{% translate "Phone" %}</th>
               <th scope="col">{% translate "Study level" %}</th>
               <th scope="col">{% translate "Course" %}</th>
               <th scope="col">{% translate "Active" %}</th>
@@ -211,7 +211,7 @@
             {% for member in members %}
               <tr>
                 <td class="cell-strong">{{ member.last_name }} {{ member.first_name }}</td>
-                <td>{{ member.email }}</td>
+                <td class="whitespace-nowrap">{{ member.phone }}</td>
                 <td>{{ member.get_study_level_display }}</td>
                 <td>{{ member.course|default:"—" }}</td>
                 <td>{{ member.is_active|yesno:yesno_labels }}</td>
@@ -269,10 +269,6 @@
           <dd class="dl-value">{{ coach.institution|default:"—" }}</dd>
         </div>
         <div>
-          <dt class="dl-label">{% translate "Email" %}</dt>
-          <dd class="dl-value">{{ coach.email|default:"—" }}</dd>
-        </div>
-        <div>
           <dt class="dl-label">{% translate "Phone" %}</dt>
           <dd class="dl-value">{{ coach.phone|default:"—" }}</dd>
         </div>
@@ -291,7 +287,7 @@
     {% for cr in change_requests %}
       <div class="mb-4 rounded-2xl border border-gray-200 p-4 last:mb-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-sm font-bold text-gray-900">{{ cr.requested_by.email }}</span>
+          <span class="text-sm font-bold text-gray-900">{{ cr.requested_by.display_name }}</span>
           {% if cr.status == "approved" %}
             <span class="{% badge_class 'green' %}">{{ cr.get_status_display }}</span>
           {% elif cr.status == "rejected" %}

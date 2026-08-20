@@ -1,0 +1,116 @@
+{% extends "management/base.html" %}
+{% load i18n ui %}
+
+{% block title %}{% translate "Users" %} — {% translate "Management" %}{% endblock %}
+
+{% block management_content %}
+{% translate "Users" as page_title %}
+{% translate "Accounts sign in with a phone number; passwords are reset here." as page_subtitle %}
+{% include "management/includes/page_header.html" with title=page_title subtitle=page_subtitle %}
+
+<form method="get" class="card mb-6 flex flex-wrap items-end gap-3">
+  <div class="min-w-[16rem] max-w-sm flex-1">
+    <label for="filter-q" class="label">{% translate "Search" %}</label>
+    <div class="relative">
+      <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
+        {% icon "search" "h-5 w-5 text-gray-400" %}
+      </div>
+      <input type="search" name="q" id="filter-q" value="{{ q }}" placeholder="{% translate 'Phone or name…' %}"
+             class="input pl-10">
+    </div>
+  </div>
+  <div>
+    <label for="filter-role" class="label">{% translate "Role" %}</label>
+    <select name="role" id="filter-role" class="input">
+      <option value="">{% translate "All" %}</option>
+      {% for value, label in role_choices %}
+        <option value="{{ value }}" {% if value == selected_role %}selected{% endif %}>{{ label }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label for="filter-active" class="label">{% translate "Status" %}</label>
+    <select name="is_active" id="filter-active" class="input">
+      <option value="">{% translate "All" %}</option>
+      <option value="1" {% if selected_is_active == "1" %}selected{% endif %}>{% translate "Active" %}</option>
+      <option value="0" {% if selected_is_active == "0" %}selected{% endif %}>{% translate "Blocked" %}</option>
+    </select>
+  </div>
+  <button type="submit" class="btn btn-primary">
+    {% icon "filter" "h-5 w-5" %}{% translate "Filter" %}
+  </button>
+</form>
+
+<div class="table-wrap">
+  <div class="table-scroll">
+    <table class="table">
+      <thead>
+        <tr>
+          <th scope="col">{% translate "Phone number" %}</th>
+          <th scope="col">{% translate "Full name" %}</th>
+          <th scope="col">{% translate "Role" %}</th>
+          <th scope="col">{% translate "Status" %}</th>
+          <th scope="col">{% translate "Last login" %}</th>
+          <th scope="col"><span class="sr-only">{% translate "Actions" %}</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for user_row in users %}
+          <tr>
+            <td class="cell-code whitespace-nowrap py-2.5">{{ user_row.phone_display }}</td>
+            <td class="cell-strong py-2.5">{{ user_row.get_full_name|default:"—" }}</td>
+            <td class="py-2.5">{{ user_row.get_role_display }}</td>
+            <td class="py-2.5">
+              {% if user_row.is_active %}
+                <span class="{% badge_class 'green' %}">{% translate "Active" %}</span>
+              {% else %}
+                <span class="{% badge_class 'red' %}">{% translate "Blocked" %}</span>
+              {% endif %}
+            </td>
+            <td class="cell-code whitespace-nowrap py-2.5">{{ user_row.last_login|default:"—" }}</td>
+            <td class="py-2.5">
+              <div class="flex justify-end">
+                <a href="{% url 'accounts_mgmt:detail' user_row.pk %}" class="btn btn-outline btn-sm">
+                  {% icon "eye" "h-5 w-5" %}{% translate "Open" %}
+                </a>
+              </div>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="6">
+              <div class="empty-state">
+                {% icon "user-group" "h-10 w-10" %}
+                <span class="empty-state-text">{% translate "No users found." %}</span>
+              </div>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{# Sahifalash qo'lda — filtr parametrlarini saqlaydi (umumiy include ularni yo'qotadi). #}
+{% if is_paginated %}
+  <div class="mt-5 flex flex-col items-center justify-between gap-3 sm:flex-row">
+    <span class="text-sm font-medium text-gray-500">
+      {% blocktranslate with number=page_obj.number pages=page_obj.paginator.num_pages total=page_obj.paginator.count %}Page {{ number }} of {{ pages }} ({{ total }} total){% endblocktranslate %}
+    </span>
+    <div class="flex items-center gap-2">
+      {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_role %}&amp;role={{ selected_role }}{% endif %}{% if selected_is_active %}&amp;is_active={{ selected_is_active }}{% endif %}"
+           class="btn btn-outline btn-sm">
+          {% icon "chevron-left" "h-5 w-5" %}{% translate "Previous" %}
+        </a>
+      {% endif %}
+      {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}{% if q %}&amp;q={{ q|urlencode }}{% endif %}{% if selected_role %}&amp;role={{ selected_role }}{% endif %}{% if selected_is_active %}&amp;is_active={{ selected_is_active }}{% endif %}"
+           class="btn btn-outline btn-sm">
+          {% translate "Next" %}{% icon "chevron-right" "h-5 w-5" %}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+{% endif %}
+{% endblock %}

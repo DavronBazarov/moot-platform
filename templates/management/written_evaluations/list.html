@@ -117,7 +117,7 @@
       <option value="">{% translate "All" %}</option>
       {% for judge in judges %}
         <option value="{{ judge.pk }}" {% if judge.pk|stringformat:"s" == selected_judge %}selected{% endif %}>
-          {{ judge.user.email }}
+          {{ judge.user.display_name }}
         </option>
       {% endfor %}
     </select>
@@ -153,7 +153,7 @@
               <div class="mt-0.5 text-xs text-gray-500">{{ assignment.memorandum.team.name }}</div>
             </td>
             <td>{{ assignment.memorandum.get_side_display }}</td>
-            <td>{{ assignment.judge.user.email }}</td>
+            <td>{{ assignment.judge.user.display_name }}</td>
             <td>{{ assignment.deadline|default:"—" }}</td>
             <td>
               {% if assignment.status == "completed" %}

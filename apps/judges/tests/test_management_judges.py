@@ -17,6 +17,7 @@ from django.urls import reverse
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
+from apps.common.tests.helpers import phone_for_role
 from apps.judges import services as judge_services
 from apps.judges.models import JudgeDocument, JudgeProfile, JudgeStatus
 
@@ -31,20 +32,20 @@ pytestmark = [
 PASSWORD = "correct-horse-battery"
 
 
-def _make_user(role: str, email: str) -> User:
-    return User.objects.create_user(email=email, password=PASSWORD, role=role)
+def _make_user(role: str) -> User:
+    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
 
 
 @pytest.fixture
 def admin(client) -> User:
-    user = _make_user(Roles.ADMIN, "admin@example.com")
+    user = _make_user(Roles.ADMIN)
     client.force_login(user)
     return user
 
 
-def make_submitted_judge(email: str = "judge@example.com") -> JudgeProfile:
+def make_submitted_judge() -> JudgeProfile:
     """Draft judge profile with a CV document, submitted (FR-JUD-002)."""
-    user = _make_user(Roles.JUDGE, email)
+    user = _make_user(Roles.JUDGE)
     profile = JudgeProfile.objects.create(user=user, organization="Law Firm", country="Uzbekistan")
     JudgeDocument.objects.create(
         judge=profile,
@@ -59,16 +60,17 @@ def make_submitted_judge(email: str = "judge@example.com") -> JudgeProfile:
 
 
 def test_admin_sees_judge_list(client, admin):
-    make_submitted_judge()
+    profile = make_submitted_judge()
 
     response = client.get(reverse("judges_mgmt:list"))
 
     assert response.status_code == 200
-    assert "judge@example.com" in response.content.decode()
+    # Ro'yxatda hakam endi email bilan emas, telefon raqami bilan tanaladi.
+    assert profile.user.phone_display in response.content.decode()
 
 
 def test_team_role_forbidden_on_list(client):
-    team_user = _make_user(Roles.TEAM, "team@example.com")
+    team_user = _make_user(Roles.TEAM)
     client.force_login(team_user)
 
     response = client.get(reverse("judges_mgmt:list"))
@@ -78,7 +80,7 @@ def test_team_role_forbidden_on_list(client):
 
 def test_team_role_forbidden_on_detail(client):
     profile = make_submitted_judge()
-    other = _make_user(Roles.TEAM, "other@example.com")
+    other = _make_user(Roles.TEAM)
     client.force_login(other)
 
     response = client.get(reverse("judges_mgmt:detail", args=[profile.pk]))
@@ -225,7 +227,7 @@ def test_detail_page_renders(client, admin):
     response = client.get(reverse("judges_mgmt:detail", args=[profile.pk]))
 
     assert response.status_code == 200
-    assert "judge@example.com" in response.content.decode()
+    assert profile.user.phone_display in response.content.decode()
 
 
 def test_conflicts_overview_renders(client, admin):

@@ -44,7 +44,7 @@
         </div>
         <div>
           <dt class="dl-label">{% translate "Actor" %}</dt>
-          <dd class="dl-value font-semibold">{{ audit_log.actor.email|default:system_label }}</dd>
+          <dd class="dl-value font-semibold">{{ audit_log.actor.display_name|default:system_label }}</dd>
         </div>
         <div>
           <dt class="dl-label">{% translate "Action" %}</dt>

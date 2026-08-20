@@ -15,6 +15,7 @@ import pytest
 from django.urls import reverse
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import ADMIN_PREFIX, JUDGE_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import JudgeProfile, JudgeStatus
 from apps.oral_rounds import services
@@ -50,25 +51,28 @@ def season():
 
 @pytest.fixture
 def admin(client) -> User:
-    user = User.objects.create_user(email="admin@example.com", password=PASSWORD, role=Roles.ADMIN)
+    user = User.objects.create_user(
+        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+    )
     client.force_login(user)
     return user
 
 
 def make_team(season, idx: int) -> Team:
-    rep = User.objects.create_user(email=f"rep{idx}@e.com", password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=f"Team {idx}",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code=f"IDL-2026-A{idx:04d}",
     )
 
 
 def make_judge(idx: int, max_oral: int = 4) -> JudgeProfile:
-    user = User.objects.create_user(email=f"judge{idx}@e.com", password=PASSWORD, role=Roles.JUDGE)
+    user = User.objects.create_user(
+        phone=next_phone(JUDGE_PREFIX), password=PASSWORD, role=Roles.JUDGE
+    )
     return JudgeProfile.objects.create(
         user=user, status=JudgeStatus.APPROVED, max_oral_rounds=max_oral
     )
@@ -90,7 +94,7 @@ def test_admin_sees_stages_page(client, admin, season):
 
 def test_team_role_forbidden(client, season):
     team_user = User.objects.create_user(
-        email="team@example.com", password=PASSWORD, role=Roles.TEAM
+        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 

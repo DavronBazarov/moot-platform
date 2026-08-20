@@ -136,7 +136,7 @@ def assign_judges(season, actor, request=None) -> dict:
                     obj=assignment,
                     after={
                         "memorandum": str(memorandum.pk),
-                        "judge": judge.user.email,
+                        "judge": judge.user.phone,
                     },
                     request=request,
                 )
@@ -190,8 +190,8 @@ def reassign(
             actor=actor,
             action="assignment.reassigned",
             obj=new_assignment,
-            before={"judge": assignment.judge.user.email},
-            after={"judge": new_judge.user.email},
+            before={"judge": assignment.judge.user.phone},
+            after={"judge": new_judge.user.phone},
             reason=reason,
             request=request,
         )

@@ -42,7 +42,7 @@
           <tr>
             <td>
               <a href="{% url 'judges_mgmt:detail' declaration.judge_id %}"
-                 class="cell-strong transition hover:text-primary-600">{{ declaration.judge.user.email }}</a>
+                 class="cell-strong transition hover:text-primary-600">{{ declaration.judge.user.display_name }}</a>
             </td>
             <td>
               {% if declaration.has_conflict %}

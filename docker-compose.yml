@@ -71,11 +71,6 @@ services:
       redis:
         condition: service_healthy
 
-  mailpit:
-    image: axllent/mailpit
-    ports:
-      - "8351:8025"
-
   tailwind:
     image: node:22-alpine
     working_dir: /app

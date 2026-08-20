@@ -10,6 +10,7 @@ from django.utils import timezone
 from apps.accounts.models import Roles, User
 from apps.certificates import services as cert_services
 from apps.certificates.models import CertificateType
+from apps.common.tests.helpers import ADMIN_PREFIX, JUDGE_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import JudgeProfile, JudgeStatus
@@ -36,16 +37,15 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@e.com", password="x", role=Roles.ADMIN)
+    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
 
 
 def make_team(season, idx=1):
-    rep = User.objects.create_user(email=f"rep{idx}@e.com", password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=f"Confidential Team {idx}",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code=f"IDL-2026-A{idx:04d}",
     )
@@ -95,11 +95,15 @@ def test_h1_flagged_memorandum_not_assigned(season, admin, monkeypatch):
     memorandum = upload(team, monkeypatch, flagged=True)
     assert memorandum.anonymity_status == AnonymityStatus.FLAGGED
     JudgeProfile.objects.create(
-        user=User.objects.create_user(email="j1@e.com", password="x", role=Roles.JUDGE),
+        user=User.objects.create_user(
+            phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE
+        ),
         status=JudgeStatus.APPROVED,
     )
     JudgeProfile.objects.create(
-        user=User.objects.create_user(email="j2@e.com", password="x", role=Roles.JUDGE),
+        user=User.objects.create_user(
+            phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE
+        ),
         status=JudgeStatus.APPROVED,
     )
     report = wev_services.assign_judges(season, actor=admin)
@@ -110,9 +114,11 @@ def test_h1_flagged_memorandum_not_assigned(season, admin, monkeypatch):
 def test_h1_flagged_memorandum_pdf_blocked_for_judge(client, season, admin, monkeypatch):
     team = make_team(season)
     memorandum = upload(team, monkeypatch, flagged=False)
-    for i in (1, 2):
+    for _i in (1, 2):
         JudgeProfile.objects.create(
-            user=User.objects.create_user(email=f"j{i}@e.com", password="x", role=Roles.JUDGE),
+            user=User.objects.create_user(
+                phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE
+            ),
             status=JudgeStatus.APPROVED,
         )
     wev_services.assign_judges(season, actor=admin)
@@ -152,3 +158,53 @@ def test_l4_token_without_expiry_rejected(season, admin):
     oral_round.operator_token_expires_at = None
     oral_round.save(update_fields=["operator_token_expires_at"])
     assert not round_services.verify_operator_token(oral_round, raw)
+
+
+# -- E1: loyihada email kanali umuman yo'q --------------------------------------
+
+
+MAIL_MARKERS = ("send_mail(", "django.core.mail", "EmailMessage(", "get_connection(")
+SCANNED_ROOTS = ("apps", "config")
+
+
+def test_no_mail_is_sent_anywhere():
+    """Email is gone from the project (`docs/tz-chetlashish.md`).
+
+    `Notification` is the only channel left, so a stray `send_mail()` would go
+    nowhere: there is no SMTP configuration any more and the message would be
+    lost without a trace. Silent data loss is exactly what a regression test is
+    for, so this scans the source instead of a single call site — and it also
+    stops the deleted infrastructure from creeping back in one import at a time.
+    """
+    from pathlib import Path
+
+    from django.conf import settings
+
+    offenders = []
+    for root in SCANNED_ROOTS:
+        for path in (Path(settings.BASE_DIR) / root).rglob("*.py"):
+            if path.name == Path(__file__).name:
+                continue
+            text = path.read_text(encoding="utf-8")
+            for marker in MAIL_MARKERS:
+                if marker in text:
+                    offenders.append(f"{path.relative_to(settings.BASE_DIR)}: {marker}")
+
+    assert not offenders, "mail sending is not allowed any more: " + ", ".join(offenders)
+
+
+def test_settings_modules_declare_no_email_configuration():
+    """`settings.EMAIL_HOST` cannot be asserted on: Django's own global defaults
+    always define it. What must stay gone is the project *declaring* it — an
+    `EMAIL_BACKEND` line is how a deleted mail channel quietly comes back."""
+    from pathlib import Path
+
+    from django.conf import settings
+
+    offenders = []
+    for path in (Path(settings.BASE_DIR) / "config" / "settings").glob("*.py"):
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            if line.startswith(("EMAIL_", "DEFAULT_FROM_EMAIL", "SERVER_EMAIL")):
+                offenders.append(f"{path.name}:{number}")
+
+    assert not offenders, "email settings must not come back: " + ", ".join(offenders)

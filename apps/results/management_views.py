@@ -6,7 +6,7 @@ Every view enforces server-side permission checks via RoleRequiredMixin
 (TZ §18.2 — hiding a button is not protection). Calculation and workflow
 transitions go through apps.results.services (`calculate_season_results`,
 `set_results_status`) — this module never mutates `TeamSeasonResult` fields
-directly. Publishing is the one step that makes results public and emails
+directly. Publishing is the one step that makes results public and notifies
 every team (`set_results_status` -> notify_user), so the "advance" POST
 requires an explicit confirmation checkbox when the target is PUBLISHED —
 checked server-side, per TZ §18.2 (a hidden/disabled button is not
@@ -193,7 +193,7 @@ class ResultsStatusAdvanceView(ManagementRoleMixin, View):
             messages.error(
                 request,
                 _(
-                    "Confirm that publishing becomes public and teams are emailed "
+                    "Confirm that publishing becomes public and teams are notified "
                     "before continuing."
                 ),
             )

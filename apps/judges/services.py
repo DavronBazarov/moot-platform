@@ -18,7 +18,7 @@ ALLOWED_TRANSITIONS: dict[str, set[str]] = {
     JudgeStatus.SUSPENDED: {JudgeStatus.APPROVED},
 }
 
-STATUS_EMAILS = {
+STATUS_NOTIFICATIONS = {
     JudgeStatus.SUBMITTED: (
         format_lazy("{} — International Digital Law Moot", _lazy("Judge application received")),
         _lazy(
@@ -67,9 +67,9 @@ def _transition(profile: JudgeProfile, new_status: str, actor, reason: str = "",
         reason=reason,
         request=request,
     )
-    email = STATUS_EMAILS.get(new_status)
-    if email:
-        notify_user(profile.user, email[0], email[1])
+    notification = STATUS_NOTIFICATIONS.get(new_status)
+    if notification:
+        notify_user(profile.user, notification[0], notification[1])
     return profile
 
 

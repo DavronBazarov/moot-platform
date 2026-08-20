@@ -55,7 +55,7 @@ def bulk_generate_certificates(season_id: str, actor_id: str, base_url: str = ""
                 recipient_type=CertificateType.PARTICIPANT,
                 recipient_name=name,
                 actor=actor,
-                recipient_email=member.email,
+                recipient_reference=str(member.pk),
                 team_or_institution=team_label,
                 base_url=base_url,
             )
@@ -72,7 +72,7 @@ def bulk_generate_certificates(season_id: str, actor_id: str, base_url: str = ""
                     recipient_type=CertificateType.COACH,
                     recipient_name=name,
                     actor=actor,
-                    recipient_email=coach.email,
+                    recipient_reference=str(coach.pk),
                     team_or_institution=team_label,
                     base_url=base_url,
                 )
@@ -80,7 +80,7 @@ def bulk_generate_certificates(season_id: str, actor_id: str, base_url: str = ""
 
     judges = JudgeProfile.objects.filter(status=JudgeStatus.APPROVED).select_related("user")
     for judge in judges:
-        name = f"{judge.user.first_name} {judge.user.last_name}".strip() or judge.user.email
+        name = judge.user.display_name
         if _already_issued(season, CertificateType.JUDGE, name):
             skipped += 1
             continue
@@ -89,7 +89,7 @@ def bulk_generate_certificates(season_id: str, actor_id: str, base_url: str = ""
             recipient_type=CertificateType.JUDGE,
             recipient_name=name,
             actor=actor,
-            recipient_email=judge.user.email,
+            recipient_reference=str(judge.pk),
             base_url=base_url,
         )
         created += 1

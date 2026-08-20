@@ -280,7 +280,7 @@ class ClarificationRemoveView(ManagementRoleMixin, View):
 
 
 class BatchPublishView(ManagementRoleMixin, View):
-    """Publish the whole batch atomically — ALL approved teams are emailed at once
+    """Publish the whole batch atomically — ALL approved teams are notified at once
     (FR-CLA-004). The confirmation of that fact lives in the template (batch_detail.html);
     an empty batch is rejected by the service."""
 

@@ -35,7 +35,6 @@ class CertificateAdmin(admin.ModelAdmin):
         "season",
         "recipient_type",
         "recipient_name",
-        "recipient_email",
         "recipient_reference",
         "team_or_institution",
         "award_title",

@@ -12,6 +12,7 @@ from django.test import RequestFactory
 from django.utils import translation
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import phone_for_role
 
 pytestmark = pytest.mark.django_db
 
@@ -21,7 +22,7 @@ TEMPLATE = "{% load ui %}{% edit_link 'content_mgmt:news_list' %}"
 
 
 def make_user(role: str) -> User:
-    return User.objects.create_user(email=f"{role}@example.com", password=PASSWORD, role=role)
+    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
 
 
 def render_for(user) -> str:

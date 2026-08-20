@@ -1,43 +1,47 @@
-"""User notification cabinet + admin EmailLog viewer UI tests (TZ FR-NOT-002,
-§23 email nazorati).
+"""Notification cabinet UI + notification service tests (TZ FR-NOT-001..002).
+
+Email has been removed from the project (`docs/tz-chetlashish.md`): the
+cabinet is now the ONLY channel, so this module also guards the events that
+used to have no in-cabinet record at all — the oral-round schedule and the
+"certificate is ready" message.
 
 Uses the real `config.urls` (ROOT_URLCONF) — no `pytest.mark.urls` override.
-`apps.notifications.urls` / `apps.notifications.management_urls` are not yet
-wired into `config/urls.py` (integration step, out of this task's file
-ownership — see the docstrings in those modules). Until
-`path("", include("apps.notifications.urls"))` and
-`path("", include("apps.notifications.management_urls"))` are added there,
-the `notifications:*` / `notifications_mgmt:*` names won't resolve and these
-tests will fail with `NoReverseMatch`; that is expected until the
-integration step runs (mirrors apps/appeals/tests/test_management_appeals.py).
 """
 
 from __future__ import annotations
 
 import pytest
-from django.core import mail
 from django.urls import reverse
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
-from apps.notifications.models import EmailLog, EmailStatus, Notification
+from apps.certificates.models import Certificate, CertificateType
+from apps.competitions.services import create_season_with_defaults
+from apps.judges.models import JudgeProfile, JudgeStatus
+from apps.notifications import services
+from apps.notifications.models import Notification
+from apps.oral_rounds.models import OralRound, RoundJudge, RoundStage, RoundStatus, Venue
+from apps.teams.models import Team, TeamStatus
 
 pytestmark = pytest.mark.django_db
 
 PASSWORD = "correct-horse-battery"  # noqa: S105 — test fixture, not a real secret
 
+# Har bir testda noyob raqam kerak — `User.phone` unique.
+_PHONES = iter(f"+99890{n:07d}" for n in range(1, 10_000))
+
 
 def _make_user(role: str, **overrides) -> User:
-    email = overrides.pop("email", f"{role}@example.com")
-    return User.objects.create_user(email=email, password=PASSWORD, role=role, **overrides)
+    phone = overrides.pop("phone", None) or next(_PHONES)
+    return User.objects.create_user(phone=phone, password=PASSWORD, role=role, **overrides)
 
 
 # -- User notification cabinet (any authenticated role, FR-NOT-002) ------------------
 
 
 def test_user_sees_only_own_notifications(client):
-    user = _make_user(Roles.TEAM, email="rep@example.com")
-    other = _make_user(Roles.TEAM, email="other@example.com")
+    user = _make_user(Roles.TEAM)
+    other = _make_user(Roles.TEAM)
     Notification.objects.create(user=user, title="Mine", message="hi")
     Notification.objects.create(user=other, title="Not mine", message="hi")
     client.force_login(user)
@@ -86,8 +90,8 @@ def test_mark_all_read(client):
 
 
 def test_mark_read_on_foreign_notification_is_404(client):
-    owner = _make_user(Roles.TEAM, email="owner@example.com")
-    caller = _make_user(Roles.TEAM, email="caller@example.com")
+    owner = _make_user(Roles.TEAM)
+    caller = _make_user(Roles.TEAM)
     notification = Notification.objects.create(user=owner, title="Not yours")
     client.force_login(caller)
 
@@ -98,91 +102,150 @@ def test_mark_read_on_foreign_notification_is_404(client):
     assert notification.is_read is False
 
 
-# -- Admin EmailLog viewer (§23 email nazorati) ---------------------------------------
+def test_notification_str_uses_user_not_email():
+    user = _make_user(Roles.TEAM, first_name="Ali", last_name="Valiyev")
+    notification = Notification.objects.create(user=user, title="Hi")
+
+    assert str(notification) == f"{user}: Hi"
 
 
-def test_email_log_list_admin_only(client):
-    EmailLog.objects.create(recipient="a@example.com", subject="Hi", body="Body")
-    team_user = _make_user(Roles.TEAM)
-    client.force_login(team_user)
-
-    response = client.get(reverse("notifications_mgmt:emails_list"))
-
-    assert response.status_code == 403
+# -- notify_user / notify_users (the only delivery channel now) ----------------------
 
 
-def test_email_log_list_admin_sees_entries(client):
-    EmailLog.objects.create(recipient="a@example.com", subject="Hi there", body="Body")
-    admin = _make_user(Roles.ADMIN)
-    client.force_login(admin)
-
-    response = client.get(reverse("notifications_mgmt:emails_list"))
-
-    assert response.status_code == 200
-    assert "a@example.com" in response.content.decode()
+def test_notify_user_without_recipient_is_a_no_op():
+    assert services.notify_user(None, "Subject", "Body") is None
+    assert Notification.objects.count() == 0
 
 
-def test_email_log_search_filters_by_recipient_or_subject(client):
-    EmailLog.objects.create(recipient="alice@example.com", subject="Welcome", body="")
-    EmailLog.objects.create(recipient="bob@example.com", subject="Reminder", body="")
-    admin = _make_user(Roles.ADMIN)
-    client.force_login(admin)
+def test_notify_users_skips_duplicates_and_blanks():
+    user = _make_user(Roles.TEAM)
 
-    response = client.get(reverse("notifications_mgmt:emails_list"), {"q": "alice"})
+    created = services.notify_users([user, user, None], "Subject", "Body")
 
-    recipients = [e.recipient for e in response.context["email_logs"]]
-    assert recipients == ["alice@example.com"]
+    assert len(created) == 1
+    assert Notification.objects.filter(user=user).count() == 1
 
 
-def test_email_log_status_filter(client):
-    EmailLog.objects.create(
-        recipient="a@example.com", subject="A", body="", status=EmailStatus.SENT
-    )
-    EmailLog.objects.create(
-        recipient="b@example.com", subject="B", body="", status=EmailStatus.FAILED
-    )
-    admin = _make_user(Roles.ADMIN)
-    client.force_login(admin)
-
-    response = client.get(reverse("notifications_mgmt:emails_list"), {"status": "failed"})
-
-    recipients = [e.recipient for e in response.context["email_logs"]]
-    assert recipients == ["b@example.com"]
+# -- Oral round schedule (FR-NOT-001 — had no channel before) ------------------------
 
 
-def test_retry_requeues_failed_email_and_flips_to_sent(client):
-    email_log = EmailLog.objects.create(
-        recipient="retry@example.com",
-        subject="Retry me",
-        body="Body",
-        status=EmailStatus.FAILED,
-        attempts=1,
-        error="Connection refused",
-    )
-    admin = _make_user(Roles.ADMIN)
-    client.force_login(admin)
+@pytest.fixture
+def season():
+    return create_season_with_defaults(name="S26-Notify", year=2026, slug="s26-notify")
 
-    response = client.post(
-        reverse("notifications_mgmt:emails_retry", args=[email_log.pk]), follow=True
+
+def _make_team(season, idx: int) -> Team:
+    return Team.objects.create(
+        season=season,
+        name=f"Very Recognisable University {idx}",
+        representative_user=_make_user(Roles.TEAM),
+        status=TeamStatus.APPROVED,
+        anonymous_code=f"IDL-2026-A{idx:04d}",
     )
 
-    assert response.status_code == 200
-    email_log.refresh_from_db()
-    assert email_log.status == EmailStatus.SENT
-    assert email_log.attempts == 2
-    assert len(mail.outbox) == 1
-    assert mail.outbox[0].to == ["retry@example.com"]
 
-
-def test_retry_rejects_non_failed_email(client):
-    email_log = EmailLog.objects.create(
-        recipient="sent@example.com", subject="Already sent", body="", status=EmailStatus.SENT
+@pytest.fixture
+def oral_round(season) -> OralRound:
+    stage = RoundStage.objects.create(season=season, name="Qualifying", order=1)
+    venue = Venue.objects.create(season=season, name="Hall A")
+    round_obj = OralRound.objects.create(
+        stage=stage,
+        round_number=1,
+        starts_at=timezone.now(),
+        venue=venue,
+        claimant_team=_make_team(season, 1),
+        respondent_team=_make_team(season, 2),
+        status=RoundStatus.SCHEDULED,
     )
-    admin = _make_user(Roles.ADMIN)
-    client.force_login(admin)
+    judge = JudgeProfile.objects.create(user=_make_user(Roles.JUDGE), status=JudgeStatus.APPROVED)
+    RoundJudge.objects.create(oral_round=round_obj, judge=judge)
+    return round_obj
 
-    client.post(reverse("notifications_mgmt:emails_retry", args=[email_log.pk]), follow=True)
 
-    email_log.refresh_from_db()
-    assert email_log.status == EmailStatus.SENT
-    assert email_log.attempts == 0
+def test_round_schedule_reaches_both_teams_and_the_judge(oral_round):
+    services.notify_round_scheduled(oral_round)
+
+    recipients = set(Notification.objects.values_list("user_id", flat=True))
+    expected = {
+        oral_round.claimant_team.representative_user_id,
+        oral_round.respondent_team.representative_user_id,
+        oral_round.judges.get().judge.user_id,
+    }
+    assert recipients == expected
+    assert Notification.objects.filter(type=services.ROUND_SCHEDULE).count() == 3
+
+
+def test_round_schedule_never_names_a_team_to_the_judge(oral_round):
+    services.notify_round_scheduled(oral_round)
+    judge_user_id = oral_round.judges.get().judge.user_id
+
+    message = Notification.objects.get(user_id=judge_user_id).message
+
+    assert oral_round.claimant_team.name not in message
+    assert oral_round.respondent_team.name not in message
+    assert oral_round.claimant_team.anonymous_code in message
+
+
+def test_round_schedule_update_uses_a_different_title(oral_round):
+    services.notify_round_scheduled(oral_round, updated=True)
+
+    assert Notification.objects.filter(title="Round schedule updated").count() == 3
+
+
+def test_round_schedule_survives_missing_time_and_venue(oral_round):
+    oral_round.starts_at = None
+    oral_round.venue = None
+
+    services.notify_round_scheduled(oral_round)
+
+    assert Notification.objects.count() == 3
+
+
+def test_round_finalized_names_the_winner_by_code_only(oral_round):
+    oral_round.winner_team = oral_round.claimant_team
+    oral_round.save(update_fields=["winner_team", "updated_at"])
+
+    services.notify_round_finalized(oral_round)
+
+    messages = set(Notification.objects.values_list("message", flat=True))
+    assert len(messages) == 1
+    message = messages.pop()
+    assert oral_round.claimant_team.anonymous_code in message
+    assert oral_round.claimant_team.name not in message
+    assert Notification.objects.filter(type=services.ROUND_RESULT).count() == 3
+
+
+# -- Certificate ready (FR-NOT-001 — had no channel before) --------------------------
+
+
+def test_certificate_ready_links_to_the_download(season):
+    user = _make_user(Roles.TEAM)
+    certificate = Certificate.objects.create(
+        season=season,
+        recipient_type=CertificateType.PARTICIPANT,
+        recipient_name="Ali Valiyev",
+        serial_number="IDL-2026-0001",
+        verification_code="a" * 32,
+    )
+
+    notification = services.notify_certificate_ready(user, certificate)
+
+    assert notification is not None
+    assert notification.type == services.CERTIFICATE
+    assert certificate.serial_number in notification.message
+    assert notification.url == reverse(
+        "certificates:download", args=[certificate.verification_code]
+    )
+
+
+def test_certificate_ready_without_a_user_is_a_no_op(season):
+    certificate = Certificate.objects.create(
+        season=season,
+        recipient_type=CertificateType.COACH,
+        recipient_name="Coach With No Cabinet",
+        serial_number="IDL-2026-0002",
+        verification_code="b" * 32,
+    )
+
+    assert services.notify_certificate_ready(None, certificate) is None
+    assert Notification.objects.count() == 0

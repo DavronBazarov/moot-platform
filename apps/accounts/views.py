@@ -1,30 +1,23 @@
-"""HTTP views for the accounts app: login, logout, email verification, password
-reset (TZ FR-AUTH-001..003). Business logic lives in `apps.accounts.services`.
+"""HTTP views for the accounts app: login, logout and self-service password
+change (TZ FR-AUTH-001, 003).
+
+Email verification (FR-AUTH-002) and the mail-based password reset are gone —
+see `docs/tz-chetlashish.md`. An administrator resets a forgotten password from
+the management panel instead.
 """
 
-from django.contrib import messages
 from django.contrib.auth.views import LoginView as DjangoLoginView
 from django.contrib.auth.views import LogoutView as DjangoLogoutView
-from django.contrib.auth.views import PasswordResetCompleteView as DjangoPasswordResetCompleteView
-from django.contrib.auth.views import PasswordResetConfirmView as DjangoPasswordResetConfirmView
-from django.contrib.auth.views import PasswordResetDoneView as DjangoPasswordResetDoneView
-from django.contrib.auth.views import PasswordResetView as DjangoPasswordResetView
-from django.http import HttpRequest, HttpResponse
-from django.shortcuts import redirect, render
+from django.contrib.auth.views import PasswordChangeDoneView as DjangoPasswordChangeDoneView
+from django.contrib.auth.views import PasswordChangeView as DjangoPasswordChangeView
 from django.urls import reverse_lazy
-from django.utils.translation import gettext as _
 
-from apps.accounts.forms import (
-    EmailAuthenticationForm,
-    StyledPasswordResetForm,
-    StyledSetPasswordForm,
-)
-from apps.accounts.services import verify_email_token
+from apps.accounts.forms import PhoneAuthenticationForm, StyledPasswordChangeForm
 
 
 class LoginView(DjangoLoginView):
     template_name = "accounts/login.html"
-    authentication_form = EmailAuthenticationForm
+    authentication_form = PhoneAuthenticationForm
     redirect_authenticated_user = True
 
 
@@ -32,31 +25,19 @@ class LogoutView(DjangoLogoutView):
     pass
 
 
-def verify_email(request: HttpRequest, token: str) -> HttpResponse:
-    """Consume an email-verification token sent via `services.send_verification_email`."""
-    user = verify_email_token(token)
-    if user is not None:
-        messages.success(request, _("Email verified"))
-        return redirect("accounts:login")
-    return render(request, "accounts/verify_failed.html", status=400)
+class PasswordChangeView(DjangoPasswordChangeView):
+    """`/accounts/password/` — a signed-in user changes their own password.
+
+    `PasswordChangeView` requires the current password and, via
+    `update_session_auth_hash`, keeps the caller signed in afterwards. It is the
+    only self-service path left now that mail-based reset is gone, so every role
+    needs it — access control is just "must be logged in".
+    """
+
+    template_name = "accounts/password_change_form.html"
+    form_class = StyledPasswordChangeForm
+    success_url = reverse_lazy("accounts:password-change-done")
 
 
-class PasswordResetView(DjangoPasswordResetView):
-    template_name = "accounts/password_reset_form.html"
-    email_template_name = "emails/password_reset_email.txt"
-    form_class = StyledPasswordResetForm
-    success_url = reverse_lazy("accounts:password-reset-done")
-
-
-class PasswordResetDoneView(DjangoPasswordResetDoneView):
-    template_name = "accounts/password_reset_done.html"
-
-
-class PasswordResetConfirmView(DjangoPasswordResetConfirmView):
-    template_name = "accounts/password_reset_confirm.html"
-    form_class = StyledSetPasswordForm
-    success_url = reverse_lazy("accounts:password-reset-complete")
-
-
-class PasswordResetCompleteView(DjangoPasswordResetCompleteView):
-    template_name = "accounts/password_reset_complete.html"
+class PasswordChangeDoneView(DjangoPasswordChangeDoneView):
+    template_name = "accounts/password_change_done.html"

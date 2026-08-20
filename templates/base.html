@@ -30,13 +30,18 @@
                          text-gray-700 transition hover:bg-gray-100">
             <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-primary
                          text-xs font-bold text-white">
-              {{ user.email|first|upper }}
+              {{ user.display_name|first|upper }}
             </span>
-            <span class="hidden max-w-40 truncate sm:block">{{ user.email }}</span>
+            <span class="hidden max-w-40 truncate sm:block">{{ user.display_name }}</span>
             {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
           </button>
           <div id="user-menu" class="z-50 hidden w-60 divide-y divide-gray-100 rounded-2xl bg-white shadow-lift">
-            <div class="truncate px-4 py-3 text-sm font-semibold text-gray-900">{{ user.email }}</div>
+            <div class="px-4 py-3 text-sm">
+              {% if user.get_full_name %}
+                <p class="truncate font-semibold text-gray-900">{{ user.get_full_name }}</p>
+              {% endif %}
+              <p class="truncate text-gray-500">{{ user.phone_display }}</p>
+            </div>
             <ul class="py-1 text-sm text-gray-700">
               <li>
                 <a href="{% url 'notifications:list' %}" class="block px-4 py-2 hover:bg-gray-50">

@@ -20,6 +20,7 @@ from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
+from apps.common.tests.helpers import ADMIN_PREFIX, JUDGE_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
@@ -64,12 +65,15 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@example.com", password=PASSWORD, role=Roles.ADMIN)
+    return User.objects.create_user(
+        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+    )
 
 
-def make_judge(email: str, max_written: int = 4) -> JudgeProfile:
-    user = User.objects.create_user(email=email, password=PASSWORD, role=Roles.JUDGE)
-    user.mark_email_verified()
+def make_judge(max_written: int = 4) -> JudgeProfile:
+    user = User.objects.create_user(
+        phone=next_phone(JUDGE_PREFIX), password=PASSWORD, role=Roles.JUDGE
+    )
     return JudgeProfile.objects.create(
         user=user, status=JudgeStatus.APPROVED, max_written_assignments=max_written
     )
@@ -87,13 +91,12 @@ def make_team_with_memo(
     monkeypatch.setattr(tasks, "_check_pdf_metadata", lambda f, w: [])
     monkeypatch.setattr(tasks, "_check_docx_metadata", lambda f, w: [])
     code = f"IDL-2026-A{idx:04d}"
-    rep = User.objects.create_user(email=f"rep{idx}@e.com", password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name=team_name or f"Team {idx}",
         institution=institution,
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code=code,
     )
@@ -113,8 +116,8 @@ def assign_one(season, admin, monkeypatch, idx: int = 1, team_name=None, institu
     _, memorandum = make_team_with_memo(
         season, idx, monkeypatch, team_name=team_name, institution=institution
     )
-    make_judge(f"judge-a{idx}@e.com")
-    make_judge(f"judge-b{idx}@e.com")
+    make_judge()
+    make_judge()
     services.assign_judges(season, actor=admin)
     assignments = list(
         WrittenAssignment.objects.filter(memorandum=memorandum).select_related("judge__user")
@@ -136,8 +139,9 @@ def test_assignments_list_requires_login(client):
 
 
 def test_assignments_list_requires_judge_role(client, season):
-    team_user = User.objects.create_user(email="rep@e.com", password=PASSWORD, role=Roles.TEAM)
-    team_user.mark_email_verified()
+    team_user = User.objects.create_user(
+        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
+    )
     client.force_login(team_user)
 
     response = client.get(reverse("written_evaluations:assignments"))
@@ -146,7 +150,7 @@ def test_assignments_list_requires_judge_role(client, season):
 
 def test_evaluate_foreign_assignment_returns_404(client, season, admin, monkeypatch):
     _, assignments = assign_one(season, admin, monkeypatch)
-    other_judge = make_judge("intruder@e.com")
+    other_judge = make_judge()
     client.force_login(other_judge.user)
 
     response = client.get(reverse("written_evaluations:evaluate", args=[assignments[0].pk]))

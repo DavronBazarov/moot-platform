@@ -138,7 +138,6 @@ class CertificateGenerateView(ManagementRoleMixin, View):
                 recipient_type=data["recipient_type"],
                 recipient_name=data["recipient_name"],
                 actor=request.user,
-                recipient_email=data["recipient_email"],
                 recipient_reference=data["recipient_reference"],
                 team_or_institution=data["team_or_institution"],
                 award_title=data["award_title"],

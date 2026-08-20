@@ -35,6 +35,7 @@ from apps.accounts.models import Roles, User
 from apps.appeals.models import Appeal
 from apps.certificates.models import Certificate, CertificateType
 from apps.common import reports as reports_module
+from apps.common.tests.helpers import member_phone, phone_for_role
 from apps.competitions.models import SeasonStatus
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
@@ -58,8 +59,8 @@ pytestmark = pytest.mark.django_db
 PASSWORD = "correct-horse-battery"  # noqa: S105 — test fixture, not a real secret
 
 
-def _make_user(role: str, email: str) -> User:
-    return User.objects.create_user(email=email, password=PASSWORD, role=role)
+def _make_user(role: str) -> User:
+    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
 
 
 def _build_full_season(settings, tmp_path, *, year: int = 2026, slug: str = "s26-reports"):
@@ -71,23 +72,22 @@ def _build_full_season(settings, tmp_path, *, year: int = 2026, slug: str = "s26
     season = create_season_with_defaults(name=f"S{year}", year=year, slug=slug)
 
     institution = Institution.objects.create(name="Tashkent State University of Law", country="UZ")
-    rep = _make_user(Roles.TEAM, "rep@example.com")
+    rep = _make_user(Roles.TEAM)
     team = Team.objects.create(
         season=season,
         institution=institution,
         name="Falcon Team",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code="IDL-2026-A0001",
         submitted_at=timezone.now(),
     )
-    TeamMember.objects.create(
-        team=team, first_name="Alice", last_name="Anderson", email="alice@example.com", course=3
+    member = TeamMember.objects.create(
+        team=team, first_name="Alice", last_name="Anderson", phone=member_phone(), course=3
     )
 
-    judge_user_a = _make_user(Roles.JUDGE, "judge-a@example.com")
-    judge_user_b = _make_user(Roles.JUDGE, "judge-b@example.com")
+    judge_user_a = _make_user(Roles.JUDGE)
+    judge_user_b = _make_user(Roles.JUDGE)
     judge_a = JudgeProfile.objects.create(
         user=judge_user_a, status=JudgeStatus.APPROVED, organization="Law Firm A", country="UZ"
     )
@@ -171,6 +171,7 @@ def _build_full_season(settings, tmp_path, *, year: int = 2026, slug: str = "s26
     return {
         "season": season,
         "team": team,
+        "member": member,
         "judge_a": judge_a,
         "judge_b": judge_b,
         "memorandum": memorandum,
@@ -206,16 +207,20 @@ def test_members_report_builder(settings, tmp_path):
     workbook = reports_module.members_report(ctx["season"])
     sheet = workbook.active
     assert sheet.max_row == 2
-    assert [c.value for c in sheet[2]][:3] == ["Falcon Team", "Anderson Alice", "alice@example.com"]
+    assert [c.value for c in sheet[2]][:3] == [
+        "Falcon Team",
+        "Anderson Alice",
+        ctx["member"].phone,
+    ]
 
 
 def test_judges_report_builder_is_season_independent(settings, tmp_path):
-    _build_full_season(settings, tmp_path)
+    ctx = _build_full_season(settings, tmp_path)
     workbook = reports_module.judges_report()
     sheet = workbook.active
-    assert [c.value for c in sheet[1]][:2] == ["Email", "Status"]
-    emails = {sheet.cell(row=r, column=1).value for r in range(2, sheet.max_row + 1)}
-    assert {"judge-a@example.com", "judge-b@example.com"}.issubset(emails)
+    assert [c.value for c in sheet[1]][:2] == ["Phone", "Status"]
+    phones = {sheet.cell(row=r, column=1).value for r in range(2, sheet.max_row + 1)}
+    assert {ctx["judge_a"].user.phone, ctx["judge_b"].user.phone}.issubset(phones)
 
 
 def test_memoranda_report_builder(settings, tmp_path):
@@ -274,7 +279,17 @@ def test_certificates_report_builder(settings, tmp_path):
     sheet = workbook.active
     row = [c.value for c in sheet[2]]
     assert row[0].startswith("CERT-")
-    assert row[7] == "Valid"
+    # "Email" ustuni olib tashlangan — holat endi 7-emas, 6-ustun (0 dan).
+    assert [c.value for c in sheet[1]] == [
+        "Serial",
+        "Type",
+        "Recipient",
+        "Team/Institution",
+        "Award",
+        "Issued at",
+        "Status",
+    ]
+    assert row[6] == "Valid"
 
 
 def test_report_registry_slugs_are_unique_and_dispatchable():
@@ -291,7 +306,7 @@ def test_report_registry_slugs_are_unique_and_dispatchable():
 
 def test_reports_hub_admin_allowed(client, settings, tmp_path):
     ctx = _build_full_season(settings, tmp_path)
-    admin = _make_user(Roles.ADMIN, "admin@example.com")
+    admin = _make_user(Roles.ADMIN)
     client.force_login(admin)
 
     response = client.get(reverse("reports:hub"), {"season": str(ctx["season"].pk)})
@@ -301,7 +316,7 @@ def test_reports_hub_admin_allowed(client, settings, tmp_path):
 
 def test_reports_hub_team_forbidden(client, settings, tmp_path):
     _build_full_season(settings, tmp_path)
-    team_user = _make_user(Roles.TEAM, "team@example.com")
+    team_user = _make_user(Roles.TEAM)
     client.force_login(team_user)
 
     response = client.get(reverse("reports:hub"))
@@ -311,7 +326,7 @@ def test_reports_hub_team_forbidden(client, settings, tmp_path):
 
 def test_download_teams_report_returns_xlsx(client, settings, tmp_path):
     ctx = _build_full_season(settings, tmp_path)
-    admin = _make_user(Roles.ADMIN, "admin@example.com")
+    admin = _make_user(Roles.ADMIN)
     client.force_login(admin)
 
     response = client.get(
@@ -342,7 +357,7 @@ def test_download_teams_report_returns_xlsx(client, settings, tmp_path):
 
 def test_download_unknown_slug_is_bad_request(client, settings, tmp_path):
     ctx = _build_full_season(settings, tmp_path)
-    admin = _make_user(Roles.ADMIN, "admin@example.com")
+    admin = _make_user(Roles.ADMIN)
     client.force_login(admin)
 
     response = client.get(
@@ -355,7 +370,7 @@ def test_download_unknown_slug_is_bad_request(client, settings, tmp_path):
 
 def test_statistics_page_renders_counts(client, settings, tmp_path):
     ctx = _build_full_season(settings, tmp_path)
-    admin = _make_user(Roles.ADMIN, "admin@example.com")
+    admin = _make_user(Roles.ADMIN)
     client.force_login(admin)
 
     response = client.get(reverse("reports:statistics"))
@@ -379,7 +394,7 @@ def test_archive_view_flips_status_and_blocks_further_submission(client):
     season = create_season_with_defaults(
         name="Archivable", year=2027, slug="s27-archive", is_current=True
     )
-    admin = _make_user(Roles.ADMIN, "admin2@example.com")
+    admin = _make_user(Roles.ADMIN)
     client.force_login(admin)
 
     response = client.post(
@@ -391,12 +406,11 @@ def test_archive_view_flips_status_and_blocks_further_submission(client):
     assert season.status == SeasonStatus.ARCHIVED
     assert not season.is_current
 
-    rep = _make_user(Roles.TEAM, "rep-archive@example.com")
+    rep = _make_user(Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name="Late Team",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.DRAFT,
         consent_confirmed=True,
     )
@@ -406,7 +420,7 @@ def test_archive_view_flips_status_and_blocks_further_submission(client):
 
 def test_archive_requires_admin_role(client):
     season = create_season_with_defaults(name="NoAccess", year=2028, slug="s28-archive")
-    team_user = _make_user(Roles.TEAM, "team-archive@example.com")
+    team_user = _make_user(Roles.TEAM)
     client.force_login(team_user)
 
     response = client.post(reverse("competitions:season_archive", kwargs={"pk": season.pk}))

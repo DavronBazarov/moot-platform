@@ -8,7 +8,10 @@
   (the reference LAN deployment uses port `:8350`, see below).
 - A TLS certificate / reverse proxy in front of the stack if serving over the public internet — see
   [Nginx / TLS](#nginx--tls) below; production settings assume HTTPS is terminated somewhere.
-- Outbound SMTP credentials for transactional email (or an internal relay).
+
+> **No mail infrastructure is required.** The platform sends no email: there is no SMTP relay, no
+> `EMAIL_*` setting and no outgoing-mail queue. Users are identified by phone number and every
+> message is delivered as an in-cabinet notification. See `docs/tz-chetlashish.md`.
 
 ## Environment variables
 
@@ -23,10 +26,6 @@ Copy `.env.example` to `.env` and fill in real values. `.env` is loaded via `dja
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | Django | Comma-separated origins (with scheme) allowed to POST — must include the production `https://` URL |
 | `DATABASE_URL` | Django (`env.db`) | `postgres://user:pass@host:5432/dbname` |
 | `REDIS_URL` | Django, Celery | Used for both cache backend and Celery broker/result backend |
-| `EMAIL_HOST` / `EMAIL_PORT` | Django email backend | SMTP relay for outgoing mail (Mailpit in dev, real SMTP in prod) |
-| `EMAIL_HOST_USER` / `EMAIL_HOST_PASSWORD` | Django email backend | SMTP auth, blank for Mailpit |
-| `EMAIL_USE_TLS` | Django email backend | `true`/`false` |
-| `DEFAULT_FROM_EMAIL` | Django | From-address for all notification emails |
 | `CLAMAV_HOST` / `CLAMAV_PORT` | `apps.memorandums.tasks` | ClamAV daemon connection for the malware scan Celery task |
 | `CLAMAV_ENABLED` | `apps.memorandums.tasks._clamav_scan` | **Not listed in `.env.example` but read by `config/settings/base.py` (`env.bool`, default `False`)** — must be set to `true` in production, otherwise every uploaded memorandum is treated as pre-scanned "clean" without ever contacting ClamAV. See the note at the end of this document. |
 | `SENTRY_DSN` | — | Present in `.env.example` and the TZ env list, but **no Sentry SDK is wired up in the codebase yet** (PLAN task 98, "Monitoring", is still open in F11). Setting it currently has no effect. |
@@ -48,7 +47,7 @@ Services: `db` (postgres:17-alpine), `redis`, `web` (Gunicorn), `worker` (Celery
 ```bash
 cp .env.example .env
 # edit .env: DJANGO_SETTINGS_MODULE=config.settings.production, real SECRET_KEY,
-# ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, DATABASE_URL/POSTGRES_*, EMAIL_*, CLAMAV_ENABLED=true
+# ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, DATABASE_URL/POSTGRES_*, CLAMAV_ENABLED=true
 
 docker compose -f docker-compose.prod.yml up -d --build
 ```
@@ -73,9 +72,25 @@ administrator account, since no seed superuser is created automatically:
 docker compose -f docker-compose.prod.yml exec web python manage.py createsuperuser
 ```
 
-`createsuperuser` uses `email` as the username field (`AUTH_USER_MODEL = "accounts.User"`,
-`USERNAME_FIELD = "email"`) and automatically sets `role=superadmin`, `is_staff=True`,
-`is_superuser=True` (see `apps/accounts/managers.py`).
+`createsuperuser` uses **`phone`** as the username field (`AUTH_USER_MODEL = "accounts.User"`,
+`USERNAME_FIELD = "phone"`) and automatically sets `role=superadmin`, `is_staff=True`,
+`is_superuser=True` (see `apps/accounts/managers.py`). Pass the number in the normalized form, with
+no spaces:
+
+```bash
+docker compose -f docker-compose.prod.yml exec web \
+    python manage.py createsuperuser --phone +998901234567
+```
+
+Only Uzbek numbers are accepted and everything is stored as `+998XXXXXXXXX` — a database
+`CheckConstraint` enforces that shape, so a differently formatted value is rejected outright rather
+than saved. Interactive input is normalized for you (`90 123 45 67`, `998901234567`, `8 90 123 45 67`
+all resolve to the same number); the `--phone` flag in non-interactive mode is safest with the
+canonical form.
+
+**Keep the output of the first `migrate` run.** The migration that introduces the phone field prints
+the accounts it had to fill with a placeholder number; those accounts cannot log in until an
+administrator gives them their real number.
 
 The `web` container also exposes `GET /healthz/` (plain `{"status": "ok"}` JSON, no auth), which
 the compose healthcheck and any external uptime monitor should poll.
@@ -126,10 +141,19 @@ A client that exceeds a limit gets a plain `429 Too Many Requests`. If the cache
 unreachable, the middleware fails open (does not block) rather than taking the site down — so this
 is a best-effort throttle, not a hard guarantee, and depends on Redis being up.
 
+> ⚠️ **The `/accounts/password-reset/` rule is dead.** Password reset by email was removed (see
+> `docs/tz-chetlashish.md` §4.3) and that route no longer exists, so the rule matches nothing. It is
+> harmless but misleading, and the two routes that replaced it — `/accounts/password/` (change your
+> own password) and `/management/users/<pk>/reset-password/` (administrator reset) — are **not**
+> throttled by this middleware today. The administrator route is behind an admin/superadmin
+> permission check, and `/accounts/password/` requires the current password plus django-axes covers
+> `/accounts/login/`, so this is not an open door — but the prefix list in
+> `apps.common.middleware.RateLimitMiddleware` should be updated.
+
 ### LAN development stack (`docker-compose.yml`)
 
 The dev compose file (`make up`) runs `web` with `runserver` bound to container port 8000, published
-to host `:8350`; Mailpit's web UI is published on `:8351`. A `tailwind` service watches and rebuilds
+to host `:8350`. A `tailwind` service watches and rebuilds
 `static/css/app.css` on change. ClamAV is behind the `scan` profile
 (`docker compose --profile scan up -d`) since it is heavy and not needed for most dev work — when
 disabled, `CLAMAV_ENABLED` defaults to `False` and the scan task short-circuits to `"clean"` (see

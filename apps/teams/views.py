@@ -8,6 +8,7 @@ lives in `apps.teams.selectors`.
 from typing import Any
 
 from django.contrib import messages
+from django.contrib.auth import login
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import IntegrityError, transaction
@@ -19,10 +20,10 @@ from django.views import View
 from django.views.generic import CreateView, FormView, TemplateView, UpdateView
 
 from apps.accounts.models import Roles
-from apps.accounts.services import send_verification_email
 from apps.common.badges import badge
 from apps.competitions.models import SeasonStatus
 from apps.competitions.selectors import get_current_season
+from apps.notifications.services import ACCOUNT, notify_user
 from apps.teams import services
 from apps.teams.forms import (
     ChangeRequestForm,
@@ -54,7 +55,7 @@ DEFAULT_BADGE_CLASS = badge("gray")
 
 
 class RepresentativeSignupView(FormView):
-    """Public sign-up for a team representative (FR-TEAM-001, FR-AUTH-002)."""
+    """Public sign-up for a team representative (FR-TEAM-001)."""
 
     template_name = "teams/signup.html"
     form_class = RepresentativeSignupForm
@@ -72,21 +73,35 @@ class RepresentativeSignupView(FormView):
 
     def form_valid(self, form: RepresentativeSignupForm) -> HttpResponse:
         user = form.save()
-        send_verification_email(user, self.request)
-        return render(self.request, "teams/signup_done.html", {"user": user})
+        # Email verification is gone (FR-AUTH-002, docs/tz-chetlashish.md) and
+        # phone numbers are not verified either — the account goes straight into
+        # its cabinet, the application itself is moderated by hand.
+        # `backend=` is required: AUTHENTICATION_BACKENDS holds two backends
+        # (axes + ModelBackend) and `login()` cannot pick one on its own.
+        login(self.request, user, backend="django.contrib.auth.backends.ModelBackend")
+        notify_user(
+            user,
+            _("Welcome to the International Digital Law Moot"),
+            _("Your account has been created. Complete your team application here."),
+            url=reverse("teams:dashboard"),
+            notification_type=ACCOUNT,
+        )
+        messages.success(self.request, _("Your account has been created."))
+        return redirect("teams:dashboard")
 
 
 # -- Cabinet access control -----------------------------------------------------
 
 
 class RepresentativeRequiredMixin(LoginRequiredMixin):
-    """CBV mixin: only verified team representatives may access `/team/*` views.
+    """CBV mixin: only team representatives may access `/team/*` views.
 
     - Anonymous users are redirected to login (standard `LoginRequiredMixin`).
     - Authenticated users with a role other than `Roles.TEAM` get a 403 (permission
       checks always happen server-side — TZ security invariant #3).
-    - Authenticated `TEAM` users whose email is not verified see a dedicated page
-      instead of a 403, since this is an expected, self-resolving state.
+
+    There is no verification gate: the identifier is a phone number and no
+    confirmation channel exists (`docs/tz-chetlashish.md`).
     """
 
     def _representative_guard(self, request: HttpRequest) -> HttpResponse | None:
@@ -94,8 +109,6 @@ class RepresentativeRequiredMixin(LoginRequiredMixin):
             return self.handle_no_permission()
         if request.user.role != Roles.TEAM:
             raise PermissionDenied
-        if not request.user.email_verified:
-            return render(request, "teams/verify_required.html", status=403)
         return None
 
     def dispatch(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
@@ -115,7 +128,7 @@ def _build_checklist(team: Team, active_members: list[TeamMember]) -> list[dict[
     return [
         {
             "label": _("Team info completed"),
-            "done": bool(team.institution_id and team.contact_email),
+            "done": bool(team.institution_id and team.name),
         },
         {
             "label": _("Members (%(min)s–%(max)s)") % {"min": MIN_MEMBERS, "max": MAX_MEMBERS},

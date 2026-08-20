@@ -8,13 +8,13 @@ pytest-django's `urls` marker, pointing at this module itself.
 """
 
 import pytest
-from django.core import mail
 from django.urls import reverse
 
 from apps.accounts.models import Roles, User
 from apps.competitions.models import SeasonStatus
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
+from apps.notifications.models import Notification
 from apps.teams.models import Coach, Team, TeamMember, TeamStatus
 
 pytestmark = [
@@ -22,6 +22,7 @@ pytestmark = [
 ]
 
 PASSWORD = "correct-horse-battery"
+REP_PHONE = "+998900000001"
 
 
 # -- Fixtures -------------------------------------------------------------------
@@ -40,13 +41,12 @@ def season():
 
 @pytest.fixture
 def rep_user() -> User:
-    return User.objects.create_user(email="rep@example.com", password=PASSWORD, role=Roles.TEAM)
+    return User.objects.create_user(phone=REP_PHONE, password=PASSWORD, role=Roles.TEAM)
 
 
 @pytest.fixture
-def verified_rep(client, rep_user):
-    """A logged-in, email-verified team representative."""
-    rep_user.mark_email_verified()
+def rep(client, rep_user):
+    """A logged-in team representative. There is no verification step any more."""
     client.force_login(rep_user)
     return rep_user
 
@@ -56,21 +56,75 @@ def make_member(team: Team, index: int = 0, **overrides) -> TeamMember:
         "team": team,
         "first_name": f"Name{index}",
         "last_name": f"Surname{index}",
-        "email": f"student{index}@example.com",
+        "phone": f"+99893{index:07d}",
         "study_level": "bachelor",
     }
     fields.update(overrides)
     return TeamMember.objects.create(**fields)
 
 
-# -- Sign-up (FR-TEAM-001, FR-AUTH-002) -----------------------------------------
+# -- Sign-up (FR-TEAM-001) ------------------------------------------------------
 
 
-def test_signup_creates_team_user_and_sends_verification_email(client, season):
+def test_signup_logs_user_in_immediately(client, season):
     response = client.post(
         reverse("teams:signup"),
         {
-            "email": "newrep@example.com",
+            "phone": "+998901112233",
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "password1": "a-very-strong-passw0rd",
+            "password2": "a-very-strong-passw0rd",
+        },
+    )
+
+    assert response.status_code == 302
+    assert response.url == reverse("teams:dashboard")
+
+    user = User.objects.get(phone="+998901112233")
+    assert user.role == Roles.TEAM
+    assert user.check_password("a-very-strong-passw0rd")
+    # No verification gate: the account is usable at once.
+    assert client.session.get("_auth_user_id") == str(user.pk)
+
+
+def test_signup_creates_a_welcome_notification_instead_of_an_email(client, season):
+    client.post(
+        reverse("teams:signup"),
+        {
+            "phone": "+998901112233",
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "password1": "a-very-strong-passw0rd",
+            "password2": "a-very-strong-passw0rd",
+        },
+    )
+
+    user = User.objects.get(phone="+998901112233")
+    assert Notification.objects.filter(user=user, type="account").exists()
+
+
+def test_signup_accepts_spaced_phone_and_stores_normalized(client, season):
+    response = client.post(
+        reverse("teams:signup"),
+        {
+            "phone": "90 111 22 33",
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "password1": "a-very-strong-passw0rd",
+            "password2": "a-very-strong-passw0rd",
+        },
+    )
+
+    assert response.status_code == 302
+    assert User.objects.filter(phone="+998901112233").exists()
+
+
+def test_signup_rejects_duplicate_phone(client, season, rep_user):
+    response = client.post(
+        reverse("teams:signup"),
+        {
+            "phone": "90 000 00 01",  # same number as `rep_user`, written loosely
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -79,15 +133,30 @@ def test_signup_creates_team_user_and_sends_verification_email(client, season):
     )
 
     assert response.status_code == 200
-    assert "teams/signup_done.html" in [t.name for t in response.templates if t.name]
+    assert response.context["form"].errors["phone"]
+    assert User.objects.filter(phone=REP_PHONE).count() == 1
 
-    user = User.objects.get(email="newrep@example.com")
-    assert user.role == Roles.TEAM
-    assert not user.email_verified
-    assert user.check_password("a-very-strong-passw0rd")
 
-    assert len(mail.outbox) == 1
-    assert user.email in mail.outbox[0].to
+def test_signup_rejects_invalid_phone(client, season):
+    response = client.post(
+        reverse("teams:signup"),
+        {
+            "phone": "+7 701 123 45 67",
+            "first_name": "Ada",
+            "last_name": "Lovelace",
+            "password1": "a-very-strong-passw0rd",
+            "password2": "a-very-strong-passw0rd",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.context["form"].errors["phone"]
+    assert not User.objects.filter(first_name="Ada").exists()
+
+
+def test_signup_form_has_no_email_field(client):
+    response = client.get(reverse("teams:signup"))
+    assert "email" not in response.context["form"].fields
 
 
 def test_signup_shows_registration_closed_notice_without_current_season(client):
@@ -105,16 +174,14 @@ def test_dashboard_requires_login(client):
     assert reverse("accounts:login") in response.url
 
 
-def test_unverified_rep_sees_verify_required_page(client, rep_user):
+def test_logged_in_rep_reaches_the_dashboard_without_any_verification_step(client, rep_user):
     client.force_login(rep_user)
     response = client.get(reverse("teams:dashboard"))
-    assert response.status_code == 403
-    assert "teams/verify_required.html" in [t.name for t in response.templates if t.name]
+    assert response.status_code == 200
 
 
 def test_judge_gets_403_on_team_dashboard(client, season):
-    judge = User.objects.create_user(email="judge@example.com", password=PASSWORD, role=Roles.JUDGE)
-    judge.mark_email_verified()
+    judge = User.objects.create_user(phone="+998930000001", password=PASSWORD, role=Roles.JUDGE)
     client.force_login(judge)
 
     response = client.get(reverse("teams:dashboard"))
@@ -124,7 +191,7 @@ def test_judge_gets_403_on_team_dashboard(client, season):
 # -- Team creation ------------------------------------------------------------
 
 
-def test_verified_rep_can_create_team(client, season, verified_rep):
+def test_rep_can_create_team(client, season, rep):
     response = client.post(
         reverse("teams:apply"),
         {
@@ -132,8 +199,7 @@ def test_verified_rep_can_create_team(client, season, verified_rep):
             "institution": "Tashkent State University of Law",
             "country": "Uzbekistan",
             "city": "Tashkent",
-            "contact_email": "team-alpha@example.com",
-            "phone": "+998901234567",
+            "phone": "+998 71 200 00 00",
             "consent_confirmed": "on",
         },
     )
@@ -141,7 +207,7 @@ def test_verified_rep_can_create_team(client, season, verified_rep):
     assert response.status_code == 302
     assert response.url == reverse("teams:dashboard")
 
-    team = Team.objects.get(representative_user=verified_rep, season=season)
+    team = Team.objects.get(representative_user=rep, season=season)
     assert team.name == "Team Alpha"
     assert team.status == TeamStatus.DRAFT
     assert team.institution is not None
@@ -153,12 +219,11 @@ def test_verified_rep_can_create_team(client, season, verified_rep):
 # -- Members ------------------------------------------------------------------
 
 
-def test_member_add_works(client, season, verified_rep):
+def test_member_add_works(client, season, rep):
     team = Team.objects.create(
         season=season,
         name="Team Alpha",
-        representative_user=verified_rep,
-        contact_email="team-alpha@example.com",
+        representative_user=rep,
     )
 
     response = client.post(
@@ -166,7 +231,7 @@ def test_member_add_works(client, season, verified_rep):
         {
             "first_name": "John",
             "last_name": "Doe",
-            "email": "john.doe@example.com",
+            "phone": "93 123 45 67",
             "study_level": "bachelor",
         },
     )
@@ -175,15 +240,14 @@ def test_member_add_works(client, season, verified_rep):
     assert response.url == reverse("teams:members")
     assert team.members.filter(is_active=True).count() == 1
     member = team.members.get()
-    assert member.email == "john.doe@example.com"
+    assert member.phone == "+998931234567"  # normalized on the way in
 
 
-def test_member_deactivate_soft_deletes(client, season, verified_rep):
+def test_member_deactivate_soft_deletes(client, season, rep):
     team = Team.objects.create(
         season=season,
         name="Team Alpha",
-        representative_user=verified_rep,
-        contact_email="team-alpha@example.com",
+        representative_user=rep,
     )
     member = make_member(team, 0)
 
@@ -197,12 +261,11 @@ def test_member_deactivate_soft_deletes(client, season, verified_rep):
 # -- Submit (FR-TEAM-002, FR-TEAM-007) -------------------------------------------
 
 
-def test_submit_with_one_member_shows_validation_error(client, season, verified_rep):
+def test_submit_with_one_member_shows_validation_error(client, season, rep):
     team = Team.objects.create(
         season=season,
         name="Team Alpha",
-        representative_user=verified_rep,
-        contact_email="team-alpha@example.com",
+        representative_user=rep,
         consent_confirmed=True,
     )
     make_member(team, 0)
@@ -218,12 +281,11 @@ def test_submit_with_one_member_shows_validation_error(client, season, verified_
     assert team.submitted_at is None
 
 
-def test_submit_with_two_members_and_consent_succeeds(client, season, verified_rep):
+def test_submit_with_two_members_and_consent_succeeds(client, season, rep):
     team = Team.objects.create(
         season=season,
         name="Team Alpha",
-        representative_user=verified_rep,
-        contact_email="team-alpha@example.com",
+        representative_user=rep,
         consent_confirmed=True,
     )
     make_member(team, 0)
@@ -243,12 +305,11 @@ def test_submit_with_two_members_and_consent_succeeds(client, season, verified_r
 # -- Coach --------------------------------------------------------------------
 
 
-def test_coach_create_and_update(client, season, verified_rep):
+def test_coach_create_and_update(client, season, rep):
     team = Team.objects.create(
         season=season,
         name="Team Alpha",
-        representative_user=verified_rep,
-        contact_email="team-alpha@example.com",
+        representative_user=rep,
     )
 
     coach_data = {
@@ -256,7 +317,6 @@ def test_coach_create_and_update(client, season, verified_rep):
         "last_name": "One",
         "position": "",
         "institution": "",
-        "email": "",
         "phone": "",
     }
     response = client.post(reverse("teams:coach"), coach_data)

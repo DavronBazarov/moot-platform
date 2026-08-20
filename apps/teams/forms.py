@@ -1,4 +1,4 @@
-"""Forms for the team-facing registration UI (TZ FR-TEAM-001..009, FR-AUTH-002)."""
+"""Forms for the team-facing registration UI (TZ FR-TEAM-001..009, FR-AUTH-001)."""
 
 from django.contrib.auth import password_validation
 from django.core.exceptions import ValidationError
@@ -8,16 +8,17 @@ from django.forms import (
     CheckboxInput,
     ClearableFileInput,
     DateInput,
-    EmailInput,
     FileInput,
     ModelForm,
     PasswordInput,
     Textarea,
+    TextInput,
 )
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
 from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
+from apps.common.phone import INVALID_PHONE_MESSAGE, normalize_uz_phone
 from apps.institutions.models import Institution
 from apps.teams.models import Coach, Team, TeamChangeRequest, TeamMember
 
@@ -37,10 +38,11 @@ def _style(fields) -> None:
 
 
 class RepresentativeSignupForm(ModelForm):
-    """Public sign-up for a team representative (FR-TEAM-001, FR-AUTH-002).
+    """Public sign-up for a team representative (FR-TEAM-001).
 
-    Creates a `User` with `role=Roles.TEAM`; the caller is responsible for sending
-    the verification email (`apps.accounts.services.send_verification_email`).
+    Creates a `User` with `role=Roles.TEAM` identified by phone number. There is
+    no verification step — the view signs the account in straight away and the
+    application itself is moderated by hand (`docs/tz-chetlashish.md`).
     """
 
     password1 = CharField(
@@ -57,18 +59,29 @@ class RepresentativeSignupForm(ModelForm):
 
     class Meta:
         model = User
-        fields = ("email", "first_name", "last_name")
-        widgets = {"email": EmailInput(attrs={"autocomplete": "email"})}
+        fields = ("phone", "first_name", "last_name")
+        widgets = {
+            "phone": TextInput(
+                attrs={
+                    "autocomplete": "tel",
+                    "inputmode": "tel",
+                    "placeholder": "+998 90 123 45 67",
+                }
+            )
+        }
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         _style(self.fields)
 
-    def clean_email(self) -> str:
-        email = self.cleaned_data["email"].strip().lower()
-        if User.objects.filter(email=email).exists():
-            raise ValidationError(_("An account with this email already exists."))
-        return email
+    def clean_phone(self) -> str:
+        try:
+            phone = normalize_uz_phone(self.cleaned_data.get("phone", ""))
+        except ValidationError:
+            raise ValidationError(INVALID_PHONE_MESSAGE, code="invalid_phone") from None
+        if User.objects.filter(phone=phone).exists():
+            raise ValidationError(_("An account with this phone number already exists."))
+        return phone
 
     def clean_password2(self) -> str:
         password1 = self.cleaned_data.get("password1")
@@ -79,7 +92,7 @@ class RepresentativeSignupForm(ModelForm):
 
     def _post_clean(self) -> None:
         # `construct_instance` (called by `super()._post_clean()`) has already
-        # populated `self.instance` with email/first_name/last_name, so password
+        # populated `self.instance` with phone/first_name/last_name, so password
         # similarity validation can compare against real user attributes.
         super()._post_clean()
         password = self.cleaned_data.get("password2")
@@ -117,14 +130,13 @@ class TeamForm(ModelForm):
 
     class Meta:
         model = Team
-        fields = ("name", "contact_email", "phone", "consent_confirmed")
+        fields = ("name", "phone", "consent_confirmed")
 
     field_order = [
         "name",
         "institution",
         "country",
         "city",
-        "contact_email",
         "phone",
         "consent_confirmed",
     ]
@@ -151,7 +163,13 @@ class TeamForm(ModelForm):
 
 
 class MemberForm(ModelForm):
-    """Team member form (FR-TEAM-004)."""
+    """Team member form (FR-TEAM-004).
+
+    The member's phone number is the identity key behind FR-TEAM-005 ("one
+    student — one team per season", `apps.teams.services`), so it is normalized
+    here: the check compares stored values directly and would otherwise let the
+    same student in twice under two spellings of the same number.
+    """
 
     class Meta:
         model = TeamMember
@@ -160,7 +178,7 @@ class MemberForm(ModelForm):
             "last_name",
             "middle_name",
             "birth_date",
-            "email",
+            "phone",
             "study_level",
             "course",
             "student_document",
@@ -168,6 +186,13 @@ class MemberForm(ModelForm):
         )
         widgets = {
             "birth_date": DateInput(attrs={"type": "date"}),
+            "phone": TextInput(
+                attrs={
+                    "autocomplete": "tel",
+                    "inputmode": "tel",
+                    "placeholder": "+998 90 123 45 67",
+                }
+            ),
             "student_document": ClearableFileInput(attrs={"accept": DOCUMENT_ACCEPT}),
             "translated_document": ClearableFileInput(attrs={"accept": DOCUMENT_ACCEPT}),
         }
@@ -180,13 +205,19 @@ class MemberForm(ModelForm):
         translated_field.help_text = _("Certified translation, for foreign-language documents.")
         _style(self.fields)
 
+    def clean_phone(self) -> str:
+        try:
+            return normalize_uz_phone(self.cleaned_data.get("phone", ""))
+        except ValidationError:
+            raise ValidationError(INVALID_PHONE_MESSAGE, code="invalid_phone") from None
+
 
 class CoachForm(ModelForm):
     """Coach form — at most one per team, OneToOne (FR-TEAM-003)."""
 
     class Meta:
         model = Coach
-        fields = ("first_name", "last_name", "position", "institution", "email", "phone")
+        fields = ("first_name", "last_name", "position", "institution", "phone")
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)

@@ -1,12 +1,12 @@
 {% extends "management/base.html" %}
 {% load i18n ui %}
 
-{% block title %}{{ judge.user.email }} — {% translate "Management" %}{% endblock %}
+{% block title %}{{ judge.user.display_name }} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
 {% translate "Yes,No" as yesno_labels %}
 {% translate "Judges" as parent_label %}{% url 'judges_mgmt:list' as parent_url %}
-{% include "management/includes/page_header.html" with title=judge.user.email parent_url=parent_url parent_label=parent_label %}
+{% include "management/includes/page_header.html" with title=judge.user.display_name parent_url=parent_url parent_label=parent_label %}
 
 <div class="space-y-6">
 
@@ -130,12 +130,8 @@
         <dd class="dl-value">{{ judge.user.first_name }} {{ judge.user.last_name }}</dd>
       </div>
       <div>
-        <dt class="dl-label">{% translate "Email" %}</dt>
-        <dd class="dl-value">{{ judge.user.email }}</dd>
-      </div>
-      <div>
         <dt class="dl-label">{% translate "Phone" %}</dt>
-        <dd class="dl-value">{{ judge.phone|default:"—" }}</dd>
+        <dd class="dl-value">{{ judge.user.phone_display }}</dd>
       </div>
       <div>
         <dt class="dl-label">{% translate "Organization" %}</dt>

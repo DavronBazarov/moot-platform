@@ -15,7 +15,7 @@ from django.utils.translation.trans_real import get_language_from_path
 # path prefiksi → (maksimal so'rov, oyna soniyalarda) — faqat POST uchun
 POST_LIMITS: dict[str, tuple[int, int]] = {
     "/register/": (10, 3600),
-    "/accounts/password-reset/": (5, 3600),
+    "/accounts/password/": (5, 3600),
     "/team/questions/": (20, 3600),
     "/team/memorandums/": (30, 3600),
     "/team/appeals/": (10, 3600),

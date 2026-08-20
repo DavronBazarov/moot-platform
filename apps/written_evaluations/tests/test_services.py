@@ -7,6 +7,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import ADMIN_PREFIX, JUDGE_PREFIX, REP_PREFIX, next_phone
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import ConflictDeclaration, JudgeProfile, JudgeStatus
@@ -45,11 +46,11 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(email="admin@example.com", password="x", role=Roles.ADMIN)
+    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
 
 
-def make_judge(email, max_written=4) -> JudgeProfile:
-    user = User.objects.create_user(email=email, password="x", role=Roles.JUDGE)
+def make_judge(max_written=4) -> JudgeProfile:
+    user = User.objects.create_user(phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE)
     return JudgeProfile.objects.create(
         user=user, status=JudgeStatus.APPROVED, max_written_assignments=max_written
     )
@@ -61,12 +62,11 @@ def make_team_with_memo(season, idx, monkeypatch):
     monkeypatch.setattr(tasks, "_check_pdf_metadata", lambda f, w: [])
     monkeypatch.setattr(tasks, "_check_docx_metadata", lambda f, w: [])
     code = f"IDL-2026-A{idx:04d}"
-    rep = User.objects.create_user(email=f"rep{idx}@e.com", password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name=f"Team {idx}",
         representative_user=rep,
-        contact_email=rep.email,
         status=TeamStatus.APPROVED,
         anonymous_code=code,
     )
@@ -84,8 +84,8 @@ def make_team_with_memo(season, idx, monkeypatch):
 def test_assign_two_judges_each(season, admin, monkeypatch):
     for i in range(3):
         make_team_with_memo(season, i + 1, monkeypatch)
-    for i in range(4):
-        make_judge(f"judge{i}@e.com")
+    for _i in range(4):
+        make_judge()
 
     report = services.assign_judges(season, actor=admin)
     assert report["assigned"] == 6
@@ -102,9 +102,9 @@ def test_assign_two_judges_each(season, admin, monkeypatch):
 
 def test_assign_respects_conflict(season, admin, monkeypatch):
     team, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    conflicted = make_judge("conflicted@e.com")
-    clean_a = make_judge("clean-a@e.com")
-    clean_b = make_judge("clean-b@e.com")
+    conflicted = make_judge()
+    clean_a = make_judge()
+    clean_b = make_judge()
     ConflictDeclaration.objects.create(
         season=season, judge=conflicted, team=team, has_conflict=True
     )
@@ -119,9 +119,9 @@ def test_assign_respects_conflict(season, admin, monkeypatch):
 def test_assign_respects_workload_limit(season, admin, monkeypatch):
     for i in range(2):
         make_team_with_memo(season, i + 1, monkeypatch)
-    limited = make_judge("limited@e.com", max_written=1)
-    make_judge("free-a@e.com")
-    make_judge("free-b@e.com")
+    limited = make_judge(max_written=1)
+    make_judge()
+    make_judge()
 
     services.assign_judges(season, actor=admin)
     assert (
@@ -132,8 +132,8 @@ def test_assign_respects_workload_limit(season, admin, monkeypatch):
 
 def test_assign_insufficient_judges_skips(season, admin, monkeypatch):
     make_team_with_memo(season, 1, monkeypatch)
-    make_judge("only-one@e.com")
-    make_judge("second@e.com")
+    make_judge()
+    make_judge()
     # ikkinchi jamoa uchun hakamlar yetarli, lekin bitta hakam limiti 1 bo'lsa...
     report = services.assign_judges(season, actor=admin)
     assert report["assigned"] == 2
@@ -141,11 +141,11 @@ def test_assign_insufficient_judges_skips(season, admin, monkeypatch):
 
 def test_reassign_keeps_history(season, admin, monkeypatch):
     _, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    make_judge("a@e.com")
-    make_judge("b@e.com")
+    make_judge()
+    make_judge()
     services.assign_judges(season, actor=admin)
     old = WrittenAssignment.objects.filter(memorandum=memorandum).first()
-    new_judge = make_judge("c@e.com")
+    new_judge = make_judge()
 
     new = services.reassign(old, new_judge, actor=admin, reason="illness")
     old.refresh_from_db()
@@ -159,8 +159,8 @@ def test_reassign_keeps_history(season, admin, monkeypatch):
 
 def test_scores_validated(season, admin, monkeypatch):
     _, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    make_judge("a@e.com")
-    make_judge("b@e.com")
+    make_judge()
+    make_judge()
     services.assign_judges(season, actor=admin)
     assignment = WrittenAssignment.objects.filter(memorandum=memorandum).first()
 
@@ -175,8 +175,8 @@ def test_scores_validated(season, admin, monkeypatch):
 
 def test_submit_locks_and_reopen_unlocks(season, admin, monkeypatch):
     _, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    make_judge("a@e.com")
-    make_judge("b@e.com")
+    make_judge()
+    make_judge()
     services.assign_judges(season, actor=admin)
     assignment = WrittenAssignment.objects.filter(memorandum=memorandum).first()
 
@@ -202,8 +202,8 @@ def test_submit_locks_and_reopen_unlocks(season, admin, monkeypatch):
 
 def test_two_judge_average_with_penalty_floor(season, admin, monkeypatch):
     _, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    make_judge("a@e.com")
-    make_judge("b@e.com")
+    make_judge()
+    make_judge()
     services.assign_judges(season, actor=admin)
     assignments = list(WrittenAssignment.objects.filter(memorandum=memorandum))
 
@@ -241,8 +241,8 @@ def test_assign_judges_is_idempotent_after_evaluations_are_submitted(season, adm
     cheklovini buzardi.
     """
     _, memorandum = make_team_with_memo(season, 1, monkeypatch)
-    for i in range(4):
-        make_judge(f"idem{i}@e.com")
+    for _i in range(4):
+        make_judge()
 
     first = services.assign_judges(season, actor=admin)
     assert first["assigned"] == 2
@@ -262,8 +262,8 @@ def test_completed_work_counts_towards_judge_workload(season, admin, monkeypatch
     """`max_written_assignments` — mavsum bo'yicha chegara, ochiq ishlar soni emas."""
     _, first_memo = make_team_with_memo(season, 1, monkeypatch)
     make_team_with_memo(season, 2, monkeypatch)
-    make_judge("cap-a@e.com", max_written=1)
-    make_judge("cap-b@e.com", max_written=1)
+    make_judge(max_written=1)
+    make_judge(max_written=1)
 
     report = services.assign_judges(season, actor=admin)
     assert report["assigned"] == 2  # ikkala hakam ham limitini to'ldirdi
