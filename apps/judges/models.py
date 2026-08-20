@@ -29,12 +29,14 @@ class JudgeProfile(BaseModel):
     )
     # D4: hakamning raqami — `judge.user.phone`. Bu yerda ikkinchi nusxa
     # saqlanmaydi, aks holda ikki qiymat vaqt o'tib ajralib ketardi.
-    organization = models.CharField(max_length=255, blank=True)
-    position = models.CharField(max_length=255, blank=True)
-    country = models.CharField(max_length=100, blank=True)
-    years_of_experience = models.PositiveSmallIntegerField(null=True, blank=True)
-    biography = models.TextField(blank=True)
-    languages = models.CharField(max_length=255, blank=True)
+    organization = models.CharField(_("organization"), max_length=255, blank=True)
+    position = models.CharField(_("position"), max_length=255, blank=True)
+    country = models.CharField(_("country"), max_length=100, blank=True)
+    years_of_experience = models.PositiveSmallIntegerField(
+        _("years of experience"), null=True, blank=True
+    )
+    biography = models.TextField(_("biography"), blank=True)
+    languages = models.CharField(_("languages"), max_length=255, blank=True)
     status = models.CharField(max_length=20, choices=JudgeStatus.choices, default=JudgeStatus.DRAFT)
     submitted_at = models.DateTimeField(null=True, blank=True)
     approved_at = models.DateTimeField(null=True, blank=True)
@@ -69,8 +71,8 @@ class ExpertiseArea(models.TextChoices):
 
 class JudgeExpertise(BaseModel):
     judge = models.ForeignKey(JudgeProfile, on_delete=models.CASCADE, related_name="expertises")
-    area = models.CharField(max_length=30, choices=ExpertiseArea.choices)
-    note = models.CharField(max_length=255, blank=True)
+    area = models.CharField(_("expertise area"), max_length=30, choices=ExpertiseArea.choices)
+    note = models.CharField(_("note"), max_length=255, blank=True)
 
     class Meta:
         constraints = [
@@ -98,9 +100,10 @@ class JudgeDocument(BaseModel):
 
     judge = models.ForeignKey(JudgeProfile, on_delete=models.CASCADE, related_name="documents")
     document_type = models.CharField(
-        max_length=20, choices=DocumentType.choices, default=DocumentType.CV
+        _("document type"), max_length=20, choices=DocumentType.choices, default=DocumentType.CV
     )
     file = models.FileField(
+        _("file"),
         storage=private_storage,
         upload_to="judge_documents/%Y/",
         validators=[document_validator],
@@ -120,10 +123,10 @@ class JudgeAvailability(BaseModel):
     """FR-JUD-003: hakam mavjud bo'lgan vaqt oralig'i."""
 
     judge = models.ForeignKey(JudgeProfile, on_delete=models.CASCADE, related_name="availability")
-    start_at = models.DateTimeField()
-    end_at = models.DateTimeField()
-    available = models.BooleanField(default=True)
-    note = models.CharField(max_length=255, blank=True)
+    start_at = models.DateTimeField(_("starts at"))
+    end_at = models.DateTimeField(_("ends at"))
+    available = models.BooleanField(_("available"), default=True)
+    note = models.CharField(_("note"), max_length=255, blank=True)
 
     class Meta:
         ordering = ["start_at"]
@@ -151,10 +154,13 @@ class ConflictDeclaration(BaseModel):
         Institution, null=True, blank=True, on_delete=models.CASCADE, related_name="conflicts"
     )
     declaration_type = models.CharField(
-        max_length=20, choices=DeclarationType.choices, default=DeclarationType.SEASON
+        _("declaration type"),
+        max_length=20,
+        choices=DeclarationType.choices,
+        default=DeclarationType.SEASON,
     )
-    has_conflict = models.BooleanField(default=False)
-    details = models.TextField(blank=True)
+    has_conflict = models.BooleanField(_("conflict of interest exists"), default=False)
+    details = models.TextField(_("details"), blank=True)
     confirmed_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

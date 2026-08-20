@@ -30,7 +30,7 @@ class Team(BaseModel):
     institution = models.ForeignKey(
         Institution, null=True, blank=True, on_delete=models.SET_NULL, related_name="teams"
     )
-    name = models.CharField(max_length=255)
+    name = models.CharField(_("team name"), max_length=255)
     representative_user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="teams"
     )
@@ -85,10 +85,10 @@ class TeamMember(BaseModel):
     """TZ FR-TEAM-004: jamoa a'zosi (talaba). Hujjatlar — maxfiy storage'da."""
 
     team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="members")
-    first_name = models.CharField(max_length=150)
-    last_name = models.CharField(max_length=150)
-    middle_name = models.CharField(max_length=150, blank=True)
-    birth_date = models.DateField(null=True, blank=True)
+    first_name = models.CharField(_("first name"), max_length=150)
+    last_name = models.CharField(_("last name"), max_length=150)
+    middle_name = models.CharField(_("middle name"), max_length=150, blank=True)
+    birth_date = models.DateField(_("date of birth"), null=True, blank=True)
     # FR-TEAM-005 ("bir talaba — bir jamoa") AYNAN shu maydon bo'yicha
     # tekshiriladi (`apps/teams/services.py`), shuning uchun majburiy va
     # `apps.common.phone` orqali normallashtirilgan holda saqlanadi.
@@ -98,10 +98,11 @@ class TeamMember(BaseModel):
         validators=[uz_phone_validator],
     )
     study_level = models.CharField(
-        max_length=20, choices=StudyLevel.choices, default=StudyLevel.BACHELOR
+        _("study level"), max_length=20, choices=StudyLevel.choices, default=StudyLevel.BACHELOR
     )
-    course = models.PositiveSmallIntegerField(null=True, blank=True)
+    course = models.PositiveSmallIntegerField(_("course"), null=True, blank=True)
     student_document = models.FileField(
+        _("student document"),
         storage=private_storage,
         upload_to="team_documents/%Y/",
         null=True,
@@ -109,6 +110,7 @@ class TeamMember(BaseModel):
         validators=[document_validator],
     )
     translated_document = models.FileField(
+        _("translated document"),
         storage=private_storage,
         upload_to="team_documents/%Y/",
         null=True,
@@ -128,10 +130,10 @@ class Coach(BaseModel):
     """TZ FR-TEAM-003 (Nizom ustun): jamoaga ko'pi bilan 1 murabbiy — OneToOne."""
 
     team = models.OneToOneField(Team, on_delete=models.CASCADE, related_name="coach")
-    first_name = models.CharField(max_length=150)
-    last_name = models.CharField(max_length=150)
-    position = models.CharField(max_length=255, blank=True)
-    institution = models.CharField(max_length=255, blank=True)
+    first_name = models.CharField(_("first name"), max_length=150)
+    last_name = models.CharField(_("last name"), max_length=150)
+    position = models.CharField(_("position"), max_length=255, blank=True)
+    institution = models.CharField(_("institution"), max_length=255, blank=True)
     phone = models.CharField(max_length=50, blank=True)
 
     class Meta:
@@ -152,8 +154,9 @@ class TeamChangeRequest(BaseModel):
 
     team = models.ForeignKey(Team, on_delete=models.CASCADE, related_name="change_requests")
     requested_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
-    description = models.TextField()
+    description = models.TextField(_("description"))
     document = models.FileField(
+        _("document"),
         storage=private_storage,
         upload_to="change_requests/%Y/",
         null=True,

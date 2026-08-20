@@ -11,13 +11,22 @@ from apps.teams.models import Team
 class CaseFile(BaseModel):
     """TZ FR-CLA-001, 005: Fabula fayli (versiyalar bilan; yakuniysi is_final)."""
 
-    season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="case_files")
-    title = models.CharField(max_length=255)
-    version = models.CharField(max_length=50, default="1.0")
-    language = models.CharField(max_length=10, default="en")
-    description = models.TextField(blank=True)
-    file = models.FileField(upload_to="case_files/%Y/", validators=[public_document_validator])
-    is_final = models.BooleanField(default=False)
+    season = models.ForeignKey(
+        Season,
+        verbose_name=_("season"),
+        on_delete=models.CASCADE,
+        related_name="case_files",
+    )
+    title = models.CharField(_("title"), max_length=255)
+    version = models.CharField(_("version"), max_length=50, default="1.0")
+    language = models.CharField(_("language"), max_length=10, default="en")
+    description = models.TextField(_("description"), blank=True)
+    file = models.FileField(
+        _("file"),
+        upload_to="case_files/%Y/",
+        validators=[public_document_validator],
+    )
+    is_final = models.BooleanField(_("final"), default=False)
     published_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
@@ -64,10 +73,14 @@ class ClarificationBatch(BaseModel):
         PUBLISHED = "published", _("Published")
 
     season = models.ForeignKey(
-        Season, on_delete=models.CASCADE, related_name="clarification_batches"
+        Season,
+        verbose_name=_("season"),
+        on_delete=models.CASCADE,
+        related_name="clarification_batches",
     )
-    title = models.CharField(max_length=255)
+    title = models.CharField(_("title"), max_length=255)
     file = models.FileField(
+        _("file"),
         upload_to="clarifications/%Y/",
         null=True,
         blank=True,
@@ -105,9 +118,9 @@ class Clarification(BaseModel):
         on_delete=models.SET_NULL,
         related_name="clarifications",
     )
-    public_question = models.TextField()
-    answer = models.TextField()
-    display_order = models.PositiveIntegerField(default=0)
+    public_question = models.TextField(_("public wording of the question"))
+    answer = models.TextField(_("answer"))
+    display_order = models.PositiveIntegerField(_("display order"), default=0)
     published_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:

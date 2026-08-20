@@ -66,15 +66,27 @@ class Award(BaseModel):
     """
 
     season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="awards")
-    type = models.CharField(max_length=30, choices=AwardType.choices, default=AwardType.CUSTOM)
+    type = models.CharField(
+        _("type"), max_length=30, choices=AwardType.choices, default=AwardType.CUSTOM
+    )
     title_uz = models.CharField(_("Title (Uzbek)"), max_length=255)
     title_ru = models.CharField(_("Title (Russian)"), max_length=255, blank=True)
     title_en = models.CharField(_("Title (English)"), max_length=255, blank=True)
     team = models.ForeignKey(
-        Team, null=True, blank=True, on_delete=models.SET_NULL, related_name="awards"
+        Team,
+        verbose_name=_("team"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="awards",
     )
     team_member = models.ForeignKey(
-        TeamMember, null=True, blank=True, on_delete=models.SET_NULL, related_name="awards"
+        TeamMember,
+        verbose_name=_("team member"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="awards",
     )
     description_uz = models.TextField(_("Description (Uzbek)"), blank=True)
     description_ru = models.TextField(_("Description (Russian)"), blank=True)
@@ -82,7 +94,7 @@ class Award(BaseModel):
     approved_by = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL
     )
-    is_published = models.BooleanField(default=False)
+    is_published = models.BooleanField(_("published"), default=False)
 
     title = TranslatedText("title")
     description = TranslatedText("description")

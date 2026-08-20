@@ -23,18 +23,18 @@ class SeasonStatus(models.TextChoices):
 class Season(BaseModel):
     """TZ FR-SEA-001,002,004: bir tanlov mavsumi va uning holati."""
 
-    name = models.CharField(max_length=255)
-    year = models.PositiveIntegerField()
-    slug = models.SlugField(max_length=255, unique=True)
-    description = models.TextField(blank=True)
-    timezone = models.CharField(max_length=50, default="Asia/Tashkent")
-    language = models.CharField(max_length=10, default="en")
+    name = models.CharField(_("name"), max_length=255)
+    year = models.PositiveIntegerField(_("year"))
+    slug = models.SlugField(_("slug"), max_length=255, unique=True)
+    description = models.TextField(_("description"), blank=True)
+    timezone = models.CharField(_("timezone"), max_length=50, default="Asia/Tashkent")
+    language = models.CharField(_("language"), max_length=10, default="en")
     status = models.CharField(
-        max_length=30, choices=SeasonStatus.choices, default=SeasonStatus.DRAFT
+        _("status"), max_length=30, choices=SeasonStatus.choices, default=SeasonStatus.DRAFT
     )
-    starts_at = models.DateTimeField(null=True, blank=True)
-    ends_at = models.DateTimeField(null=True, blank=True)
-    is_current = models.BooleanField(default=False)
+    starts_at = models.DateTimeField(_("starts at"), null=True, blank=True)
+    ends_at = models.DateTimeField(_("ends at"), null=True, blank=True)
+    is_current = models.BooleanField(_("current season"), default=False)
     # TZ §12.2: mavsumga xos sozlamalar (masalan, max_teams_per_university=1)
     settings = models.JSONField(default=dict, blank=True)
 
@@ -94,10 +94,10 @@ class SeasonDeadline(BaseModel):
     """
 
     season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="deadlines")
-    type = models.CharField(max_length=30, choices=DeadlineType.choices)
-    starts_at = models.DateTimeField(null=True, blank=True)
-    ends_at = models.DateTimeField()
-    is_hard_deadline = models.BooleanField(default=True)
+    type = models.CharField(_("type"), max_length=30, choices=DeadlineType.choices)
+    starts_at = models.DateTimeField(_("starts at"), null=True, blank=True)
+    ends_at = models.DateTimeField(_("ends at"))
+    is_hard_deadline = models.BooleanField(_("hard deadline"), default=True)
     description_uz = models.TextField(_("Description (Uzbek)"), blank=True)
     description_ru = models.TextField(_("Description (Russian)"), blank=True)
     description_en = models.TextField(_("Description (English)"), blank=True)

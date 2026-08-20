@@ -21,19 +21,28 @@ class DocumentType(models.TextChoices):
 
 class OfficialDocument(BaseModel):
     season = models.ForeignKey(
-        Season, null=True, blank=True, on_delete=models.SET_NULL, related_name="documents"
+        Season,
+        verbose_name=_("season"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="documents",
     )
     title_uz = models.CharField(_("Title (Uzbek)"), max_length=255)
     title_ru = models.CharField(_("Title (Russian)"), max_length=255, blank=True)
     title_en = models.CharField(_("Title (English)"), max_length=255, blank=True)
-    type = models.CharField(max_length=30, choices=DocumentType.choices, default=DocumentType.OTHER)
+    type = models.CharField(
+        _("type"), max_length=30, choices=DocumentType.choices, default=DocumentType.OTHER
+    )
     description_uz = models.TextField(_("Description (Uzbek)"), blank=True)
     description_ru = models.TextField(_("Description (Russian)"), blank=True)
     description_en = models.TextField(_("Description (English)"), blank=True)
-    version = models.CharField(max_length=50, blank=True)
-    file = models.FileField(upload_to="documents/%Y/", validators=[public_document_validator])
-    published_at = models.DateTimeField(null=True, blank=True)
-    is_public = models.BooleanField(default=True)
+    version = models.CharField(_("version"), max_length=50, blank=True)
+    file = models.FileField(
+        _("file"), upload_to="documents/%Y/", validators=[public_document_validator]
+    )
+    published_at = models.DateTimeField(_("published at"), null=True, blank=True)
+    is_public = models.BooleanField(_("public"), default=True)
 
     title = TranslatedText("title")
     description = TranslatedText("description")
@@ -48,7 +57,7 @@ class OfficialDocument(BaseModel):
 class NewsStatus(models.TextChoices):
     DRAFT = "draft", _("Draft")
     SCHEDULED = "scheduled", _("Scheduled")
-    PUBLISHED = "published", _("Published")
+    PUBLISHED = "published", _("published")
     ARCHIVED = "archived", _("Archived")
 
 
@@ -56,21 +65,28 @@ class NewsPost(BaseModel):
     """TZ FR-PUB-003: yangiliklar, rejalashtirilgan e'lon bilan."""
 
     season = models.ForeignKey(
-        Season, null=True, blank=True, on_delete=models.SET_NULL, related_name="news"
+        Season,
+        verbose_name=_("season"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="news",
     )
     title_uz = models.CharField(_("Title (Uzbek)"), max_length=255)
     title_ru = models.CharField(_("Title (Russian)"), max_length=255, blank=True)
     title_en = models.CharField(_("Title (English)"), max_length=255, blank=True)
-    slug = models.SlugField(max_length=255, unique=True)
+    slug = models.SlugField(_("slug"), max_length=255, unique=True)
     excerpt_uz = models.TextField(_("Excerpt (Uzbek)"), blank=True)
     excerpt_ru = models.TextField(_("Excerpt (Russian)"), blank=True)
     excerpt_en = models.TextField(_("Excerpt (English)"), blank=True)
     body_uz = models.TextField(_("Body (Uzbek)"))
     body_ru = models.TextField(_("Body (Russian)"), blank=True)
     body_en = models.TextField(_("Body (English)"), blank=True)
-    cover_image = models.ImageField(upload_to="news/%Y/", null=True, blank=True)
-    status = models.CharField(max_length=20, choices=NewsStatus.choices, default=NewsStatus.DRAFT)
-    published_at = models.DateTimeField(null=True, blank=True)
+    cover_image = models.ImageField(_("cover image"), upload_to="news/%Y/", null=True, blank=True)
+    status = models.CharField(
+        _("status"), max_length=20, choices=NewsStatus.choices, default=NewsStatus.DRAFT
+    )
+    published_at = models.DateTimeField(_("published at"), null=True, blank=True)
     author = models.ForeignKey(
         settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.SET_NULL
     )
@@ -97,21 +113,31 @@ class MediaItem(BaseModel):
     """TZ FR-PUB-004: media galereya elementi (fayl yoki tashqi havola)."""
 
     season = models.ForeignKey(
-        Season, null=True, blank=True, on_delete=models.SET_NULL, related_name="media_items"
+        Season,
+        verbose_name=_("season"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="media_items",
     )
-    type = models.CharField(max_length=20, choices=MediaType.choices, default=MediaType.PHOTO)
+    type = models.CharField(
+        _("type"), max_length=20, choices=MediaType.choices, default=MediaType.PHOTO
+    )
     title_uz = models.CharField(_("Title (Uzbek)"), max_length=255)
     title_ru = models.CharField(_("Title (Russian)"), max_length=255, blank=True)
     title_en = models.CharField(_("Title (English)"), max_length=255, blank=True)
     file = models.FileField(
+        _("file"),
         upload_to="media_items/%Y/",
         null=True,
         blank=True,
         validators=[public_document_validator],
     )
-    external_url = models.URLField(blank=True)
-    thumbnail = models.ImageField(upload_to="media_items/thumbs/%Y/", null=True, blank=True)
-    published_at = models.DateTimeField(null=True, blank=True)
+    external_url = models.URLField(_("external link"), blank=True)
+    thumbnail = models.ImageField(
+        _("thumbnail"), upload_to="media_items/thumbs/%Y/", null=True, blank=True
+    )
+    published_at = models.DateTimeField(_("published at"), null=True, blank=True)
 
     title = TranslatedText("title")
 
@@ -133,19 +159,24 @@ class Sponsor(BaseModel):
     """TZ FR-PUB-005: homiy/hamkor."""
 
     season = models.ForeignKey(
-        Season, null=True, blank=True, on_delete=models.SET_NULL, related_name="sponsors"
+        Season,
+        verbose_name=_("season"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="sponsors",
     )
-    name = models.CharField(max_length=255)
-    logo = models.ImageField(upload_to="sponsors/")
-    website = models.URLField(blank=True)
+    name = models.CharField(_("name"), max_length=255)
+    logo = models.ImageField(_("logo"), upload_to="sponsors/")
+    website = models.URLField(_("website"), blank=True)
     description_uz = models.TextField(_("Description (Uzbek)"), blank=True)
     description_ru = models.TextField(_("Description (Russian)"), blank=True)
     description_en = models.TextField(_("Description (English)"), blank=True)
     level = models.CharField(
-        max_length=20, choices=SponsorLevel.choices, default=SponsorLevel.PARTNER
+        _("level"), max_length=20, choices=SponsorLevel.choices, default=SponsorLevel.PARTNER
     )
-    display_order = models.PositiveIntegerField(default=0)
-    is_active = models.BooleanField(default=True)
+    display_order = models.PositiveIntegerField(_("display order"), default=0)
+    is_active = models.BooleanField(_("active"), default=True)
 
     description = TranslatedText("description")
 
@@ -170,13 +201,21 @@ class Opportunity(BaseModel):
     """TZ FR-PUB-006: g'oliblarga beriladigan imkoniyatlar — faqat axborot sahifasi."""
 
     season = models.ForeignKey(
-        Season, null=True, blank=True, on_delete=models.SET_NULL, related_name="opportunities"
+        Season,
+        verbose_name=_("season"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="opportunities",
     )
     title_uz = models.CharField(_("Title (Uzbek)"), max_length=255)
     title_ru = models.CharField(_("Title (Russian)"), max_length=255, blank=True)
     title_en = models.CharField(_("Title (English)"), max_length=255, blank=True)
     category = models.CharField(
-        max_length=30, choices=OpportunityCategory.choices, default=OpportunityCategory.GRANT
+        _("category"),
+        max_length=30,
+        choices=OpportunityCategory.choices,
+        default=OpportunityCategory.GRANT,
     )
     provider_uz = models.CharField(_("Provider (Uzbek)"), max_length=255, blank=True)
     provider_ru = models.CharField(_("Provider (Russian)"), max_length=255, blank=True)
@@ -190,16 +229,17 @@ class Opportunity(BaseModel):
     related_award_uz = models.CharField(_("Related award (Uzbek)"), max_length=255, blank=True)
     related_award_ru = models.CharField(_("Related award (Russian)"), max_length=255, blank=True)
     related_award_en = models.CharField(_("Related award (English)"), max_length=255, blank=True)
-    deadline = models.DateField(null=True, blank=True)
-    external_url = models.URLField(blank=True)
+    deadline = models.DateField(_("deadline"), null=True, blank=True)
+    external_url = models.URLField(_("external link"), blank=True)
     file = models.FileField(
+        _("file"),
         upload_to="opportunities/",
         null=True,
         blank=True,
         validators=[public_document_validator],
     )
-    is_active = models.BooleanField(default=True)
-    published_at = models.DateTimeField(null=True, blank=True)
+    is_active = models.BooleanField(_("active"), default=True)
+    published_at = models.DateTimeField(_("published at"), null=True, blank=True)
 
     title = TranslatedText("title")
     provider = TranslatedText("provider")
@@ -243,7 +283,7 @@ class SitePage(BaseModel):
     body_uz = models.TextField(_("Body (Uzbek)"))
     body_ru = models.TextField(_("Body (Russian)"), blank=True)
     body_en = models.TextField(_("Body (English)"), blank=True)
-    is_published = models.BooleanField(_("Published"), default=True)
+    is_published = models.BooleanField(_("published"), default=True)
     updated_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         verbose_name=_("Updated by"),
@@ -273,8 +313,8 @@ class FaqItem(BaseModel):
     answer_uz = models.TextField(_("Answer (Uzbek)"))
     answer_ru = models.TextField(_("Answer (Russian)"), blank=True)
     answer_en = models.TextField(_("Answer (English)"), blank=True)
-    display_order = models.PositiveIntegerField(_("Display order"), default=0)
-    is_active = models.BooleanField(_("Active"), default=True)
+    display_order = models.PositiveIntegerField(_("display order"), default=0)
+    is_active = models.BooleanField(_("active"), default=True)
 
     question = TranslatedText("question")
     answer = TranslatedText("answer")

@@ -116,11 +116,12 @@ class AIDeclaration(BaseModel):
     memorandum = models.OneToOneField(
         Memorandum, on_delete=models.CASCADE, related_name="ai_declaration"
     )
-    used_ai = models.BooleanField(default=False)
+    used_ai = models.BooleanField(_("AI tools were used"), default=False)
     tools = models.CharField(max_length=255, blank=True)
     purpose = models.CharField(max_length=255, blank=True)
     usage_description = models.TextField(blank=True)
     declaration_file = models.FileField(
+        _("declaration file"),
         storage=private_storage,
         upload_to="ai_declarations/%Y/",
         null=True,

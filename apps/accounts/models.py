@@ -43,8 +43,8 @@ class User(UUIDModel, AbstractBaseUser, PermissionsMixin):
         unique=True,
         validators=[uz_phone_validator],
     )
-    first_name = models.CharField(max_length=150, blank=True)
-    last_name = models.CharField(max_length=150, blank=True)
+    first_name = models.CharField(_("first name"), max_length=150, blank=True)
+    last_name = models.CharField(_("last name"), max_length=150, blank=True)
     role = models.CharField(max_length=20, choices=Roles.choices)
 
     is_active = models.BooleanField(default=True)

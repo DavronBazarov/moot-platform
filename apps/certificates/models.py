@@ -22,20 +22,31 @@ class CertificateTemplate(BaseModel):
     """TZ FR-CER-003: HTML asosli shablon (WeasyPrint bilan PDF)."""
 
     season = models.ForeignKey(
-        Season, null=True, blank=True, on_delete=models.SET_NULL, related_name="cert_templates"
+        Season,
+        verbose_name=_("season"),
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="cert_templates",
     )
-    name = models.CharField(max_length=255)
+    name = models.CharField(_("name"), max_length=255)
     type = models.CharField(
-        max_length=20, choices=CertificateType.choices, default=CertificateType.PARTICIPANT
+        _("type"),
+        max_length=20,
+        choices=CertificateType.choices,
+        default=CertificateType.PARTICIPANT,
     )
     html_template = models.TextField(
+        _("HTML template"),
         help_text=_(
             "Django template: {{ recipient_name }}, {{ role }}, {{ team_name }}, "
             "{{ season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
-        )
+        ),
     )
-    background_file = models.ImageField(upload_to="cert_backgrounds/", null=True, blank=True)
-    is_active = models.BooleanField(default=True)
+    background_file = models.ImageField(
+        _("background image"), upload_to="cert_backgrounds/", null=True, blank=True
+    )
+    is_active = models.BooleanField(_("active"), default=True)
 
     def __str__(self) -> str:
         return self.name

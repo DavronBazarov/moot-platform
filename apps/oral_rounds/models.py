@@ -26,14 +26,23 @@ class RoundStage(BaseModel):
     """TZ FR-RND-001: bosqich (saralash, chorak final, yarim final, final...)."""
 
     season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="stages")
-    name = models.CharField(max_length=100)
-    order = models.PositiveSmallIntegerField(default=0)
-    type = models.CharField(max_length=20, choices=StageType.choices, default=StageType.QUALIFYING)
-    pairing_method = models.CharField(
-        max_length=20, choices=PairingMethod.choices, default=PairingMethod.RANDOM
+    name = models.CharField(_("name"), max_length=100)
+    order = models.PositiveSmallIntegerField(_("order"), default=0)
+    type = models.CharField(
+        _("type"), max_length=20, choices=StageType.choices, default=StageType.QUALIFYING
     )
-    judge_count = models.PositiveSmallIntegerField(default=3)  # FR-RND-006: toq son
-    advances_count = models.PositiveSmallIntegerField(null=True, blank=True)
+    pairing_method = models.CharField(
+        _("pairing method"),
+        max_length=20,
+        choices=PairingMethod.choices,
+        default=PairingMethod.RANDOM,
+    )
+    judge_count = models.PositiveSmallIntegerField(
+        _("number of judges"), default=3
+    )  # FR-RND-006: toq son
+    advances_count = models.PositiveSmallIntegerField(
+        _("number of advancing teams"), null=True, blank=True
+    )
 
     class Meta:
         ordering = ["order"]
@@ -50,11 +59,15 @@ class Venue(BaseModel):
         HYBRID = "hybrid", _("Hybrid")
 
     season = models.ForeignKey(Season, on_delete=models.CASCADE, related_name="venues")
-    name = models.CharField(max_length=255)
-    room = models.CharField(max_length=100, blank=True)
-    type = models.CharField(max_length=20, choices=VenueType.choices, default=VenueType.OFFLINE)
-    meeting_url = models.URLField(blank=True)  # FR-RND-005: tashqi videoaloqa havolasi
-    notes = models.TextField(blank=True)
+    name = models.CharField(_("name"), max_length=255)
+    room = models.CharField(_("room"), max_length=100, blank=True)
+    type = models.CharField(
+        _("type"), max_length=20, choices=VenueType.choices, default=VenueType.OFFLINE
+    )
+    meeting_url = models.URLField(
+        _("meeting link"), blank=True
+    )  # FR-RND-005: tashqi videoaloqa havolasi
+    notes = models.TextField(_("note"), blank=True)
 
     def __str__(self) -> str:
         return self.name
@@ -75,17 +88,30 @@ class RoundStatus(models.TextChoices):
 class OralRound(BaseModel):
     """TZ FR-RND-004: bitta og'zaki raund (juftlik)."""
 
-    stage = models.ForeignKey(RoundStage, on_delete=models.CASCADE, related_name="rounds")
-    round_number = models.PositiveSmallIntegerField()
-    starts_at = models.DateTimeField(null=True, blank=True)
+    stage = models.ForeignKey(
+        RoundStage, on_delete=models.CASCADE, related_name="rounds", verbose_name=_("stage")
+    )
+    round_number = models.PositiveSmallIntegerField(_("round number"))
+    starts_at = models.DateTimeField(_("starts at"), null=True, blank=True)
     venue = models.ForeignKey(
-        Venue, null=True, blank=True, on_delete=models.SET_NULL, related_name="rounds"
+        Venue,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="rounds",
+        verbose_name=_("venue"),
     )
     claimant_team = models.ForeignKey(
-        Team, on_delete=models.CASCADE, related_name="rounds_as_claimant"
+        Team,
+        on_delete=models.CASCADE,
+        related_name="rounds_as_claimant",
+        verbose_name=_("claimant team"),
     )
     respondent_team = models.ForeignKey(
-        Team, on_delete=models.CASCADE, related_name="rounds_as_respondent"
+        Team,
+        on_delete=models.CASCADE,
+        related_name="rounds_as_respondent",
+        verbose_name=_("respondent team"),
     )
     status = models.CharField(max_length=20, choices=RoundStatus.choices, default=RoundStatus.DRAFT)
     winner_team = models.ForeignKey(
