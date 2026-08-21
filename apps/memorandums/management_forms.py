@@ -15,12 +15,12 @@ from decimal import Decimal
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.form_fields import DateTimeLocalInput
 from apps.competitions.forms import TailwindFormMixin
 from apps.competitions.models import DeadlineType, Season
 from apps.memorandums.models import AnonymityStatus
 
 TEXTAREA_ROWS_3 = {"rows": 3}
-DATETIME_LOCAL_ATTRS = {"type": "datetime-local"}
 # Django's default DATETIME_INPUT_FORMATS doesn't include the ISO "T" separator
 # that HTML5 `datetime-local` inputs submit, so it's listed explicitly here.
 DATETIME_LOCAL_INPUT_FORMATS = ["%Y-%m-%dT%H:%M", "%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M"]
@@ -74,7 +74,7 @@ class DeadlineExtensionForm(TailwindFormMixin, forms.Form):
     new_ends_at = forms.DateTimeField(
         label=_("New deadline (ends at)"),
         input_formats=DATETIME_LOCAL_INPUT_FORMATS,
-        widget=forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
+        widget=DateTimeLocalInput(),
     )
     reason = forms.CharField(label=_("Reason"), widget=forms.Textarea(attrs=TEXTAREA_ROWS_3))
 

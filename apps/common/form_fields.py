@@ -20,7 +20,7 @@ from __future__ import annotations
 from typing import Any
 
 from django.core.exceptions import ValidationError
-from django.forms import CharField, TextInput
+from django.forms import CharField, DateTimeField, DateTimeInput, TextInput
 from django.template.loader import render_to_string
 
 from apps.common.form_styles import INPUT_CLASSES
@@ -163,3 +163,38 @@ class UzPhoneField(CharField):
             return normalize_uz_phone(value)
         except ValidationError:
             raise ValidationError(INVALID_PHONE_MESSAGE, code="invalid_phone") from None
+
+
+# ── datetime-local ───────────────────────────────────────────────────────────
+# A browser's `datetime-local` input accepts exactly one syntax and silently
+# renders EMPTY for anything else. Django's default output is localised
+# ("15.01.2030 09:00:00" under `uz`), so an edit form shows a blank box where
+# a date should be — and saving it writes the blank back, quietly erasing the
+# value. Both halves have to be stated: `format` for rendering, `input_formats`
+# for parsing what comes back.
+DATETIME_LOCAL_FORMAT = "%Y-%m-%dT%H:%M"
+DATETIME_LOCAL_INPUT_FORMATS = ["%Y-%m-%dT%H:%M", "%Y-%m-%dT%H:%M:%S"]
+
+
+class DateTimeLocalInput(DateTimeInput):
+    """`<input type="datetime-local">` that can actually show its own value."""
+
+    input_type = "datetime-local"
+
+    def __init__(self, attrs=None, format=None) -> None:  # noqa: A002 — Django's name
+        super().__init__(attrs=attrs, format=format or DATETIME_LOCAL_FORMAT)
+
+
+class DateTimeLocalField(DateTimeField):
+    """Use this instead of writing the widget and the formats out by hand.
+
+    Every form in the project that took a date got this wrong the same way,
+    because getting it right means remembering two separate settings that
+    live on two different objects. Here they cannot come apart.
+    """
+
+    widget = DateTimeLocalInput
+
+    def __init__(self, **kwargs: Any) -> None:
+        kwargs.setdefault("input_formats", DATETIME_LOCAL_INPUT_FORMATS)
+        super().__init__(**kwargs)

@@ -13,6 +13,7 @@ from django import forms
 from django.forms.boundfield import BoundField
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.form_fields import DateTimeLocalInput
 from apps.common.i18n_fields import (
     CONTENT_FALLBACK_LANGUAGE,
     LANGUAGE_SUFFIXES,
@@ -31,7 +32,6 @@ from apps.content.models import (
     Sponsor,
 )
 
-DATETIME_LOCAL_ATTRS = {"type": "datetime-local"}
 DATE_ATTRS = {"type": "date"}
 
 # Tab yorlig'idagi til nomlari. `settings.LANGUAGES` dagi yorliqlar ("O'zbekcha")
@@ -137,7 +137,7 @@ class NewsPostForm(TranslatedModelFormMixin, TailwindFormMixin, forms.ModelForm)
         widgets = {
             **_textareas(3, "excerpt"),
             **_textareas(10, "body"),
-            "published_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
+            "published_at": DateTimeLocalInput(),
         }
 
     def __init__(self, *args, **kwargs):
@@ -160,7 +160,7 @@ class OfficialDocumentForm(TranslatedModelFormMixin, TailwindFormMixin, forms.Mo
         ]
         widgets = {
             **_textareas(3, "description"),
-            "published_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
+            "published_at": DateTimeLocalInput(),
         }
 
     def __init__(self, *args, **kwargs):
@@ -181,7 +181,7 @@ class MediaItemForm(TranslatedModelFormMixin, TailwindFormMixin, forms.ModelForm
             "published_at",
         ]
         widgets = {
-            "published_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
+            "published_at": DateTimeLocalInput(),
         }
 
     def __init__(self, *args, **kwargs):
@@ -226,7 +226,7 @@ class OpportunityForm(TranslatedModelFormMixin, TailwindFormMixin, forms.ModelFo
         widgets = {
             **_textareas(3, "description", "eligibility"),
             "deadline": forms.DateInput(attrs=DATE_ATTRS),
-            "published_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
+            "published_at": DateTimeLocalInput(),
         }
 
     def __init__(self, *args, **kwargs):

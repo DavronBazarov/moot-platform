@@ -6,11 +6,10 @@ from django.utils.text import slugify
 from django.utils.timezone import localdate
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.form_fields import DateTimeLocalInput
 from apps.common.form_styles import CHECKBOX_CLASSES, INPUT_CLASSES
 from apps.common.i18n_fields import translated_field_names
 from apps.competitions.models import Season, SeasonDeadline
-
-DATETIME_LOCAL_ATTRS = {"type": "datetime-local"}
 
 # A competition year outside this range is a typo, not a plan. The lower bound
 # predates the first edition; the upper one is far enough away that nobody
@@ -51,8 +50,8 @@ class SeasonForm(TailwindFormMixin, forms.ModelForm):
         ]
         widgets = {
             "description": forms.Textarea(attrs={"rows": 4}),
-            "starts_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
-            "ends_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
+            "starts_at": DateTimeLocalInput(),
+            "ends_at": DateTimeLocalInput(),
         }
 
     def __init__(self, *args, **kwargs):
@@ -151,8 +150,8 @@ class SeasonDeadlineForm(TailwindFormMixin, forms.ModelForm):
             *translated_field_names("description"),
         ]
         widgets = {
-            "starts_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
-            "ends_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS),
+            "starts_at": DateTimeLocalInput(),
+            "ends_at": DateTimeLocalInput(),
             **{
                 name: forms.Textarea(attrs={"rows": 3})
                 for name in translated_field_names("description")

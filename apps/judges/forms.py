@@ -8,8 +8,6 @@ from django.forms import (
     CharField,
     CheckboxInput,
     ClearableFileInput,
-    DateTimeField,
-    DateTimeInput,
     FileInput,
     ModelChoiceField,
     ModelForm,
@@ -19,7 +17,7 @@ from django.forms import (
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
-from apps.common.form_fields import UzPhoneField
+from apps.common.form_fields import DateTimeLocalField, UzPhoneField
 from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
 from apps.institutions.models import Institution
 from apps.judges.models import (
@@ -32,7 +30,6 @@ from apps.judges.models import (
 from apps.teams.models import Team, TeamStatus
 
 DOCUMENT_ACCEPT = ".pdf,.doc,.docx"
-DATETIME_LOCAL_FORMATS = ["%Y-%m-%dT%H:%M", "%Y-%m-%dT%H:%M:%S"]
 
 
 def _style(fields: dict[str, Any]) -> None:
@@ -169,16 +166,8 @@ class JudgeAvailabilityForm(ModelForm):
     # Declaring the field here replaces the model's, so the label has to be
     # restated — otherwise Django falls back to the field name and the form
     # shows "Start at" in every language.
-    start_at = DateTimeField(
-        label=_("starts at"),
-        input_formats=DATETIME_LOCAL_FORMATS,
-        widget=DateTimeInput(attrs={"type": "datetime-local"}),
-    )
-    end_at = DateTimeField(
-        label=_("ends at"),
-        input_formats=DATETIME_LOCAL_FORMATS,
-        widget=DateTimeInput(attrs={"type": "datetime-local"}),
-    )
+    start_at = DateTimeLocalField(label=_("starts at"))
+    end_at = DateTimeLocalField(label=_("ends at"))
 
     class Meta:
         model = JudgeAvailability

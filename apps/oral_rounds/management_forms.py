@@ -16,12 +16,12 @@ from __future__ import annotations
 from django import forms
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.form_fields import DateTimeLocalInput
 from apps.competitions.forms import TailwindFormMixin
 from apps.oral_rounds.models import OralRound, RoundStage, Venue
 from apps.teams.models import Team, TeamStatus
 
 TEXTAREA_ROWS_3 = {"rows": 3}
-DATETIME_LOCAL_ATTRS = {"type": "datetime-local"}
 
 
 class StageForm(TailwindFormMixin, forms.ModelForm):
@@ -61,7 +61,7 @@ class RoundScheduleForm(TailwindFormMixin, forms.ModelForm):
     class Meta:
         model = OralRound
         fields = ["round_number", "starts_at", "venue"]
-        widgets = {"starts_at": forms.DateTimeInput(attrs=DATETIME_LOCAL_ATTRS)}
+        widgets = {"starts_at": DateTimeLocalInput()}
 
     def __init__(self, *args, season=None, **kwargs):
         super().__init__(*args, **kwargs)
