@@ -16,7 +16,7 @@ from django.forms import (
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
-from apps.common.form_fields import UzPhoneField
+from apps.common.form_fields import DEFAULT_COUNTRY, UzPhoneField
 from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
 from apps.institutions.models import Institution
 from apps.teams.models import Coach, Team, TeamChangeRequest, TeamMember
@@ -144,6 +144,10 @@ class TeamForm(ModelForm):
             self.fields["institution"].initial = self.instance.institution.name
             self.fields["country"].initial = self.instance.institution.country
             self.fields["city"].initial = self.instance.institution.city
+        # Faqat bo'sh maydonga taklif — OTMda mamlakat yozilgan bo'lsa,
+        # yuqoridagi qiymat o'z o'rnida qoladi.
+        if not self.fields["country"].initial:
+            self.fields["country"].initial = DEFAULT_COUNTRY
         self.order_fields(self.field_order)
         _style(self.fields)
 

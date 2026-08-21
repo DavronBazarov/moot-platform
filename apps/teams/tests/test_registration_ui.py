@@ -461,3 +461,23 @@ def test_a_rejected_signup_shows_the_number_back_without_the_painted_prefix(
     assert response.status_code == 200
     assert 'value="90 111 22 33"' in content
     assert 'value="+998' not in content
+
+
+# -- The country field starts filled in ---------------------------------------
+
+
+def test_a_new_application_offers_the_host_country(client, season, rep):
+    response = client.get(reverse("teams:apply"))
+
+    assert response.context["form"]["country"].value() == "Uzbekistan"
+
+
+def test_editing_keeps_the_country_the_institution_already_has(client, season, rep):
+    institution = Institution.objects.create(name="Almaty Law School", country="Kazakhstan")
+    Team.objects.create(
+        season=season, name="Steppe Advocates", representative_user=rep, institution=institution
+    )
+
+    response = client.get(reverse("teams:edit"))
+
+    assert response.context["form"]["country"].value() == "Kazakhstan"

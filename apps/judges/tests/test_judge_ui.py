@@ -311,3 +311,42 @@ def test_conflict_team_choices_show_anonymous_code_not_team_name(client, season,
     content = response.content.decode()
     assert "IDL-2026-A0001" in content
     assert team.name not in content
+
+
+# -- The country field starts filled in --------------------------------------
+#
+# The competition is run from Uzbekistan and nearly every judge types the same
+# country, so the field opens with it already there. It is a suggestion, not a
+# rule: a foreign judge overwrites it, and an existing value is never touched.
+
+
+def test_a_new_profile_offers_the_host_country(client, judge):
+    response = client.get(reverse("judges:profile"))
+
+    assert response.context["form"]["country"].value() == "Uzbekistan"
+
+
+def test_a_profile_that_already_names_a_country_keeps_it(client, judge_user):
+    JudgeProfile.objects.create(user=judge_user, country="Kazakhstan")
+    client.force_login(judge_user)
+
+    response = client.get(reverse("judges:profile"))
+
+    assert response.context["form"]["country"].value() == "Kazakhstan"
+
+
+def test_the_default_is_only_a_suggestion(client, judge):
+    """Someone who clears the field is not overruled."""
+    client.post(
+        reverse("judges:profile"),
+        {
+            "organization": "Someplace",
+            "position": "",
+            "country": "",
+            "years_of_experience": "",
+            "biography": "",
+            "languages": "",
+        },
+    )
+
+    assert JudgeProfile.objects.get(user__phone=JUDGE_PHONE).country == ""

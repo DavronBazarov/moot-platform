@@ -172,6 +172,15 @@ class UzPhoneField(CharField):
 # a date should be — and saving it writes the blank back, quietly erasing the
 # value. Both halves have to be stated: `format` for rendering, `input_formats`
 # for parsing what comes back.
+# Tanlov O'zbekistonda o'tkaziladi va yozilayotgan deyarli har bir qatorda shu
+# mamlakat turadi, shuning uchun maydon to'ldirilgan holda ochiladi — chet ellik
+# ishtirokchi uni ustidan yozadi.
+#
+# ATAYLAB tarjima qilinmaydi: `country` — erkin matn va administrator uni
+# qidiruv/filtrda ishlatadi (`Institution` admin: `list_filter = ["country"]`).
+# Tarjima qilinsa bitta mamlakat bazada uch xil satr bo'lib yotardi.
+DEFAULT_COUNTRY = "Uzbekistan"
+
 DATETIME_LOCAL_FORMAT = "%Y-%m-%dT%H:%M"
 DATETIME_LOCAL_INPUT_FORMATS = ["%Y-%m-%dT%H:%M", "%Y-%m-%dT%H:%M:%S"]
 

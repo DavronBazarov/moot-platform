@@ -17,7 +17,7 @@ from django.forms import (
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
-from apps.common.form_fields import DateTimeLocalField, UzPhoneField
+from apps.common.form_fields import DEFAULT_COUNTRY, DateTimeLocalField, UzPhoneField
 from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
 from apps.institutions.models import Institution
 from apps.judges.models import (
@@ -131,6 +131,15 @@ class JudgeProfileForm(ModelForm):
 
     def __init__(self, *args: Any, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
+        # Faqat bo'sh maydonga taklif — allaqachon yozilgan mamlakatni
+        # bosib o'tmaydi (mavsumdagi `year` bilan bir xil qoida).
+        #
+        # Qiymat AYNAN `self.initial` ga yoziladi, `fields[...].initial` ga emas:
+        # `ModelForm` instansiyadan `initial` lug'atini to'ldiradi va unda bo'sh
+        # `country` allaqachon turadi, `BoundField.value()` esa avval o'sha
+        # lug'atga qaraydi — maydondagi `initial` ko'rinmay qolardi.
+        if not self.instance.country:
+            self.initial["country"] = DEFAULT_COUNTRY
         _style(self.fields)
 
 
