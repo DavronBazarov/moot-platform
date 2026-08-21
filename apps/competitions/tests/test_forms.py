@@ -78,6 +78,34 @@ def test_editing_a_season_keeps_its_own_year():
     assert SeasonForm(instance=season)["year"].value() == 2033
 
 
+def test_a_new_season_may_take_the_current_flag_from_another():
+    """The form must not refuse what `save()` is about to make true.
+
+    `validate_constraints()` checks the incoming row against the database as
+    it stands *before* the save, and `Season.save()` moves the flag rather
+    than adding a second one. Without an exemption the form rejects every
+    attempt to hand the flag over — which is the only way it is ever handed
+    over through the UI.
+    """
+    Season.objects.create(name="Old", year=2029, slug="old-2029", is_current=True)
+
+    form = SeasonForm(season_payload(is_current=True))
+
+    assert form.is_valid(), form.errors
+
+
+def test_the_flag_actually_moves_when_the_form_is_saved():
+    old = Season.objects.create(name="Old", year=2029, slug="old-2029", is_current=True)
+
+    form = SeasonForm(season_payload(is_current=True))
+    assert form.is_valid(), form.errors
+    form.save()
+
+    old.refresh_from_db()
+    assert not old.is_current
+    assert Season.objects.filter(is_current=True).count() == 1
+
+
 def test_unknown_time_zone_is_rejected():
     form = SeasonForm(season_payload(timezone="Mars/Olympus"))
 

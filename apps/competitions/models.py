@@ -55,6 +55,24 @@ class Season(BaseModel):
     def __str__(self) -> str:
         return self.name
 
+    def validate_constraints(self, exclude=None) -> None:
+        """Skip the Python-side check for `one_current_season`.
+
+        `validate_constraints()` compares the row being saved against the
+        database as it is *before* the save, and `save()` below moves the flag
+        rather than adding a second one — a sequence the pre-check cannot
+        model. Left in, marking a new season current through the form fails
+        with "Constraint one_current_season is violated" while the old season
+        still holds the flag it is about to give up.
+
+        The constraint itself stays: the database is still the thing that
+        enforces it, on every write, including the ones that never call
+        `save()`.
+        """
+        exclude = set(exclude or ())
+        exclude.add("is_current")
+        super().validate_constraints(exclude=exclude)
+
     def save(self, *args, **kwargs) -> None:
         """Bitta `is_current=True` mavsum invariantini saqlaydi (atomik).
 
