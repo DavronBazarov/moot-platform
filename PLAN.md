@@ -174,6 +174,24 @@ Yagona istisno — `SiteSetting.contact_email` (tashkilotning ochiq rekviziti).
 - F11 yakunida TZ §24.5 E2E senariysi jonli muhitda qo'lda o'tkaziladi: mavsum→registratsiya→shifr→fabula→memorandum→taqsimot→baholash→raundlar→natija→sertifikat
 - Qabul: TZ §25 dagi 25 mezon bo'yicha checklist + 26-band (administrator parol tiklashi). 21-mezon boshqacha tekshiriladi — `docs/tz-chetlashish.md` §7
 
+## MVP'dan keyinga qoldirilgan
+
+Platformani jonli yurib chiqishda topilgan, lekin ishga tushishga to'sqinlik
+qilmaydigan narsalar. Har biri buyurtmachi bilan kelishilgan holda keyinga
+surildi — ro'yxat unutilmasligi uchun shu yerda.
+
+- [ ] **B1.** Hakam kabinetida bandlik jadvali, mutaxassislik va hujjat
+      qatorlarini **tahrirlab bo'lmaydi** — faqat qo'shish va o'chirish.
+      O'chirib qayta qo'shish teng natija beradi (bu qatorlarga hech narsa
+      bog'lanmagan), shuning uchun to'siq emas. Uchchala bo'limga birdan
+      `UpdateView` qo'shilsin, aks holda interfeys nomuvofiq bo'ladi.
+- [ ] **B2.** Kabinetlardagi "bajarilishi kerak" ro'yxatlari serverdagi
+      tekshiruvdan ko'ra ko'proq narsa talab qiladi: jamoada 5 band ko'rinadi,
+      `submit_team` 4 tasini tekshiradi; hakamda 4 band ko'rinadi,
+      `submit_application` bittasini. Ro'yxat eslatma sifatida ishlaydi, lekin
+      ikkisi bir xil gapirishi kerak. To'liq ro'yxat:
+      `docs/rollar-boyicha-sinov.md` — Ilova B.
+
 ## Eslatmalar
 
 - TZ §26 dagi "MVP emas" ro'yxatiga kirmaymiz (SPA, WebSocket, chat, to'lov, SMS...). SMS qamrovdan tashqarida bo'lgani uchun telefon raqami TASDIQLANMAYDI — u faqat identifikator (`docs/tz-chetlashish.md` §4.2)
