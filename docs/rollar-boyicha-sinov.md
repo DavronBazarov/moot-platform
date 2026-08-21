@@ -432,7 +432,7 @@ Bir sohani ikki marta qo'shib bo'lmaydi.
 
 ```
 Type   CV / Resume
-File   namuna-memorandum.pdf   (istalgan PDF bo'ladi)
+Fayl          namuna-cv.pdf
 ```
 
 **Nimaga e'tibor bering:** dashboardda 4 bandli ro'yxat turadi, lekin

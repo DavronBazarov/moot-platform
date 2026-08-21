@@ -6,6 +6,7 @@ Platformani sinab ko'rish uchun yuklanadigan fayllar. Ular
 | Fayl | Kim yuklaydi | Qayerga |
 |---|---|---|
 | `namuna-fabula.pdf` | administrator | Tanlov → Fabula |
+| `namuna-cv.pdf` | hakam | kabinetdagi **Hujjatlar** bo'limi |
 | `namuna-memorandum.pdf` | jamoa | kabinetdagi `pdf_file` maydoni |
 | `namuna-memorandum.docx` | jamoa | kabinetdagi `editable_file` maydoni |
 
