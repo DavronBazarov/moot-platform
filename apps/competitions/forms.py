@@ -124,7 +124,11 @@ class SeasonForm(TailwindFormMixin, forms.ModelForm):
         # and asking a person to invent a unique identifier is asking for a
         # collision.
         if not cleaned.get("slug") and cleaned.get("name") and year:
-            candidate = slugify(f"{cleaned['name']}-{year}")[:255]
+            stem = slugify(cleaned["name"])
+            # Season names usually carry the year already ("… Moot 2027"), and
+            # appending it again gives `…-moot-2027-2027`.
+            suffix = f"-{year}"
+            candidate = (stem if stem.endswith(suffix) else stem + suffix)[:255]
             taken = Season.objects.filter(slug=candidate)
             if self.instance.pk:
                 taken = taken.exclude(pk=self.instance.pk)

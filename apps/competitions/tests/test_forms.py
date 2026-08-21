@@ -148,6 +148,14 @@ def test_blank_slug_is_built_from_the_name_and_year():
     assert form.cleaned_data["slug"] == "moot-trial-2030"
 
 
+def test_blank_slug_does_not_repeat_a_year_the_name_already_carries():
+    """ "International Digital Law Moot 2027" must not become `…-2027-2027`."""
+    form = SeasonForm(season_payload(name="Moot Trial 2030", slug=""))
+
+    assert form.is_valid(), form.errors
+    assert form.cleaned_data["slug"] == "moot-trial-2030"
+
+
 def test_blank_slug_that_would_collide_is_reported_not_silently_reused():
     Season.objects.create(name="Moot Trial", year=2030, slug="moot-trial-2030")
 
