@@ -14,11 +14,14 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 
 from apps.certificates.models import CertificateTemplate, CertificateType
+from apps.common.form_styles import TEXTAREA_CLASSES
 from apps.competitions.forms import TailwindFormMixin
 from apps.competitions.models import Season
 
 TEXTAREA_ROWS_3 = {"rows": 3}
-HTML_TEXTAREA_ATTRS = {"rows": 18, "class": "font-mono"}
+# The class is spelled out because `style_fields` uses `setdefault`: a widget
+# that declares one keeps it, and this one needs both.
+HTML_TEXTAREA_ATTRS = {"rows": 18, "class": f"{TEXTAREA_CLASSES} font-mono"}
 
 
 class CertificateGenerateForm(TailwindFormMixin, forms.Form):

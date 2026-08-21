@@ -7,7 +7,7 @@ from django.utils.timezone import localdate
 from django.utils.translation import gettext_lazy as _
 
 from apps.common.form_fields import DateTimeLocalInput
-from apps.common.form_styles import CHECKBOX_CLASSES, INPUT_CLASSES
+from apps.common.form_styles import style_fields
 from apps.common.i18n_fields import translated_field_names
 from apps.competitions.models import Season, SeasonDeadline
 
@@ -23,14 +23,20 @@ YEAR_DRIFT = 1
 
 
 class TailwindFormMixin:
-    """Barcha inputlarga umumiy forma uslubini qo'yadi (apps.common.form_styles)."""
+    """Apply the project's widget styling to every field on the form.
+
+    This used to carry its own loop that told checkboxes from everything else
+    and gave everything else `.input`. A file input styled as a text box puts
+    the browser's own "Choose file" button inside a bordered field that is
+    shaped for typing — nine of them across the management forms. Radios and
+    multi-selects would have gone the same way.
+
+    `style_fields` already knew all of that, and the docstring here already
+    pointed at it. Now the code does too.
+    """
 
     def _apply_tailwind_widgets(self) -> None:
-        for field in self.fields.values():
-            is_checkbox = isinstance(field.widget, forms.CheckboxInput)
-            classes = CHECKBOX_CLASSES if is_checkbox else INPUT_CLASSES
-            existing = field.widget.attrs.get("class", "")
-            field.widget.attrs["class"] = f"{existing} {classes}".strip()
+        style_fields(self.fields)
 
 
 class SeasonForm(TailwindFormMixin, forms.ModelForm):
