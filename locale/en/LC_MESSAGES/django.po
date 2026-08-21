@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 09:06+0500\n"
+"POT-Creation-Date: 2026-08-21 16:07+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: English\n"
@@ -22,7 +22,7 @@ msgstr ""
 msgid "Phone number"
 msgstr ""
 
-#: apps/accounts/forms.py:38 apps/judges/forms.py:59 apps/teams/forms.py:48
+#: apps/accounts/forms.py:38 apps/judges/forms.py:56 apps/teams/forms.py:48
 msgid "Password"
 msgstr ""
 
@@ -98,11 +98,11 @@ msgstr ""
 msgid "Account unblocked."
 msgstr ""
 
-#: apps/accounts/models.py:21
+#: apps/accounts/models.py:22
 msgid "Team Representative"
 msgstr ""
 
-#: apps/accounts/models.py:22 apps/certificates/models.py:15
+#: apps/accounts/models.py:23 apps/certificates/models.py:15
 #: templates/management/judges/conflicts.html:33
 #: templates/management/judges/detail.html:17
 #: templates/management/written_evaluations/assignment.html:28
@@ -112,23 +112,33 @@ msgstr ""
 msgid "Judge"
 msgstr ""
 
-#: apps/accounts/models.py:23
+#: apps/accounts/models.py:24
 msgid "Administrator"
 msgstr ""
 
-#: apps/accounts/models.py:24
+#: apps/accounts/models.py:25
 msgid "Superadministrator"
 msgstr ""
 
-#: apps/accounts/models.py:41 apps/teams/models.py:96
+#: apps/accounts/models.py:32 templates/teams/dashboard.html:4
+#: templates/teams/dashboard.html:13 templates/teams/dashboard.html:32
+msgid "Team dashboard"
+msgstr ""
+
+#: apps/accounts/models.py:33 templates/judges/dashboard.html:4
+#: templates/judges/dashboard.html:19
+msgid "Judge dashboard"
+msgstr ""
+
+#: apps/accounts/models.py:51 apps/teams/models.py:96
 msgid "phone number"
 msgstr ""
 
-#: apps/accounts/models.py:46 apps/teams/models.py:88 apps/teams/models.py:133
+#: apps/accounts/models.py:56 apps/teams/models.py:88 apps/teams/models.py:133
 msgid "first name"
 msgstr ""
 
-#: apps/accounts/models.py:47 apps/teams/models.py:89 apps/teams/models.py:134
+#: apps/accounts/models.py:57 apps/teams/models.py:89 apps/teams/models.py:134
 msgid "last name"
 msgstr ""
 
@@ -509,8 +519,8 @@ msgstr ""
 msgid "Question submitted."
 msgstr ""
 
-#: apps/certificates/management_forms.py:28
-#: apps/certificates/management_forms.py:71
+#: apps/certificates/management_forms.py:31
+#: apps/certificates/management_forms.py:74
 #: apps/memorandums/management_forms.py:72
 #: templates/management/appeals/detail.html:34
 #: templates/management/appeals/list.html:12
@@ -538,35 +548,35 @@ msgstr ""
 msgid "Season"
 msgstr ""
 
-#: apps/certificates/management_forms.py:29
+#: apps/certificates/management_forms.py:32
 msgid "Recipient type"
 msgstr ""
 
-#: apps/certificates/management_forms.py:30
+#: apps/certificates/management_forms.py:33
 msgid "Recipient name"
 msgstr ""
 
-#: apps/certificates/management_forms.py:32
+#: apps/certificates/management_forms.py:35
 msgid "Reference (TeamMember / Judge / Coach ID)"
 msgstr ""
 
-#: apps/certificates/management_forms.py:34
+#: apps/certificates/management_forms.py:37
 msgid "Team / institution"
 msgstr ""
 
-#: apps/certificates/management_forms.py:35
+#: apps/certificates/management_forms.py:38
 msgid "Award title"
 msgstr ""
 
-#: apps/certificates/management_forms.py:37
+#: apps/certificates/management_forms.py:40
 msgid "Template"
 msgstr ""
 
-#: apps/certificates/management_forms.py:40
+#: apps/certificates/management_forms.py:43
 msgid "— default template —"
 msgstr ""
 
-#: apps/certificates/management_forms.py:49
+#: apps/certificates/management_forms.py:52
 msgid "Revoke reason"
 msgstr ""
 
@@ -630,7 +640,7 @@ msgstr ""
 msgid "name"
 msgstr ""
 
-#: apps/certificates/models.py:34 apps/competitions/models.py:97
+#: apps/certificates/models.py:34 apps/competitions/models.py:115
 #: apps/content/models.py:35 apps/content/models.py:124
 #: apps/oral_rounds/models.py:32 apps/oral_rounds/models.py:65
 #: apps/results/models.py:70
@@ -711,46 +721,46 @@ msgstr ""
 msgid "File exceeds the %(max_mb)s MB limit: %(name)s"
 msgstr ""
 
-#: apps/competitions/forms.py:78
+#: apps/competitions/forms.py:83
 msgid "Leave empty to build it from the name and the year."
 msgstr ""
 
-#: apps/competitions/forms.py:79
+#: apps/competitions/forms.py:84
 msgid "IANA name, for example Asia/Tashkent."
 msgstr ""
 
-#: apps/competitions/forms.py:86
+#: apps/competitions/forms.py:91
 #, python-format
 msgid "Enter a year between %(min)s and %(max)s."
 msgstr ""
 
-#: apps/competitions/forms.py:95
+#: apps/competitions/forms.py:100
 msgid "Unknown time zone. Use an IANA name such as Asia/Tashkent."
 msgstr ""
 
-#: apps/competitions/forms.py:112
+#: apps/competitions/forms.py:117
 msgid "The season must end after it starts."
 msgstr ""
 
-#: apps/competitions/forms.py:120
+#: apps/competitions/forms.py:125
 #, python-format
 msgid "This date is in %(actual)s but the season year is %(year)s."
 msgstr ""
 
-#: apps/competitions/forms.py:135
+#: apps/competitions/forms.py:144
 #, python-format
 msgid "Enter an address for this season — %(slug)s is taken."
 msgstr ""
 
-#: apps/competitions/forms.py:176
+#: apps/competitions/forms.py:185
 msgid "The deadline must end after it opens."
 msgstr ""
 
-#: apps/competitions/forms.py:181
+#: apps/competitions/forms.py:190
 msgid "This is before the season starts."
 msgstr ""
 
-#: apps/competitions/forms.py:183
+#: apps/competitions/forms.py:192
 msgid "This is after the season ends."
 msgstr ""
 
@@ -794,14 +804,14 @@ msgstr ""
 msgid "status"
 msgstr ""
 
-#: apps/competitions/models.py:35 apps/competitions/models.py:98
-#: apps/judges/forms.py:173 apps/judges/models.py:126
+#: apps/competitions/models.py:35 apps/competitions/models.py:116
+#: apps/judges/forms.py:169 apps/judges/models.py:126
 #: apps/oral_rounds/models.py:95
 msgid "starts at"
 msgstr ""
 
-#: apps/competitions/models.py:36 apps/competitions/models.py:99
-#: apps/judges/forms.py:178 apps/judges/models.py:127
+#: apps/competitions/models.py:36 apps/competitions/models.py:117
+#: apps/judges/forms.py:170 apps/judges/models.py:127
 msgid "ends at"
 msgstr ""
 
@@ -809,42 +819,42 @@ msgstr ""
 msgid "current season"
 msgstr ""
 
-#: apps/competitions/models.py:75 templates/accounts/login.html:58
+#: apps/competitions/models.py:93 templates/accounts/login.html:58
 #: templates/home.html:29
 msgid "Team Registration"
 msgstr ""
 
-#: apps/competitions/models.py:76 templates/accounts/login.html:62
+#: apps/competitions/models.py:94 templates/accounts/login.html:62
 #: templates/home.html:34
 msgid "Judge Registration"
 msgstr ""
 
-#: apps/competitions/models.py:77
+#: apps/competitions/models.py:95
 msgid "Case Release"
 msgstr ""
 
-#: apps/competitions/models.py:78
+#: apps/competitions/models.py:96
 #: templates/management/cases/questions_list.html:4
 msgid "Clarification Questions"
 msgstr ""
 
-#: apps/competitions/models.py:79
+#: apps/competitions/models.py:97
 msgid "Clarifications Release"
 msgstr ""
 
-#: apps/competitions/models.py:80
+#: apps/competitions/models.py:98
 msgid "Claimant Memorandum"
 msgstr ""
 
-#: apps/competitions/models.py:81
+#: apps/competitions/models.py:99
 msgid "Respondent Memorandum"
 msgstr ""
 
-#: apps/competitions/models.py:82
+#: apps/competitions/models.py:100
 msgid "Written Evaluation"
 msgstr ""
 
-#: apps/competitions/models.py:83
+#: apps/competitions/models.py:101
 #: templates/management/oral_rounds/rounds.html:4
 #: templates/management/oral_rounds/rounds.html:7
 #: templates/management/oral_rounds/stages.html:4
@@ -852,7 +862,7 @@ msgstr ""
 msgid "Oral Rounds"
 msgstr ""
 
-#: apps/competitions/models.py:84 templates/appeals/form.html:9
+#: apps/competitions/models.py:102 templates/appeals/form.html:9
 #: templates/appeals/list.html:4 templates/appeals/list.html:8
 #: templates/management/appeals/detail.html:7
 #: templates/management/appeals/list.html:4
@@ -861,27 +871,27 @@ msgstr ""
 msgid "Appeals"
 msgstr ""
 
-#: apps/competitions/models.py:85
+#: apps/competitions/models.py:103
 msgid "Results Publication"
 msgstr ""
 
-#: apps/competitions/models.py:100
+#: apps/competitions/models.py:118
 msgid "hard deadline"
 msgstr ""
 
-#: apps/competitions/models.py:101 apps/content/models.py:37
+#: apps/competitions/models.py:119 apps/content/models.py:37
 #: apps/content/models.py:172 apps/content/models.py:223
 #: apps/results/models.py:91
 msgid "Description (Uzbek)"
 msgstr ""
 
-#: apps/competitions/models.py:102 apps/content/models.py:38
+#: apps/competitions/models.py:120 apps/content/models.py:38
 #: apps/content/models.py:173 apps/content/models.py:224
 #: apps/results/models.py:92
 msgid "Description (Russian)"
 msgstr ""
 
-#: apps/competitions/models.py:103 apps/content/models.py:39
+#: apps/competitions/models.py:121 apps/content/models.py:39
 #: apps/content/models.py:174 apps/content/models.py:225
 #: apps/results/models.py:93
 msgid "Description (English)"
@@ -1172,7 +1182,7 @@ msgstr ""
 msgid "About the Competition"
 msgstr ""
 
-#: apps/content/models.py:267 templates/base.html:90 templates/base.html:126
+#: apps/content/models.py:267 templates/base.html:104 templates/base.html:140
 #: templates/public/about.html:58 templates/teams/coach_form.html:51
 #: templates/teams/team_form.html:53
 msgid "Contact"
@@ -1315,35 +1325,35 @@ msgstr ""
 msgid "Cannot merge an institution into itself."
 msgstr ""
 
-#: apps/judges/forms.py:64 apps/teams/forms.py:53
+#: apps/judges/forms.py:61 apps/teams/forms.py:53
 msgid "Confirm password"
 msgstr ""
 
-#: apps/judges/forms.py:67 apps/teams/forms.py:56
+#: apps/judges/forms.py:64 apps/teams/forms.py:56
 msgid "Enter the same password again for confirmation."
 msgstr ""
 
-#: apps/judges/forms.py:84 apps/teams/forms.py:73
+#: apps/judges/forms.py:81 apps/teams/forms.py:73
 msgid "An account with this phone number already exists."
 msgstr ""
 
-#: apps/judges/forms.py:91 apps/teams/forms.py:80
+#: apps/judges/forms.py:88 apps/teams/forms.py:80
 msgid "Passwords do not match."
 msgstr ""
 
-#: apps/judges/forms.py:162
+#: apps/judges/forms.py:159
 msgid "CV, diploma or certificate. PDF/DOC/DOCX."
 msgstr ""
 
-#: apps/judges/forms.py:196
+#: apps/judges/forms.py:185
 msgid "End time must be after start time."
 msgstr ""
 
-#: apps/judges/forms.py:206
+#: apps/judges/forms.py:195
 msgid "(no code assigned)"
 msgstr ""
 
-#: apps/judges/forms.py:233 templates/management/appeals/list.html:41
+#: apps/judges/forms.py:222 templates/management/appeals/list.html:41
 #: templates/management/cases/questions_list.html:48
 #: templates/management/memorandums/list.html:129
 #: templates/management/results/dashboard.html:133
@@ -1357,7 +1367,7 @@ msgstr ""
 msgid "Team"
 msgstr ""
 
-#: apps/judges/forms.py:238 templates/management/memorandums/detail.html:58
+#: apps/judges/forms.py:227 templates/management/memorandums/detail.html:58
 #: templates/management/teams/detail.html:156
 #: templates/management/teams/detail.html:268
 #: templates/management/teams/list.html:53 templates/teams/team_form.html:42
@@ -3091,13 +3101,17 @@ msgstr ""
 msgid "Back to dashboard"
 msgstr ""
 
-#: templates/base.html:19 templates/base.html:48
+#: templates/base.html:22
+msgid "My cabinet"
+msgstr ""
+
+#: templates/base.html:26 templates/base.html:62
 #: templates/management/base.html:53 templates/notifications/list.html:4
 #: templates/notifications/list.html:9
 msgid "Notifications"
 msgstr ""
 
-#: templates/base.html:54 templates/management/accounts/detail.html:4
+#: templates/base.html:68 templates/management/accounts/detail.html:4
 #: templates/management/accounts/list.html:4
 #: templates/management/accounts/password_result.html:4
 #: templates/management/appeals/detail.html:4
@@ -3158,33 +3172,33 @@ msgstr ""
 msgid "Management"
 msgstr ""
 
-#: templates/base.html:63 templates/management/base.html:81
+#: templates/base.html:77 templates/management/base.html:81
 msgid "Log out"
 msgstr ""
 
-#: templates/base.html:70
+#: templates/base.html:84
 msgid "Log in"
 msgstr ""
 
-#: templates/base.html:75
+#: templates/base.html:89
 msgid "Open main menu"
 msgstr ""
 
-#: templates/base.html:82 templates/public/about.html:11
+#: templates/base.html:96 templates/public/about.html:11
 msgid "About"
 msgstr ""
 
-#: templates/base.html:83
+#: templates/base.html:97
 msgid "Case"
 msgstr ""
 
-#: templates/base.html:84 templates/cases/clarifications.html:4
+#: templates/base.html:98 templates/cases/clarifications.html:4
 #: templates/management/cases/batch_list.html:26
 #: templates/management/includes/sidebar.html:102
 msgid "Clarifications"
 msgstr ""
 
-#: templates/base.html:85 templates/content/news_list.html:4
+#: templates/base.html:99 templates/content/news_list.html:4
 #: templates/content/news_list.html:8
 #: templates/management/content/news_form.html:7
 #: templates/management/content/news_list.html:4
@@ -3193,7 +3207,7 @@ msgstr ""
 msgid "News"
 msgstr ""
 
-#: templates/base.html:86 templates/management/includes/sidebar.html:136
+#: templates/base.html:100 templates/management/includes/sidebar.html:136
 #: templates/management/results/dashboard.html:4
 #: templates/management/results/dashboard.html:7
 #: templates/results/public.html:4 templates/results/public.html:8
@@ -3201,13 +3215,13 @@ msgstr ""
 msgid "Results"
 msgstr ""
 
-#: templates/base.html:87 templates/content/news_detail.html:39
+#: templates/base.html:101 templates/content/news_detail.html:39
 #: templates/public/about.html:55 templates/public/calendar.html:4
 #: templates/public/calendar.html:11
 msgid "Calendar"
 msgstr ""
 
-#: templates/base.html:88 templates/judges/dashboard.html:116
+#: templates/base.html:102 templates/judges/dashboard.html:116
 #: templates/judges/documents_list.html:4
 #: templates/management/content/documents_form.html:7
 #: templates/management/content/documents_list.html:4
@@ -3222,7 +3236,7 @@ msgstr ""
 msgid "Documents"
 msgstr ""
 
-#: templates/base.html:89 templates/content/opportunities.html:4
+#: templates/base.html:103 templates/content/opportunities.html:4
 #: templates/content/opportunities.html:8
 #: templates/management/content/opportunities_form.html:7
 #: templates/management/content/opportunities_list.html:4
@@ -3231,15 +3245,15 @@ msgstr ""
 msgid "Opportunities"
 msgstr ""
 
-#: templates/base.html:91 templates/base.html:125
+#: templates/base.html:105 templates/base.html:139
 msgid "FAQ"
 msgstr ""
 
-#: templates/base.html:124 templates/public/contact.html:111
+#: templates/base.html:138 templates/public/contact.html:111
 msgid "Rules"
 msgstr ""
 
-#: templates/base.html:127
+#: templates/base.html:141
 msgid "Verify a certificate"
 msgstr ""
 
@@ -3895,10 +3909,6 @@ msgstr ""
 
 #: templates/judges/conflicts_list.html:116
 msgid "Submit declaration"
-msgstr ""
-
-#: templates/judges/dashboard.html:4 templates/judges/dashboard.html:19
-msgid "Judge dashboard"
 msgstr ""
 
 #: templates/judges/dashboard.html:32
@@ -6802,11 +6812,6 @@ msgstr ""
 #, python-format
 msgid ""
 "The coach cannot be edited while the application is in \"%(status)s\" status."
-msgstr ""
-
-#: templates/teams/dashboard.html:4 templates/teams/dashboard.html:13
-#: templates/teams/dashboard.html:32
-msgid "Team dashboard"
 msgstr ""
 
 #: templates/teams/dashboard.html:16

@@ -1,5 +1,6 @@
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.db import models
+from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.managers import UserManager
@@ -22,6 +23,15 @@ class Roles(models.TextChoices):
     JUDGE = "judge", _("Judge")
     ADMIN = "admin", _("Administrator")
     SUPERADMIN = "superadmin", _("Superadministrator")
+
+
+# Rol -> o'sha rolning ish joyi. Administratorlar bu yerda yo'q: ular boshqaruv
+# paneliga ochiq saytdagi sariq chiziqdan va menyudagi "Boshqaruv" bandidan
+# o'tadi, ikkinchi havola faqat takror bo'lardi.
+CABINETS: dict[str, tuple[str, str]] = {
+    Roles.TEAM: ("teams:dashboard", _("Team dashboard")),
+    Roles.JUDGE: ("judges:dashboard", _("Judge dashboard")),
+}
 
 
 class User(UUIDModel, AbstractBaseUser, PermissionsMixin):
@@ -88,6 +98,24 @@ class User(UUIDModel, AbstractBaseUser, PermissionsMixin):
     @property
     def phone_display(self) -> str:
         return format_uz_phone(self.phone)
+
+    @property
+    def cabinet(self) -> dict[str, str] | None:
+        """Bu foydalanuvchining ish joyi — yoki `None`, agar u bo'lmasa.
+
+        Vakil kirgach boradigan yagona joyi bor, lekin sayt uni hech qayerda
+        nomlamas edi: yuqoridagi menyuda faqat bildirishnoma va chiqish bor,
+        kirgandan keyin esa bosh sahifa ochiladi. Natijada `/team/` ga faqat
+        manzilni qo'lda terib borish mumkin edi.
+
+        Havolani ko'rsatish HIMOYA EMAS — `/team/` va `/judge/` baribir
+        serverda rolni tekshiradi (TZ §18.2). Bu shunchaki yo'l ko'rsatkichi.
+        """
+        entry = CABINETS.get(self.role)
+        if entry is None:
+            return None
+        name, label = entry
+        return {"url": reverse(name), "label": label}
 
     @property
     def is_management_staff(self) -> bool:

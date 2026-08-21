@@ -43,8 +43,69 @@ def test_login_field_is_labelled_as_a_phone_number(client):
 def test_successful_login_redirects(client, user):
     response = client.post(reverse("accounts:login"), {"username": PHONE, "password": PASSWORD})
     assert response.status_code == 302
-    assert response.url == "/"  # settings.LOGIN_REDIRECT_URL
     assert client.session.get("_auth_user_id") == str(user.pk)
+
+
+# -- Where signing in leads --------------------------------------------------
+#
+# `LOGIN_REDIRECT_URL` is a single address, but the roles do not share a
+# destination, and the front page carries no link to either cabinet. A
+# representative who signed in used to land on the public site with no way to
+# reach `/team/` except by typing it.
+
+
+@pytest.mark.parametrize(
+    ("role", "destination"),
+    [
+        (Roles.TEAM, "/team/"),
+        (Roles.JUDGE, "/judge/"),
+        (Roles.ADMIN, "/"),
+        (Roles.SUPERADMIN, "/"),
+    ],
+)
+def test_login_lands_on_the_cabinet_that_belongs_to_the_role(client, role, destination):
+    phone = "+998900000009"
+    User.objects.create_user(phone=phone, password=PASSWORD, role=role)
+
+    response = client.post(reverse("accounts:login"), {"username": phone, "password": PASSWORD})
+
+    assert response.url == destination
+
+
+def test_an_explicit_next_still_wins(client, user):
+    """Someone sent to the login page from a deep link goes back to it."""
+    response = client.post(
+        reverse("accounts:login") + "?next=/calendar/",
+        {"username": PHONE, "password": PASSWORD},
+    )
+
+    assert response.url == "/calendar/"
+
+
+def test_the_header_offers_the_cabinet_to_whoever_has_one(client, user):
+    client.force_login(user)
+
+    body = client.get("/").content.decode()
+
+    assert body.count('href="/team/"') >= 1
+
+
+def test_the_header_offers_no_cabinet_to_a_role_without_one(client):
+    admin = User.objects.create_user(phone="+998900000008", password=PASSWORD, role=Roles.ADMIN)
+    client.force_login(admin)
+
+    body = client.get("/").content.decode()
+
+    assert 'href="/team/"' not in body
+    assert 'href="/judge/"' not in body
+
+
+def test_the_cabinet_is_a_signpost_not_a_gate(client):
+    """Hiding the link is not the protection — the view is (TZ §18.2)."""
+    stranger = User.objects.create_user(phone="+998900000007", password=PASSWORD, role=Roles.JUDGE)
+    client.force_login(stranger)
+
+    assert client.get("/team/").status_code == 403
 
 
 def test_login_accepts_unnormalized_phone(client, user):

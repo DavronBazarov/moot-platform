@@ -20,6 +20,19 @@ class LoginView(DjangoLoginView):
     authentication_form = PhoneAuthenticationForm
     redirect_authenticated_user = True
 
+    def get_default_redirect_url(self) -> str:
+        """Kirgan odamni o'z ishiga tushiradi, bosh sahifaga emas.
+
+        `LOGIN_REDIRECT_URL` bitta manzil beradi, lekin rollar har xil joyga
+        boradi: vakil `/team/` ga, hakam `/judge/` ga. Bosh sahifada esa
+        ularning ishiga havola yo'q edi.
+
+        `?next=` baribir ustun turadi — `get_success_url()` avval o'shani
+        so'raydi — shuning uchun bu faqat menyudan kirganda hal qiladi.
+        """
+        cabinet = getattr(self.request.user, "cabinet", None)
+        return cabinet["url"] if cabinet else super().get_default_redirect_url()
+
 
 class LogoutView(DjangoLogoutView):
     pass
