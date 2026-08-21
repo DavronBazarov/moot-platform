@@ -395,11 +395,16 @@
         @apply h-5 w-5 border-gray-300 bg-gray-50 text-primary-500
                focus:ring-4 focus:ring-primary-200;
     }
+    /* The browser draws the button itself, so it can only be positioned from
+       the outside. Left flush against the border it touches the frame on three
+       sides and its corner fights the field's own rounding — the two radii do
+       not nest. Padding on the field insets the button instead, which also
+       brings the height in line with `.input`. */
     .input-file {
         @apply block w-full cursor-pointer rounded-xl border border-gray-300 bg-gray-50
-               text-sm text-gray-900 file:mr-4 file:rounded-l-xl file:border-0
-               file:bg-gray-100 file:px-4 file:py-2.5 file:text-sm file:font-bold
-               file:text-gray-700 hover:file:bg-gray-200;
+               p-1.5 text-sm text-gray-900 file:mr-3 file:rounded-lg file:border-0
+               file:bg-gray-200 file:px-4 file:py-1 file:text-sm file:font-bold
+               file:text-gray-700 file:transition hover:file:bg-gray-300;
     }
     .label {
         @apply mb-2 block text-sm font-bold text-gray-900;
