@@ -1,63 +1,85 @@
 {% extends "_base.html" %}
 {% load i18n static ui %}
 
-{% block body_class %}bg-gray-50 text-gray-900 antialiased{% endblock %}
+{% comment %}
+Yon menyu yig'ilganmi — `admin_sidebar` cookie'sida. Uni SHU YERDA, `<body>`
+sinfida o'qiymiz: HTML brauzerga allaqachon to'g'ri holatda yetib boradi va JS
+render'dan keyin hech narsani tuzatmaydi, ya'ni yuklanishda sakrash yo'q.
+`app.css` `<head>` da va render'ni to'sadi, shuning uchun birinchi piksel
+chizilganda menyu allaqachon kerakli kenglikda.
+
+Qiymat qat'iy `== 'collapsed'` bilan solishtiriladi. Bu cookie'ni hech bir view
+o'qimaydi — u xavfsizlik qarori emas, faqat ko'rinish; soxta qiymat yozilsa eng
+yomoni menyu boshqa kenglikda ochiladi.
+
+Kesh: boshqaruv sahifalari `login_required`, ya'ni sessiya o'qiladi va Django
+javobga `Vary: Cookie` ni o'zi qo'yadi. Agar kelajakda bu sahifalarga
+`cache_page` yoki oldiga CDN keshi qo'yilsa, shu kafolat saqlanganini tekshiring
+— aks holda bir administratorning yig'ilgan menyusi boshqasiga tushishi mumkin.
+{% endcomment %}
+{% block body_class %}bg-gray-50 text-gray-900 antialiased{% if request.COOKIES.admin_sidebar == 'collapsed' %} sidebar-collapsed{% endif %}{% endblock %}
 
 {% block layout %}
-  <header class="fixed top-0 z-30 w-full border-b border-gray-200 bg-white">
-    <div class="px-3 py-3 lg:px-5">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center justify-start gap-2">
-          <button type="button" data-drawer-target="admin-sidebar" data-drawer-toggle="admin-sidebar"
-                  aria-controls="admin-sidebar" class="btn-icon lg:hidden">
-            <span class="sr-only">{% translate "Open sidebar" %}</span>
-            {% icon "menu" "h-7 w-7" %}
-          </button>
-          <a href="{% url 'common:management-dashboard' %}" class="flex items-center gap-3">
-            <img src="{% static 'img/logo_uz-512.png' %}" class="h-9 w-9"
-                 alt="{% translate 'Tashkent State University of Law' %}">
-            <span class="hidden text-lg font-extrabold tracking-tight sm:block">
-              IDL Moot <span class="font-semibold text-gray-400">{% translate "Management" %}</span>
+  <header class="admin-header">
+    <div class="admin-header-bar">
+      <div class="flex items-center justify-start gap-2">
+        {# Mobil: Flowbite drawer — atributlar va id o'zgarmadi #}
+        <button type="button" data-drawer-target="admin-sidebar" data-drawer-toggle="admin-sidebar"
+                aria-controls="admin-sidebar" class="btn-icon lg:hidden">
+          <span class="sr-only">{% translate "Open sidebar" %}</span>
+          {% icon "menu" "h-7 w-7" %}
+        </button>
+        {% comment %}
+        Desktop: yig'ish/yoyish. Ikkala nom ham shablonda turadi va ular
+        orasida CSS almashadi — ya'ni JS bironta tarjima matnini bilmaydi va
+        `data-label-*` kabi ikkinchi manba paydo bo'lmaydi.
+        `aria-expanded` serverda to'g'ri qiymat bilan chiqadi, shuning uchun JS
+        yuklanmasa ham atribut yolg'on gapirmaydi (tugmaning o'zi esa JS'siz
+        umuman ko'rsatilmaydi — `input.css` dagi `.sidebar-toggle`).
+        {% endcomment %}
+        <button type="button" data-sidebar-toggle aria-controls="admin-sidebar"
+                class="btn-icon sidebar-toggle"
+                aria-expanded="{% if request.COOKIES.admin_sidebar == 'collapsed' %}false{% else %}true{% endif %}">
+          <span class="sr-only sidebar-when-open">{% translate "Collapse sidebar" %}</span>
+          <span class="sr-only sidebar-when-collapsed">{% translate "Expand sidebar" %}</span>
+          {% icon "chevron-left" "h-6 w-6 sidebar-when-open" %}
+          {% icon "chevron-right" "h-6 w-6 sidebar-when-collapsed" %}
+        </button>
+      </div>
+      <div class="flex items-center gap-2">
+        {% include "includes/language_switcher.html" %}
+        <a href="{% url 'notifications:list' %}" class="btn-icon relative"
+           title="{% translate 'Notifications' %}">
+          {% icon "bell" %}
+          {% if unread_notifications %}
+            <span class="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center
+                         rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
+              {{ unread_notifications }}
             </span>
-          </a>
-        </div>
-        <div class="flex items-center gap-2">
-          {% include "includes/language_switcher.html" %}
-          <a href="{% url 'home' %}" class="btn-icon hidden sm:inline-flex"
-             title="{% translate 'Open public site' %}">{% icon "globe-alt" %}</a>
-          <a href="{% url 'notifications:list' %}" class="btn-icon relative"
-             title="{% translate 'Notifications' %}">
-            {% icon "bell" %}
-            {% if unread_notifications %}
-              <span class="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center
-                           rounded-full bg-red-500 px-1 text-[10px] font-bold text-white">
-                {{ unread_notifications }}
-              </span>
+          {% endif %}
+        </a>
+        <button type="button" data-dropdown-toggle="admin-user-menu"
+                class="flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-sm font-semibold
+                       text-gray-700 transition hover:bg-gray-100">
+          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-primary
+                       text-xs font-bold text-white">{{ user.display_name|first|upper }}</span>
+          <span class="hidden max-w-40 truncate md:block">{{ user.display_name }}</span>
+          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+        </button>
+        <div id="admin-user-menu" class="z-50 hidden w-60 divide-y divide-gray-100 rounded-2xl bg-white shadow-lift">
+          <div class="px-4 py-3 text-sm">
+            {% if user.get_full_name %}
+              <p class="truncate font-semibold text-gray-900">{{ user.get_full_name }}</p>
             {% endif %}
-          </a>
-          <button type="button" data-dropdown-toggle="admin-user-menu"
-                  class="flex items-center gap-2 rounded-full py-1.5 pl-1.5 pr-3 text-sm font-semibold
-                         text-gray-700 transition hover:bg-gray-100">
-            <span class="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-primary
-                         text-xs font-bold text-white">{{ user.display_name|first|upper }}</span>
-            <span class="hidden max-w-40 truncate md:block">{{ user.display_name }}</span>
-            {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
-          </button>
-          <div id="admin-user-menu" class="z-50 hidden w-60 divide-y divide-gray-100 rounded-2xl bg-white shadow-lift">
-            <div class="px-4 py-3 text-sm">
-              {% if user.get_full_name %}
-                <p class="truncate font-semibold text-gray-900">{{ user.get_full_name }}</p>
-              {% endif %}
-              <p class="truncate text-gray-500">{{ user.phone_display }}</p>
-            </div>
-            <div class="py-1">
-              <form method="post" action="{% url 'accounts:logout' %}">
-                {% csrf_token %}
-                <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
-                  {% translate "Log out" %}
-                </button>
-              </form>
-            </div>
+            <p class="truncate text-gray-500">{{ user.phone_display }}</p>
+          </div>
+          <div class="py-1">
+            <form method="post" action="{% url 'accounts:logout' %}">
+              {% csrf_token %}
+              <button type="submit" class="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-50">
+                {% translate "Log out" %}
+              </button>
+            </form>
           </div>
         </div>
       </div>
@@ -66,8 +88,18 @@
 
   {% include "management/includes/sidebar.html" %}
 
-  <div class="p-4 pt-20 sm:p-6 sm:pt-22 lg:ml-72">
+  <div class="admin-main">
     {% include "includes/messages.html" %}
     {% block management_content %}{% endblock %}
   </div>
+{% endblock %}
+
+{% block extra_js %}
+  <script src="{% static 'js/admin-sidebar.js' %}" defer></script>
+  {% comment %}
+  Bola shablonlar `extra_js` ni EMAS, shu blokni override qilsin — aks holda yon
+  menyu skripti jimgina yo'qolardi. (Hozir 59 ta management shablonidan bironta
+  ham `extra_js` ni override qilmaydi — tekshirildi.)
+  {% endcomment %}
+  {% block management_js %}{% endblock %}
 {% endblock %}

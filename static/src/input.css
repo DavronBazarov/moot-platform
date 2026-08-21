@@ -175,6 +175,15 @@
     body {
         @apply bg-gray-50 text-gray-900 antialiased;
     }
+    /* Admin qobig'ining o'lchamlari — yagona manba. Yuqori chiziq, yon menyu
+       va kontent uchalasi shu ikki o'zgaruvchidan oziqlanadi, ya'ni menyu
+       kengligini o'zgartirish bitta qatorning o'zgarishi bo'lib qoladi.
+       Yig'ilgan qiymat `@layer components` dagi `lg` media blokida — mobilda
+       u umuman mavjud emas.                                                 */
+    :root {
+        --admin-header-h: 4rem;
+        --admin-sidebar-w: 18rem;
+    }
     /* Klaviatura bilan yurish ko'rinadigan bo'lsin */
     :focus-visible {
         @apply outline-none ring-4 ring-primary-300;
@@ -470,7 +479,82 @@
         @apply text-sm font-medium;
     }
 
+    /* ═══ Admin qobig'i ══════════════════════════════════════════════════
+       Yon menyu ikki holatda: to'liq (18rem) va yig'ilgan rels (4rem).
+       Holat — `<body class="sidebar-collapsed">`; uni `admin_sidebar`
+       cookie'siga qarab Django SERVERDA qo'yadi, ya'ni sahifa birinchi
+       chizilishidayoq to'g'ri kenglikda keladi.
+
+       Kenglik SHU YERDA beriladi, shablonda emas: `w-72` / `lg:ml-72`
+       utility'lari `utilities` qatlamida turadi va `components` dagi
+       qoidalarni yengib qo'yardi (kaskadda qatlam tartibi spetsifiklikdan
+       ustun). Aksincha `-translate-x-full` va `lg:translate-x-0` shablonda
+       QOLADI — ularni Flowbite drawer'i `classList` bilan qo'shib-o'chiradi
+       va komponent qatlamiga ko'chirilsa mobil menyu buziladi.              */
+    .admin-header {
+        @apply fixed inset-x-0 top-0 z-30 border-b border-gray-200 bg-white;
+        transition: left 200ms ease;
+    }
+    .admin-header-bar {
+        @apply flex items-center justify-between px-3 lg:px-5;
+        height: var(--admin-header-h);
+    }
+    .admin-main {
+        @apply p-4 pt-20 sm:p-6 sm:pt-22;
+        transition: margin-left 200ms ease;
+    }
+    .admin-sidebar {
+        @apply fixed left-0 top-0 z-40 flex h-screen flex-col
+               border-r border-gray-200 bg-white;
+        width: var(--admin-sidebar-w);
+        /* `!important` — 1/2, va bu ataylab.
+           Flowbite `Drawer.prototype.init()` `<aside>` ga `transition-transform`
+           sinfini O'ZI qo'shadi (flowbite.min.js, drawer moduli). U utilities
+           qatlamida, ya'ni `transition-property: transform` bilan kenglik
+           animatsiyasini jimgina o'ldiradi. Muhim e'lon uni yengadi, chunki
+           muhimlik kaskadda qatlamdan OLDIN solishtiriladi.
+           Muhim: `@layer base` dagi `prefers-reduced-motion` bloki ham muhim,
+           lekin OLDINGI qatlamda — muhim e'lonlarda qatlam tartibi teskari,
+           ya'ni u baribir ustun qoladi va harakatni kamaytirish ishlayveradi. */
+        transition:
+            transform 200ms ease,
+            width 200ms ease !important;
+    }
+    /* Brend qatori balandligi yuqori chiziq bilan bir xil — ikki chegara
+       (border-r va border-b) bitta chiziqda tutashadi. */
+    .sidebar-brand {
+        @apply flex flex-shrink-0 items-center gap-3 border-b border-gray-200 px-4
+               text-lg font-extrabold tracking-tight text-gray-900
+               transition hover:bg-gray-50;
+        height: var(--admin-header-h);
+    }
+    .sidebar-brand-mark {
+        @apply h-9 w-9 flex-shrink-0;
+    }
+    .sidebar-brand-text {
+        @apply flex-1 truncate;
+    }
+    .sidebar-scroll {
+        @apply min-h-0 flex-1 overflow-y-auto px-4 pb-6 pt-4;
+    }
+    /* Yig'ish tugmasi JS'siz ishlamaydi, shuning uchun JS'siz KO'RSATILMAYDI:
+       `body.js` sinfini `static/js/admin-sidebar.js` qo'yadi. Tugma yuqori
+       chiziqning chap chetida yolg'iz turadi (desktopda mobil menyu tugmasi
+       yashirin), ya'ni kech paydo bo'lishi bironta elementni surmaydi —
+       sahifa "sakramaydi".                                                  */
+    .sidebar-toggle {
+        display: none;
+    }
+    .sidebar-when-collapsed {
+        display: none;
+    }
+
     /* ═══ Admin yon menyusi ══════════════════════════════════════════════ */
+    /* Har bir menyu bandi (yakka havola yoki guruh) — panel shunga nisbatan
+       joylashadi. */
+    .nav-node {
+        @apply relative;
+    }
     .nav-item {
         @apply flex items-center rounded-full px-3 py-2.5 text-sm font-semibold text-gray-700
                transition duration-150 hover:bg-gray-100 hover:text-gray-900;
@@ -495,6 +579,155 @@
     .nav-group-label {
         @apply flex w-full items-center rounded-full px-3 py-2.5 text-sm font-semibold
                text-gray-700 transition hover:bg-gray-100;
+    }
+    /* Yozuv shablonda emas, shu yerda joylashadi: rels holatida uni `sr-only`
+       qilish kerak, shablondagi `ml-3` utility'si esa buni buzardi. */
+    .nav-label {
+        @apply ml-3 flex-1 truncate text-left;
+    }
+    .nav-caret {
+        @apply h-5 w-5 flex-shrink-0 text-gray-400 transition duration-150;
+    }
+    /* Strelka `aria-expanded` ga ergashadi. U serverda to'g'ri chiqadi, keyin
+       Flowbite Collapse `expand()`/`collapse()` da uni o'zi yangilaydi —
+       burish uchun bitta qator ham JS kerak emas. */
+    .nav-group-label[aria-expanded="true"] .nav-caret {
+        @apply rotate-180;
+    }
+    /* Menyu bandining paneli: keng holatda oddiy ichki ro'yxat, rels holatida
+       o'ngga chiqadigan qalqib chiquvchi panel. Bitta markup — ikki ko'rinish. */
+    .nav-flyout {
+        @apply space-y-1 py-1;
+    }
+    /* Ikkalasi ham FAQAT rels holatida ko'rinadi */
+    .nav-flyout-title,
+    .nav-flyout-tip {
+        display: none;
+    }
+
+    /* ── Keng ekran: kontent va yuqori chiziq menyu kengligiga ergashadi ── */
+    @media (width >= 64rem) {
+        .admin-header {
+            left: var(--admin-sidebar-w);
+        }
+        .admin-main {
+            margin-left: var(--admin-sidebar-w);
+        }
+        body.js .sidebar-toggle {
+            display: inline-flex;
+        }
+
+        /* ── Yig'ilgan rels ──────────────────────────────────────────────
+           BUTUN blok `lg` dan boshlab amal qiladi. `lg` dan pastda menyu
+           Flowbite drawer'i bo'lib qoladi va bu yerdagi hech nima unga
+           tegmaydi — `sidebar-collapsed` sinfi `<body>` da tursa ham
+           (masalan, desktopda yig'ib, keyin telefonda ochilsa).            */
+        body.js.sidebar-collapsed {
+            --admin-sidebar-w: 4rem;
+        }
+        body.js.sidebar-collapsed .sidebar-when-open {
+            display: none;
+        }
+        body.js.sidebar-collapsed .sidebar-when-collapsed {
+            display: initial;
+        }
+        body.js.sidebar-collapsed .sidebar-brand,
+        body.js.sidebar-collapsed .nav-item,
+        body.js.sidebar-collapsed .nav-group-label {
+            @apply relative justify-center px-0;
+        }
+        /* Yozuvlar YO'QOLMAYDI — `sr-only` bo'ladi. `display:none` qilinsa
+           ikonkalar nomsiz qolardi (ikonka relslarining eng ko'p uchraydigan
+           qulaylik nuqsoni). Endi ekran o'quvchi rels holatida ham
+           "Ishtirokchilar, tugma" deb aytadi va takroriy `aria-label`
+           yozish kerak emas — WCAG 2.5.3 muammosi ham chiqmaydi.           */
+        body.js.sidebar-collapsed .sidebar-brand-text,
+        body.js.sidebar-collapsed .nav-label {
+            @apply sr-only;
+        }
+        body.js.sidebar-collapsed .nav-caret {
+            display: none;
+        }
+        body.js.sidebar-collapsed .sidebar-scroll {
+            @apply px-2;
+            /* Panel relsdan tashqariga chiqadi — qirqilmasin. Rels bo'yi
+               brend (4rem) + 7 qator ≈ 25rem, ya'ni aylantirish kerak emas.
+               Menyuga yana 5-6 band qo'shilsa bu farazni qayta ko'ring.     */
+            overflow: visible;
+        }
+
+        /* Panel — relsning o'ng yoniga TAQALGAN (orada bo'shliq yo'q):
+           sichqoncha panelga o'tayotganda hover uzilmaydi va "safe triangle"
+           kabi JS hiylalari kerak bo'lmaydi. */
+        body.js.sidebar-collapsed .nav-flyout {
+            @apply absolute left-full top-0 z-50 w-60 overflow-y-auto
+                   rounded-r-2xl border border-gray-200 bg-white p-2 shadow-lift;
+            border-left-width: 0;
+            /* Panel yon menyuning to'liq bo'yidan chiqib ketmasin: rels
+               `fixed`, ya'ni tashqariga tushgan qismga aylantirib bo'lmaydi.
+               Past oynada (600px dan kam) oxirgi guruhlar aynan shunday
+               yo'qolardi.                                                    */
+            max-height: calc(100vh - 5rem);
+            /* `!important` — 2/2. Ochiq/yopiqni Flowbite `.hidden` utility
+               sinfi bilan boshqaradi; utilities qatlami components'dan
+               kuchliroq va spetsifiklik bu yerda yordam bermaydi. Muhimlik
+               qatlamdan oldin solishtiriladi — bu uni yengishning yagona
+               to'g'ri yo'li (qatlamsiz blok emas: u `@layer base` dagi
+               `prefers-reduced-motion` ni ham bosib ketardi).
+               `hidden` DOM'da QOLADI, ya'ni menyu qaytib yoyilganda
+               guruhlarning ochiq/yopiq holati o'z joyida turadi.            */
+            display: block !important;
+            /* `visibility` — `display:none` ham, yolg'iz `opacity:0` ham emas:
+               · `display:none` bo'lsa panelga fokus tusha olmaydi va
+                 `:focus-within` HECH QACHON ishlamaydi;
+               · yolg'iz `opacity:0` bo'lsa ko'rinmas havolalar tab tartibida
+                 qolib ketadi va fokus "yo'q joyga" ketadi.
+               `visibility:hidden` ikkalasini ham hal qiladi va o'tish
+               effektiga ham imkon beradi.                                    */
+            visibility: hidden;
+            opacity: 0;
+            transition:
+                opacity 120ms ease,
+                visibility 120ms ease;
+        }
+        /* Ro'yxatning oxirgi ikki bandi uchun panel pastga emas, yuqoriga
+           o'sadi — aks holda u ekran ostiga tushadi.                         */
+        body.js.sidebar-collapsed .nav-node:nth-last-child(-n + 2) > .nav-flyout {
+            top: auto;
+            bottom: 0;
+        }
+        body.js.sidebar-collapsed .nav-node:hover > .nav-flyout,
+        body.js.sidebar-collapsed .nav-node:focus-within > .nav-flyout {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        /* JS yuklanmasa Flowbite collapse ishlamaydi va guruhlar `hidden`
+           bo'lib qoladi — 26 ta havoladan bittasi ham ochilmaydi. Bunday
+           holda hammasini ochiq ko'rsatamiz: uzunroq menyu, lekin ishlaydi. */
+        body:not(.js) #admin-sidebar [id^="grp-"] {
+            display: block !important;
+        }
+        body.js.sidebar-collapsed .nav-flyout .nav-sub {
+            @apply pl-3;
+        }
+        body.js.sidebar-collapsed .nav-flyout-title {
+            @apply block px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-wider text-gray-500;
+        }
+        /* Yakka havola (Dashboard) uchun ayni mexanizm — oddiy yorliq.
+           `.nav-flyout` dan keyin turishi SHART: `w-60` ni bosadi.          */
+        body.js.sidebar-collapsed .nav-flyout-tip {
+            @apply w-auto whitespace-nowrap px-3 py-2 text-sm font-semibold text-gray-900;
+        }
+        /* Rels holatida ham qaysi bo'limda ekaningiz ko'rinib tursin.
+           `:has()` loyihada allaqachon ishlatiladi (`.phone-field:has(...)`),
+           ya'ni yangi brauzer talabi qo'shilmayapti.                        */
+        body.js.sidebar-collapsed .nav-node:has(.nav-sub-active) > .nav-group-label {
+            @apply bg-primary-50 text-primary-700;
+        }
+        body.js.sidebar-collapsed .nav-node:has(.nav-sub-active) .nav-icon {
+            @apply text-primary-600;
+        }
     }
 
     /* ═══ Formadagi til tablari ══════════════════════════════════════════

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-20 17:27+0500\n"
+"POT-Creation-Date: 2026-08-21 09:06+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Uzbek\n"
@@ -340,7 +340,6 @@ msgid "Your question"
 msgstr "Savolingiz"
 
 #: apps/cases/management_forms.py:68
-#| msgid "Related round (optional)"
 msgid "Link to accepted question (optional)"
 msgstr "Qabul qilingan savolga bog'lash (ixtiyoriy)"
 
@@ -349,7 +348,6 @@ msgid "— not linked —"
 msgstr "— bog'lanmagan —"
 
 #: apps/cases/management_forms.py:97
-#| msgid "status"
 msgid "New status"
 msgstr "Yangi holat"
 
@@ -552,42 +550,34 @@ msgid "Season"
 msgstr "Mavsum"
 
 #: apps/certificates/management_forms.py:29
-#| msgid "Recipient"
 msgid "Recipient type"
 msgstr "Oluvchi turi"
 
 #: apps/certificates/management_forms.py:30
-#| msgid "Recipient"
 msgid "Recipient name"
 msgstr "Oluvchining ismi"
 
 #: apps/certificates/management_forms.py:32
-#| msgid "TeamMember/Judge/Coach ID (optional)"
 msgid "Reference (TeamMember / Judge / Coach ID)"
 msgstr "Havola (jamoa a'zosi / hakam / murabbiy ID)"
 
 #: apps/certificates/management_forms.py:34
-#| msgid "institution"
 msgid "Team / institution"
 msgstr "Jamoa / OTM"
 
 #: apps/certificates/management_forms.py:35
-#| msgid "title"
 msgid "Award title"
 msgstr "Mukofot nomi"
 
 #: apps/certificates/management_forms.py:37
-#| msgid "Templates"
 msgid "Template"
 msgstr "Shablon"
 
 #: apps/certificates/management_forms.py:40
-#| msgid "Create template"
 msgid "— default template —"
 msgstr "— standart shablon —"
 
 #: apps/certificates/management_forms.py:49
-#| msgid "Revoked only"
 msgid "Revoke reason"
 msgstr "Bekor qilish sababi"
 
@@ -881,7 +871,7 @@ msgstr "Og'zaki raundlar"
 #: templates/management/appeals/detail.html:7
 #: templates/management/appeals/list.html:4
 #: templates/management/appeals/list.html:7
-#: templates/management/includes/sidebar.html:67
+#: templates/management/includes/sidebar.html:121
 msgid "Appeals"
 msgstr "E'tirozlar"
 
@@ -1207,7 +1197,7 @@ msgstr "Aloqa"
 #: templates/management/content/faq_form.html:7
 #: templates/management/content/faq_list.html:4
 #: templates/management/content/faq_list.html:7
-#: templates/management/includes/sidebar.html:95
+#: templates/management/includes/sidebar.html:153
 #: templates/public/about.html:52 templates/public/contact.html:108
 msgid "Frequently Asked Questions"
 msgstr "Ko'p so'raladigan savollar"
@@ -1319,7 +1309,7 @@ msgstr "sayt sozlamalari"
 #: apps/content/models.py:364 templates/includes/admin_bar.html:21
 #: templates/management/content/site_settings_form.html:4
 #: templates/management/content/site_settings_form.html:7
-#: templates/management/includes/sidebar.html:119
+#: templates/management/includes/sidebar.html:179
 msgid "Site settings"
 msgstr "Sayt sozlamalari"
 
@@ -1401,7 +1391,6 @@ msgid "Suspension reason"
 msgstr "To'xtatib turish sababi"
 
 #: apps/judges/management_forms.py:45
-#| msgid "Reinstate"
 msgid "Reinstatement note"
 msgstr "Tiklash izohi"
 
@@ -1713,7 +1702,6 @@ msgid "Penalty points"
 msgstr "Jarima ballari"
 
 #: apps/memorandums/management_forms.py:44
-#| msgid "Late exception reason"
 msgid "Exception reason"
 msgstr "Istisno sababi"
 
@@ -1742,7 +1730,6 @@ msgid "Deadline"
 msgstr "Muddat"
 
 #: apps/memorandums/management_forms.py:75
-#| msgid "New deadline"
 msgid "New deadline (ends at)"
 msgstr "Yangi muddat (tugash vaqti)"
 
@@ -2024,12 +2011,10 @@ msgid "Comments"
 msgstr "Izohlar"
 
 #: apps/oral_rounds/forms.py:80
-#| msgid "Score"
 msgid "score"
 msgstr "Ball"
 
 #: apps/oral_rounds/forms.py:94
-#| msgid "Best-speaker eligible"
 msgid "best-speaker eligible"
 msgstr "Eng yaxshi notiqqa nomzod"
 
@@ -2041,12 +2026,10 @@ msgstr ""
 "birinchi)"
 
 #: apps/oral_rounds/management_forms.py:138
-#| msgid "Admin note (optional)"
 msgid "Winner (optional override)"
 msgstr "G'olib (ixtiyoriy, qo'lda belgilash)"
 
 #: apps/oral_rounds/management_forms.py:139
-#| msgid "Suggested winner"
 msgid "— use suggested winner —"
 msgstr "— taklif qilingan g'olib —"
 
@@ -2510,7 +2493,6 @@ msgid "Disqualification reason"
 msgstr "Chetlatish sababi"
 
 #: apps/teams/management_forms.py:53
-#| msgid "Withdrawal reason (optional)"
 msgid "Withdrawal reason"
 msgstr "Musobaqadan chiqish sababi"
 
@@ -2520,7 +2502,6 @@ msgid "New code"
 msgstr "Yangi shifr"
 
 #: apps/teams/management_forms.py:76
-#| msgid "Decision"
 msgid "decision"
 msgstr "Qaror"
 
@@ -2538,7 +2519,6 @@ msgid "Reject"
 msgstr "Rad etish"
 
 #: apps/teams/management_forms.py:83
-#| msgid "Comments"
 msgid "Comment"
 msgstr "Izoh"
 
@@ -2855,7 +2835,6 @@ msgid "The document reveals the team's identity"
 msgstr "Hujjat jamoa shaxsini oshkor qiladi"
 
 #: apps/written_evaluations/management_forms.py:39
-#| msgid "New code"
 msgid "New judge"
 msgstr "Yangi hakam"
 
@@ -3036,8 +3015,8 @@ msgstr "Kirish"
 #: templates/accounts/login.html:9
 #: templates/accounts/password_change_done.html:9
 #: templates/accounts/password_change_form.html:9 templates/base.html:10
-#: templates/judges/signup.html:9 templates/management/base.html:18
-#: templates/teams/signup.html:9
+#: templates/judges/signup.html:9
+#: templates/management/includes/sidebar.html:42 templates/teams/signup.html:9
 msgid "Tashkent State University of Law"
 msgstr "Toshkent davlat yuridik universiteti"
 
@@ -3189,7 +3168,7 @@ msgid "Back to dashboard"
 msgstr "Boshqaruv paneliga qaytish"
 
 #: templates/base.html:19 templates/base.html:48
-#: templates/management/base.html:29 templates/notifications/list.html:4
+#: templates/management/base.html:53 templates/notifications/list.html:4
 #: templates/notifications/list.html:9
 msgid "Notifications"
 msgstr "Bildirishnomalar"
@@ -3200,7 +3179,7 @@ msgstr "Bildirishnomalar"
 #: templates/management/appeals/detail.html:4
 #: templates/management/appeals/list.html:4
 #: templates/management/audit/detail.html:4
-#: templates/management/audit/list.html:4 templates/management/base.html:20
+#: templates/management/audit/list.html:4
 #: templates/management/cases/batch_detail.html:4
 #: templates/management/cases/batch_form.html:4
 #: templates/management/cases/batch_list.html:4
@@ -3256,7 +3235,7 @@ msgstr "Bildirishnomalar"
 msgid "Management"
 msgstr "Boshqaruv"
 
-#: templates/base.html:63 templates/management/base.html:57
+#: templates/base.html:63 templates/management/base.html:81
 msgid "Log out"
 msgstr "Chiqish"
 
@@ -3278,7 +3257,7 @@ msgstr "Fabula"
 
 #: templates/base.html:84 templates/cases/clarifications.html:4
 #: templates/management/cases/batch_list.html:26
-#: templates/management/includes/sidebar.html:50
+#: templates/management/includes/sidebar.html:102
 msgid "Clarifications"
 msgstr "Izohlar"
 
@@ -3287,11 +3266,11 @@ msgstr "Izohlar"
 #: templates/management/content/news_form.html:7
 #: templates/management/content/news_list.html:4
 #: templates/management/content/news_list.html:7
-#: templates/management/includes/sidebar.html:96
+#: templates/management/includes/sidebar.html:154
 msgid "News"
 msgstr "Yangiliklar"
 
-#: templates/base.html:86 templates/management/includes/sidebar.html:80
+#: templates/base.html:86 templates/management/includes/sidebar.html:136
 #: templates/management/results/dashboard.html:4
 #: templates/management/results/dashboard.html:7
 #: templates/results/public.html:4 templates/results/public.html:8
@@ -3310,7 +3289,7 @@ msgstr "Kalendar"
 #: templates/management/content/documents_form.html:7
 #: templates/management/content/documents_list.html:4
 #: templates/management/content/documents_list.html:7
-#: templates/management/includes/sidebar.html:97
+#: templates/management/includes/sidebar.html:155
 #: templates/management/judges/detail.html:44
 #: templates/management/judges/detail.html:198
 #: templates/management/judges/list.html:55
@@ -3325,7 +3304,7 @@ msgstr "Hujjatlar"
 #: templates/management/content/opportunities_form.html:7
 #: templates/management/content/opportunities_list.html:4
 #: templates/management/content/opportunities_list.html:7
-#: templates/management/includes/sidebar.html:100
+#: templates/management/includes/sidebar.html:158
 msgid "Opportunities"
 msgstr "Imkoniyatlar"
 
@@ -3584,7 +3563,7 @@ msgstr "Hozircha ochiq hujjatlar mavjud emas."
 #: templates/management/content/media_form.html:7
 #: templates/management/content/media_list.html:4
 #: templates/management/content/media_list.html:7
-#: templates/management/includes/sidebar.html:98
+#: templates/management/includes/sidebar.html:156
 msgid "Media"
 msgstr "Media"
 
@@ -3719,7 +3698,7 @@ msgstr "Hozircha imkoniyatlar e'lon qilinmagan."
 #: templates/management/content/sponsors_form.html:7
 #: templates/management/content/sponsors_list.html:4
 #: templates/management/content/sponsors_list.html:7
-#: templates/management/includes/sidebar.html:99
+#: templates/management/includes/sidebar.html:157
 msgid "Sponsors"
 msgstr "Homiylar"
 
@@ -4193,7 +4172,7 @@ msgstr "Hisobingiz bormi?"
 #: templates/management/accounts/list.html:7
 #: templates/management/accounts/password_result.html:8
 #: templates/management/accounts/password_result.html:37
-#: templates/management/includes/sidebar.html:115
+#: templates/management/includes/sidebar.html:175
 msgid "Users"
 msgstr "Foydalanuvchilar"
 
@@ -4428,7 +4407,7 @@ msgstr "Audit yozuvi"
 #: templates/management/audit/detail.html:7
 #: templates/management/audit/list.html:4
 #: templates/management/audit/list.html:7
-#: templates/management/includes/sidebar.html:116
+#: templates/management/includes/sidebar.html:176
 msgid "Audit log"
 msgstr "Audit jurnali"
 
@@ -4485,13 +4464,17 @@ msgstr "Obyekt"
 msgid "No audit log entries found."
 msgstr "Audit jurnalida yozuvlar topilmadi."
 
-#: templates/management/base.html:13
+#: templates/management/base.html:29
 msgid "Open sidebar"
 msgstr "Yon menyuni ochish"
 
-#: templates/management/base.html:27
-msgid "Open public site"
-msgstr "Ochiq saytni ochish"
+#: templates/management/base.html:44
+msgid "Collapse sidebar"
+msgstr "Yon menyuni yig'ish"
+
+#: templates/management/base.html:45
+msgid "Expand sidebar"
+msgstr "Yon menyuni yoyish"
 
 #: templates/management/cases/batch_detail.html:7
 #: templates/management/cases/batch_form.html:7
@@ -4694,7 +4677,7 @@ msgstr "Sertifikat yaratish"
 #: templates/management/certificates/list.html:4
 #: templates/management/certificates/list.html:7
 #: templates/management/certificates/templates.html:7
-#: templates/management/includes/sidebar.html:81
+#: templates/management/includes/sidebar.html:137
 #: templates/results/team.html:68
 msgid "Certificates"
 msgstr "Sertifikatlar"
@@ -4970,7 +4953,7 @@ msgstr "Sahifani tahrirlash"
 #: templates/management/content/page_form.html:7
 #: templates/management/content/pages_list.html:4
 #: templates/management/content/pages_list.html:7
-#: templates/management/includes/sidebar.html:94
+#: templates/management/includes/sidebar.html:152
 msgid "Site pages"
 msgstr "Sayt sahifalari"
 
@@ -5062,7 +5045,8 @@ msgstr "Hozircha homiylar yo'q."
 #: templates/management/dashboard.html:4
 #: templates/management/dashboard.html:12
 #: templates/management/includes/page_header.html:13
-#: templates/management/includes/sidebar.html:19
+#: templates/management/includes/sidebar.html:65
+#: templates/management/includes/sidebar.html:68
 msgid "Dashboard"
 msgstr "Boshqaruv paneli"
 
@@ -5075,7 +5059,7 @@ msgid "No season is marked as current yet."
 msgstr "Hali hech qaysi mavsum joriy deb belgilanmagan."
 
 #: templates/management/dashboard.html:31
-#: templates/management/includes/sidebar.html:48
+#: templates/management/includes/sidebar.html:100
 #: templates/management/seasons/detail.html:7
 #: templates/management/seasons/form.html:7
 #: templates/management/seasons/list.html:4
@@ -5118,15 +5102,29 @@ msgstr "Navigatsiya zanjiri"
 msgid "Page %(number)s of %(total_pages)s (%(total)s total)"
 msgstr "%(number)s-sahifa / %(total_pages)s (jami %(total)s)"
 
-#: templates/management/includes/sidebar.html:9
+#: templates/management/includes/sidebar.html:30
 msgid "Sidebar"
 msgstr "Yon menyu"
 
-#: templates/management/includes/sidebar.html:27
+#: templates/management/includes/sidebar.html:40
+msgid "Open public site"
+msgstr "Ochiq saytni ochish"
+
+#: templates/management/includes/sidebar.html:53
+#| msgid "Closed"
+msgid "Close menu"
+msgstr "Menyuni yopish"
+
+#: templates/management/includes/sidebar.html:57
+msgid "Main menu"
+msgstr "Asosiy menyu"
+
+#: templates/management/includes/sidebar.html:77
+#: templates/management/includes/sidebar.html:81
 msgid "Participants"
 msgstr "Ishtirokchilar"
 
-#: templates/management/includes/sidebar.html:32
+#: templates/management/includes/sidebar.html:82
 #: templates/management/institutions/list.html:39
 #: templates/management/oral_rounds/round_detail.html:18
 #: templates/management/oral_rounds/rounds.html:62
@@ -5137,7 +5135,7 @@ msgstr "Ishtirokchilar"
 msgid "Teams"
 msgstr "Jamoalar"
 
-#: templates/management/includes/sidebar.html:33
+#: templates/management/includes/sidebar.html:83
 #: templates/management/judges/conflicts.html:10
 #: templates/management/judges/detail.html:8
 #: templates/management/judges/list.html:4
@@ -5147,11 +5145,11 @@ msgstr "Jamoalar"
 msgid "Judges"
 msgstr "Hakamlar"
 
-#: templates/management/includes/sidebar.html:34
+#: templates/management/includes/sidebar.html:84
 msgid "Conflicts of interest"
 msgstr "Manfaatlar to'qnashuvi"
 
-#: templates/management/includes/sidebar.html:35
+#: templates/management/includes/sidebar.html:85
 #: templates/management/institutions/list.html:4
 #: templates/management/institutions/list.html:7
 #: templates/management/institutions/merge.html:8
@@ -5159,19 +5157,21 @@ msgstr "Manfaatlar to'qnashuvi"
 msgid "Institutions"
 msgstr "OTMlar"
 
-#: templates/management/includes/sidebar.html:43
+#: templates/management/includes/sidebar.html:95
+#: templates/management/includes/sidebar.html:99
 msgid "Competition"
 msgstr "Tanlov"
 
-#: templates/management/includes/sidebar.html:49
+#: templates/management/includes/sidebar.html:101
 msgid "Case / Fabula"
 msgstr "Fabula"
 
-#: templates/management/includes/sidebar.html:51
+#: templates/management/includes/sidebar.html:103
 msgid "Questions"
 msgstr "Savollar"
 
-#: templates/management/includes/sidebar.html:59
+#: templates/management/includes/sidebar.html:113
+#: templates/management/includes/sidebar.html:117
 #: templates/management/written_evaluations/assignment.html:57
 #: templates/management/written_evaluations/list.html:141
 #: templates/oral_rounds/judge_evaluate.html:137
@@ -5179,7 +5179,7 @@ msgstr "Savollar"
 msgid "Evaluation"
 msgstr "Baholash"
 
-#: templates/management/includes/sidebar.html:64
+#: templates/management/includes/sidebar.html:118
 #: templates/management/memorandums/deadline_extension.html:7
 #: templates/management/memorandums/detail.html:7
 #: templates/management/memorandums/list.html:4
@@ -5192,36 +5192,39 @@ msgstr "Baholash"
 msgid "Memorandums"
 msgstr "Memorandumlar"
 
-#: templates/management/includes/sidebar.html:65
+#: templates/management/includes/sidebar.html:119
 msgid "Written evaluations"
 msgstr "Yozma baholashlar"
 
-#: templates/management/includes/sidebar.html:66
+#: templates/management/includes/sidebar.html:120
 #: templates/oral_rounds/judge_rounds.html:4
 #: templates/oral_rounds/judge_rounds.html:10
 msgid "Oral rounds"
 msgstr "Og'zaki raundlar"
 
-#: templates/management/includes/sidebar.html:75
+#: templates/management/includes/sidebar.html:131
+#: templates/management/includes/sidebar.html:135
 msgid "Outcome"
 msgstr "Yakun"
 
-#: templates/management/includes/sidebar.html:89
+#: templates/management/includes/sidebar.html:147
+#: templates/management/includes/sidebar.html:151
 msgid "Content"
 msgstr "Kontent"
 
-#: templates/management/includes/sidebar.html:108
+#: templates/management/includes/sidebar.html:168
+#: templates/management/includes/sidebar.html:172
 msgid "Oversight"
 msgstr "Nazorat"
 
-#: templates/management/includes/sidebar.html:113
+#: templates/management/includes/sidebar.html:173
 #: templates/management/reports/hub.html:4
 #: templates/management/reports/hub.html:7
 #: templates/management/reports/statistics.html:7
 msgid "Reports"
 msgstr "Hisobotlar"
 
-#: templates/management/includes/sidebar.html:114
+#: templates/management/includes/sidebar.html:174
 #: templates/management/reports/statistics.html:4
 msgid "Statistics"
 msgstr "Statistika"

@@ -1,126 +1,185 @@
-{% load i18n ui %}
+{% load i18n static ui %}
 {% comment %}
-Admin panelning chap menyusi. Guruhlar yig'iladi/yoyiladi (Flowbite collapse) —
-`data-collapse-toggle` va `id` juftliklari hamda boshlang'ich `hidden` sinfi
-Flowbite ishlashi uchun zarur, o'zgartirilmaydi.
-Joriy sahifa qaysi guruhda bo'lsa, o'sha guruh ochiq holda ochiladi.
+Admin panelning chap menyusi. Uch holatda ishlaydi:
+  · Mobil (< lg): Flowbite drawer — `-translate-x-full` / `data-drawer-*`.
+    Yig'ish qoidalari lg dan pastda UMUMAN qo'llanmaydi.
+  · Desktop, ochiq: 18rem, guruhlar Flowbite collapse bilan yoyiladi.
+  · Desktop, yig'ilgan: 4rem li ikonka relsi. Guruhning ichki ro'yxati o'ng
+    yonga taqalgan panelga aylanadi — hover VA klaviatura fokusida ochiladi,
+    faqat CSS bilan (`input.css`).
+
+Holat `admin_sidebar` cookie'sida; uni `management/base.html` o'qib `<body>` ga
+`sidebar-collapsed` sinfini qo'yadi.
+
+FLOWBITE SHARTLARI (o'zgartirilmaydi):
+  · `data-collapse-toggle="grp-X"` va `<ul id="grp-X">` juftligi;
+  · boshlang'ich `hidden` sinfi;
+  · `aria-expanded` `hidden` holatiga AYNAN mos bo'lishi — Flowbite ishga
+    tushganda holatni `aria-expanded` dan o'qiydi va uni `hidden` dan ustun
+    deb biladi; mos kelmasa birinchi bosish teskari ishlaydi.
+
+Shu sabab har bir guruhda BIR XIL ijobiy shart ikki marta yoziladi (biri
+`aria-expanded` uchun, biri boshlang'ich `hidden` sinfi uchun) — polyarlik
+teskari qilinmaydi, ya'ni matnlar ko'z bilan solishtirilganda bir xil bo'lib
+turadi. Qo'shimcha himoya sifatida `static/js/admin-sidebar.js` ikkalasini
+Flowbite ishga tushishidan oldin qayta moslaydi, ya'ni ehtimoliy nomuvofiqlik
+jonli saytga chiqmaydi.
+
 Faol holat `request.path` bo'yicha — til prefiksi (/ru/...) bilan ham ishlaydi.
 {% endcomment %}
 <aside id="admin-sidebar" aria-label="{% translate 'Sidebar' %}"
-       class="fixed left-0 top-0 z-40 h-screen w-72 -translate-x-full border-r border-gray-200
-              bg-white pt-16 transition-transform lg:translate-x-0">
-  <div class="h-full overflow-y-auto px-4 pb-6 pt-5">
+       class="admin-sidebar -translate-x-full lg:translate-x-0">
+
+  {% comment %}
+  Brend OCHIQ SAYTGA olib boradi (boshqaruv paneliga emas — uning o'z bandi
+  quyida). U yuqori chiziqda emas, yon menyu tepasida: shunda sahifada bitta
+  brend qoladi, yig'ilganda u ham rels bilan birga qisqaradi va mobil drawer'da
+  qo'shimcha markupsiz ko'rinadi.
+  {% endcomment %}
+  <a href="{% url 'home' %}" class="sidebar-brand" title="{% translate 'Open public site' %}">
+    <img src="{% static 'img/logo_uz-512.png' %}" class="sidebar-brand-mark"
+         alt="{% translate 'Tashkent State University of Law' %}">
+    <span class="sidebar-brand-text">IDL Moot</span>
+  </a>
+  {% comment %}
+  Drawer'ni yopish tugmasi — faqat mobil. Ochiq drawer gamburger tugmasini
+  o'zi bekitib qo'yadi, ya'ni ochgan joyingdan yopib bo'lmaydi. Escape va
+  fon bosish ishlaydi, lekin ko'rinadigan chiqish yo'li ham bo'lishi kerak.
+  {% endcomment %}
+  <button type="button" data-drawer-hide="admin-sidebar" aria-controls="admin-sidebar"
+          class="btn-icon absolute right-3 top-3 lg:hidden">
+    <span class="sr-only">{% translate "Close menu" %}</span>
+    {% icon "x-circle" "h-6 w-6" %}
+  </button>
+
+  <nav class="sidebar-scroll" aria-label="{% translate 'Main menu' %}">
+    {% with p=request.path %}
     <ul class="space-y-1">
 
-      <li>
+      <li class="nav-node">
         <a href="{% url 'common:management-dashboard' %}"
-           class="nav-item group {% if request.path|slice:'-12:' == '/management/' %}nav-item-active{% endif %}">
+           class="nav-item group {% if p|slice:'-12:' == '/management/' %}nav-item-active{% endif %}">
           {% icon "view-grid" "nav-icon" %}
-          <span class="ml-3">{% translate "Dashboard" %}</span>
+          <span class="nav-label">{% translate "Dashboard" %}</span>
         </a>
+        {# Rels holatida ikonkaning nomi shu yorliqda chiqadi; keng holatda yashirin #}
+        <span class="nav-flyout nav-flyout-tip" aria-hidden="true">{% translate "Dashboard" %}</span>
       </li>
 
       {# ── Ishtirokchilar ────────────────────────────────────────────── #}
-      <li>
-        <button type="button" data-collapse-toggle="grp-participants" class="nav-group-label group">
+      <li class="nav-node">
+        <button type="button" data-collapse-toggle="grp-participants"
+                aria-controls="grp-participants" class="nav-group-label group"
+                aria-expanded="{% if '/management/teams' in p or '/management/judges' in p or '/management/institutions' in p %}true{% else %}false{% endif %}">
           {% icon "user-group" "nav-icon" %}
-          <span class="ml-3 flex-1 text-left">{% translate "Participants" %}</span>
-          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+          <span class="nav-label">{% translate "Participants" %}</span>
+          {% icon "chevron-down" "nav-caret" %}
         </button>
-        <ul id="grp-participants" class="space-y-1 py-1
-            {% if '/management/teams' not in request.path and '/management/judges' not in request.path and '/management/institutions' not in request.path %}hidden{% endif %}">
-          <li><a href="{% url 'teams_mgmt:list' %}" class="nav-sub {% if '/management/teams' in request.path %}nav-sub-active{% endif %}">{% translate "Teams" %}</a></li>
-          <li><a href="{% url 'judges_mgmt:list' %}" class="nav-sub {% if '/management/judges/' in request.path and 'conflicts' not in request.path %}nav-sub-active{% endif %}">{% translate "Judges" %}</a></li>
-          <li><a href="{% url 'judges_mgmt:conflicts' %}" class="nav-sub {% if 'conflicts' in request.path %}nav-sub-active{% endif %}">{% translate "Conflicts of interest" %}</a></li>
-          <li><a href="{% url 'institutions_mgmt:list' %}" class="nav-sub {% if '/management/institutions' in request.path %}nav-sub-active{% endif %}">{% translate "Institutions" %}</a></li>
+        <ul id="grp-participants" class="nav-flyout{% if '/management/teams' in p or '/management/judges' in p or '/management/institutions' in p %}{% else %} hidden{% endif %}">
+          <li class="nav-flyout-title" aria-hidden="true">{% translate "Participants" %}</li>
+          <li><a href="{% url 'teams_mgmt:list' %}" class="nav-sub {% if '/management/teams' in p %}nav-sub-active{% endif %}">{% translate "Teams" %}</a></li>
+          <li><a href="{% url 'judges_mgmt:list' %}" class="nav-sub {% if '/management/judges/' in p and 'conflicts' not in p %}nav-sub-active{% endif %}">{% translate "Judges" %}</a></li>
+          <li><a href="{% url 'judges_mgmt:conflicts' %}" class="nav-sub {% if 'conflicts' in p %}nav-sub-active{% endif %}">{% translate "Conflicts of interest" %}</a></li>
+          <li><a href="{% url 'institutions_mgmt:list' %}" class="nav-sub {% if '/management/institutions' in p %}nav-sub-active{% endif %}">{% translate "Institutions" %}</a></li>
         </ul>
       </li>
 
       {# ── Musobaqa ──────────────────────────────────────────────────── #}
-      <li>
-        <button type="button" data-collapse-toggle="grp-competition" class="nav-group-label group">
+      <li class="nav-node">
+        <button type="button" data-collapse-toggle="grp-competition"
+                aria-controls="grp-competition" class="nav-group-label group"
+                aria-expanded="{% if '/management/seasons' in p or '/management/cases' in p %}true{% else %}false{% endif %}">
           {% icon "collection" "nav-icon" %}
-          <span class="ml-3 flex-1 text-left">{% translate "Competition" %}</span>
-          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+          <span class="nav-label">{% translate "Competition" %}</span>
+          {% icon "chevron-down" "nav-caret" %}
         </button>
-        <ul id="grp-competition" class="space-y-1 py-1
-            {% if '/management/seasons' not in request.path and '/management/cases' not in request.path %}hidden{% endif %}">
-          <li><a href="{% url 'competitions:season_list' %}" class="nav-sub {% if '/management/seasons' in request.path %}nav-sub-active{% endif %}">{% translate "Seasons" %}</a></li>
-          <li><a href="{% url 'cases_mgmt:list' %}" class="nav-sub {% if '/management/cases/' in request.path and 'batches' not in request.path and 'questions' not in request.path %}nav-sub-active{% endif %}">{% translate "Case / Fabula" %}</a></li>
-          <li><a href="{% url 'cases_mgmt:batches' %}" class="nav-sub {% if 'batches' in request.path %}nav-sub-active{% endif %}">{% translate "Clarifications" %}</a></li>
-          <li><a href="{% url 'cases_mgmt:questions' %}" class="nav-sub {% if 'questions' in request.path %}nav-sub-active{% endif %}">{% translate "Questions" %}</a></li>
+        <ul id="grp-competition" class="nav-flyout{% if '/management/seasons' in p or '/management/cases' in p %}{% else %} hidden{% endif %}">
+          <li class="nav-flyout-title" aria-hidden="true">{% translate "Competition" %}</li>
+          <li><a href="{% url 'competitions:season_list' %}" class="nav-sub {% if '/management/seasons' in p %}nav-sub-active{% endif %}">{% translate "Seasons" %}</a></li>
+          <li><a href="{% url 'cases_mgmt:list' %}" class="nav-sub {% if '/management/cases/' in p and 'batches' not in p and 'questions' not in p %}nav-sub-active{% endif %}">{% translate "Case / Fabula" %}</a></li>
+          <li><a href="{% url 'cases_mgmt:batches' %}" class="nav-sub {% if 'batches' in p %}nav-sub-active{% endif %}">{% translate "Clarifications" %}</a></li>
+          <li><a href="{% url 'cases_mgmt:questions' %}" class="nav-sub {% if 'questions' in p %}nav-sub-active{% endif %}">{% translate "Questions" %}</a></li>
         </ul>
       </li>
 
       {# ── Baholash ──────────────────────────────────────────────────── #}
-      <li>
-        <button type="button" data-collapse-toggle="grp-evaluation" class="nav-group-label group">
+      <li class="nav-node">
+        <button type="button" data-collapse-toggle="grp-evaluation"
+                aria-controls="grp-evaluation" class="nav-group-label group"
+                aria-expanded="{% if '/management/memorandums' in p or '/management/written-evaluations' in p or '/management/rounds' in p or '/management/appeals' in p %}true{% else %}false{% endif %}">
           {% icon "clipboard-list" "nav-icon" %}
-          <span class="ml-3 flex-1 text-left">{% translate "Evaluation" %}</span>
-          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+          <span class="nav-label">{% translate "Evaluation" %}</span>
+          {% icon "chevron-down" "nav-caret" %}
         </button>
-        <ul id="grp-evaluation" class="space-y-1 py-1
-            {% if '/management/memorandums' not in request.path and '/management/written-evaluations' not in request.path and '/management/rounds' not in request.path and '/management/appeals' not in request.path %}hidden{% endif %}">
-          <li><a href="{% url 'memorandums_mgmt:list' %}" class="nav-sub {% if '/management/memorandums' in request.path %}nav-sub-active{% endif %}">{% translate "Memorandums" %}</a></li>
-          <li><a href="{% url 'wev_mgmt:list' %}" class="nav-sub {% if '/management/written-evaluations' in request.path %}nav-sub-active{% endif %}">{% translate "Written evaluations" %}</a></li>
-          <li><a href="{% url 'rounds_mgmt:stages' %}" class="nav-sub {% if '/management/rounds' in request.path %}nav-sub-active{% endif %}">{% translate "Oral rounds" %}</a></li>
-          <li><a href="{% url 'appeals_mgmt:list' %}" class="nav-sub {% if '/management/appeals' in request.path %}nav-sub-active{% endif %}">{% translate "Appeals" %}</a></li>
+        <ul id="grp-evaluation" class="nav-flyout{% if '/management/memorandums' in p or '/management/written-evaluations' in p or '/management/rounds' in p or '/management/appeals' in p %}{% else %} hidden{% endif %}">
+          <li class="nav-flyout-title" aria-hidden="true">{% translate "Evaluation" %}</li>
+          <li><a href="{% url 'memorandums_mgmt:list' %}" class="nav-sub {% if '/management/memorandums' in p %}nav-sub-active{% endif %}">{% translate "Memorandums" %}</a></li>
+          <li><a href="{% url 'wev_mgmt:list' %}" class="nav-sub {% if '/management/written-evaluations' in p %}nav-sub-active{% endif %}">{% translate "Written evaluations" %}</a></li>
+          <li><a href="{% url 'rounds_mgmt:stages' %}" class="nav-sub {% if '/management/rounds' in p %}nav-sub-active{% endif %}">{% translate "Oral rounds" %}</a></li>
+          <li><a href="{% url 'appeals_mgmt:list' %}" class="nav-sub {% if '/management/appeals' in p %}nav-sub-active{% endif %}">{% translate "Appeals" %}</a></li>
         </ul>
       </li>
 
       {# ── Yakun ─────────────────────────────────────────────────────── #}
-      <li>
-        <button type="button" data-collapse-toggle="grp-outcome" class="nav-group-label group">
+      <li class="nav-node">
+        <button type="button" data-collapse-toggle="grp-outcome"
+                aria-controls="grp-outcome" class="nav-group-label group"
+                aria-expanded="{% if '/management/results' in p or '/management/certificates' in p %}true{% else %}false{% endif %}">
           {% icon "badge-check" "nav-icon" %}
-          <span class="ml-3 flex-1 text-left">{% translate "Outcome" %}</span>
-          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+          <span class="nav-label">{% translate "Outcome" %}</span>
+          {% icon "chevron-down" "nav-caret" %}
         </button>
-        <ul id="grp-outcome" class="space-y-1 py-1
-            {% if '/management/results' not in request.path and '/management/certificates' not in request.path %}hidden{% endif %}">
-          <li><a href="{% url 'results_mgmt:dashboard' %}" class="nav-sub {% if '/management/results' in request.path %}nav-sub-active{% endif %}">{% translate "Results" %}</a></li>
-          <li><a href="{% url 'certs_mgmt:list' %}" class="nav-sub {% if '/management/certificates' in request.path %}nav-sub-active{% endif %}">{% translate "Certificates" %}</a></li>
+        <ul id="grp-outcome" class="nav-flyout{% if '/management/results' in p or '/management/certificates' in p %}{% else %} hidden{% endif %}">
+          <li class="nav-flyout-title" aria-hidden="true">{% translate "Outcome" %}</li>
+          <li><a href="{% url 'results_mgmt:dashboard' %}" class="nav-sub {% if '/management/results' in p %}nav-sub-active{% endif %}">{% translate "Results" %}</a></li>
+          <li><a href="{% url 'certs_mgmt:list' %}" class="nav-sub {% if '/management/certificates' in p %}nav-sub-active{% endif %}">{% translate "Certificates" %}</a></li>
         </ul>
       </li>
 
       {# ── Kontent ───────────────────────────────────────────────────── #}
-      <li>
-        <button type="button" data-collapse-toggle="grp-content" class="nav-group-label group">
+      <li class="nav-node">
+        <button type="button" data-collapse-toggle="grp-content"
+                aria-controls="grp-content" class="nav-group-label group"
+                aria-expanded="{% if '/management/news' in p or '/management/documents' in p or '/management/media' in p or '/management/sponsors' in p or '/management/opportunities' in p or '/management/pages' in p or '/management/faq' in p %}true{% else %}false{% endif %}">
           {% icon "newspaper" "nav-icon" %}
-          <span class="ml-3 flex-1 text-left">{% translate "Content" %}</span>
-          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+          <span class="nav-label">{% translate "Content" %}</span>
+          {% icon "chevron-down" "nav-caret" %}
         </button>
-        <ul id="grp-content" class="space-y-1 py-1
-            {% if '/management/news' not in request.path and '/management/documents' not in request.path and '/management/media' not in request.path and '/management/sponsors' not in request.path and '/management/opportunities' not in request.path and '/management/pages' not in request.path and '/management/faq' not in request.path %}hidden{% endif %}">
-          <li><a href="{% url 'content_mgmt:pages_list' %}" class="nav-sub {% if '/management/pages' in request.path %}nav-sub-active{% endif %}">{% translate "Site pages" %}</a></li>
-          <li><a href="{% url 'content_mgmt:faq_list' %}" class="nav-sub {% if '/management/faq' in request.path %}nav-sub-active{% endif %}">{% translate "Frequently Asked Questions" %}</a></li>
-          <li><a href="{% url 'content_mgmt:news_list' %}" class="nav-sub {% if '/management/news' in request.path %}nav-sub-active{% endif %}">{% translate "News" %}</a></li>
-          <li><a href="{% url 'content_mgmt:documents_list' %}" class="nav-sub {% if '/management/documents' in request.path %}nav-sub-active{% endif %}">{% translate "Documents" %}</a></li>
-          <li><a href="{% url 'content_mgmt:media_list' %}" class="nav-sub {% if '/management/media' in request.path %}nav-sub-active{% endif %}">{% translate "Media" %}</a></li>
-          <li><a href="{% url 'content_mgmt:sponsors_list' %}" class="nav-sub {% if '/management/sponsors' in request.path %}nav-sub-active{% endif %}">{% translate "Sponsors" %}</a></li>
-          <li><a href="{% url 'content_mgmt:opportunities_list' %}" class="nav-sub {% if '/management/opportunities' in request.path %}nav-sub-active{% endif %}">{% translate "Opportunities" %}</a></li>
+        <ul id="grp-content" class="nav-flyout{% if '/management/news' in p or '/management/documents' in p or '/management/media' in p or '/management/sponsors' in p or '/management/opportunities' in p or '/management/pages' in p or '/management/faq' in p %}{% else %} hidden{% endif %}">
+          <li class="nav-flyout-title" aria-hidden="true">{% translate "Content" %}</li>
+          <li><a href="{% url 'content_mgmt:pages_list' %}" class="nav-sub {% if '/management/pages' in p %}nav-sub-active{% endif %}">{% translate "Site pages" %}</a></li>
+          <li><a href="{% url 'content_mgmt:faq_list' %}" class="nav-sub {% if '/management/faq' in p %}nav-sub-active{% endif %}">{% translate "Frequently Asked Questions" %}</a></li>
+          <li><a href="{% url 'content_mgmt:news_list' %}" class="nav-sub {% if '/management/news' in p %}nav-sub-active{% endif %}">{% translate "News" %}</a></li>
+          <li><a href="{% url 'content_mgmt:documents_list' %}" class="nav-sub {% if '/management/documents' in p %}nav-sub-active{% endif %}">{% translate "Documents" %}</a></li>
+          <li><a href="{% url 'content_mgmt:media_list' %}" class="nav-sub {% if '/management/media' in p %}nav-sub-active{% endif %}">{% translate "Media" %}</a></li>
+          <li><a href="{% url 'content_mgmt:sponsors_list' %}" class="nav-sub {% if '/management/sponsors' in p %}nav-sub-active{% endif %}">{% translate "Sponsors" %}</a></li>
+          <li><a href="{% url 'content_mgmt:opportunities_list' %}" class="nav-sub {% if '/management/opportunities' in p %}nav-sub-active{% endif %}">{% translate "Opportunities" %}</a></li>
         </ul>
       </li>
 
       {# ── Nazorat ───────────────────────────────────────────────────── #}
-      <li>
-        <button type="button" data-collapse-toggle="grp-oversight" class="nav-group-label group">
+      <li class="nav-node">
+        <button type="button" data-collapse-toggle="grp-oversight"
+                aria-controls="grp-oversight" class="nav-group-label group"
+                aria-expanded="{% if '/management/reports' in p or '/management/users' in p or '/management/audit' in p or '/management/settings' in p %}true{% else %}false{% endif %}">
           {% icon "shield-check" "nav-icon" %}
-          <span class="ml-3 flex-1 text-left">{% translate "Oversight" %}</span>
-          {% icon "chevron-down" "h-5 w-5 text-gray-400" %}
+          <span class="nav-label">{% translate "Oversight" %}</span>
+          {% icon "chevron-down" "nav-caret" %}
         </button>
-        <ul id="grp-oversight" class="space-y-1 py-1
-            {% if '/management/reports' not in request.path and '/management/users' not in request.path and '/management/audit' not in request.path and '/management/settings' not in request.path %}hidden{% endif %}">
-          <li><a href="{% url 'reports:hub' %}" class="nav-sub {% if '/management/reports/' in request.path and 'statistics' not in request.path %}nav-sub-active{% endif %}">{% translate "Reports" %}</a></li>
-          <li><a href="{% url 'reports:statistics' %}" class="nav-sub {% if 'statistics' in request.path %}nav-sub-active{% endif %}">{% translate "Statistics" %}</a></li>
-          <li><a href="{% url 'accounts_mgmt:list' %}" class="nav-sub {% if '/management/users' in request.path %}nav-sub-active{% endif %}">{% translate "Users" %}</a></li>
-          <li><a href="{% url 'audit_mgmt:list' %}" class="nav-sub {% if '/management/audit' in request.path %}nav-sub-active{% endif %}">{% translate "Audit log" %}</a></li>
+        <ul id="grp-oversight" class="nav-flyout{% if '/management/reports' in p or '/management/users' in p or '/management/audit' in p or '/management/settings' in p %}{% else %} hidden{% endif %}">
+          <li class="nav-flyout-title" aria-hidden="true">{% translate "Oversight" %}</li>
+          <li><a href="{% url 'reports:hub' %}" class="nav-sub {% if '/management/reports/' in p and 'statistics' not in p %}nav-sub-active{% endif %}">{% translate "Reports" %}</a></li>
+          <li><a href="{% url 'reports:statistics' %}" class="nav-sub {% if 'statistics' in p %}nav-sub-active{% endif %}">{% translate "Statistics" %}</a></li>
+          <li><a href="{% url 'accounts_mgmt:list' %}" class="nav-sub {% if '/management/users' in p %}nav-sub-active{% endif %}">{% translate "Users" %}</a></li>
+          <li><a href="{% url 'audit_mgmt:list' %}" class="nav-sub {% if '/management/audit' in p %}nav-sub-active{% endif %}">{% translate "Audit log" %}</a></li>
           {# Sayt sozlamalari faqat superadministratorda — view ham shu chegarani serverda tekshiradi. #}
           {% if user.is_site_admin %}
-            <li><a href="{% url 'content_mgmt:site_settings' %}" class="nav-sub {% if '/management/settings' in request.path %}nav-sub-active{% endif %}">{% translate "Site settings" %}</a></li>
+            <li><a href="{% url 'content_mgmt:site_settings' %}" class="nav-sub {% if '/management/settings' in p %}nav-sub-active{% endif %}">{% translate "Site settings" %}</a></li>
           {% endif %}
         </ul>
       </li>
 
     </ul>
-  </div>
+    {% endwith %}
+  </nav>
 </aside>
