@@ -97,7 +97,7 @@ har safar to'liq manzil yozilgan.
 ```
 Name          International Digital Law Moot 2027
 Year          2027
-Slug          idlm-2027
+Slug          (bo'sh qoldiring — nomdan o'zi yasaladi)
 Description   Sinov mavsumi — platformani o'rganish uchun.
 Timezone      Asia/Tashkent          (o'zgartirmang)
 Language      en                     (o'zgartirmang)
@@ -160,7 +160,7 @@ cd /home/dev1/moot-platform && docker compose exec -T web python manage.py shell
 from django.utils import timezone
 from datetime import datetime
 from apps.competitions.models import Season, SeasonDeadline, DeadlineType
-s = Season.objects.get(slug='idlm-2027')
+s = Season.objects.get(is_current=True)
 tz = timezone.get_current_timezone()
 plan = [
     (DeadlineType.JUDGE_REGISTRATION,     '2027-03-01', 'Hakamlarni ro\'yxatdan o\'tkazish muddati'),
