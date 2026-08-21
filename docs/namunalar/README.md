@@ -3,10 +3,16 @@
 Platformani sinab ko'rish uchun yuklanadigan fayllar. Ular
 [`docs/rollar-boyicha-sinov.md`](../rollar-boyicha-sinov.md) da ishlatiladi.
 
-| Fayl | Nima uchun |
-|---|---|
-| `namuna-memorandum.pdf` | Memorandum yuklashda `pdf_file` maydoni uchun |
-| `namuna-memorandum.docx` | Memorandum yuklashda `editable_file` maydoni uchun |
+| Fayl | Kim yuklaydi | Qayerga |
+|---|---|---|
+| `namuna-fabula.pdf` | administrator | Tanlov → Fabula |
+| `namuna-memorandum.pdf` | jamoa | kabinetdagi `pdf_file` maydoni |
+| `namuna-memorandum.docx` | jamoa | kabinetdagi `editable_file` maydoni |
+
+Fabula bitta va hamma jamoaga umumiy — uni tashkilotchi e'lon qiladi.
+Memorandum esa har jamoada ikkitadan (da'vogar va javobgar tomoni uchun) va
+uni jamoaning o'zi yuklaydi. Ikkalasini aralashtirib yubormaslik uchun
+fayllar alohida nomlangan.
 
 ## Nega alohida fayl kerak
 

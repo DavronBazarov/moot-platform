@@ -66,7 +66,7 @@ Memorandum yuklashda **haqiqiy** PDF va DOCX kerak. Repoda tayyori bor —
 iMac'ga tushiring:
 
 ```bash
-scp -P 62250 'dev1@195.158.6.58:/home/dev1/moot-platform/docs/namunalar/namuna-memorandum.*' ~/Downloads/
+scp -P 62250 'dev1@195.158.6.58:/home/dev1/moot-platform/docs/namunalar/namuna-*' ~/Downloads/
 ```
 
 Nega kerak: platforma yuklangan faylning **ichki metadatasini** o'qib,
