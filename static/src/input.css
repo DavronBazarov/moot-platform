@@ -399,10 +399,17 @@
        the outside. Left flush against the border it touches the frame on three
        sides and its corner fights the field's own rounding — the two radii do
        not nest. Padding on the field insets the button instead, which also
-       brings the height in line with `.input`. */
+       brings the height in line with `.input`.
+
+       `file:ms-0` is not redundant. Flowbite ships its own
+       `input[type=file]::file-selector-button` rule carrying
+       `margin-inline-start: -1rem`, which pulls the button out past the left
+       edge on purpose — its design assumes an unpadded field. Every other
+       property here happens to override one of Flowbite's, but a margin it
+       sets and we do not simply survives. */
     .input-file {
         @apply block w-full cursor-pointer rounded-xl border border-gray-300 bg-gray-50
-               p-1.5 text-sm text-gray-900 file:mr-3 file:rounded-lg file:border-0
+               p-1.5 text-sm text-gray-900 file:ms-0 file:mr-3 file:rounded-lg file:border-0
                file:bg-gray-200 file:px-4 file:py-1 file:text-sm file:font-bold
                file:text-gray-700 file:transition hover:file:bg-gray-300;
     }
