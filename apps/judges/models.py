@@ -1,4 +1,5 @@
 from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
@@ -168,3 +169,41 @@ class ConflictDeclaration(BaseModel):
 
     def __str__(self) -> str:
         return f"Conflict declaration — {self.judge}"
+
+    def clean(self) -> None:
+        """Hech kimni nomlamagan deklaratsiya hech kimni himoya qilmaydi.
+
+        `has_conflict_with_team()` mosligini `team` yoki `institution` ustuni
+        bo'yicha qidiradi, ya'ni ikkalasi ham bo'sh yozuv taqsimlash
+        algoritmiga umuman ko'rinmaydi. Forma esa aynan shunday yozuvni qabul
+        qilar edi: "Muayyan jamoa" tanlanadi, jamoa bo'sh qoldiriladi,
+        saqlanadi — hakam to'qnashuvni e'lon qildim deb o'ylaydi, tizim uni
+        baribir o'sha jamoaga biriktiradi.
+        """
+        super().clean()
+        errors: dict[str, str] = {}
+        if self.declaration_type == DeclarationType.TEAM:
+            if self.team_id is None:
+                errors["team"] = _("Choose the team this declaration is about.")
+            if self.institution_id is not None:
+                errors["institution"] = _("Leave this empty for a team declaration.")
+        elif self.declaration_type == DeclarationType.INSTITUTION:
+            if self.institution_id is None:
+                errors["institution"] = _("Choose the institution this declaration is about.")
+            if self.team_id is not None:
+                errors["team"] = _("Leave this empty for an institution declaration.")
+        elif self.declaration_type == DeclarationType.SEASON:
+            # Mavsum bo'yicha e'lon "men hech kim bilan bog'liq emasman" degani.
+            # Unga to'qnashuv belgisi qo'yilsa, u hech nimani to'xtatmaydi —
+            # shuning uchun jimgina qabul qilinmaydi.
+            if self.has_conflict:
+                errors["has_conflict"] = _(
+                    "A season-wide declaration cannot carry a conflict. "
+                    "Name the team or the institution instead."
+                )
+            if self.team_id is not None:
+                errors["team"] = _("Leave this empty for a season-wide declaration.")
+            if self.institution_id is not None:
+                errors["institution"] = _("Leave this empty for a season-wide declaration.")
+        if errors:
+            raise ValidationError(errors)

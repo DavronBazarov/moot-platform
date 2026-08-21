@@ -191,6 +191,11 @@ surildi — ro'yxat unutilmasligi uchun shu yerda.
       `submit_application` bittasini. Ro'yxat eslatma sifatida ishlaydi, lekin
       ikkisi bir xil gapirishi kerak. To'liq ro'yxat:
       `docs/rollar-boyicha-sinov.md` — Ilova B.
+- [ ] **B3.** Ikki hakamning yozma ballari keskin farq qilsa hech kim
+      ogohlantirilmaydi — `memorandum_written_score()` shunchaki o'rtachasini
+      oladi. Aynan shu farq kelishuvning eng aniq izi (28 va 17 — o'rtacha
+      22.5, hech kim sezmaydi). Tashkilotchiga signal kerak. Ochiq savollar:
+      necha ball farq shubhali hisoblansin va signal qayerda ko'rinsin.
 
 ## Eslatmalar
 

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 16:07+0500\n"
+"POT-Creation-Date: 2026-08-21 18:34+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Russian\n"
@@ -18,7 +18,7 @@ msgstr ""
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: apps/accounts/forms.py:31 apps/teams/forms.py:130 apps/teams/forms.py:211
+#: apps/accounts/forms.py:31 apps/teams/forms.py:130 apps/teams/forms.py:215
 #: templates/management/accounts/detail.html:31
 #: templates/management/accounts/list.html:49
 msgid "Phone number"
@@ -214,14 +214,14 @@ msgstr "Штраф применён."
 msgid "Penalty deactivated."
 msgstr "Штраф деактивирован."
 
-#: apps/appeals/models.py:17 apps/cases/models.py:42 apps/judges/models.py:17
+#: apps/appeals/models.py:17 apps/cases/models.py:42 apps/judges/models.py:18
 #: apps/memorandums/models.py:23 apps/teams/models.py:17
 #: apps/teams/models.py:147 apps/written_evaluations/views.py:43
 #: templates/management/memorandums/list.html:15
 msgid "Submitted"
 msgstr "Отправлено"
 
-#: apps/appeals/models.py:18 apps/cases/models.py:43 apps/judges/models.py:18
+#: apps/appeals/models.py:18 apps/cases/models.py:43 apps/judges/models.py:19
 #: apps/results/models.py:15 apps/teams/models.py:18
 #: templates/management/results/dashboard.html:60
 msgid "Under Review"
@@ -235,8 +235,8 @@ msgstr "Запрошена дополнительная информация"
 msgid "Satisfied"
 msgstr "Удовлетворена"
 
-#: apps/appeals/models.py:21 apps/cases/models.py:45 apps/judges/models.py:20
-#: apps/judges/models.py:99 apps/teams/models.py:21 apps/teams/models.py:149
+#: apps/appeals/models.py:21 apps/cases/models.py:45 apps/judges/models.py:21
+#: apps/judges/models.py:100 apps/teams/models.py:21 apps/teams/models.py:149
 msgid "Rejected"
 msgstr "Отклонена"
 
@@ -264,8 +264,8 @@ msgstr "Нарушение анонимности"
 msgid "Ethics Violation"
 msgstr "Нарушение этики"
 
-#: apps/appeals/models.py:76 apps/content/models.py:19 apps/judges/models.py:69
-#: apps/judges/models.py:94 apps/oral_rounds/models.py:16
+#: apps/appeals/models.py:76 apps/content/models.py:19 apps/judges/models.py:70
+#: apps/judges/models.py:95 apps/oral_rounds/models.py:16
 #: apps/teams/models.py:81
 msgid "Other"
 msgstr "Другое"
@@ -429,7 +429,7 @@ msgstr "Описание"
 
 #: apps/cases/models.py:25 apps/cases/models.py:83 apps/content/models.py:42
 #: apps/content/models.py:130 apps/content/models.py:235
-#: apps/judges/models.py:106
+#: apps/judges/models.py:107
 msgid "file"
 msgstr "Файл"
 
@@ -446,7 +446,7 @@ msgid "Included in Clarifications"
 msgstr "Включён в разъяснения"
 
 #: apps/cases/models.py:72 apps/competitions/models.py:13
-#: apps/content/models.py:58 apps/judges/models.py:16
+#: apps/content/models.py:58 apps/judges/models.py:17
 #: apps/oral_rounds/models.py:79 apps/teams/models.py:16
 #: templates/management/cases/batch_detail.html:17
 #: templates/management/cases/batch_list.html:42
@@ -819,13 +819,13 @@ msgid "status"
 msgstr "Статус"
 
 #: apps/competitions/models.py:35 apps/competitions/models.py:116
-#: apps/judges/forms.py:169 apps/judges/models.py:126
+#: apps/judges/forms.py:178 apps/judges/models.py:127
 #: apps/oral_rounds/models.py:95
 msgid "starts at"
 msgstr "Начало"
 
 #: apps/competitions/models.py:36 apps/competitions/models.py:117
-#: apps/judges/forms.py:170 apps/judges/models.py:127
+#: apps/judges/forms.py:179 apps/judges/models.py:128
 msgid "ends at"
 msgstr "Окончание"
 
@@ -1197,7 +1197,7 @@ msgstr "возможности"
 msgid "About the Competition"
 msgstr "О конкурсе"
 
-#: apps/content/models.py:267 templates/base.html:104 templates/base.html:140
+#: apps/content/models.py:267 templates/base.html:107 templates/base.html:143
 #: templates/public/about.html:58 templates/teams/coach_form.html:51
 #: templates/teams/team_form.html:53
 msgid "Contact"
@@ -1356,19 +1356,19 @@ msgstr "Учётная запись с этим номером телефона 
 msgid "Passwords do not match."
 msgstr "Пароли не совпадают."
 
-#: apps/judges/forms.py:159
+#: apps/judges/forms.py:168
 msgid "CV, diploma or certificate. PDF/DOC/DOCX."
 msgstr "Резюме, диплом или сертификат. PDF/DOC/DOCX."
 
-#: apps/judges/forms.py:185
+#: apps/judges/forms.py:194
 msgid "End time must be after start time."
 msgstr "Время окончания должно быть позже времени начала."
 
-#: apps/judges/forms.py:195
+#: apps/judges/forms.py:204
 msgid "(no code assigned)"
 msgstr "(шифр не присвоен)"
 
-#: apps/judges/forms.py:222 templates/management/appeals/list.html:41
+#: apps/judges/forms.py:237 templates/management/appeals/list.html:41
 #: templates/management/cases/questions_list.html:48
 #: templates/management/memorandums/list.html:129
 #: templates/management/results/dashboard.html:133
@@ -1382,7 +1382,7 @@ msgstr "(шифр не присвоен)"
 msgid "Team"
 msgstr "Команда"
 
-#: apps/judges/forms.py:227 templates/management/memorandums/detail.html:58
+#: apps/judges/forms.py:242 templates/management/memorandums/detail.html:58
 #: templates/management/teams/detail.html:156
 #: templates/management/teams/detail.html:268
 #: templates/management/teams/list.html:53 templates/teams/team_form.html:42
@@ -1458,132 +1458,158 @@ msgstr "Выберите: проверить или отклонить."
 msgid "Document verification status updated."
 msgstr "Статус проверки документа обновлён."
 
-#: apps/judges/models.py:19 apps/results/models.py:16 apps/teams/models.py:20
+#: apps/judges/models.py:20 apps/results/models.py:16 apps/teams/models.py:20
 #: apps/teams/models.py:148 templates/management/results/dashboard.html:74
 msgid "Approved"
 msgstr "Утверждён"
 
-#: apps/judges/models.py:21
+#: apps/judges/models.py:22
 msgid "Suspended"
 msgstr "Отстранён"
 
-#: apps/judges/models.py:32
+#: apps/judges/models.py:33
 msgid "organization"
 msgstr "Организация"
 
-#: apps/judges/models.py:33 apps/teams/models.py:135
+#: apps/judges/models.py:34 apps/teams/models.py:135
 msgid "position"
 msgstr "Должность"
 
-#: apps/judges/models.py:34
+#: apps/judges/models.py:35
 msgid "country"
 msgstr "Страна"
 
-#: apps/judges/models.py:36
+#: apps/judges/models.py:37
 msgid "years of experience"
 msgstr "Стаж работы (лет)"
 
-#: apps/judges/models.py:38
+#: apps/judges/models.py:39
 msgid "biography"
 msgstr "Биография"
 
-#: apps/judges/models.py:39
+#: apps/judges/models.py:40
 msgid "languages"
 msgstr "Языки"
 
-#: apps/judges/models.py:63
+#: apps/judges/models.py:64
 msgid "Digital / IT Law"
 msgstr "Цифровое / IT-право"
 
-#: apps/judges/models.py:64
+#: apps/judges/models.py:65
 msgid "International Law"
 msgstr "Международное право"
 
-#: apps/judges/models.py:65
+#: apps/judges/models.py:66
 msgid "Arbitration"
 msgstr "Арбитраж"
 
-#: apps/judges/models.py:66
+#: apps/judges/models.py:67
 msgid "Data Protection & Privacy"
 msgstr "Защита данных и приватность"
 
-#: apps/judges/models.py:67
+#: apps/judges/models.py:68
 msgid "Intellectual Property"
 msgstr "Интеллектуальная собственность"
 
-#: apps/judges/models.py:68
+#: apps/judges/models.py:69
 msgid "Commercial Law"
 msgstr "Коммерческое право"
 
-#: apps/judges/models.py:74
+#: apps/judges/models.py:75
 msgid "expertise area"
 msgstr "Область специализации"
 
-#: apps/judges/models.py:75 apps/judges/models.py:129
+#: apps/judges/models.py:76 apps/judges/models.py:130
 #: apps/oral_rounds/forms.py:88 apps/oral_rounds/models.py:70
 msgid "note"
 msgstr "Примечание"
 
-#: apps/judges/models.py:81
+#: apps/judges/models.py:82
 msgid "judge expertises"
 msgstr "специализации судей"
 
-#: apps/judges/models.py:91
+#: apps/judges/models.py:92
 msgid "CV / Resume"
 msgstr "CV / Резюме"
 
-#: apps/judges/models.py:92
+#: apps/judges/models.py:93
 msgid "Diploma"
 msgstr "Диплом"
 
-#: apps/judges/models.py:93 templates/certificates/verify.html:22
+#: apps/judges/models.py:94 templates/certificates/verify.html:22
 msgid "Certificate"
 msgstr "Сертификат"
 
-#: apps/judges/models.py:97 apps/memorandums/models.py:73
+#: apps/judges/models.py:98 apps/memorandums/models.py:73
 #: templates/judges/dashboard.html:58
 msgid "Pending"
 msgstr "На рассмотрении"
 
-#: apps/judges/models.py:98
+#: apps/judges/models.py:99
 msgid "Verified"
 msgstr "Проверено"
 
-#: apps/judges/models.py:103
+#: apps/judges/models.py:104
 msgid "document type"
 msgstr "Тип документа"
 
-#: apps/judges/models.py:128
+#: apps/judges/models.py:129
 msgid "available"
 msgstr "Доступен"
 
-#: apps/judges/models.py:133
+#: apps/judges/models.py:134
 msgid "judge availability"
 msgstr "график доступности судьи"
 
-#: apps/judges/models.py:140
+#: apps/judges/models.py:141
 msgid "Season-wide"
 msgstr "На весь сезон"
 
-#: apps/judges/models.py:141
+#: apps/judges/models.py:142
 msgid "Specific Team"
 msgstr "Конкретная команда"
 
-#: apps/judges/models.py:142
+#: apps/judges/models.py:143
 msgid "Specific Institution"
 msgstr "Конкретный вуз"
 
-#: apps/judges/models.py:157
+#: apps/judges/models.py:158
 msgid "declaration type"
 msgstr "Тип декларации"
 
-#: apps/judges/models.py:162
+#: apps/judges/models.py:163
 msgid "conflict of interest exists"
 msgstr "Имеется конфликт интересов"
 
-#: apps/judges/models.py:163
+#: apps/judges/models.py:164
 msgid "details"
 msgstr "Подробности"
+
+#: apps/judges/models.py:187
+msgid "Choose the team this declaration is about."
+msgstr "Выберите команду, к которой относится эта декларация."
+
+#: apps/judges/models.py:189
+msgid "Leave this empty for a team declaration."
+msgstr "Для декларации по команде это поле остаётся пустым."
+
+#: apps/judges/models.py:192
+msgid "Choose the institution this declaration is about."
+msgstr "Выберите вуз, к которому относится эта декларация."
+
+#: apps/judges/models.py:194
+msgid "Leave this empty for an institution declaration."
+msgstr "Для декларации по вузу это поле остаётся пустым."
+
+#: apps/judges/models.py:201
+msgid ""
+"A season-wide declaration cannot carry a conflict. Name the team or the "
+"institution instead."
+msgstr "Декларация по сезону не может нести конфликт. Укажите команду или вуз."
+
+#: apps/judges/models.py:205 apps/judges/models.py:207
+msgid "Leave this empty for a season-wide declaration."
+msgstr "Для декларации по сезону это поле остаётся пустым."
 
 #: apps/judges/services.py:79 apps/teams/services.py:139
 #, python-format
@@ -2475,11 +2501,11 @@ msgstr ""
 "Подтверждаю, что команда и её участники дают согласие на обработку своих "
 "персональных данных в целях настоящего конкурса."
 
-#: apps/teams/forms.py:195
+#: apps/teams/forms.py:199
 msgid "Proof of student status. PDF/DOC/DOCX."
 msgstr "Документ, подтверждающий статус студента. PDF/DOC/DOCX."
 
-#: apps/teams/forms.py:197
+#: apps/teams/forms.py:201
 msgid "Certified translation, for foreign-language documents."
 msgstr "Заверенный перевод — для документов на иностранном языке."
 
@@ -3161,17 +3187,17 @@ msgstr "Вы ещё не подавали апелляций."
 msgid "Back to dashboard"
 msgstr "Вернуться в панель управления"
 
-#: templates/base.html:22
+#: templates/base.html:25
 msgid "My cabinet"
 msgstr "Мой кабинет"
 
-#: templates/base.html:26 templates/base.html:62
+#: templates/base.html:29 templates/base.html:65
 #: templates/management/base.html:53 templates/notifications/list.html:4
 #: templates/notifications/list.html:9
 msgid "Notifications"
 msgstr "Уведомления"
 
-#: templates/base.html:68 templates/management/accounts/detail.html:4
+#: templates/base.html:71 templates/management/accounts/detail.html:4
 #: templates/management/accounts/list.html:4
 #: templates/management/accounts/password_result.html:4
 #: templates/management/appeals/detail.html:4
@@ -3232,33 +3258,33 @@ msgstr "Уведомления"
 msgid "Management"
 msgstr "Управление"
 
-#: templates/base.html:77 templates/management/base.html:81
+#: templates/base.html:80 templates/management/base.html:81
 msgid "Log out"
 msgstr "Выход"
 
-#: templates/base.html:84
+#: templates/base.html:87
 msgid "Log in"
 msgstr "Вход"
 
-#: templates/base.html:89
+#: templates/base.html:92
 msgid "Open main menu"
 msgstr "Открыть главное меню"
 
-#: templates/base.html:96 templates/public/about.html:11
+#: templates/base.html:99 templates/public/about.html:11
 msgid "About"
 msgstr "О конкурсе"
 
-#: templates/base.html:97
+#: templates/base.html:100
 msgid "Case"
 msgstr "Фабула"
 
-#: templates/base.html:98 templates/cases/clarifications.html:4
+#: templates/base.html:101 templates/cases/clarifications.html:4
 #: templates/management/cases/batch_list.html:26
 #: templates/management/includes/sidebar.html:102
 msgid "Clarifications"
 msgstr "Разъяснения"
 
-#: templates/base.html:99 templates/content/news_list.html:4
+#: templates/base.html:102 templates/content/news_list.html:4
 #: templates/content/news_list.html:8
 #: templates/management/content/news_form.html:7
 #: templates/management/content/news_list.html:4
@@ -3267,7 +3293,7 @@ msgstr "Разъяснения"
 msgid "News"
 msgstr "Новости"
 
-#: templates/base.html:100 templates/management/includes/sidebar.html:136
+#: templates/base.html:103 templates/management/includes/sidebar.html:136
 #: templates/management/results/dashboard.html:4
 #: templates/management/results/dashboard.html:7
 #: templates/results/public.html:4 templates/results/public.html:8
@@ -3275,13 +3301,13 @@ msgstr "Новости"
 msgid "Results"
 msgstr "Результаты"
 
-#: templates/base.html:101 templates/content/news_detail.html:39
+#: templates/base.html:104 templates/content/news_detail.html:39
 #: templates/public/about.html:55 templates/public/calendar.html:4
 #: templates/public/calendar.html:11
 msgid "Calendar"
 msgstr "Календарь"
 
-#: templates/base.html:102 templates/judges/dashboard.html:116
+#: templates/base.html:105 templates/judges/dashboard.html:116
 #: templates/judges/documents_list.html:4
 #: templates/management/content/documents_form.html:7
 #: templates/management/content/documents_list.html:4
@@ -3296,7 +3322,7 @@ msgstr "Календарь"
 msgid "Documents"
 msgstr "Документы"
 
-#: templates/base.html:103 templates/content/opportunities.html:4
+#: templates/base.html:106 templates/content/opportunities.html:4
 #: templates/content/opportunities.html:8
 #: templates/management/content/opportunities_form.html:7
 #: templates/management/content/opportunities_list.html:4
@@ -3305,15 +3331,15 @@ msgstr "Документы"
 msgid "Opportunities"
 msgstr "Возможности"
 
-#: templates/base.html:105 templates/base.html:139
+#: templates/base.html:108 templates/base.html:142
 msgid "FAQ"
 msgstr "Вопросы"
 
-#: templates/base.html:138 templates/public/contact.html:111
+#: templates/base.html:141 templates/public/contact.html:111
 msgid "Rules"
 msgstr "Правила"
 
-#: templates/base.html:141
+#: templates/base.html:144
 msgid "Verify a certificate"
 msgstr "Проверить сертификат"
 

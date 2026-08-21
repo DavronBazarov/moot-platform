@@ -350,3 +350,103 @@ def test_the_default_is_only_a_suggestion(client, judge):
     )
 
     assert JudgeProfile.objects.get(user__phone=JUDGE_PHONE).country == ""
+
+
+# -- A declaration must name what it protects ---------------------------------
+#
+# `has_conflict_with_team()` matches on `team` or `institution`. A declaration
+# carrying neither is invisible to the assignment algorithm, so the form used to
+# accept a conflict that stopped nothing — and nobody was told.
+
+
+@pytest.fixture
+def approved_team(season):
+    rep = User.objects.create_user(phone="+998900000055", password=PASSWORD, role=Roles.TEAM)
+    return Team.objects.create(
+        season=season,
+        name="Named Team",
+        representative_user=rep,
+        status=TeamStatus.APPROVED,
+        anonymous_code="IDL-2026-B0002",
+    )
+
+
+def declaration_payload(**overrides) -> dict:
+    payload = {
+        "declaration_type": "institution",
+        "team": "",
+        "institution": "",
+        "has_conflict": "on",
+        "details": "I teach there.",
+    }
+    payload.update(overrides)
+    return payload
+
+
+def test_a_team_declaration_without_a_team_is_rejected(client, season, judge):
+    response = client.post(
+        reverse("judges:conflicts"), declaration_payload(declaration_type="team")
+    )
+
+    assert response.status_code == 200
+    assert "team" in response.context["form"].errors
+    assert not ConflictDeclaration.objects.exists()
+
+
+def test_an_institution_declaration_without_an_institution_is_rejected(client, season, judge):
+    response = client.post(reverse("judges:conflicts"), declaration_payload())
+
+    assert response.status_code == 200
+    assert "institution" in response.context["form"].errors
+    assert not ConflictDeclaration.objects.exists()
+
+
+def test_a_season_wide_declaration_cannot_carry_a_conflict(client, season, judge):
+    """It names nobody, so it would block nobody — silently."""
+    response = client.post(
+        reverse("judges:conflicts"), declaration_payload(declaration_type="season")
+    )
+
+    assert response.status_code == 200
+    assert "has_conflict" in response.context["form"].errors
+
+
+def test_a_season_wide_declaration_of_no_conflict_is_accepted(client, season, judge):
+    response = client.post(
+        reverse("judges:conflicts"),
+        declaration_payload(declaration_type="season", has_conflict=""),
+    )
+
+    assert response.status_code == 302
+    assert ConflictDeclaration.objects.count() == 1
+
+
+def test_a_declaration_that_names_a_team_is_accepted(client, season, judge, approved_team):
+    response = client.post(
+        reverse("judges:conflicts"),
+        declaration_payload(declaration_type="team", team=str(approved_team.pk)),
+    )
+
+    assert response.status_code == 302
+    assert ConflictDeclaration.objects.get().team == approved_team
+
+
+def test_the_team_list_is_ordered_by_code_not_by_registration(client, season, judge):
+    """Codes are random because order is information; the list must not give it back."""
+    codes = ["IDL-2026-Z9999", "IDL-2026-A0001", "IDL-2026-M5000"]
+    for index, code in enumerate(codes):
+        rep = User.objects.create_user(
+            phone=f"+99890000{index:04d}", password=PASSWORD, role=Roles.TEAM
+        )
+        Team.objects.create(
+            season=season,
+            name=f"Team {index}",
+            representative_user=rep,
+            status=TeamStatus.APPROVED,
+            anonymous_code=code,
+        )
+
+    response = client.get(reverse("judges:conflicts"))
+
+    listed = [str(team.anonymous_code) for team in response.context["form"].fields["team"].queryset]
+    assert listed == sorted(codes)

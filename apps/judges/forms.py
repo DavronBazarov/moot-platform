@@ -220,8 +220,14 @@ class ConflictDeclarationForm(ModelForm):
 
     def __init__(self, *args: Any, season: Any = None, **kwargs: Any) -> None:
         super().__init__(*args, **kwargs)
+        # Shifr bo'yicha saralanadi, `Team` ning odatdagi `-created_at` tartibi
+        # bo'yicha emas: shifr ataylab tasodifiy, chunki tartib ham ma'lumot —
+        # ro'yxatdan o'tish ketma-ketligi bilan chiqarilsa, o'sha ma'lumot
+        # qaytib kelardi.
         team_queryset = (
-            Team.objects.filter(season=season, status=TeamStatus.APPROVED)
+            Team.objects.filter(season=season, status=TeamStatus.APPROVED).order_by(
+                "anonymous_code"
+            )
             if season is not None
             else Team.objects.none()
         )
