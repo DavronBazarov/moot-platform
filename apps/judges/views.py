@@ -121,11 +121,15 @@ def _build_checklist(profile: JudgeProfile) -> list[dict[str, Any]]:
     profile_filled = bool(
         profile.organization and profile.country and profile.years_of_experience is not None
     )
+    # Bandlar VAZIFA sifatida yoziladi ("Profilni to'ldirish"), tugallangan ish
+    # sifatida emas ("Profil to'ldirildi"): yonidagi nishon allaqachon
+    # "Bajarildi" yoki "Kutilmoqda" deb turadi, sarlavha ham o'tgan zamonda
+    # yozilsa bajarilmagan band bajarilgandek o'qiladi.
     return [
-        {"label": _("Profile completed"), "done": profile_filled},
-        {"label": _("At least one expertise area"), "done": profile.expertises.exists()},
-        {"label": _("At least one document uploaded"), "done": profile.documents.exists()},
-        {"label": _("Application submitted"), "done": profile.status != JudgeStatus.DRAFT},
+        {"label": _("Fill in the profile"), "done": profile_filled},
+        {"label": _("Add at least one expertise area"), "done": profile.expertises.exists()},
+        {"label": _("Upload at least one document"), "done": profile.documents.exists()},
+        {"label": _("Submit application"), "done": profile.status != JudgeStatus.DRAFT},
     ]
 
 

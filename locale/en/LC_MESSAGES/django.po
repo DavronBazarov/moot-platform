@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 18:34+0500\n"
+"POT-Creation-Date: 2026-08-24 11:19+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: English\n"
@@ -326,8 +326,8 @@ msgstr ""
 #: apps/appeals/views.py:65 apps/appeals/views.py:96 apps/cases/views.py:114
 #: apps/memorandums/views.py:91 apps/memorandums/views.py:163
 #: apps/memorandums/views.py:239 apps/memorandums/views.py:274
-#: apps/teams/views.py:221 apps/teams/views.py:256 apps/teams/views.py:284
-#: apps/teams/views.py:376
+#: apps/teams/views.py:223 apps/teams/views.py:258 apps/teams/views.py:286
+#: apps/teams/views.py:378
 msgid "Create your team application first."
 msgstr ""
 
@@ -1617,79 +1617,80 @@ msgstr ""
 msgid "Your account has been created."
 msgstr ""
 
-#: apps/judges/views.py:125
-msgid "Profile completed"
+#: apps/judges/views.py:129
+msgid "Fill in the profile"
 msgstr ""
 
-#: apps/judges/views.py:126
-msgid "At least one expertise area"
+#: apps/judges/views.py:130
+msgid "Add at least one expertise area"
 msgstr ""
 
-#: apps/judges/views.py:127
-msgid "At least one document uploaded"
+#: apps/judges/views.py:131
+msgid "Upload at least one document"
 msgstr ""
 
-#: apps/judges/views.py:128 apps/teams/views.py:139 apps/teams/views.py:431
-msgid "Application submitted"
+#: apps/judges/views.py:132 apps/teams/views.py:141
+#: templates/judges/dashboard.html:68 templates/teams/dashboard.html:122
+msgid "Submit application"
 msgstr ""
 
-#: apps/judges/views.py:180
+#: apps/judges/views.py:184
 msgid "Your profile can no longer be edited."
 msgstr ""
 
-#: apps/judges/views.py:185
+#: apps/judges/views.py:189
 msgid "Profile saved."
 msgstr ""
 
-#: apps/judges/views.py:218 apps/judges/views.py:252
+#: apps/judges/views.py:222 apps/judges/views.py:256
 msgid "Expertise areas cannot be edited right now."
 msgstr ""
 
-#: apps/judges/views.py:228
+#: apps/judges/views.py:232
 msgid "This expertise area has already been added."
 msgstr ""
 
-#: apps/judges/views.py:230
+#: apps/judges/views.py:234
 msgid "Expertise added."
 msgstr ""
 
-#: apps/judges/views.py:256
+#: apps/judges/views.py:260
 msgid "Expertise removed."
 msgstr ""
 
-#: apps/judges/views.py:281 apps/judges/views.py:310
+#: apps/judges/views.py:285 apps/judges/views.py:314
 msgid "Documents cannot be edited right now."
 msgstr ""
 
-#: apps/judges/views.py:288
+#: apps/judges/views.py:292
 msgid "Document uploaded."
 msgstr ""
 
-#: apps/judges/views.py:314
+#: apps/judges/views.py:318
 msgid "Document removed."
 msgstr ""
 
-#: apps/judges/views.py:338
+#: apps/judges/views.py:342
 msgid "Availability added."
 msgstr ""
 
-#: apps/judges/views.py:360
+#: apps/judges/views.py:364
 msgid "Availability removed."
 msgstr ""
 
-#: apps/judges/views.py:385
+#: apps/judges/views.py:389
 msgid "Application submitted."
 msgstr ""
 
-#: apps/judges/views.py:412
+#: apps/judges/views.py:416
 msgid "No active season is configured right now."
 msgstr ""
 
-#: apps/judges/views.py:420
+#: apps/judges/views.py:424
 msgid "Declaration created."
 msgstr ""
 
-#: apps/judges/views.py:450
+#: apps/judges/views.py:454
 msgid "Declaration confirmed."
 msgstr ""
 
@@ -2702,76 +2703,80 @@ msgstr ""
 msgid "Your account has been created. Complete your team application here."
 msgstr ""
 
-#: apps/teams/views.py:130
-msgid "Team info completed"
+#: apps/teams/views.py:132
+msgid "Fill in the team info"
 msgstr ""
 
-#: apps/teams/views.py:134
+#: apps/teams/views.py:136
 #, python-format
 msgid "Members (%(min)s–%(max)s)"
 msgstr ""
 
-#: apps/teams/views.py:137
-msgid "Coach added"
+#: apps/teams/views.py:139
+msgid "Add a coach"
 msgstr ""
 
-#: apps/teams/views.py:138
-msgid "Member documents uploaded"
+#: apps/teams/views.py:140
+msgid "Upload member documents"
 msgstr ""
 
-#: apps/teams/views.py:181 apps/teams/views.py:201
+#: apps/teams/views.py:183 apps/teams/views.py:203
 msgid "You already have a team application for this season."
 msgstr ""
 
-#: apps/teams/views.py:193
+#: apps/teams/views.py:195
 msgid "No active season is open for registration right now."
 msgstr ""
 
-#: apps/teams/views.py:203
+#: apps/teams/views.py:205
 msgid "Application created. Add your team members next."
 msgstr ""
 
-#: apps/teams/views.py:224
+#: apps/teams/views.py:226
 msgid "This application can no longer be edited."
 msgstr ""
 
-#: apps/teams/views.py:237
+#: apps/teams/views.py:239
 msgid "Application updated."
 msgstr ""
 
-#: apps/teams/views.py:287 apps/teams/views.py:323 apps/teams/views.py:352
+#: apps/teams/views.py:289 apps/teams/views.py:325 apps/teams/views.py:354
 msgid "Members cannot be edited right now."
 msgstr ""
 
-#: apps/teams/views.py:300
+#: apps/teams/views.py:302
 msgid "Member added."
 msgstr ""
 
-#: apps/teams/views.py:321 apps/teams/views.py:350 apps/teams/views.py:424
+#: apps/teams/views.py:323 apps/teams/views.py:352 apps/teams/views.py:426
 msgid "No team application found."
 msgstr ""
 
-#: apps/teams/views.py:339
+#: apps/teams/views.py:341
 msgid "Member updated."
 msgstr ""
 
-#: apps/teams/views.py:357
+#: apps/teams/views.py:359
 msgid "Member removed."
 msgstr ""
 
-#: apps/teams/views.py:388
+#: apps/teams/views.py:390
 msgid "The coach cannot be edited right now."
 msgstr ""
 
-#: apps/teams/views.py:396
+#: apps/teams/views.py:398
 msgid "Coach saved."
 msgstr ""
 
-#: apps/teams/views.py:450 apps/teams/views.py:475
+#: apps/teams/views.py:433
+msgid "Application submitted"
+msgstr ""
+
+#: apps/teams/views.py:452 apps/teams/views.py:477
 msgid "Change requests are only available for approved teams."
 msgstr ""
 
-#: apps/teams/views.py:488
+#: apps/teams/views.py:490
 msgid "Change request submitted."
 msgstr ""
 
@@ -3945,10 +3950,6 @@ msgstr ""
 
 #: templates/judges/dashboard.html:41 templates/teams/dashboard.html:97
 msgid "Application progress"
-msgstr ""
-
-#: templates/judges/dashboard.html:68 templates/teams/dashboard.html:122
-msgid "Submit application"
 msgstr ""
 
 #: templates/judges/dashboard.html:76 templates/management/dashboard.html:72

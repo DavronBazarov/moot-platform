@@ -125,18 +125,20 @@ def _build_checklist(team: Team, active_members: list[TeamMember]) -> list[dict[
     member_count = len(active_members)
     has_coach = hasattr(team, "coach")
     docs_ok = member_count > 0 and all(m.student_document for m in active_members)
+    # Bandlar VAZIFA sifatida yoziladi, tugallangan ish sifatida emas — sabab
+    # `apps/judges/views.py` dagi `_build_checklist` izohida.
     return [
         {
-            "label": _("Team info completed"),
+            "label": _("Fill in the team info"),
             "done": bool(team.institution_id and team.name),
         },
         {
             "label": _("Members (%(min)s–%(max)s)") % {"min": MIN_MEMBERS, "max": MAX_MEMBERS},
             "done": MIN_MEMBERS <= member_count <= MAX_MEMBERS,
         },
-        {"label": _("Coach added"), "done": has_coach},
-        {"label": _("Member documents uploaded"), "done": docs_ok},
-        {"label": _("Application submitted"), "done": team.status != TeamStatus.DRAFT},
+        {"label": _("Add a coach"), "done": has_coach},
+        {"label": _("Upload member documents"), "done": docs_ok},
+        {"label": _("Submit application"), "done": team.status != TeamStatus.DRAFT},
     ]
 
 

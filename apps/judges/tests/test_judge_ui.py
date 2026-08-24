@@ -12,6 +12,7 @@ import pytest
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
+from django.utils import translation
 
 from apps.accounts.models import Roles, User
 from apps.competitions.models import SeasonStatus
@@ -24,6 +25,7 @@ from apps.judges.models import (
     JudgeProfile,
     JudgeStatus,
 )
+from apps.judges.views import _build_checklist
 from apps.notifications.models import Notification
 from apps.teams.models import Team, TeamStatus
 
@@ -450,3 +452,38 @@ def test_the_team_list_is_ordered_by_code_not_by_registration(client, season, ju
 
     listed = [str(team.anonymous_code) for team in response.context["form"].fields["team"].queryset]
     assert listed == sorted(codes)
+
+
+# -- Ariza qadamlari ro'yxati ------------------------------------------------------
+
+
+def test_the_checklist_names_tasks_and_never_claims_they_are_done(judge):
+    """Band nomi VAZIFA bo'lishi kerak, bajarilgan ish emas.
+
+    "Ariza topshirildi" deb yozilgan band, yonida "Kutilmoqda" nishoni turgan
+    bo'lsa ham, topshirilgandek o'qiladi — jonli sinovda foydalanuvchi aynan
+    shunga ishondi. Holat `done` da turadi, nomda emas, shuning uchun nom
+    ikki holatda ham bir xil bo'lishi shart.
+    """
+    profile = JudgeProfile.objects.get(user=judge)
+
+    with translation.override("en"):
+        pending = [str(item["label"]) for item in _build_checklist(profile)]
+        assert not any(item["done"] for item in _build_checklist(profile))
+
+    assert pending == [
+        "Fill in the profile",
+        "Add at least one expertise area",
+        "Upload at least one document",
+        "Submit application",
+    ]
+
+    profile.organization = "Tashkent State University of Law"
+    profile.country = "Uzbekistan"
+    profile.years_of_experience = 7
+    profile.status = JudgeStatus.SUBMITTED
+    profile.save()
+    add_document(profile)
+
+    with translation.override("en"):
+        assert [str(item["label"]) for item in _build_checklist(profile)] == pending

@@ -10,6 +10,7 @@ pytest-django's `urls` marker, pointing at this module itself.
 import pytest
 from django.core.cache import cache
 from django.urls import reverse
+from django.utils import translation
 
 from apps.accounts.models import Roles, User
 from apps.competitions.models import SeasonStatus
@@ -17,6 +18,7 @@ from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.notifications.models import Notification
 from apps.teams.models import Coach, Team, TeamMember, TeamStatus
+from apps.teams.views import _build_checklist
 
 pytestmark = [
     pytest.mark.django_db,
@@ -481,3 +483,32 @@ def test_editing_keeps_the_country_the_institution_already_has(client, season, r
     response = client.get(reverse("teams:edit"))
 
     assert response.context["form"]["country"].value() == "Kazakhstan"
+
+
+def test_the_checklist_names_tasks_and_never_claims_they_are_done(season, rep_user):
+    """Sabab `apps/judges/tests/test_judge_ui.py` dagi bir xil nomli testda."""
+    institution = Institution.objects.create(name="Bukhara State University")
+    team = Team.objects.create(
+        season=season,
+        representative_user=rep_user,
+        institution=institution,
+        name="Oxus Advocates",
+    )
+
+    with translation.override("en"):
+        labels = [str(item["label"]) for item in _build_checklist(team, [])]
+
+    assert labels == [
+        "Fill in the team info",
+        "Members (2\u20134)",
+        "Add a coach",
+        "Upload member documents",
+        "Submit application",
+    ]
+
+    team.status = TeamStatus.SUBMITTED
+    team.save()
+    Coach.objects.create(team=team, first_name="Nodira", last_name="Karimova")
+
+    with translation.override("en"):
+        assert [str(item["label"]) for item in _build_checklist(team, [])] == labels

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-21 18:34+0500\n"
+"POT-Creation-Date: 2026-08-24 11:19+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Uzbek\n"
@@ -330,8 +330,8 @@ msgstr "Sabab ko'rsatilishi shart."
 #: apps/appeals/views.py:65 apps/appeals/views.py:96 apps/cases/views.py:114
 #: apps/memorandums/views.py:91 apps/memorandums/views.py:163
 #: apps/memorandums/views.py:239 apps/memorandums/views.py:274
-#: apps/teams/views.py:221 apps/teams/views.py:256 apps/teams/views.py:284
-#: apps/teams/views.py:376
+#: apps/teams/views.py:223 apps/teams/views.py:258 apps/teams/views.py:286
+#: apps/teams/views.py:378
 msgid "Create your team application first."
 msgstr "Avval jamoa arizasini yarating."
 
@@ -1603,8 +1603,9 @@ msgstr "OTM bo'yicha deklaratsiyada bu maydon bo'sh qoladi."
 msgid ""
 "A season-wide declaration cannot carry a conflict. Name the team or the "
 "institution instead."
-msgstr "Mavsum bo'yicha deklaratsiyaga to'qnashuv belgisi qo'yilmaydi. Jamoani "
-"yoki OTMni ko'rsating."
+msgstr ""
+"Mavsum bo'yicha deklaratsiyaga to'qnashuv belgisi qo'yilmaydi. Jamoani yoki "
+"OTMni ko'rsating."
 
 #: apps/judges/models.py:205 apps/judges/models.py:207
 msgid "Leave this empty for a season-wide declaration."
@@ -1631,79 +1632,80 @@ msgstr "Hisobingiz yaratildi. Hakam anketasini shu yerda to'ldiring."
 msgid "Your account has been created."
 msgstr "Hisobingiz yaratildi."
 
-#: apps/judges/views.py:125
-msgid "Profile completed"
-msgstr "Profil to'ldirildi"
+#: apps/judges/views.py:129
+msgid "Fill in the profile"
+msgstr "Profilni to'ldirish"
 
-#: apps/judges/views.py:126
-msgid "At least one expertise area"
-msgstr "Kamida bitta mutaxassislik yo'nalishi"
+#: apps/judges/views.py:130
+msgid "Add at least one expertise area"
+msgstr "Kamida bitta mutaxassislik yo'nalishini qo'shish"
 
-#: apps/judges/views.py:127
-msgid "At least one document uploaded"
-msgstr "Kamida bitta hujjat yuklandi"
+#: apps/judges/views.py:131
+msgid "Upload at least one document"
+msgstr "Kamida bitta hujjat yuklash"
 
-#: apps/judges/views.py:128 apps/teams/views.py:139 apps/teams/views.py:431
-msgid "Application submitted"
-msgstr "Ariza topshirildi"
+#: apps/judges/views.py:132 apps/teams/views.py:141
+#: templates/judges/dashboard.html:68 templates/teams/dashboard.html:122
+msgid "Submit application"
+msgstr "Arizani topshirish"
 
-#: apps/judges/views.py:180
+#: apps/judges/views.py:184
 msgid "Your profile can no longer be edited."
 msgstr "Profilingizni endi tahrirlab bo'lmaydi."
 
-#: apps/judges/views.py:185
+#: apps/judges/views.py:189
 msgid "Profile saved."
 msgstr "Profil saqlandi."
 
-#: apps/judges/views.py:218 apps/judges/views.py:252
+#: apps/judges/views.py:222 apps/judges/views.py:256
 msgid "Expertise areas cannot be edited right now."
 msgstr "Hozir mutaxassislik yo'nalishlarini tahrirlab bo'lmaydi."
 
-#: apps/judges/views.py:228
+#: apps/judges/views.py:232
 msgid "This expertise area has already been added."
 msgstr "Bu mutaxassislik yo'nalishi allaqachon qo'shilgan."
 
-#: apps/judges/views.py:230
+#: apps/judges/views.py:234
 msgid "Expertise added."
 msgstr "Mutaxassislik qo'shildi."
 
-#: apps/judges/views.py:256
+#: apps/judges/views.py:260
 msgid "Expertise removed."
 msgstr "Mutaxassislik o'chirildi."
 
-#: apps/judges/views.py:281 apps/judges/views.py:310
+#: apps/judges/views.py:285 apps/judges/views.py:314
 msgid "Documents cannot be edited right now."
 msgstr "Hozir hujjatlarni tahrirlab bo'lmaydi."
 
-#: apps/judges/views.py:288
+#: apps/judges/views.py:292
 msgid "Document uploaded."
 msgstr "Hujjat yuklandi."
 
-#: apps/judges/views.py:314
+#: apps/judges/views.py:318
 msgid "Document removed."
 msgstr "Hujjat o'chirildi."
 
-#: apps/judges/views.py:338
+#: apps/judges/views.py:342
 msgid "Availability added."
 msgstr "Bandlik jadvali qo'shildi."
 
-#: apps/judges/views.py:360
+#: apps/judges/views.py:364
 msgid "Availability removed."
 msgstr "Bandlik jadvali o'chirildi."
 
-#: apps/judges/views.py:385
+#: apps/judges/views.py:389
 msgid "Application submitted."
 msgstr "Ariza topshirildi."
 
-#: apps/judges/views.py:412
+#: apps/judges/views.py:416
 msgid "No active season is configured right now."
 msgstr "Hozircha faol mavsum sozlanmagan."
 
-#: apps/judges/views.py:420
+#: apps/judges/views.py:424
 msgid "Declaration created."
 msgstr "Deklaratsiya yaratildi."
 
-#: apps/judges/views.py:450
+#: apps/judges/views.py:454
 msgid "Declaration confirmed."
 msgstr "Deklaratsiya tasdiqlandi."
 
@@ -2757,76 +2759,80 @@ msgstr "Shifrni o'zgartirish uchun sabab ko'rsatilishi shart."
 msgid "Your account has been created. Complete your team application here."
 msgstr "Hisobingiz yaratildi. Jamoa arizasini shu yerda to'ldiring."
 
-#: apps/teams/views.py:130
-msgid "Team info completed"
-msgstr "Jamoa ma'lumotlari to'ldirildi"
+#: apps/teams/views.py:132
+msgid "Fill in the team info"
+msgstr "Jamoa ma'lumotlarini to'ldirish"
 
-#: apps/teams/views.py:134
+#: apps/teams/views.py:136
 #, python-format
 msgid "Members (%(min)s–%(max)s)"
 msgstr "A'zolar (%(min)s–%(max)s)"
 
-#: apps/teams/views.py:137
-msgid "Coach added"
-msgstr "Murabbiy qo'shildi"
+#: apps/teams/views.py:139
+msgid "Add a coach"
+msgstr "Murabbiy qo'shish"
 
-#: apps/teams/views.py:138
-msgid "Member documents uploaded"
-msgstr "A'zolar hujjatlari yuklandi"
+#: apps/teams/views.py:140
+msgid "Upload member documents"
+msgstr "A'zolar hujjatlarini yuklash"
 
-#: apps/teams/views.py:181 apps/teams/views.py:201
+#: apps/teams/views.py:183 apps/teams/views.py:203
 msgid "You already have a team application for this season."
 msgstr "Ushbu mavsum uchun sizda allaqachon jamoa arizasi mavjud."
 
-#: apps/teams/views.py:193
+#: apps/teams/views.py:195
 msgid "No active season is open for registration right now."
 msgstr "Hozirda ro'yxatdan o'tish uchun ochiq faol mavsum yo'q."
 
-#: apps/teams/views.py:203
+#: apps/teams/views.py:205
 msgid "Application created. Add your team members next."
 msgstr "Ariza yaratildi. Endi jamoa a'zolarini qo'shing."
 
-#: apps/teams/views.py:224
+#: apps/teams/views.py:226
 msgid "This application can no longer be edited."
 msgstr "Ushbu arizani endi tahrirlab bo'lmaydi."
 
-#: apps/teams/views.py:237
+#: apps/teams/views.py:239
 msgid "Application updated."
 msgstr "Ariza yangilandi."
 
-#: apps/teams/views.py:287 apps/teams/views.py:323 apps/teams/views.py:352
+#: apps/teams/views.py:289 apps/teams/views.py:325 apps/teams/views.py:354
 msgid "Members cannot be edited right now."
 msgstr "Hozir a'zolarni tahrirlab bo'lmaydi."
 
-#: apps/teams/views.py:300
+#: apps/teams/views.py:302
 msgid "Member added."
 msgstr "A'zo qo'shildi."
 
-#: apps/teams/views.py:321 apps/teams/views.py:350 apps/teams/views.py:424
+#: apps/teams/views.py:323 apps/teams/views.py:352 apps/teams/views.py:426
 msgid "No team application found."
 msgstr "Jamoa arizasi topilmadi."
 
-#: apps/teams/views.py:339
+#: apps/teams/views.py:341
 msgid "Member updated."
 msgstr "A'zo ma'lumotlari yangilandi."
 
-#: apps/teams/views.py:357
+#: apps/teams/views.py:359
 msgid "Member removed."
 msgstr "A'zo o'chirildi."
 
-#: apps/teams/views.py:388
+#: apps/teams/views.py:390
 msgid "The coach cannot be edited right now."
 msgstr "Hozir murabbiy ma'lumotlarini tahrirlab bo'lmaydi."
 
-#: apps/teams/views.py:396
+#: apps/teams/views.py:398
 msgid "Coach saved."
 msgstr "Murabbiy saqlandi."
 
-#: apps/teams/views.py:450 apps/teams/views.py:475
+#: apps/teams/views.py:433
+msgid "Application submitted"
+msgstr "Ariza topshirildi"
+
+#: apps/teams/views.py:452 apps/teams/views.py:477
 msgid "Change requests are only available for approved teams."
 msgstr "O'zgartirish so'rovlari faqat tasdiqlangan jamoalar uchun mavjud."
 
-#: apps/teams/views.py:488
+#: apps/teams/views.py:490
 msgid "Change request submitted."
 msgstr "O'zgartirish so'rovi topshirildi."
 
@@ -4027,10 +4033,6 @@ msgstr "Rad etish sababi:"
 #: templates/judges/dashboard.html:41 templates/teams/dashboard.html:97
 msgid "Application progress"
 msgstr "Ariza jarayoni"
-
-#: templates/judges/dashboard.html:68 templates/teams/dashboard.html:122
-msgid "Submit application"
-msgstr "Arizani topshirish"
 
 #: templates/judges/dashboard.html:76 templates/management/dashboard.html:72
 #: templates/teams/dashboard.html:163
@@ -7185,6 +7187,21 @@ msgstr "Qoralamani saqlash"
 #: templates/written_evaluations/evaluate.html:164
 msgid "Back to assignments"
 msgstr "Topshiriqlarga qaytish"
+
+#~ msgid "Profile completed"
+#~ msgstr "Profil to'ldirildi"
+
+#~ msgid "At least one document uploaded"
+#~ msgstr "Kamida bitta hujjat yuklandi"
+
+#~ msgid "Team info completed"
+#~ msgstr "Jamoa ma'lumotlari to'ldirildi"
+
+#~ msgid "Coach added"
+#~ msgstr "Murabbiy qo'shildi"
+
+#~ msgid "Member documents uploaded"
+#~ msgstr "A'zolar hujjatlari yuklandi"
 
 #~ msgid "Verify your email"
 #~ msgstr "Elektron pochtangizni tasdiqlang"
