@@ -492,6 +492,7 @@ qo'lda to'ldirish yangi narsa ko'rsatmaydi — serverda:
 cd /home/dev1/moot-platform && docker compose exec -T web python manage.py shell -c "
 from apps.accounts.models import User, Roles
 from apps.judges.models import JudgeProfile, JudgeExpertise, JudgeDocument, ExpertiseArea, JudgeStatus
+from apps.judges.services import submit_application
 from django.core.files.base import ContentFile
 spec = [
     ('+998976001002', 'Kamola',  'Rasulova', 'Xalqaro huquq markazi', 'Uzbekistan',  8, ExpertiseArea.INTERNATIONAL_LAW),
@@ -508,13 +509,19 @@ for phone, first, last, org, country, years, area in spec:
     if not p.documents.exists():
         d = JudgeDocument(judge=p, document_type='cv')
         d.file.save(f'{last.lower()}-cv.pdf', ContentFile(pdf), save=True)
+    if p.status == JudgeStatus.DRAFT:
+        submit_application(p, actor=u)
     print(phone, p.status)
 "
 ```
 
-Keyin ularni ham tasdiqlaysiz (6-qism) — arizani topshirish uchun har biri
-bilan kirib **«Submit application»** bosing, yoki administrator ularni
-to'g'ridan-to'g'ri tasdiqlaydi.
+Buyruq ikkisining arizasini **topshirilgan** holatiga ham o'tkazadi —
+6-qismda ularni tasdiqlaysiz.
+
+**Diqqat:** administrator hakamni qoralamadan to'g'ridan-to'g'ri tasdiqlay
+**olmaydi**. Yo'l qat'iy: `qoralama → topshirilgan → ko'rib chiqilmoqda →
+tasdiqlangan`. Hakam o'zi topshirmasa administrator
+`draft → approved is not allowed` xatosini oladi.
 
 ---
 
