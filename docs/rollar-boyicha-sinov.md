@@ -460,7 +460,7 @@ ham. Qolgan bo'limlar esa topshirilgach qulflanadi.
 ```
 Declaration type   Specific Institution
 Team               (bo'sh qoldiring)
-Institution        Bukhara State University
+Institution        Samarkand State University
 Has conflict       ☑
 Details            Ushbu universitetda dars beraman.
 ```
@@ -470,6 +470,13 @@ Saqlagach ro'yxatda **«Confirm»** bosing.
 **Nimaga e'tibor bering:** «Team» ro'yxatida jamoalar **faqat shifr bilan**
 chiqadi — nom yo'q. Hakam konflikt e'lon qilayotganda ham jamoani nomidan
 tanimaydi. OTM nomi esa ochiq — u maxfiy emas.
+
+**Diqqat — nega o'z OTMingiz emas:** deklaratsiya haqiqatda ishlaydi.
+Bu yerda «Bukhara State University» ni tanlasangiz, Bahodir Oxus Advocates
+memorandumini ham, uning og'zaki raundini ham olmaydi. Sizda esa jami
+3 hakam, bitta raundga esa aynan 3 tasi kerak — 10.3 qadam
+`Only 2 eligible judges found, 3 required` xatosi bilan to'xtaydi. Shuning
+uchun 2027 mavsumida jamoasi bo'lmagan OTM tanlanadi.
 
 ### 5.7 Topshirish
 
@@ -524,8 +531,8 @@ ko'ring.
 **Manzil:** `http://localhost:8350/management/judges/conflicts/`
 
 Bu yerda barcha hakamlarning konflikt deklaratsiyalari bir joyda ko'rinadi.
-Bahodir Ismoilovning «Bukhara State University» konflikti shu yerda turibdi —
-biriktirish algoritmi uni hisobga oladi.
+Bahodir Ismoilovning «Samarkand State University» konflikti shu yerda
+turibdi — biriktirish algoritmi uni hisobga oladi.
 
 ---
 
@@ -639,9 +646,16 @@ Sahifa tepasidagi **«Assign judges»** tugmasini bosing. (Bu tugma, alohida
 sahifa emas — manzilini terib ochib bo'lmaydi.)
 
 **Nima bo'ladi:** har memorandumga **2 hakam** avtomatik biriktiriladi.
-Algoritm konfliktlarni va yuklama limitini hisobga oladi — Bahodir Ismoilov
-«Bukhara State University» bilan konflikt e'lon qilgani uchun sizning
-jamoangizning memorandumini **olmaydi**.
+Algoritm konfliktlarni va yuklama limitini hisobga oladi. Bahodir Ismoilov
+«Samarkand State University» bilan konflikt e'lon qilgan, o'sha OTMdan 2027
+mavsumda jamoa yo'q — shuning uchun u chetlatilmaydi va sizning
+memorandumingizni olishi mumkin.
+
+Chetlashni o'z ko'zingiz bilan ko'rmoqchi bo'lsangiz: Bahodirga
+«Bukhara State University» konfliktini ham qo'shib, biriktirishni qayta
+ishga tushiring — u ro'yxatdan chiqib ketadi. Lekin keyin o'sha
+deklaratsiyani o'chirib tashlang, aks holda og'zaki raundga hakam
+yetmaydi (10.3).
 
 **Manzil:** `http://localhost:8350/management/written-evaluations/`
 — biriktirmalar ro'yxati.
@@ -979,7 +993,7 @@ Murabbiy:
 ```
 Bahodir Ismoilov · TDYU · Axborot huquqi dotsenti · Uzbekistan · 11 yil
    Ekspertiza: Digital / IT Law, Data Protection & Privacy
-   Konflikt:   Bukhara State University (bor)
+   Konflikt:   Samarkand State University (bor)
 
 Kamola Rasulova · Xalqaro huquq markazi · Maslahatchi · Uzbekistan · 8 yil
    Ekspertiza: International Law
@@ -1012,6 +1026,8 @@ tekshirilgan:
 | Og'zaki bahoni qayta ochsa bo'ladi | Yozma uchun mumkin, **og'zaki uchun yo'q** |
 | Ro'yxat muddati o'tsa yopiladi | Yopilmaydi — faqat ogohlantiruvchi yozuv chiqadi |
 | Sun'iy intellekt deklaratsiyasi majburiy | Talab qilinmaydi |
+| Manfaatlar to'qnashuvi deklaratsiyasi majburiy | Talab qilinmaydi — arizani deklaratsiyasiz ham topshirasiz |
+| 3 hakam bor, raundga 3 kerak — yetadi | Bittasi konflikt e'lon qilsa yetmaydi: `Only 2 eligible judges found, 3 required` |
 
 ---
 
