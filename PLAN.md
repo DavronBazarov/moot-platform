@@ -196,6 +196,19 @@ surildi — ro'yxat unutilmasligi uchun shu yerda.
       oladi. Aynan shu farq kelishuvning eng aniq izi (28 va 17 — o'rtacha
       22.5, hech kim sezmaydi). Tashkilotchiga signal kerak. Ochiq savollar:
       necha ball farq shubhali hisoblansin va signal qayerda ko'rinsin.
+- [ ] **B4.** To'qnashuv deklaratsiyasi **ixtiyoriy**: `submit_application`
+      faqat hujjat talab qiladi, `approve_judge` esa hech narsa. Natijada
+      deklaratsiya bermagan hakamda "to'qnashuv yo'q" bilan "e'lon qilmagan"
+      bir xil ko'rinadi — hujjat esa aynan shu farq uchun kerak. Tasdiqlashdan
+      oldin kamida bitta deklaratsiya (hatto "Butun mavsum — to'qnashuv yo'q")
+      talab qilinsin.
+- [ ] **B5.** To'qnashuvlar tufayli hakam yetmasa administrator tiqilib
+      qoladi. Og'zaki raundda faqat avtomatik biriktirish
+      (`round-assign-judges`) va **o'chirish** (`round-judge-remove`) bor,
+      **qo'lda qo'shish yo'q**. `Only N eligible judges found, M required`
+      xatosidan chiqishning yagona yo'li — deklaratsiyani o'chirish, ya'ni
+      himoya qilmoqchi bo'lgan hujjatni yo'q qilish. Sababi yozib qoldiriladigan
+      qo'lda biriktirish kerak.
 
 ## Eslatmalar
 
