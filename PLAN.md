@@ -209,6 +209,14 @@ surildi — ro'yxat unutilmasligi uchun shu yerda.
       xatosidan chiqishning yagona yo'li — deklaratsiyani o'chirish, ya'ni
       himoya qilmoqchi bo'lgan hujjatni yo'q qilish. Sababi yozib qoldiriladigan
       qo'lda biriktirish kerak.
+- [ ] **B6.** Hakam "hujjat jamoani oshkor qiladi" belgisini qo'ysa, u
+      `anonymity_violation_flag` maydoniga va audit jurnaliga yoziladi —
+      **boshqa hech qayerga**. `/management/written-evaluations/` panelida
+      ko'rinmaydi, hech kimga xabar ketmaydi, baholash to'xtamaydi. Belgini
+      faqat `/django-admin/` dan filtr bilan topish mumkin. Anonimlik
+      buzilgani haqidagi eng ishonchli signal — hakamning o'zi aytgani —
+      hozir e'tibordan chetda qolib ketadi. Panelga ro'yxat va tashkilotchiga
+      xabar kerak.
 
 ## Eslatmalar
 
