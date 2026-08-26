@@ -19,7 +19,7 @@ from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import redirect, render
 from django.utils import timezone
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy as _lazy
+from django.utils.translation import gettext_lazy
 from django.views import View
 from django.views.generic import TemplateView
 
@@ -54,7 +54,7 @@ ANONYMITY_BADGE_CLASSES = {
 # FR-MEM-005: representatives never see the word "flagged" verbatim — organizers
 # review flagged files, so the copy reflects that instead of sounding punitive.
 ANONYMITY_LABELS = {
-    AnonymityStatus.FLAGGED: _lazy("Under review by organizers"),
+    AnonymityStatus.FLAGGED: gettext_lazy("Under review by organizers"),
 }
 SCAN_BADGE_CLASSES = {
     ScanStatus.PENDING: badge("gray"),
@@ -172,6 +172,9 @@ class UploadView(RepresentativeRequiredMixin, View):
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         form = MemorandumUploadForm(request.POST, request.FILES)
         if not form.is_valid():
+            messages.error(
+                request, _("Memorandum not uploaded — check the highlighted fields and try again.")
+            )
             return self._render(form)
         try:
             memorandum = services.get_or_create_memorandum(self.team, self.side)
@@ -183,6 +186,9 @@ class UploadView(RepresentativeRequiredMixin, View):
                 request=request,
             )
         except services.SubmissionClosed as exc:
+            messages.error(
+                request, _("Upload rejected — this memorandum can no longer be submitted.")
+            )
             return render(
                 request,
                 self.template_name,
@@ -197,11 +203,18 @@ class UploadView(RepresentativeRequiredMixin, View):
         except ValidationError as exc:
             for message in exc.messages:
                 form.add_error(None, message)
+            messages.error(
+                request, _("Memorandum not uploaded — the files did not pass validation.")
+            )
             return self._render(form)
         messages.success(
             request,
             _("%(side)s memorandum uploaded — version %(version)s.")
             % {"side": Side(self.side).label, "version": version.version_number},
+        )
+        messages.info(
+            request,
+            _("The uploaded files are being scanned — the result appears on this page shortly."),
         )
         return redirect("memorandums:overview")
 
@@ -287,6 +300,9 @@ class AIDeclarationView(RepresentativeRequiredMixin, View):
         declaration = getattr(memorandum, "ai_declaration", None)
         form = AIDeclarationForm(request.POST, request.FILES, instance=declaration)
         if not form.is_valid():
+            messages.error(
+                request, _("AI declaration not saved — check the highlighted fields and try again.")
+            )
             return self._render(form)
         declaration = form.save(commit=False)
         declaration.memorandum = memorandum

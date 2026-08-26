@@ -15,7 +15,7 @@ from django.contrib import messages
 from django.core.exceptions import ValidationError
 from django.http import Http404, HttpRequest, HttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils.translation import gettext as _gettext
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from django.views import View
 from django.views.generic import TemplateView
@@ -127,11 +127,19 @@ class EvaluationView(JudgeRequiredMixin, View):
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         if self.evaluation is not None and self.evaluation.is_submitted:
+            messages.warning(
+                request,
+                gettext(
+                    "This evaluation is already submitted and can no longer be changed. "
+                    "Ask the organizers to reopen it."
+                ),
+            )
             return self._render_readonly()
 
         action = request.POST.get("action")
         form = EvaluationForm(request.POST)
         if not form.is_valid():
+            messages.error(request, gettext("Evaluation not saved — check the highlighted fields."))
             return self._render_form(form)
 
         try:
@@ -151,7 +159,7 @@ class EvaluationView(JudgeRequiredMixin, View):
 
         messages.success(
             request,
-            _gettext("Evaluation submitted.") if action == "submit" else _gettext("Draft saved."),
+            gettext("Evaluation submitted.") if action == "submit" else gettext("Draft saved."),
         )
         return redirect("written_evaluations:evaluate", pk=self.assignment.pk)
 

@@ -54,6 +54,21 @@ STATUS_BADGE_CLASSES = {
 DEFAULT_BADGE_CLASS = badge("gray")
 
 
+def _report_form_errors(request: HttpRequest, form: Any, fallback: str) -> None:
+    """Surface a rejected form through `messages` (mirrors `apps.teams.views`).
+
+    Non-field errors carry the precise reason (end time before start time,
+    a declaration that names nobody, ...) so they are relayed verbatim; field
+    errors are already rendered next to their inputs, so those fall back to
+    `fallback`, which names what did not happen.
+    """
+    errors = form.non_field_errors()
+    for error in errors:
+        messages.error(request, error)
+    if not errors:
+        messages.error(request, fallback)
+
+
 # -- Public sign-up -----------------------------------------------------------
 
 
@@ -81,6 +96,14 @@ class JudgeSignupView(FormView):
         )
         messages.success(self.request, _("Your account has been created."))
         return redirect("judges:dashboard")
+
+    def form_invalid(self, form: JudgeSignupForm) -> HttpResponse:
+        _report_form_errors(
+            self.request,
+            form,
+            _("Your account was not created. Please correct the highlighted fields."),
+        )
+        return super().form_invalid(form)
 
 
 # -- Cabinet access control -----------------------------------------------------
@@ -188,6 +211,11 @@ class ProfileView(JudgeRequiredMixin, View):
             form.save()
             messages.success(request, _("Profile saved."))
             return redirect("judges:dashboard")
+        _report_form_errors(
+            request,
+            form,
+            _("The profile was not saved. Please correct the highlighted fields."),
+        )
         return self._render(form)
 
     def _render(self, form: JudgeProfileForm) -> HttpResponse:
@@ -230,9 +258,17 @@ class ExpertiseView(JudgeRequiredMixin, View):
                     expertise.save()
             except IntegrityError:  # uniq_judge_expertise — surfaced as a form error
                 form.add_error("area", _("This expertise area has already been added."))
+                messages.error(
+                    request, _("The expertise area was not added — it is already on your list.")
+                )
                 return self._render(form)
             messages.success(request, _("Expertise added."))
             return redirect("judges:expertise")
+        _report_form_errors(
+            request,
+            form,
+            _("The expertise area was not added. Please correct the highlighted fields."),
+        )
         return self._render(form)
 
     def _render(self, form: JudgeExpertiseForm) -> HttpResponse:
@@ -291,6 +327,11 @@ class DocumentsView(JudgeRequiredMixin, View):
             document.save()
             messages.success(request, _("Document uploaded."))
             return redirect("judges:documents")
+        _report_form_errors(
+            request,
+            form,
+            _("The document was not uploaded. Please correct the highlighted fields."),
+        )
         return self._render(form)
 
     def _render(self, form: JudgeDocumentForm) -> HttpResponse:
@@ -341,6 +382,11 @@ class AvailabilityView(JudgeRequiredMixin, View):
             availability.save()
             messages.success(request, _("Availability added."))
             return redirect("judges:availability")
+        _report_form_errors(
+            request,
+            form,
+            _("The availability window was not added. Please correct the highlighted fields."),
+        )
         return self._render(form)
 
     def _render(self, form: JudgeAvailabilityForm) -> HttpResponse:
@@ -423,6 +469,11 @@ class ConflictsView(JudgeRequiredMixin, View):
             declaration.save()
             messages.success(request, _("Declaration created."))
             return redirect("judges:conflicts")
+        _report_form_errors(
+            request,
+            form,
+            _("The declaration was not created. Please correct the highlighted fields."),
+        )
         return self._render(form)
 
     def _render(self, form: ConflictDeclarationForm) -> HttpResponse:

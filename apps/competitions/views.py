@@ -47,7 +47,18 @@ class SeasonCreateView(RoleRequiredMixin, CreateView):
 
     def form_valid(self, form: SeasonForm):
         self.object = create_season_with_defaults(**form.cleaned_data)
+        messages.success(self.request, _("Season created."))
+        if self.object.is_current:
+            # `Season.save()` boshqa mavsumlardan bayroqni oladi — bu jimgina
+            # bo'lmasligi kerak, chunki butun sayt shu mavsumga qarab ishlaydi.
+            messages.success(self.request, _("Season set as current."))
         return redirect(self.get_success_url())
+
+    def form_invalid(self, form: SeasonForm):
+        messages.error(
+            self.request, _("Could not create the season. Please correct the errors below.")
+        )
+        return super().form_invalid(form)
 
     def get_success_url(self) -> str:
         return reverse("competitions:season_detail", kwargs={"pk": self.object.pk})
@@ -80,6 +91,19 @@ class SeasonUpdateView(RoleRequiredMixin, UpdateView):
     form_class = SeasonForm
     template_name = "management/seasons/form.html"
 
+    def form_valid(self, form: SeasonForm):
+        response = super().form_valid(form)
+        messages.success(self.request, _("Season updated."))
+        if "is_current" in form.changed_data and self.object.is_current:
+            messages.success(self.request, _("Season set as current."))
+        return response
+
+    def form_invalid(self, form: SeasonForm):
+        messages.error(
+            self.request, _("Could not save the season. Please correct the errors below.")
+        )
+        return super().form_invalid(form)
+
     def get_success_url(self) -> str:
         return reverse("competitions:season_detail", kwargs={"pk": self.object.pk})
 
@@ -106,7 +130,15 @@ class DeadlineCreateView(RoleRequiredMixin, CreateView):
 
     def form_valid(self, form: SeasonDeadlineForm):
         form.instance.season = self.season
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        messages.success(self.request, _("Deadline created."))
+        return response
+
+    def form_invalid(self, form: SeasonDeadlineForm):
+        messages.error(
+            self.request, _("Could not create the deadline. Please correct the errors below.")
+        )
+        return super().form_invalid(form)
 
     def get_success_url(self) -> str:
         return reverse("competitions:season_detail", kwargs={"pk": self.season.pk})
@@ -123,6 +155,17 @@ class DeadlineUpdateView(RoleRequiredMixin, UpdateView):
         context = super().get_context_data(**kwargs)
         context["season"] = self.object.season
         return context
+
+    def form_valid(self, form: SeasonDeadlineForm):
+        response = super().form_valid(form)
+        messages.success(self.request, _("Deadline updated."))
+        return response
+
+    def form_invalid(self, form: SeasonDeadlineForm):
+        messages.error(
+            self.request, _("Could not save the deadline. Please correct the errors below.")
+        )
+        return super().form_invalid(form)
 
     def get_success_url(self) -> str:
         return reverse("competitions:season_detail", kwargs={"pk": self.object.season.pk})

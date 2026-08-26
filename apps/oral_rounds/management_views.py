@@ -301,6 +301,11 @@ class RoundCreateView(ManagementRoleMixin, CreateView):
         context["selected_season"] = str(season.pk) if season else ""
         return context
 
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        messages.success(self.request, _("Round created."))
+        return response
+
     def get_success_url(self) -> str:
         return reverse("rounds_mgmt:round", kwargs={"pk": self.object.pk})
 
@@ -485,7 +490,9 @@ class VenueCreateView(ManagementRoleMixin, CreateView):
             messages.error(self.request, _("Select a season first."))
             return redirect(_venues_url())
         form.instance.season = season
-        return super().form_valid(form)
+        response = super().form_valid(form)
+        messages.success(self.request, _('Venue "%(name)s" created.') % {"name": self.object.name})
+        return response
 
     def get_success_url(self) -> str:
         return f"{_venues_url()}?season={self.object.season_id}"
@@ -501,6 +508,11 @@ class VenueUpdateView(ManagementRoleMixin, UpdateView):
         context = super().get_context_data(**kwargs)
         context["selected_season"] = str(self.object.season_id)
         return context
+
+    def form_valid(self, form):
+        response = super().form_valid(form)
+        messages.success(self.request, _('Venue "%(name)s" updated.') % {"name": self.object.name})
+        return response
 
     def get_success_url(self) -> str:
         return f"{_venues_url()}?season={self.object.season_id}"

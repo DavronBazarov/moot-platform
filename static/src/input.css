@@ -470,6 +470,29 @@
     .alert {
         @apply flex items-start gap-3 rounded-2xl border p-4 text-sm font-medium;
     }
+
+    /* ═══ Toast — o'ng yuqorida qalqib chiquvchi xabar ════════════════════
+       Rangni `.alert-success` / `.alert-error` … beradi, shakl shu yerda.
+       Mobilda ekran kengligiga yoyiladi, `sm` dan boshlab o'ng burchakda.
+       Konteyner `pointer-events-none` — toastlar ostidagi tugmalar bosiladi. */
+    .toast-stack {
+        @apply pointer-events-none fixed inset-x-4 top-4 z-50 flex flex-col gap-3
+               sm:left-auto sm:right-6 sm:w-96;
+    }
+    .toast {
+        @apply pointer-events-auto flex items-start gap-3 rounded-2xl border p-4
+               text-sm font-medium shadow-lg shadow-gray-900/10;
+        animation: toast-in 0.2s ease-out both;
+    }
+    .toast-hiding {
+        @apply pointer-events-none opacity-0;
+        transform: translateY(-0.5rem);
+        transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast-close {
+        @apply -m-1 flex-shrink-0 rounded-lg p-1 opacity-50 transition
+               hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none;
+    }
     .alert-info {
         @apply border-primary-200 bg-primary-50 text-primary-800;
     }
@@ -759,5 +782,27 @@
     }
     .lang-tab-dot-filled {
         @apply bg-green-500;
+    }
+}
+
+/* Toast paydo bo'lish animatsiyasi. `@layer` tashqarisida — Tailwind uni
+   qayta tartiblab yubormasin. Harakatni kamaytirish so'ralsa — o'chadi. */
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(-0.5rem);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .toast {
+        animation: none;
+    }
+    .toast-hiding {
+        transition: none;
     }
 }

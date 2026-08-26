@@ -60,6 +60,7 @@ class MarkReadView(LoginRequiredMixin, View):
         if notification.read_at is None:
             notification.read_at = timezone.now()
             notification.save(update_fields=["read_at", "updated_at"])
+        messages.success(request, _("Notification marked as read."))
         return redirect(reverse("notifications:list"))
 
 

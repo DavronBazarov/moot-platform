@@ -24,7 +24,7 @@ from django.http import Http404, HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy as _lazy
+from django.utils.translation import gettext_lazy
 from django.views import View
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import TemplateView
@@ -52,9 +52,9 @@ EVAL_STATUS_IN_PROGRESS = "in_progress"
 EVAL_STATUS_SUBMITTED = "submitted"
 
 EVAL_STATUS_LABELS = {
-    EVAL_STATUS_NOT_STARTED: _lazy("Not started"),
-    EVAL_STATUS_IN_PROGRESS: _lazy("In progress"),
-    EVAL_STATUS_SUBMITTED: _lazy("Submitted"),
+    EVAL_STATUS_NOT_STARTED: gettext_lazy("Not started"),
+    EVAL_STATUS_IN_PROGRESS: gettext_lazy("In progress"),
+    EVAL_STATUS_SUBMITTED: gettext_lazy("Submitted"),
 }
 
 
@@ -241,6 +241,7 @@ class JudgeEvaluateView(JudgeRequiredMixin, View):
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:
         if self.evaluation is not None and self.evaluation.is_submitted:
+            messages.info(request, _("This evaluation has already been submitted."))
             return self._render_readonly()
 
         form = OralEvaluationForm(request.POST)

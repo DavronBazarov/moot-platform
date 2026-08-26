@@ -1,12 +1,23 @@
 {% load i18n ui %}
+{% comment %}
+Toast xabarlar — ekranning o'ng yuqori burchagida.
+
+Muvaffaqiyat/ma'lumot xabarlari o'zi yo'qoladi, XATO esa qolib turadi: uni
+o'qib ulgurmasdan yo'qolib qolsa foydalanuvchi nima bo'lganini bilmaydi.
+Yopish tugmasi hammasida bor.
+{% endcomment %}
 {% if messages %}
-  <div class="mb-6 space-y-3">
+  <div class="toast-stack">
     {% for message in messages %}
-      <div class="alert
+      <div class="toast
         {% if message.tags == 'error' %}alert-error
         {% elif message.tags == 'success' %}alert-success
         {% elif message.tags == 'warning' %}alert-warning
-        {% else %}alert-info{% endif %}" role="alert">
+        {% else %}alert-info{% endif %}"
+        data-toast
+        {% if message.tags == 'error' or message.tags == 'warning' %}data-toast-sticky="1"{% endif %}
+        role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}"
+        aria-live="{% if message.tags == 'error' %}assertive{% else %}polite{% endif %}">
         <span class="mt-px flex-shrink-0">
           {% if message.tags == 'error' %}{% icon "x-circle" %}
           {% elif message.tags == 'success' %}{% icon "check-circle" %}
@@ -14,6 +25,8 @@
           {% else %}{% icon "information-circle" %}{% endif %}
         </span>
         <div class="flex-1">{{ message }}</div>
+        <button type="button" class="toast-close" data-toast-close
+                aria-label="{% translate 'Close' %}">{% icon "x-circle" "h-5 w-5" %}</button>
       </div>
     {% endfor %}
   </div>

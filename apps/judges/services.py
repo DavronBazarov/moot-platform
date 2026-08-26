@@ -4,7 +4,7 @@ from django.core.exceptions import ValidationError
 from django.utils import timezone
 from django.utils.text import format_lazy
 from django.utils.translation import gettext as _
-from django.utils.translation import gettext_lazy as _lazy
+from django.utils.translation import gettext_lazy
 
 from apps.audit.services import log_action
 from apps.judges.models import ConflictDeclaration, JudgeProfile, JudgeStatus
@@ -20,23 +20,29 @@ ALLOWED_TRANSITIONS: dict[str, set[str]] = {
 
 STATUS_NOTIFICATIONS = {
     JudgeStatus.SUBMITTED: (
-        format_lazy("{} — International Digital Law Moot", _lazy("Judge application received")),
-        _lazy(
+        format_lazy(
+            "{} — International Digital Law Moot", gettext_lazy("Judge application received")
+        ),
+        gettext_lazy(
             "Your judge application has been received and will be reviewed by the Organizing "
             "Committee."
         ),
     ),
     JudgeStatus.APPROVED: (
-        format_lazy("{} — International Digital Law Moot", _lazy("Judge application approved")),
-        _lazy("Congratulations! Your judge application has been approved."),
+        format_lazy(
+            "{} — International Digital Law Moot", gettext_lazy("Judge application approved")
+        ),
+        gettext_lazy("Congratulations! Your judge application has been approved."),
     ),
     JudgeStatus.REJECTED: (
-        format_lazy("{} — International Digital Law Moot", _lazy("Judge application decision")),
-        _lazy("We are sorry to inform you that your judge application was not approved."),
+        format_lazy(
+            "{} — International Digital Law Moot", gettext_lazy("Judge application decision")
+        ),
+        gettext_lazy("We are sorry to inform you that your judge application was not approved."),
     ),
     JudgeStatus.SUSPENDED: (
-        format_lazy("{} — International Digital Law Moot", _lazy("Judge status update")),
-        _lazy(
+        format_lazy("{} — International Digital Law Moot", gettext_lazy("Judge status update")),
+        gettext_lazy(
             "Your judge status has been temporarily suspended. The Organizing Committee will "
             "contact you."
         ),

@@ -10,6 +10,7 @@ from __future__ import annotations
 from typing import Any, ClassVar
 
 from django.contrib import messages
+from django.contrib.messages.views import SuccessMessageMixin
 from django.db.models import Q, QuerySet
 from django.http import Http404
 from django.urls import reverse, reverse_lazy
@@ -85,6 +86,16 @@ class TranslatedFormViewMixin:
         return requested if requested in LANGUAGE_SUFFIXES else CONTENT_FALLBACK_LANGUAGE
 
 
+class ManagementFormViewMixin(SuccessMessageMixin, TranslatedFormViewMixin):
+    """Language tab + the "it was saved" confirmation for a create/edit form.
+
+    The confirmation is emitted in exactly one place (`SuccessMessageMixin`);
+    a view only declares its own `success_message`. The audit-logged views
+    further down message themselves and therefore stay on the plain
+    `TranslatedFormViewMixin` — otherwise the admin would be told twice.
+    """
+
+
 def _jsonable(value: Any) -> Any:
     """Audit `before`/`after` JSONField'ga tushadi — model/sana/fayl str bo'ladi."""
     if value is None or isinstance(value, bool | int | float | str):
@@ -127,9 +138,13 @@ class SearchableListView(ManagementRoleMixin, ListView):
         return context
 
 
-class ManagementDeleteView(ManagementRoleMixin, DeleteView):
+class ManagementDeleteView(ManagementRoleMixin, SuccessMessageMixin, DeleteView):
     """Shared confirm-then-destroy view: GET renders the confirm template, the
-    delete itself only ever happens on POST (Django's default DeleteView behaviour)."""
+    delete itself only ever happens on POST (Django's default DeleteView behaviour).
+
+    The "deleted" confirmation comes from `SuccessMessageMixin` — subclasses
+    only declare `success_message`; `FaqDeleteView` messages itself and leaves
+    it empty so the admin is not told twice."""
 
     template_name = "management/content/confirm_delete.html"
     list_url_name: str = ""
@@ -155,30 +170,33 @@ class NewsListView(SearchableListView):
     search_fields = translated_search_fields("title")
 
 
-class NewsCreateView(ManagementRoleMixin, TranslatedFormViewMixin, CreateView):
+class NewsCreateView(ManagementRoleMixin, ManagementFormViewMixin, CreateView):
     model = NewsPost
     form_class = NewsPostForm
     template_name = "management/content/news_form.html"
     context_object_name = "news_post"
     success_url = reverse_lazy("content_mgmt:news_list")
+    success_message = _("News post added.")
 
     def form_valid(self, form: NewsPostForm):
         form.instance.author = self.request.user
         return super().form_valid(form)
 
 
-class NewsUpdateView(ManagementRoleMixin, TranslatedFormViewMixin, UpdateView):
+class NewsUpdateView(ManagementRoleMixin, ManagementFormViewMixin, UpdateView):
     model = NewsPost
     form_class = NewsPostForm
     template_name = "management/content/news_form.html"
     context_object_name = "news_post"
     success_url = reverse_lazy("content_mgmt:news_list")
+    success_message = _("News post saved.")
 
 
 class NewsDeleteView(ManagementDeleteView):
     model = NewsPost
     list_url_name = "content_mgmt:news_list"
     type_label = _("news post")
+    success_message = _("News post deleted.")
 
 
 # -- Documents ---------------------------------------------------------------
@@ -191,26 +209,29 @@ class DocumentListView(SearchableListView):
     search_fields = translated_search_fields("title")
 
 
-class DocumentCreateView(ManagementRoleMixin, TranslatedFormViewMixin, CreateView):
+class DocumentCreateView(ManagementRoleMixin, ManagementFormViewMixin, CreateView):
     model = OfficialDocument
     form_class = OfficialDocumentForm
     template_name = "management/content/documents_form.html"
     context_object_name = "document"
     success_url = reverse_lazy("content_mgmt:documents_list")
+    success_message = _("Document added.")
 
 
-class DocumentUpdateView(ManagementRoleMixin, TranslatedFormViewMixin, UpdateView):
+class DocumentUpdateView(ManagementRoleMixin, ManagementFormViewMixin, UpdateView):
     model = OfficialDocument
     form_class = OfficialDocumentForm
     template_name = "management/content/documents_form.html"
     context_object_name = "document"
     success_url = reverse_lazy("content_mgmt:documents_list")
+    success_message = _("Document saved.")
 
 
 class DocumentDeleteView(ManagementDeleteView):
     model = OfficialDocument
     list_url_name = "content_mgmt:documents_list"
     type_label = _("document")
+    success_message = _("Document deleted.")
 
 
 # -- Media ---------------------------------------------------------------------
@@ -223,26 +244,29 @@ class MediaListView(SearchableListView):
     search_fields = translated_search_fields("title")
 
 
-class MediaCreateView(ManagementRoleMixin, TranslatedFormViewMixin, CreateView):
+class MediaCreateView(ManagementRoleMixin, ManagementFormViewMixin, CreateView):
     model = MediaItem
     form_class = MediaItemForm
     template_name = "management/content/media_form.html"
     context_object_name = "media_item"
     success_url = reverse_lazy("content_mgmt:media_list")
+    success_message = _("Media item added.")
 
 
-class MediaUpdateView(ManagementRoleMixin, TranslatedFormViewMixin, UpdateView):
+class MediaUpdateView(ManagementRoleMixin, ManagementFormViewMixin, UpdateView):
     model = MediaItem
     form_class = MediaItemForm
     template_name = "management/content/media_form.html"
     context_object_name = "media_item"
     success_url = reverse_lazy("content_mgmt:media_list")
+    success_message = _("Media item saved.")
 
 
 class MediaDeleteView(ManagementDeleteView):
     model = MediaItem
     list_url_name = "content_mgmt:media_list"
     type_label = _("media item")
+    success_message = _("Media item deleted.")
 
 
 # -- Sponsors --------------------------------------------------------------------
@@ -255,26 +279,29 @@ class SponsorListView(SearchableListView):
     search_fields = ("name",)
 
 
-class SponsorCreateView(ManagementRoleMixin, TranslatedFormViewMixin, CreateView):
+class SponsorCreateView(ManagementRoleMixin, ManagementFormViewMixin, CreateView):
     model = Sponsor
     form_class = SponsorForm
     template_name = "management/content/sponsors_form.html"
     context_object_name = "sponsor"
     success_url = reverse_lazy("content_mgmt:sponsors_list")
+    success_message = _("Sponsor added.")
 
 
-class SponsorUpdateView(ManagementRoleMixin, TranslatedFormViewMixin, UpdateView):
+class SponsorUpdateView(ManagementRoleMixin, ManagementFormViewMixin, UpdateView):
     model = Sponsor
     form_class = SponsorForm
     template_name = "management/content/sponsors_form.html"
     context_object_name = "sponsor"
     success_url = reverse_lazy("content_mgmt:sponsors_list")
+    success_message = _("Sponsor saved.")
 
 
 class SponsorDeleteView(ManagementDeleteView):
     model = Sponsor
     list_url_name = "content_mgmt:sponsors_list"
     type_label = _("sponsor")
+    success_message = _("Sponsor deleted.")
 
 
 # -- Opportunities ---------------------------------------------------------------
@@ -287,26 +314,29 @@ class OpportunityListView(SearchableListView):
     search_fields = translated_search_fields("title")
 
 
-class OpportunityCreateView(ManagementRoleMixin, TranslatedFormViewMixin, CreateView):
+class OpportunityCreateView(ManagementRoleMixin, ManagementFormViewMixin, CreateView):
     model = Opportunity
     form_class = OpportunityForm
     template_name = "management/content/opportunities_form.html"
     context_object_name = "opportunity"
     success_url = reverse_lazy("content_mgmt:opportunities_list")
+    success_message = _("Opportunity added.")
 
 
-class OpportunityUpdateView(ManagementRoleMixin, TranslatedFormViewMixin, UpdateView):
+class OpportunityUpdateView(ManagementRoleMixin, ManagementFormViewMixin, UpdateView):
     model = Opportunity
     form_class = OpportunityForm
     template_name = "management/content/opportunities_form.html"
     context_object_name = "opportunity"
     success_url = reverse_lazy("content_mgmt:opportunities_list")
+    success_message = _("Opportunity saved.")
 
 
 class OpportunityDeleteView(ManagementDeleteView):
     model = Opportunity
     list_url_name = "content_mgmt:opportunities_list"
     type_label = _("opportunity")
+    success_message = _("Opportunity deleted.")
 
 
 # -- Site pages ------------------------------------------------------------------

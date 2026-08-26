@@ -230,6 +230,9 @@ class DeadlineExtensionView(ManagementRoleMixin, View):
     def post(self, request: HttpRequest) -> HttpResponse:
         form = DeadlineExtensionForm(request.POST)
         if not form.is_valid():
+            messages.error(
+                request, _("Deadline not extended — check the highlighted fields and try again.")
+            )
             return render(request, self.template_name, {"form": form})
         try:
             services.extend_deadline_for_all(

@@ -141,6 +141,9 @@ class UserPasswordResetView(ManagementRoleMixin, View):
             raise PermissionDenied
         form = AdminPasswordResetForm(request.POST, target=target)
         if not form.is_valid():
+            messages.error(
+                request, _("Could not reset the password. Please correct the errors below.")
+            )
             return render(
                 request,
                 "management/accounts/detail.html",
@@ -178,6 +181,10 @@ class UserPasswordResetView(ManagementRoleMixin, View):
         )
         _clear_lockout(target)
 
+        # Faqat AMAL tasdiqlanadi. Parolning O'ZI hech qachon `messages` ga
+        # qo'yilmaydi — u sessiya/cookie storage'ida qolib ketardi (yuqoridagi
+        # izohga qarang); yangi parol faqat quyidagi javob tanasida ko'rinadi.
+        messages.success(request, _("Password reset."))
         return render(
             request,
             "management/accounts/password_result.html",

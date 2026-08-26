@@ -12,9 +12,12 @@
   {% block extra_head %}{% endblock %}
 </head>
 <body class="{% block body_class %}bg-gray-50 text-gray-900 antialiased{% endblock %}">
+  {# Toastlar `fixed` — maketdan tashqarida, shuning uchun shu yerda bir marta #}
+  {% include "includes/messages.html" %}
   {% block layout %}{% endblock %}
   {# Flowbite: dropdown, modal, collapse, drawer, tooltip (vanilla JS, MIT) #}
   <script src="{% static 'js/vendor/flowbite.min.js' %}" defer></script>
+  <script src="{% static 'js/toasts.js' %}" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

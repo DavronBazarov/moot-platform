@@ -51,6 +51,20 @@ STATUS_BADGE_CLASSES = {
 DEFAULT_BADGE_CLASS = badge("gray")
 
 
+def _report_form_errors(request: HttpRequest, form: Any, fallback: str) -> None:
+    """Surface a rejected form through `messages`.
+
+    Non-field errors carry the precise reason (no open season, duplicate
+    application, ...) so they are relayed verbatim; field errors are already
+    rendered next to their inputs, so those fall back to `fallback`.
+    """
+    errors = form.non_field_errors()
+    for error in errors:
+        messages.error(request, error)
+    if not errors:
+        messages.error(request, fallback)
+
+
 # -- Public sign-up -----------------------------------------------------------
 
 
@@ -88,6 +102,14 @@ class RepresentativeSignupView(FormView):
         )
         messages.success(self.request, _("Your account has been created."))
         return redirect("teams:dashboard")
+
+    def form_invalid(self, form: RepresentativeSignupForm) -> HttpResponse:
+        _report_form_errors(
+            self.request,
+            form,
+            _("Your account was not created. Please correct the highlighted fields."),
+        )
+        return super().form_invalid(form)
 
 
 # -- Cabinet access control -----------------------------------------------------
@@ -205,6 +227,14 @@ class TeamCreateView(RepresentativeRequiredMixin, CreateView):
         messages.success(self.request, _("Application created. Add your team members next."))
         return redirect("teams:dashboard")
 
+    def form_invalid(self, form: TeamForm) -> HttpResponse:
+        _report_form_errors(
+            self.request,
+            form,
+            _("The team application was not created. Please correct the highlighted fields."),
+        )
+        return super().form_invalid(form)
+
 
 class TeamUpdateView(RepresentativeRequiredMixin, UpdateView):
     """`/team/edit/` — only while the application is editable (FR-TEAM-007)."""
@@ -234,6 +264,14 @@ class TeamUpdateView(RepresentativeRequiredMixin, UpdateView):
         context = super().get_context_data(**kwargs)
         context["is_create"] = False
         return context
+
+    def form_invalid(self, form: TeamForm) -> HttpResponse:
+        _report_form_errors(
+            self.request,
+            form,
+            _("The team application was not updated. Please correct the highlighted fields."),
+        )
+        return super().form_invalid(form)
 
     def get_success_url(self) -> str:
         messages.success(self.request, _("Application updated."))
@@ -302,6 +340,14 @@ class MemberCreateView(RepresentativeRequiredMixin, CreateView):
         messages.success(self.request, _("Member added."))
         return response
 
+    def form_invalid(self, form: MemberForm) -> HttpResponse:
+        _report_form_errors(
+            self.request,
+            form,
+            _("The member was not added. Please correct the highlighted fields."),
+        )
+        return super().form_invalid(form)
+
     def get_success_url(self) -> str:
         return reverse("teams:members")
 
@@ -336,6 +382,14 @@ class MemberUpdateView(RepresentativeRequiredMixin, UpdateView):
         context["team"] = self.team
         context["is_create"] = False
         return context
+
+    def form_invalid(self, form: MemberForm) -> HttpResponse:
+        _report_form_errors(
+            self.request,
+            form,
+            _("The member was not updated. Please correct the highlighted fields."),
+        )
+        return super().form_invalid(form)
 
     def get_success_url(self) -> str:
         messages.success(self.request, _("Member updated."))
@@ -397,6 +451,11 @@ class CoachView(RepresentativeRequiredMixin, View):
             coach.save()
             messages.success(request, _("Coach saved."))
             return redirect("teams:dashboard")
+        _report_form_errors(
+            request,
+            form,
+            _("The coach was not saved. Please correct the highlighted fields."),
+        )
         return self._render(form)
 
     def _render(self, form: CoachForm) -> HttpResponse:
@@ -489,6 +548,14 @@ class ChangeRequestCreateView(RepresentativeRequiredMixin, CreateView):
         response = super().form_valid(form)
         messages.success(self.request, _("Change request submitted."))
         return response
+
+    def form_invalid(self, form: ChangeRequestForm) -> HttpResponse:
+        _report_form_errors(
+            self.request,
+            form,
+            _("The change request was not submitted. Please correct the highlighted fields."),
+        )
+        return super().form_invalid(form)
 
     def get_success_url(self) -> str:
         return reverse("teams:change-requests")
