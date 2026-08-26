@@ -183,6 +183,29 @@ def test_logged_in_rep_reaches_the_dashboard_without_any_verification_step(clien
     assert response.status_code == 200
 
 
+def test_approved_team_dashboard_links_to_its_work_pages(client, season, rep):
+    """Savol, memorandum, jadval va e'tiroz sahifalari kabinetdan ochilishi kerak —
+    ilgari ularga havola hech qayerda yo'q edi, manzilni qo'lda terish kerak edi."""
+    team = Team.objects.create(
+        season=season,
+        name="Team Alpha",
+        representative_user=rep,
+        consent_confirmed=True,
+        status=TeamStatus.APPROVED,
+    )
+    assert team.status == TeamStatus.APPROVED
+
+    body = client.get(reverse("teams:dashboard")).content.decode()
+
+    for url_name in (
+        "cases:questions",
+        "memorandums:overview",
+        "oral_rounds:team-schedule",
+        "appeals:list",
+    ):
+        assert reverse(url_name) in body, url_name
+
+
 def test_judge_gets_403_on_team_dashboard(client, season):
     judge = User.objects.create_user(phone="+998930000001", password=PASSWORD, role=Roles.JUDGE)
     client.force_login(judge)

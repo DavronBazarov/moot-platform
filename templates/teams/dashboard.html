@@ -194,6 +194,46 @@
         {% translate "Coach" %}
       </a>
       {% if team.status == 'approved' %}
+        <a href="{% url 'cases:questions' %}"
+           class="group flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5
+                  text-sm font-bold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300
+                  hover:text-primary-700 hover:shadow-lift">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
+                       transition group-hover:bg-gradient-primary group-hover:text-white">
+            {% icon "chat-alt-2" "h-5 w-5" %}
+          </span>
+          {% translate "Clarification questions" %}
+        </a>
+        <a href="{% url 'memorandums:overview' %}"
+           class="group flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5
+                  text-sm font-bold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300
+                  hover:text-primary-700 hover:shadow-lift">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
+                       transition group-hover:bg-gradient-primary group-hover:text-white">
+            {% icon "document-text" "h-5 w-5" %}
+          </span>
+          {% translate "Memorandums" %}
+        </a>
+        <a href="{% url 'oral_rounds:team-schedule' %}"
+           class="group flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5
+                  text-sm font-bold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300
+                  hover:text-primary-700 hover:shadow-lift">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
+                       transition group-hover:bg-gradient-primary group-hover:text-white">
+            {% icon "calendar" "h-5 w-5" %}
+          </span>
+          {% translate "Schedule" %}
+        </a>
+        <a href="{% url 'appeals:list' %}"
+           class="group flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5
+                  text-sm font-bold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300
+                  hover:text-primary-700 hover:shadow-lift">
+          <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
+                       transition group-hover:bg-gradient-primary group-hover:text-white">
+            {% icon "flag" "h-5 w-5" %}
+          </span>
+          {% translate "Appeals" %}
+        </a>
         <a href="{% url 'teams:change-requests' %}"
            class="group flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5
                   text-sm font-bold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300

@@ -199,6 +199,18 @@ def test_dashboard_requires_login(client):
     assert reverse("accounts:login") in response.url
 
 
+def test_approved_judge_dashboard_links_to_its_work_pages(client, judge_user):
+    """Yozma baholash va og'zaki raund sahifalariga kabinetdan havola bo'lishi kerak."""
+    profile = JudgeProfile.objects.create(user=judge_user, status=JudgeStatus.APPROVED)
+    assert profile.status == JudgeStatus.APPROVED
+    client.force_login(judge_user)
+
+    body = client.get(reverse("judges:dashboard")).content.decode()
+
+    for url_name in ("written_evaluations:assignments", "oral_rounds:judge-rounds"):
+        assert reverse(url_name) in body, url_name
+
+
 def test_team_user_gets_403_on_judge_dashboard(client):
     team_user = User.objects.create_user(phone="+998900000001", password=PASSWORD, role=Roles.TEAM)
     client.force_login(team_user)
