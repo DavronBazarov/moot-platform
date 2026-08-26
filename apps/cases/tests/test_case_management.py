@@ -20,6 +20,7 @@ from apps.cases.models import (
     CaseFile,
     Clarification,
     ClarificationBatch,
+    ClarificationQuestion,
     QuestionStatus,
 )
 from apps.common.tests.helpers import phone_for_role
@@ -86,6 +87,53 @@ def test_team_role_forbidden_on_case_file_list(client):
     response = client.get(reverse("cases_mgmt:list"))
 
     assert response.status_code == 403
+
+
+def test_questions_list_names_the_team_that_asked(client, admin, season):
+    """Administrator kim so'raganini ko'rishi kerak — shifrning o'zi kifoya qilmaydi.
+
+    Anonimlik hakamga tegishli; bu sahifa `ManagementRoleMixin` ostida.
+    """
+    team = approved_team(season, name="Oxus Advocates", code="IDL-2026-A0001")
+    ClarificationQuestion.objects.create(
+        season=season, team=team, question="Does paragraph 14 use the statutory definition?"
+    )
+
+    body = client.get(reverse("cases_mgmt:questions")).content.decode()
+
+    assert "IDL-2026-A0001" in body
+    assert "Oxus Advocates" in body
+    assert reverse("teams_mgmt:detail", args=[team.pk]) in body
+
+
+def test_questions_list_only_offers_reachable_statuses(client, admin, season):
+    """Ro'yxatda imkonsiz variant turmasin — `submitted` dan to'g'ridan-to'g'ri
+    `accepted` ga o'tib bo'lmaydi (`QUESTION_TRANSITIONS`)."""
+    team = approved_team(season, name="Oxus Advocates", code="IDL-2026-A0002")
+    ClarificationQuestion.objects.create(season=season, team=team, question="Is Annex B binding?")
+
+    body = client.get(reverse("cases_mgmt:questions")).content.decode()
+    row = body.split('name="status" class="input"')[1].split("</select>")[0]
+
+    assert 'value="under_review"' in row
+    assert 'value="rejected"' in row
+    assert 'value="accepted"' not in row
+    assert 'value="included"' not in row
+
+
+def test_questions_list_hides_the_form_in_a_final_status(client, admin, season):
+    team = approved_team(season, name="Oxus Advocates", code="IDL-2026-A0003")
+    ClarificationQuestion.objects.create(
+        season=season,
+        team=team,
+        question="Was the deadline extended?",
+        status=QuestionStatus.REJECTED,
+    )
+
+    body = client.get(reverse("cases_mgmt:questions")).content.decode()
+
+    assert "No transitions available from this status." in body
+    assert 'name="status" class="input"' not in body
 
 
 def test_team_role_forbidden_on_questions_list(client):

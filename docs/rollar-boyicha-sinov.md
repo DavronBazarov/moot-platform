@@ -618,26 +618,56 @@ tarixi. Har yuklash yangi versiya yaratadi, eskisi o'chmaydi.
 ### 8.1 Savolga qaror
 
 **Manzil:** `http://localhost:8350/management/cases/questions/`
+**Menyudan:** «Tanlov» → «Savollar»
 
-Jamoaning savolini oching va holatini **«Accepted»** qiling.
+Savol holati zanjir bo'yicha yuradi — **to'g'ridan-to'g'ri qabul qilib
+bo'lmaydi** (`QUESTION_TRANSITIONS`, `apps/cases/services.py`):
+
+```
+Topshirilgan → Ko'rib chiqilmoqda → Qabul qilingan
+                                 └→ Rad etilgan
+```
+
+Jamoa savoli qatorining «Holatni yangilash» ustunida ikki marta ish qilinadi:
+
+1. **«Ko'rib chiqilmoqda»** → **«Qo'llash»**
+2. **«Qabul qilingan»** → izoh yozing → **«Qo'llash»**
+
+Tanlov ro'yxatida faqat shu holatdan o'tish mumkin bo'lgan variantlar turadi;
+yakuniy holatda (rad etilgan / kiritilgan) forma umuman chiqmaydi.
 
 ### 8.2 Aniqlashtirish to'plami
 
-**Manzil:** `http://localhost:8350/management/cases/batches/add/`
+**Manzil:** `http://localhost:8350/management/cases/batches/`
+**Menyudan:** «Tanlov» → «Izohlar»
+
+**«Yangi to'plam»** tugmasini bosing:
 
 ```
-Title    1-aniqlashtirishlar to'plami
+Mavsum      International Digital Law Moot 2027   ← ALMASHTIRISH SHART
+Sarlavha    1-aniqlashtirishlar to'plami
+Fayl        (bo'sh qoldiring)
 ```
 
-To'plamni oching va **«Add clarification»** bilan javob qo'shing:
+«Mavsum» bo'sh («---------») kelib turadi — 2027 ni qo'lda tanlamasangiz
+forma o'tmaydi. **«Yaratish»**.
+
+To'plam sahifasi ochiladi. **«Izoh qo'shish»** bo'limini to'ldiring:
 
 ```
-Question   Fabulaning 14-bandidagi "muhim infratuzilma operatori" atamasi
-Answer     Ushbu atama fabula maqsadida Nizomning 3-moddasidagi ta'rif bilan
-           bir xil ma'noda ishlatiladi. Kengroq talqin ko'zda tutilmagan.
+Qabul qilingan savolga bog'lash    IDL-2027-… — Fabulaning 14-bandida…
+Savolning ommaviy matni            Fabulaning 14-bandidagi "muhim
+                                   infratuzilma operatori" atamasi
+Javob                              Ushbu atama fabula maqsadida Nizomning
+                                   3-moddasidagi ta'rif bilan bir xil ma'noda
+                                   ishlatiladi. Kengroq talqin ko'zda tutilmagan.
+Ko'rsatish tartibi                 1
 ```
 
-Keyin **«Publish»**.
+Bog'lash ro'yxatida **faqat shu mavsumning «Qabul qilingan» savollari**
+chiqadi — 8.1 bajarilmagan bo'lsa ro'yxat bo'sh bo'ladi.
+
+Keyin o'ng ustundagi **«To'plamni e'lon qilish»**.
 
 **Nimaga e'tibor bering:** e'lon qilishdan oldin tasdiq so'raladi va u
 **barcha tasdiqlangan jamoalarga bir vaqtda** bildirishnoma yuboradi.

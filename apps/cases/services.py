@@ -75,6 +75,17 @@ QUESTION_TRANSITIONS: dict[str, set[str]] = {
 }
 
 
+def allowed_question_statuses(status: str) -> list[tuple[str, str]]:
+    """Shu holatdan o'tish mumkin bo'lgan holatlar, `choices` tartibida.
+
+    Qaror baribir `set_question_status` da tekshiriladi — bu funksiya faqat
+    administratorga imkonsiz variantni ko'rsatmaslik uchun
+    (`apps.appeals.management_views` dagi `allowed_transitions` kabi).
+    """
+    allowed = QUESTION_TRANSITIONS.get(status, set())
+    return [(value, label) for value, label in QuestionStatus.choices if value in allowed]
+
+
 def set_question_status(
     question: ClarificationQuestion, new_status: str, actor, note: str = "", request=None
 ) -> ClarificationQuestion:

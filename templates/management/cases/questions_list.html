@@ -56,7 +56,13 @@
         {% for question in questions %}
           <tr class="align-top">
             <td class="max-w-md cell-strong">{{ question.question|truncatechars:100 }}</td>
-            <td class="cell-code">{{ question.team.anonymous_code|default:question.team.name }}</td>
+            {# Bu sahifa faqat administratorga ochiq, shuning uchun shifr yonida jamoa nomi ham turadi. #}
+            <td>
+              <a href="{% url 'teams_mgmt:detail' question.team.pk %}"
+                 class="cell-code font-bold transition hover:text-primary-600">
+                {{ question.team.anonymous_code|default:"—" }}</a>
+              <span class="mt-0.5 block text-xs text-gray-500">{{ question.team.name }}</span>
+            </td>
             <td>
               {% if question.status == "accepted" or question.status == "included" %}
                 <span class="{% badge_class 'green' %}">{{ question.get_status_display }}</span>
@@ -71,22 +77,29 @@
             <td>{{ question.submitted_at }}</td>
             <td>{{ question.admin_note|default:"—" }}</td>
             <td>
-              <form method="post" action="{% url 'cases_mgmt:question-status' question.pk %}"
-                    class="flex w-56 flex-col gap-2">
-                {% csrf_token %}
-                <input type="hidden" name="filter_status" value="{{ selected_status }}">
-                <input type="hidden" name="filter_season" value="{{ selected_season }}">
-                <select name="status" class="input">
-                  {% for value, label in status_choices %}
-                    <option value="{{ value }}">{{ label }}</option>
-                  {% endfor %}
-                </select>
-                <textarea name="note" rows="2" placeholder="{% translate 'Admin note (optional)' %}"
-                          class="input"></textarea>
-                <button type="submit" class="btn btn-primary btn-sm w-fit">
-                  {% icon "check" "h-4 w-4" %}{% translate "Apply" %}
-                </button>
-              </form>
+              {# Ro'yxatda faqat shu holatdan o'tish mumkin bo'lgan holatlar turadi. #}
+              {% if question.next_status_choices %}
+                <form method="post" action="{% url 'cases_mgmt:question-status' question.pk %}"
+                      class="flex w-56 flex-col gap-2">
+                  {% csrf_token %}
+                  <input type="hidden" name="filter_status" value="{{ selected_status }}">
+                  <input type="hidden" name="filter_season" value="{{ selected_season }}">
+                  <select name="status" class="input">
+                    {% for value, label in question.next_status_choices %}
+                      <option value="{{ value }}">{{ label }}</option>
+                    {% endfor %}
+                  </select>
+                  <textarea name="note" rows="2" placeholder="{% translate 'Admin note (optional)' %}"
+                            class="input"></textarea>
+                  <button type="submit" class="btn btn-primary btn-sm w-fit">
+                    {% icon "check" "h-4 w-4" %}{% translate "Apply" %}
+                  </button>
+                </form>
+              {% else %}
+                <span class="text-sm text-gray-400">
+                  {% translate "No transitions available from this status." %}
+                </span>
+              {% endif %}
             </td>
           </tr>
         {% empty %}

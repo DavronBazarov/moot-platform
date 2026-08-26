@@ -104,6 +104,11 @@ class CaseFileCreateView(ManagementRoleMixin, CreateView):
         context["final_published_season_ids"] = _final_published_season_ids()
         return context
 
+    def form_valid(self, form: CaseFileForm):
+        response = super().form_valid(form)
+        messages.success(self.request, _("Case file saved as a draft — not published yet."))
+        return response
+
 
 class CaseFileUpdateView(ManagementRoleMixin, UpdateView):
     model = CaseFile
@@ -118,6 +123,11 @@ class CaseFileUpdateView(ManagementRoleMixin, UpdateView):
             exclude_pk=self.object.pk
         )
         return context
+
+    def form_valid(self, form: CaseFileForm):
+        response = super().form_valid(form)
+        messages.success(self.request, _("Case file updated."))
+        return response
 
 
 class CaseFilePublishView(ManagementRoleMixin, View):
@@ -163,6 +173,10 @@ class QuestionListView(ManagementRoleMixin, ListView):
         context["selected_status"] = self.request.GET.get("status", "")
         context["selected_season"] = self.request.GET.get("season", "")
         context["status_form"] = QuestionStatusForm()
+        # Har qatorda faqat shu savol uchun mumkin bo'lgan holatlar ko'rsatiladi:
+        # aks holda administrator imkonsiz variantni tanlab, xato oladi.
+        for question in context[self.context_object_name]:
+            question.next_status_choices = services.allowed_question_statuses(question.status)
         return context
 
 
@@ -220,6 +234,11 @@ class BatchCreateView(ManagementRoleMixin, CreateView):
 
     def get_success_url(self) -> str:
         return reverse("cases_mgmt:batch-detail", kwargs={"pk": self.object.pk})
+
+    def form_valid(self, form: ClarificationBatchForm):
+        response = super().form_valid(form)
+        messages.success(self.request, _("Draft clarification batch created."))
+        return response
 
 
 class BatchDetailView(ManagementRoleMixin, DetailView):
