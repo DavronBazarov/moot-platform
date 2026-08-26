@@ -5,11 +5,15 @@ shuning uchun qiymat KO'CHIRILMAYDI: mavjud qatorlarga o'rin egallovchi raqam
 beriladi, baza baribir tozalanib qaytadan seed qilinadi. Uch bosqichli tartib
 (nullable qo'shish → to'ldirish → unique qilish) ATAYLAB saqlangan — bo'sh
 bo'lmagan bazada bitta `AddField(unique=True)` IntegrityError beradi.
+
+`validators=[...]` ro'yxati keyinchalik bu yerdan OLIB TASHLANDI:
+`0005_user_email` telefonni butunlay o'chirgach `apps/common/phone.py` moduli
+yo'q qilinadi, uni modul darajasida import qilgan migratsiya esa `migrate` ni
+ImportError bilan to'xtatib qo'yardi. Validator sxema emas — bazadagi ustunga
+ta'sir qilmaydi, ustun esa baribir o'sha keyingi migratsiyada o'chadi.
 """
 
 from django.db import migrations, models
-
-import apps.common.phone
 
 
 def fill_placeholder_phones(apps_registry, schema_editor):
@@ -43,7 +47,6 @@ class Migration(migrations.Migration):
             field=models.CharField(
                 max_length=32,
                 unique=True,
-                validators=[apps.common.phone.UzPhoneValidator()],
                 verbose_name="phone number",
             ),
         ),

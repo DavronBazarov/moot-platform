@@ -5,11 +5,11 @@ from django.conf import settings
 from django.utils import translation
 
 from apps.common.tests.helpers import (
-    ADMIN_PREFIX,
-    JUDGE_PREFIX,
-    REP_PREFIX,
+    ADMIN_ROLE,
+    JUDGE_ROLE,
+    REP_ROLE,
     TEST_PASSWORD,
-    next_phone,
+    next_email,
 )
 
 
@@ -29,24 +29,32 @@ def _reset_active_language():
 
 @pytest.fixture
 def make_user(db):
-    """Foydalanuvchi yaratishning yagona nuqtasi — raqamni o'zi topadi.
+    """Foydalanuvchi yaratishning yagona nuqtasi — manzilni o'zi topadi.
 
-    Identifikator email emas, telefon: u noyob va DB cheklovi bilan
-    `+998XXXXXXXXX` ko'rinishiga majburlangan. Har bir test o'zi raqam
-    o'ylab topsa, ular ertami-kechmi to'qnashadi — shuning uchun raqam
-    `apps.common.tests.helpers` dagi hisoblagichdan olinadi.
+    Identifikator — email: u noyob va DB cheklovi bilan kichik harfga
+    majburlangan. Har bir test o'zi manzil o'ylab topsa, ular ertami-kechmi
+    to'qnashadi — shuning uchun manzil `apps.common.tests.helpers` dagi
+    hisoblagichdan olinadi.
+
+    Hisob STANDART holda TASDIQLANGAN (`email_verified_at` to'ldirilgan).
+    Aks holda ariza topshirish to'sig'i (FR-AUTH-002) butun to'plamni
+    yiqitardi, holbuki testlarning aksariyati tasdiqlashni umuman
+    sinamaydi. Tasdiqlanmagan holat kerak bo'lsa: `make_user(verified=False)`.
     """
+    from django.utils import timezone
+
     from apps.accounts.models import Roles, User
 
-    prefixes = {
-        Roles.JUDGE: JUDGE_PREFIX,
-        Roles.ADMIN: ADMIN_PREFIX,
-        Roles.SUPERADMIN: ADMIN_PREFIX,
+    tags = {
+        Roles.JUDGE: JUDGE_ROLE,
+        Roles.ADMIN: ADMIN_ROLE,
+        Roles.SUPERADMIN: ADMIN_ROLE,
     }
 
-    def _make(role=Roles.TEAM, phone=None, password=TEST_PASSWORD, **extra):
+    def _make(role=Roles.TEAM, email=None, password=TEST_PASSWORD, verified=True, **extra):
+        extra.setdefault("email_verified_at", timezone.now() if verified else None)
         return User.objects.create_user(
-            phone=phone or next_phone(prefixes.get(role, REP_PREFIX)),
+            email=email or next_email(tags.get(role, REP_ROLE)),
             password=password,
             role=role,
             **extra,

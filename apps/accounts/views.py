@@ -14,12 +14,12 @@ from django.contrib.auth.views import PasswordChangeView as DjangoPasswordChange
 from django.urls import reverse_lazy
 from django.utils.translation import gettext as _
 
-from apps.accounts.forms import PhoneAuthenticationForm, StyledPasswordChangeForm
+from apps.accounts.forms import EmailAuthenticationForm, StyledPasswordChangeForm
 
 
 class LoginView(DjangoLoginView):
     template_name = "accounts/login.html"
-    authentication_form = PhoneAuthenticationForm
+    authentication_form = EmailAuthenticationForm
     redirect_authenticated_user = True
 
     def get_default_redirect_url(self) -> str:

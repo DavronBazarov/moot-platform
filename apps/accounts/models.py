@@ -1,16 +1,12 @@
+from django.conf import settings
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin
 from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.managers import UserManager
+from apps.common.email import EMAIL_MAX_LENGTH, LOWERCASE_ONLY_PATTERN
 from apps.common.models import UUIDModel
-from apps.common.phone import (
-    PHONE_MAX_LENGTH,
-    UZ_PHONE_PATTERN,
-    format_uz_phone,
-    uz_phone_validator,
-)
 
 
 class Roles(models.TextChoices):
@@ -35,27 +31,47 @@ CABINETS: dict[str, tuple[str, str]] = {
 
 
 class User(UUIDModel, AbstractBaseUser, PermissionsMixin):
-    """Foydalanuvchi identifikatori — TELEFON RAQAMI (email emas).
+    """Foydalanuvchi identifikatori — EMAIL MANZILI (TZ FR-AUTH-001, §12.1).
 
-    TZ dan chetlashish (hujjat: `docs/tz-chetlashish.md`): FR-AUTH-001 email
-    o'rniga telefon, FR-AUTH-002 (email tasdiqlash) bekor, FR-AUTH-003 parolni
-    administrator tiklaydi. Telefon TASDIQLANMAYDI — SMS TZ §11 da qamrovga
-    kirmaydi; ariza baribir qo'lda moderatsiyadan o'tadi.
+    Manzil bazada DOIM butunlay kichik harflarda saqlanadi. Buni
+    `user_email_is_lowercase` CheckConstraint DB darajasida kafolatlaydi,
+    ya'ni ORM'ni chetlab o'tgan yozuv ham qoidani buza olmaydi.
 
-    `max_length` ATAYLAB 32 (13 emas): `AuthenticationForm.__init__` kirish
-    maydonining `maxlength` atributini AYNAN shu qiymatdan oladi, 13 bo'lsa
-    `+998 90 123 45 67` (17 belgi) brauzerda yozib bo'lmas edi.
+    Nega bu muhim: `ModelBackend.authenticate()` `get_by_natural_key()` orqali
+    AYNIQ moslikni qidiradi. Aralash registr saqlansa, `Foo@x.com` bilan
+    ro'yxatdan o'tgan odam `foo@x.com` yozib kira olmay qolardi va sababi
+    hech qayerda ko'rinmasdi. Normalizatsiya — `apps/common/email.py`.
+
+    `email_verified_at` — FR-AUTH-002. Tasdiqlanmagan hisob tizimga KIRA
+    OLADI, lekin ariza TOPSHIRA OLMAYDI (`apps/accounts/services.py`
+    `require_verified_email`).
     """
 
-    phone = models.CharField(
-        _("phone number"),
-        max_length=PHONE_MAX_LENGTH,
+    email = models.EmailField(
+        _("email address"),
+        max_length=EMAIL_MAX_LENGTH,
         unique=True,
-        validators=[uz_phone_validator],
     )
+    email_verified_at = models.DateTimeField(_("email verified at"), null=True, blank=True)
     first_name = models.CharField(_("first name"), max_length=150, blank=True)
     last_name = models.CharField(_("last name"), max_length=150, blank=True)
     role = models.CharField(max_length=20, choices=Roles.choices)
+    # Xat qabul qiluvchining tilida yuboriladi. "Yuborish paytidagi faol til"
+    # NOTO'G'RI bo'lardi: hodisalarning ko'pini administrator boshlaydi
+    # (`approve_team`, natijalar, biriktirish) — u paytda faol til
+    # administratorniki, ya'ni jamoa ruscha xat olardi.
+    language = models.CharField(
+        _("interface language"),
+        max_length=5,
+        choices=settings.LANGUAGES,
+        default=settings.LANGUAGE_CODE,
+    )
+    # Google hisobining barqaror identifikatori (OIDC `sub`). Gmail manzillari
+    # qayta ishlatilmaydi, LEKIN Google Workspace manzilini domen
+    # administratori boshqa odamga bera oladi — bizning auditoriya esa aynan
+    # universitet pochtalari. `sub` bo'lmasa, qayta berilgan manzil parolsiz
+    # to'liq hisob egallashga olib kelardi.
+    google_sub = models.CharField(max_length=64, blank=True, db_index=True)
 
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
@@ -65,39 +81,50 @@ class User(UUIDModel, AbstractBaseUser, PermissionsMixin):
 
     objects = UserManager()
 
-    USERNAME_FIELD = "phone"
+    USERNAME_FIELD = "email"
+    # `PasswordResetForm` va `default_token_generator` xat manzilini AYNAN shu
+    # atributdan oladi. `USERNAME_FIELD` bilan ustma-ust tushsa ham ataylab
+    # yozilgan: ikkisi ajralib ketsa parol tiklash jimgina ishlamay qolardi.
+    EMAIL_FIELD = "email"
     REQUIRED_FIELDS = []
 
     class Meta:
-        ordering = ["phone"]
+        ordering = ["email"]
         constraints = [
-            # "Bazada bitta normal ko'rinish" — bu invariantni max_length emas,
-            # aynan shu cheklov kafolatlaydi (ORM'ni chetlab o'tgan yozuv ham).
+            # ATAYLAB `Q(email=Lower("email"))` emas: sof ASCII tekshiruvi
+            # Python'ning `str.lower()` va PostgreSQL'ning lokalga bog'liq
+            # `lower()` ini hech qachon qarama-qarshi qo'ymaydi.
             models.CheckConstraint(
-                condition=models.Q(phone__regex=UZ_PHONE_PATTERN),
-                name="user_phone_is_normalized_uz",
-            )
+                condition=models.Q(email__regex=LOWERCASE_ONLY_PATTERN),
+                name="user_email_is_lowercase",
+            ),
+            # Bo'sh `google_sub` ko'p qatorda takrorlanadi (hali Google bilan
+            # kirmaganlar), shuning uchun noyoblik faqat to'ldirilganlarga.
+            models.UniqueConstraint(
+                fields=["google_sub"],
+                condition=~models.Q(google_sub=""),
+                name="user_google_sub_is_unique_when_set",
+            ),
         ]
 
     def __str__(self) -> str:
-        return self.phone
+        return self.email
 
     def get_full_name(self) -> str:
         """`AbstractBaseUser` da yo'q — o'zimiz beramiz (django-admin ham ishlatadi)."""
         return f"{self.first_name} {self.last_name}".strip()
 
     def get_short_name(self) -> str:
-        return self.first_name or self.phone
+        return self.first_name or self.email
 
     @property
     def display_name(self) -> str:
-        """Ekranda ko'rinadigan nom. Telefon — identifikator, lekin `+` bilan
-        boshlangan raqam sarlavha sifatida ma'nosiz, shuning uchun F.I.Sh. ustun."""
-        return self.get_full_name() or self.phone_display
+        """Ekranda ko'rinadigan nom — F.I.Sh., bo'lmasa manzil."""
+        return self.get_full_name() or self.email
 
     @property
-    def phone_display(self) -> str:
-        return format_uz_phone(self.phone)
+    def is_email_verified(self) -> bool:
+        return self.email_verified_at is not None
 
     @property
     def cabinet(self) -> dict[str, str] | None:

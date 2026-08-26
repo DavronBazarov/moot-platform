@@ -16,7 +16,7 @@ from django.forms import (
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
-from apps.common.form_fields import DEFAULT_COUNTRY, UzPhoneField
+from apps.common.form_fields import DEFAULT_COUNTRY, NormalizedEmailField, UzPhoneField
 from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
 from apps.institutions.models import Institution
 from apps.teams.models import Coach, Team, TeamChangeRequest, TeamMember
@@ -39,9 +39,11 @@ def _style(fields) -> None:
 class RepresentativeSignupForm(ModelForm):
     """Public sign-up for a team representative (FR-TEAM-001).
 
-    Creates a `User` with `role=Roles.TEAM` identified by phone number. There is
-    no verification step — the view signs the account in straight away and the
-    application itself is moderated by hand (`docs/tz-chetlashish.md`).
+    Creates a `User` with `role=Roles.TEAM` identified by email address. The
+    view signs the account in straight away; the address is confirmed
+    separately (FR-AUTH-002) and only the *submission* of the application is
+    gated on that confirmation, so a person who mistyped their address can
+    still reach the cabinet and correct it themselves.
     """
 
     password1 = CharField(
@@ -58,20 +60,21 @@ class RepresentativeSignupForm(ModelForm):
 
     class Meta:
         model = User
-        fields = ("phone", "first_name", "last_name")
-        field_classes = {"phone": UzPhoneField}
+        fields = ("email", "first_name", "last_name")
+        field_classes = {"email": NormalizedEmailField}
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
         _style(self.fields)
 
-    def clean_phone(self) -> str:
-        # `UzPhoneField` has already normalized it; only identity is left, and
-        # the lookup may compare stored values directly.
-        phone = self.cleaned_data["phone"]
-        if User.objects.filter(phone=phone).exists():
-            raise ValidationError(_("An account with this phone number already exists."))
-        return phone
+    def clean_email(self) -> str:
+        # `NormalizedEmailField` has already lower-cased it, so a plain `=` IS
+        # the case-insensitive comparison. Writing `__iexact` here would
+        # quietly cover for a value that skipped the field.
+        email = self.cleaned_data["email"]
+        if User.objects.filter(email=email).exists():
+            raise ValidationError(_("An account with this email address already exists."))
+        return email
 
     def clean_password2(self) -> str:
         password1 = self.cleaned_data.get("password1")
@@ -82,7 +85,7 @@ class RepresentativeSignupForm(ModelForm):
 
     def _post_clean(self) -> None:
         # `construct_instance` (called by `super()._post_clean()`) has already
-        # populated `self.instance` with phone/first_name/last_name, so password
+        # populated `self.instance` with email/first_name/last_name, so password
         # similarity validation can compare against real user attributes.
         super()._post_clean()
         password = self.cleaned_data.get("password2")

@@ -102,10 +102,12 @@ AUTH_USER_MODEL = "accounts.User"
 AUTH_PASSWORD_VALIDATORS = [
     {
         "NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator",
-        # `email` yo'qolgach ro'yxat standart ("username","first_name","last_name","email")
-        # bo'lib qolsa telefon UMUMAN tekshirilmaydi — parolni o'z raqami qilib
-        # qo'yish mumkin bo'lardi.
-        "OPTIONS": {"user_attributes": ("phone", "first_name", "last_name")},
+        # Ro'yxat ATAYLAB aniq yozilgan: standart qiymatda `username` bor,
+        # modelda esa bunday maydon yo'q va `getattr` uni jimgina o'tkazib
+        # yuboradi. Validator har atributni `\W+` bo'yicha bo'ladi, ya'ni
+        # `alice@tsul.uz` `alice`, `tsul` va `uz` ga o'xshash parollarni ham
+        # to'sadi.
+        "OPTIONS": {"user_attributes": ("email", "first_name", "last_name")},
     },
     {
         "NAME": "django.contrib.auth.password_validation.MinimumLengthValidator",
@@ -146,6 +148,13 @@ LOGIN_URL = "accounts:login"
 # Manzil emas, URL nomi: so'rov paytida faol tilga mos prefiks bilan hisoblanadi
 LOGIN_REDIRECT_URL = "home"
 LOGOUT_REDIRECT_URL = "home"
+
+# Ham parol tiklash, ham email tasdiqlash havolasi shu muddat bilan yashaydi:
+# `PasswordResetTokenGenerator.check_token` bu sozlamani TO'G'RIDAN o'qiydi,
+# ya'ni har havolaga alohida muddat qo'yish Django'ning o'z tekshiruvini qayta
+# yozishni talab qilardi. Muddati o'tgani muammo emas — "havolani qayta
+# yuborish" tugmasi bor.
+PASSWORD_RESET_TIMEOUT = 60 * 60 * 24 * 3  # 3 kun
 
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"

@@ -66,3 +66,55 @@ ROLE_PREFIXES = {"judge": JUDGE_PREFIX, "admin": ADMIN_PREFIX, "superadmin": ADM
 def phone_for_role(role: str) -> str:
     """Rolga mos prefiksli noyob raqam — rolni parametr sifatida oladigan yordamchilar uchun."""
     return next_phone(ROLE_PREFIXES.get(str(role), REP_PREFIX))
+
+
+# ── Email manzillari ────────────────────────────────────────────────────────
+# `User.email` — noyob, majburiy va DB CheckConstraint bilan kichik harfga
+# majburlangan. Rol lokal qismda SO'Z bilan yoziladi (operator prefiksi bilan
+# kodlanmaydi): yiqilgan testning chiqishida manzilga qarab kim ekani darrov
+# ko'rinadi.
+#
+# `example.test` — RFC 6761 bo'yicha ZAXIRALANGAN domen: u hech qachon hal
+# bo'lmaydi, ya'ni test tasodifan ham haqiqiy manzilga xat yubora olmaydi.
+EMAIL_DOMAIN = "example.test"
+
+REP_ROLE = "rep"
+JUDGE_ROLE = "judge"
+MEMBER_ROLE = "member"
+ADMIN_ROLE = "admin"
+
+# Hisoblagich telefonникi bilan UMUMIY: bir testda ikkalasi ishlatilsa ham
+# indekslar takrorlanmaydi va xato tashxisi chalkashmaydi.
+
+
+def email(index: int, role: str = REP_ROLE) -> str:
+    """Deterministik manzil: `email(3)` -> `'rep0000003@example.test'`.
+
+    Test ichida AYNAN shu manzil kerak bo'lganda ishlatiladi (masalan qidiruv
+    natijasini tekshirish). Indeks `AUTO_INDEX_BASE` dan kichik bo'lsa
+    `next_email()` bilan hech qachon to'qnashmaydi.
+    """
+    return f"{role}{index:07d}@{EMAIL_DOMAIN}"
+
+
+def next_email(role: str = REP_ROLE) -> str:
+    """Har chaqiruvda noyob manzil — indeks ahamiyatsiz bo'lgan joylar uchun."""
+    return email(next(_counter), role)
+
+
+def member_email() -> str:
+    """Jamoa a'zosi uchun noyob manzil.
+
+    FR-TEAM-005 ("bir talaba — bir jamoada") aynan `TeamMember.email` bo'yicha
+    tekshiriladi, ya'ni ikki jamoaga bir xil manzil yozilsa test o'zi
+    yaratmoqchi bo'lgan holatni emas, dublikat xatosini sinaydi.
+    """
+    return next_email(MEMBER_ROLE)
+
+
+ROLE_TAGS = {"judge": JUDGE_ROLE, "admin": ADMIN_ROLE, "superadmin": ADMIN_ROLE}
+
+
+def email_for_role(role: str) -> str:
+    """Rolga mos teglangan noyob manzil — rolni parametr sifatida oladigan joylar uchun."""
+    return next_email(ROLE_TAGS.get(str(role), REP_ROLE))
