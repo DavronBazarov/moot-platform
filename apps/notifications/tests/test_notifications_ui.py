@@ -16,6 +16,7 @@ from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.certificates.models import Certificate, CertificateType
+from apps.common.tests.helpers import next_email
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import JudgeProfile, JudgeStatus
 from apps.notifications import services
@@ -27,13 +28,10 @@ pytestmark = pytest.mark.django_db
 
 PASSWORD = "correct-horse-battery"  # noqa: S105 — test fixture, not a real secret
 
-# Har bir testda noyob raqam kerak — `User.phone` unique.
-_PHONES = iter(f"+99890{n:07d}" for n in range(1, 10_000))
-
 
 def _make_user(role: str, **overrides) -> User:
-    phone = overrides.pop("phone", None) or next(_PHONES)
-    return User.objects.create_user(phone=phone, password=PASSWORD, role=role, **overrides)
+    user_email = overrides.pop("email", None) or next_email(role)
+    return User.objects.create_user(email=user_email, password=PASSWORD, role=role, **overrides)
 
 
 # -- User notification cabinet (any authenticated role, FR-NOT-002) ------------------

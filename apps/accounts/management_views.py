@@ -73,7 +73,7 @@ def _clear_lockout(target: User) -> None:
     kira olmaydi va sabab ko'rinmaydi.
     """
     try:
-        axes_reset(username=target.phone)
+        axes_reset(username=target.email)
     except Exception:  # noqa: BLE001 — axes yotsa ham parol tiklash oqimi to'xtamaydi
         logger.exception("Could not reset axes lockout for user %s", target.pk)
 
@@ -84,7 +84,7 @@ class UserListView(SearchableListView):
     model = User
     template_name = "management/accounts/list.html"
     context_object_name = "users"
-    search_fields = ("phone", "first_name", "last_name")
+    search_fields = ("email", "first_name", "last_name")
 
     def get_queryset(self) -> QuerySet[User]:
         queryset = super().get_queryset()
@@ -94,7 +94,7 @@ class UserListView(SearchableListView):
         is_active = self.request.GET.get("is_active", "").strip()
         if is_active in {"1", "0"}:
             queryset = queryset.filter(is_active=is_active == "1")
-        return queryset.order_by("phone")
+        return queryset.order_by("email")
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
@@ -165,7 +165,7 @@ class UserPasswordResetView(ManagementRoleMixin, View):
             actor=request.user,
             action="user.password_reset",
             obj=target,
-            after={"phone": target.phone, "role": target.role},
+            after={"email": target.email, "role": target.role},
             reason=form.cleaned_data["reason"],
             request=request,
         )

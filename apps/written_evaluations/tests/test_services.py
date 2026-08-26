@@ -7,7 +7,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
-from apps.common.tests.helpers import ADMIN_PREFIX, JUDGE_PREFIX, REP_PREFIX, next_phone
+from apps.common.tests.helpers import ADMIN_ROLE, JUDGE_ROLE, REP_ROLE, next_email
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import ConflictDeclaration, JudgeProfile, JudgeStatus
@@ -46,11 +46,11 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
+    return User.objects.create_user(email=next_email(ADMIN_ROLE), password="x", role=Roles.ADMIN)
 
 
 def make_judge(max_written=4) -> JudgeProfile:
-    user = User.objects.create_user(phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE)
+    user = User.objects.create_user(email=next_email(JUDGE_ROLE), password="x", role=Roles.JUDGE)
     return JudgeProfile.objects.create(
         user=user, status=JudgeStatus.APPROVED, max_written_assignments=max_written
     )
@@ -62,7 +62,7 @@ def make_team_with_memo(season, idx, monkeypatch):
     monkeypatch.setattr(tasks, "_check_pdf_metadata", lambda f, w: [])
     monkeypatch.setattr(tasks, "_check_docx_metadata", lambda f, w: [])
     code = f"IDL-2026-A{idx:04d}"
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name=f"Team {idx}",

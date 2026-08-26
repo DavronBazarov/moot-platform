@@ -17,7 +17,7 @@ from django.urls import reverse
 
 from apps.accounts.models import Roles, User
 from apps.audit.services import log_action
-from apps.common.tests.helpers import phone, phone_for_role
+from apps.common.tests.helpers import email, email_for_role
 
 pytestmark = pytest.mark.django_db
 
@@ -25,8 +25,8 @@ PASSWORD = "correct-horse-battery"  # noqa: S105 — test fixture, not a real se
 
 
 def _make_user(role: str, **overrides) -> User:
-    user_phone = overrides.pop("phone", None) or phone_for_role(role)
-    return User.objects.create_user(phone=user_phone, password=PASSWORD, role=role, **overrides)
+    user_email = overrides.pop("email", None) or email_for_role(role)
+    return User.objects.create_user(email=user_email, password=PASSWORD, role=role, **overrides)
 
 
 def test_list_admin_only(client):
@@ -50,20 +50,20 @@ def test_list_admin_allowed(client):
     assert "team.approved" in response.content.decode()
 
 
-def test_search_filters_by_actor_phone(client):
-    """Qidiruv endi email bo'yicha emas, `actor__phone` bo'yicha ketadi.
+def test_search_filters_by_actor_email(client):
+    """Qidiruv `actor__email` bo'yicha ketadi.
 
-    Qidiriladigan raqam ataylab "77" operatorida — `phone_for_role` hech qachon
-    bunday prefiks bermaydi, ya'ni ikkinchi administrator tasodifan bir xil
-    raqam bo'lagiga ega bo'lib qololmaydi.
+    Qidiriladigan manzil ataylab "search-target" lokal qismi bilan —
+    `email_for_role` hech qachon bunday prefiks bermaydi, ya'ni ikkinchi
+    administrator tasodifan bir xil manzil bo'lagiga ega bo'lib qololmaydi.
     """
-    admin = _make_user(Roles.ADMIN, phone=phone(4242, "77"))
+    admin = _make_user(Roles.ADMIN, email=email(4242, "search-target"))
     other_admin = _make_user(Roles.ADMIN)
     log_action(actor=admin, action="team.approved", object_type="Team", object_id="1")
     log_action(actor=other_admin, action="team.rejected", object_type="Team", object_id="2")
     client.force_login(admin)
 
-    response = client.get(reverse("audit_mgmt:list"), {"q": "770004242"})
+    response = client.get(reverse("audit_mgmt:list"), {"q": "search-target0004242"})
 
     actions = [entry.action for entry in response.context["audit_logs"]]
     assert actions == ["team.approved"]

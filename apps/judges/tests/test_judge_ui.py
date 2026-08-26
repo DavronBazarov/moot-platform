@@ -15,6 +15,8 @@ from django.urls import reverse
 from django.utils import translation
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import JUDGE_ROLE, REP_ROLE, next_email
+from apps.common.tests.helpers import email as email_for_index
 from apps.competitions.models import SeasonStatus
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
@@ -34,7 +36,7 @@ pytestmark = [
 ]
 
 PASSWORD = "correct-horse-battery"
-JUDGE_PHONE = "+998930000001"
+JUDGE_EMAIL = email_for_index(1, JUDGE_ROLE)
 
 
 # -- Fixtures -------------------------------------------------------------------
@@ -53,7 +55,7 @@ def season():
 
 @pytest.fixture
 def judge_user() -> User:
-    return User.objects.create_user(phone=JUDGE_PHONE, password=PASSWORD, role=Roles.JUDGE)
+    return User.objects.create_user(email=JUDGE_EMAIL, password=PASSWORD, role=Roles.JUDGE)
 
 
 @pytest.fixture
@@ -75,10 +77,11 @@ def add_document(profile: JudgeProfile) -> JudgeDocument:
 
 
 def test_signup_creates_judge_user_and_profile_and_logs_in_immediately(client):
+    new_email = next_email(JUDGE_ROLE)
     response = client.post(
         reverse("judges:signup"),
         {
-            "phone": "+998931112233",
+            "email": new_email,
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -89,7 +92,7 @@ def test_signup_creates_judge_user_and_profile_and_logs_in_immediately(client):
     assert response.status_code == 302
     assert response.url == reverse("judges:dashboard")
 
-    user = User.objects.get(phone="+998931112233")
+    user = User.objects.get(email=new_email)
     assert user.role == Roles.JUDGE
     assert user.check_password("a-very-strong-passw0rd")
     assert JudgeProfile.objects.filter(user=user).exists()
@@ -98,10 +101,11 @@ def test_signup_creates_judge_user_and_profile_and_logs_in_immediately(client):
 
 
 def test_signup_creates_a_welcome_notification_instead_of_an_email(client):
+    new_email = next_email(JUDGE_ROLE)
     client.post(
         reverse("judges:signup"),
         {
-            "phone": "+998931112233",
+            "email": new_email,
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -109,15 +113,15 @@ def test_signup_creates_a_welcome_notification_instead_of_an_email(client):
         },
     )
 
-    user = User.objects.get(phone="+998931112233")
+    user = User.objects.get(email=new_email)
     assert Notification.objects.filter(user=user, type="account").exists()
 
 
-def test_signup_accepts_spaced_phone_and_stores_normalized(client):
+def test_signup_accepts_mixed_case_email_and_stores_normalized(client):
     response = client.post(
         reverse("judges:signup"),
         {
-            "phone": "93 111 22 33",
+            "email": "  Ada.Lovelace@Example.TEST ",
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -126,14 +130,14 @@ def test_signup_accepts_spaced_phone_and_stores_normalized(client):
     )
 
     assert response.status_code == 302
-    assert User.objects.filter(phone="+998931112233").exists()
+    assert User.objects.filter(email="ada.lovelace@example.test").exists()
 
 
-def test_signup_rejects_duplicate_phone(client, judge_user):
+def test_signup_rejects_duplicate_email(client, judge_user):
     response = client.post(
         reverse("judges:signup"),
         {
-            "phone": "93 000 00 01",  # same number as `judge_user`, written loosely
+            "email": f"  {JUDGE_EMAIL.upper()} ",  # same address as `judge_user`, written loosely
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -142,8 +146,8 @@ def test_signup_rejects_duplicate_phone(client, judge_user):
     )
 
     assert response.status_code == 200
-    assert response.context["form"].errors["phone"]
-    assert User.objects.filter(phone=JUDGE_PHONE).count() == 1
+    assert response.context["form"].errors["email"]
+    assert User.objects.filter(email=JUDGE_EMAIL).count() == 1
 
 
 @pytest.fixture
@@ -151,19 +155,19 @@ def fresh_rate_limit():
     """`/register/` uchun soatiga 10 ta POST (`apps.common.middleware`), va
     hisoblagich butun test sessiyasi bo'ylab bitta — jamoa va hakam
     ro'yxatlari bir prefiksni bo'lishadi. Bu yerdagi testlar rate limitni emas,
-    telefon maydonini sinaydi, shuning uchun hisoblagich oldindan tozalanadi.
+    email maydonini sinaydi, shuning uchun hisoblagich oldindan tozalanadi.
     """
     cache.clear()
     yield
 
 
-def test_signup_rejects_a_foreign_phone(client, fresh_rate_limit):
-    """Maska xorijiy raqamni jimgina "o'zbekcha" qilib qo'ymaydi — server uni
-    rad etadi (`apps/common/form_fields.py`)."""
+def test_signup_rejects_an_invalid_email(client, fresh_rate_limit):
+    """Server manzil sintaksisini tekshiradi va noto'g'ri kiritilgan qiymatni
+    jimgina qabul qilmaydi (`apps/common/email.py`)."""
     response = client.post(
         reverse("judges:signup"),
         {
-            "phone": "+7 701 123 45 67",
+            "email": "not-an-email",
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -172,22 +176,13 @@ def test_signup_rejects_a_foreign_phone(client, fresh_rate_limit):
     )
 
     assert response.status_code == 200
-    assert response.context["form"].errors["phone"]
+    assert response.context["form"].errors["email"]
     assert not User.objects.filter(first_name="Ada").exists()
 
 
-def test_signup_page_paints_a_country_code_that_cannot_be_typed_over(client):
-    """`+998` — chizilgan yorliq, `value` emas: o'chiriladigan narsa yo'q."""
-    content = client.get(reverse("judges:signup")).content.decode()
-
-    assert content.count('class="phone-prefix"') == 1
-    assert 'value="+998' not in content
-    assert 'placeholder="90 123 45 67"' in content
-
-
-def test_signup_form_has_no_email_field(client):
+def test_signup_form_has_no_phone_field(client):
     response = client.get(reverse("judges:signup"))
-    assert "email" not in response.context["form"].fields
+    assert "phone" not in response.context["form"].fields
 
 
 # -- Access control ---------------------------------------------------------
@@ -212,7 +207,9 @@ def test_approved_judge_dashboard_links_to_its_work_pages(client, judge_user):
 
 
 def test_team_user_gets_403_on_judge_dashboard(client):
-    team_user = User.objects.create_user(phone="+998900000001", password=PASSWORD, role=Roles.TEAM)
+    team_user = User.objects.create_user(
+        email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM
+    )
     client.force_login(team_user)
 
     response = client.get(reverse("judges:dashboard"))
@@ -310,7 +307,7 @@ def test_conflict_declaration_create_and_confirm(client, season, judge):
 
 
 def test_conflict_team_choices_show_anonymous_code_not_team_name(client, season, judge):
-    rep = User.objects.create_user(phone="+998900000002", password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name="Very Secret Team Name",
@@ -363,7 +360,7 @@ def test_the_default_is_only_a_suggestion(client, judge):
         },
     )
 
-    assert JudgeProfile.objects.get(user__phone=JUDGE_PHONE).country == ""
+    assert JudgeProfile.objects.get(user__email=JUDGE_EMAIL).country == ""
 
 
 # -- A declaration must name what it protects ---------------------------------
@@ -375,7 +372,7 @@ def test_the_default_is_only_a_suggestion(client, judge):
 
 @pytest.fixture
 def approved_team(season):
-    rep = User.objects.create_user(phone="+998900000055", password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name="Named Team",
@@ -450,7 +447,7 @@ def test_the_team_list_is_ordered_by_code_not_by_registration(client, season, ju
     codes = ["IDL-2026-Z9999", "IDL-2026-A0001", "IDL-2026-M5000"]
     for index, code in enumerate(codes):
         rep = User.objects.create_user(
-            phone=f"+99890000{index:04d}", password=PASSWORD, role=Roles.TEAM
+            email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM
         )
         Team.objects.create(
             season=season,

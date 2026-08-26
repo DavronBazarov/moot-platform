@@ -21,7 +21,7 @@ from django.urls import reverse
 from apps.accounts.models import Roles, User
 from apps.appeals.models import Appeal, AppealEvidence, AppealStatus, Penalty
 from apps.appeals.services import apply_penalty, set_appeal_status, submit_appeal
-from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, next_phone
+from apps.common.tests.helpers import ADMIN_ROLE, REP_ROLE, next_email
 from apps.competitions.services import create_season_with_defaults
 from apps.teams.models import Team, TeamStatus
 
@@ -38,14 +38,14 @@ def season():
 @pytest.fixture
 def admin(client) -> User:
     user = User.objects.create_user(
-        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+        email=next_email(ADMIN_ROLE), password=PASSWORD, role=Roles.ADMIN
     )
     client.force_login(user)
     return user
 
 
 def make_team(season, idx: int = 1) -> Team:
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=f"Team {idx}",
@@ -72,7 +72,7 @@ def test_admin_sees_appeals_list(client, admin, season):
 
 def test_team_role_forbidden(client, season):
     team_user = User.objects.create_user(
-        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
+        email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 
@@ -161,7 +161,7 @@ def test_evidence_download_admin_only(client, admin, season):
     assert "attachment" in admin_response["Content-Disposition"]
 
     team_user = User.objects.create_user(
-        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
+        email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
     forbidden_response = client.get(reverse("appeals_mgmt:evidence-download", args=[evidence.pk]))

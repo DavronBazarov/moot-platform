@@ -7,7 +7,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
 
 from apps.accounts.models import Roles, User
-from apps.common.tests.helpers import phone_for_role
+from apps.common.tests.helpers import email_for_role
 from apps.content.models import Sponsor
 
 pytestmark = pytest.mark.django_db
@@ -21,8 +21,8 @@ TINY_PNG = base64.b64decode(
 
 
 def _make_user(role: str, **overrides) -> User:
-    user_phone = overrides.pop("phone", None) or phone_for_role(role)
-    return User.objects.create_user(phone=user_phone, password=PASSWORD, role=role, **overrides)
+    user_email = overrides.pop("email", None) or email_for_role(role)
+    return User.objects.create_user(email=user_email, password=PASSWORD, role=role, **overrides)
 
 
 # -- Dashboard access ---------------------------------------------------------

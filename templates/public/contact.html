@@ -48,19 +48,6 @@
         </div>
       {% endif %}
 
-      {% if site_settings.contact_phone %}
-        <div class="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
-          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl
-                       bg-primary-100 text-primary-700">
-            {% icon "phone" %}
-          </span>
-          <div class="min-w-0">
-            <dt class="dl-label">{% translate "Phone" %}</dt>
-            <dd class="dl-value">{{ site_settings.contact_phone }}</dd>
-          </div>
-        </div>
-      {% endif %}
-
       {% if site_settings.address %}
         <div class="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
           <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl

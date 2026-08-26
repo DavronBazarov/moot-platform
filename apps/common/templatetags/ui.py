@@ -5,7 +5,6 @@ Ishlatish:
     {% icon "user-group" %}
     {% icon "check-circle" "h-4 w-4 text-green-700" %}
     <span class="{% badge_class 'green' %}">Approved</span>
-    {{ team.phone|uz_phone }}
     {{ page.body|markdown }}
 """
 
@@ -19,7 +18,6 @@ from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 
 from apps.common.badges import badge
-from apps.common.phone import format_uz_phone
 from apps.common.templatetags.icons import ICON_VIEWBOX, ICONS
 
 register = template.Library()
@@ -133,15 +131,3 @@ def markdown(text: str | None) -> str:
             url_schemes=MARKDOWN_URL_SCHEMES,
         )
     )
-
-
-@register.filter
-def uz_phone(value: str | None) -> str:
-    """`+998901234567` → `+998 90 123 45 67`.
-
-    Bazada raqam doim bitta ko'rinishda saqlanadi; odam o'qishi uchun esa
-    bo'lingan holda ko'rsatiladi. Bu filtr `Team.phone` va `Coach.phone`
-    endi normallashgan holda saqlanishi bilan birga keladi — usiz detal
-    sahifalarida `+998712000000` bo'lib chiqardi.
-    """
-    return format_uz_phone(value)

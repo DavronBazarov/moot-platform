@@ -38,7 +38,7 @@
       <thead>
         <tr>
           <th scope="col">{% translate "Name" %}</th>
-          <th scope="col">{% translate "Phone" %}</th>
+          <th scope="col">{% translate "Email" %}</th>
           <th scope="col">{% translate "Study level" %}</th>
           <th scope="col">{% translate "Documents" %}</th>
           {% if can_edit %}
@@ -50,7 +50,7 @@
         {% for member in members %}
           <tr>
             <td class="cell-strong whitespace-nowrap">{{ member.last_name }} {{ member.first_name }}</td>
-            <td class="whitespace-nowrap">{{ member.phone|uz_phone }}</td>
+            <td class="break-all">{{ member.email }}</td>
             <td class="whitespace-nowrap">{{ member.get_study_level_display }}</td>
             <td>
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1">

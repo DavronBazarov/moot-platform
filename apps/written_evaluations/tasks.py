@@ -27,7 +27,7 @@ def remind_written_deadlines() -> dict:
         if assignment.deadline < now:
             overdue += 1
             overdue_lines.append(
-                f"- {assignment.judge.user.phone}: "
+                f"- {assignment.judge.user.email}: "
                 f"{assignment.memorandum.team.anonymous_code}/{assignment.memorandum.side}"
             )
             notify_user(

@@ -14,7 +14,7 @@ from django.urls import reverse
 
 from apps.accounts.models import Roles, User
 from apps.appeals.models import Appeal, AppealEvidence, AppealStatus
-from apps.common.tests.helpers import REP_PREFIX, next_phone
+from apps.common.tests.helpers import REP_ROLE, next_email
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.oral_rounds.models import OralRound, RoundStage
@@ -33,7 +33,7 @@ def season():
 
 
 def _make_team(season, *, code: str, name: str, status=TeamStatus.APPROVED) -> Team:
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     institution = Institution.get_or_create_by_name(f"University of {name}")
     return Team.objects.create(
         season=season,

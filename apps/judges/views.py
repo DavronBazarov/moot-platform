@@ -118,7 +118,7 @@ class JudgeRequiredMixin(LoginRequiredMixin):
     - On success, `self.profile` is set to the caller's `JudgeProfile`, created on
       the fly if it is somehow missing (it is normally created at sign-up time).
 
-    There is no verification gate: the identifier is a phone number and no
+    There is no verification gate: the identifier is an email address and no
     confirmation channel exists (`docs/tz-chetlashish.md`).
     """
 

@@ -16,7 +16,7 @@ from apps.notifications.models import Notification
 class NotificationAdmin(admin.ModelAdmin):
     list_display = ["user", "type", "title", "is_read", "created_at"]
     list_filter = ["type", "read_at"]
-    search_fields = ["user__phone", "title", "message"]
+    search_fields = ["user__email", "title", "message"]
     readonly_fields = [f.name for f in Notification._meta.fields]
 
     def has_add_permission(self, request) -> bool:

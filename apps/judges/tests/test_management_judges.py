@@ -17,7 +17,7 @@ from django.urls import reverse
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
-from apps.common.tests.helpers import phone_for_role
+from apps.common.tests.helpers import email_for_role
 from apps.judges import services as judge_services
 from apps.judges.models import JudgeDocument, JudgeProfile, JudgeStatus
 
@@ -33,7 +33,7 @@ PASSWORD = "correct-horse-battery"
 
 
 def _make_user(role: str) -> User:
-    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
+    return User.objects.create_user(email=email_for_role(role), password=PASSWORD, role=role)
 
 
 @pytest.fixture
@@ -65,8 +65,8 @@ def test_admin_sees_judge_list(client, admin):
     response = client.get(reverse("judges_mgmt:list"))
 
     assert response.status_code == 200
-    # Ro'yxatda hakam endi email bilan emas, telefon raqami bilan tanaladi.
-    assert profile.user.phone_display in response.content.decode()
+    # Ro'yxatda hakam endi telefon raqami bilan emas, email bilan tanaladi.
+    assert profile.user.email in response.content.decode()
 
 
 def test_judge_list_search_finds_a_judge_by_name(client, admin):
@@ -80,12 +80,22 @@ def test_judge_list_search_finds_a_judge_by_name(client, admin):
 
     for query in ("Kamola", "kamola", "Rasulova"):
         body = client.get(reverse("judges_mgmt:list"), {"q": query}).content.decode()
-        assert wanted.user.phone_display in body, query
-        assert other.user.phone_display not in body, query
+        assert wanted.user.email in body, query
+        assert other.user.email not in body, query
+
+
+def test_judge_list_search_finds_a_judge_by_email(client, admin):
+    wanted = make_submitted_judge()
+    other = make_submitted_judge()
+
+    body = client.get(reverse("judges_mgmt:list"), {"q": wanted.user.email}).content.decode()
+
+    assert wanted.user.email in body
+    assert other.user.email not in body
 
 
 def test_judge_list_links_the_name_to_the_detail_page(client, admin):
-    """Ism ham, telefon ham kartochkaga olib boradi."""
+    """Ism ham, email ham kartochkaga olib boradi."""
     profile = make_submitted_judge()
     profile.user.first_name, profile.user.last_name = "Kamola", "Rasulova"
     profile.user.save(update_fields=["first_name", "last_name"])
@@ -93,7 +103,7 @@ def test_judge_list_links_the_name_to_the_detail_page(client, admin):
 
     body = client.get(reverse("judges_mgmt:list")).content.decode()
 
-    assert f">{profile.user.phone_display}</a>" in body
+    assert f">{profile.user.email}</a>" in body
     assert ">Kamola Rasulova</a>" in body
     assert body.count(detail_url) >= 2
     # `{# … #}` bir qatordan oshsa Django uni izoh emas, matn deb chiqaradi.
@@ -258,7 +268,7 @@ def test_detail_page_renders(client, admin):
     response = client.get(reverse("judges_mgmt:detail", args=[profile.pk]))
 
     assert response.status_code == 200
-    assert profile.user.phone_display in response.content.decode()
+    assert profile.user.email in response.content.decode()
 
 
 def test_conflicts_overview_renders(client, admin):

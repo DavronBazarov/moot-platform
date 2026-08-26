@@ -60,7 +60,7 @@ def _redirect_to_detail(pk) -> HttpResponseRedirect:
 
 
 class TeamListView(SearchableListView):
-    """Search by code / name / institution / representative phone; filter by status & season."""
+    """Search by code / name / institution / representative email; filter by status & season."""
 
     model = Team
     template_name = "management/teams/list.html"
@@ -71,8 +71,8 @@ class TeamListView(SearchableListView):
         "anonymous_code",
         "name",
         "institution__name",
-        "representative_user__phone",
-        "phone",
+        "representative_user__email",
+        "contact_email",
     )
 
     def get_queryset(self) -> QuerySet:

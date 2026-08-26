@@ -13,7 +13,7 @@ from apps.cases.models import (
     ClarificationBatch,
     QuestionStatus,
 )
-from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, next_phone
+from apps.common.tests.helpers import ADMIN_ROLE, REP_ROLE, next_email
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.notifications.models import Notification
@@ -29,11 +29,11 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
+    return User.objects.create_user(email=next_email(ADMIN_ROLE), password="x", role=Roles.ADMIN)
 
 
 def approved_team(season, name="Alpha", code="IDL-2026-A0001"):
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=name,
@@ -62,7 +62,7 @@ def test_publish_case_file_notifies_teams(season, admin):
 
 
 def test_only_approved_team_can_ask(season):
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
     draft_team = Team.objects.create(season=season, name="Draft", representative_user=rep)
     with pytest.raises(ValidationError, match="approved"):
         services.submit_question(draft_team, "What is the applicable law?")

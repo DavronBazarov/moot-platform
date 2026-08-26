@@ -1,26 +1,36 @@
-"""Tests for the accounts auth slice: phone login and self-service password
+"""Tests for the accounts auth slice: email login and self-service password
 change (TZ FR-AUTH-001, 003).
 
-Email verification (FR-AUTH-002) and the mail-based password reset are gone —
-see `docs/tz-chetlashish.md`. What replaces them is covered elsewhere:
-administrator-driven reset in `test_management_accounts.py`, sign-up without a
-verification gate in the team/judge UI test modules.
+The identifier is an email address, stored lower-cased and matched exactly, so
+this module also guards what a person is allowed to type: mixed case and stray
+whitespace must reach the same account.
+
+Email verification (FR-AUTH-002) and the mail-based password reset are not
+wired up yet — the routes still do not exist (see the last test). Until they
+do, an administrator resets a forgotten password from the management panel
+(`test_management_accounts.py`).
 """
 
 import pytest
 from django.urls import NoReverseMatch, reverse
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import TEST_PASSWORD, email, email_for_role
 
 pytestmark = pytest.mark.django_db
 
-PASSWORD = "correct-horse-battery"
-PHONE = "+998900000001"
+PASSWORD = TEST_PASSWORD
+# Indeks `AUTO_INDEX_BASE` (5 000 000) dan kichik — avtomatik hisoblagichdan
+# kelgan manzil bilan hech qachon to'qnashmaydi.
+EMAIL = email(1)
+# Ismga o'xshash manzil: parol o'xshashligi validatori aynan shunday manzilda
+# ma'noli ishlaydi (`aziza`, `karimova` — alohida bo'laklar).
+NAMED_EMAIL = "aziza.karimova@example.test"
 
 
 @pytest.fixture
 def user() -> User:
-    return User.objects.create_user(phone=PHONE, password=PASSWORD, role=Roles.TEAM)
+    return User.objects.create_user(email=EMAIL, password=PASSWORD, role=Roles.TEAM)
 
 
 # -- Login -------------------------------------------------------------------
@@ -32,16 +42,16 @@ def test_login_page_renders(client):
     assert "form" in response.context
 
 
-def test_login_field_is_labelled_as_a_phone_number(client):
+def test_login_field_is_labelled_as_an_email_address(client):
     response = client.get(reverse("accounts:login"))
     field = response.context["form"].fields["username"]
     # The form field is still named `username` on purpose — `AuthenticationForm`
     # and django-axes both key off that name.
-    assert str(field.label) == "Phone number"
+    assert str(field.label) == "Email address"
 
 
 def test_successful_login_redirects(client, user):
-    response = client.post(reverse("accounts:login"), {"username": PHONE, "password": PASSWORD})
+    response = client.post(reverse("accounts:login"), {"username": EMAIL, "password": PASSWORD})
     assert response.status_code == 302
     assert client.session.get("_auth_user_id") == str(user.pk)
 
@@ -64,10 +74,10 @@ def test_successful_login_redirects(client, user):
     ],
 )
 def test_login_lands_on_the_cabinet_that_belongs_to_the_role(client, role, destination):
-    phone = "+998900000009"
-    User.objects.create_user(phone=phone, password=PASSWORD, role=role)
+    address = email_for_role(role)
+    User.objects.create_user(email=address, password=PASSWORD, role=role)
 
-    response = client.post(reverse("accounts:login"), {"username": phone, "password": PASSWORD})
+    response = client.post(reverse("accounts:login"), {"username": address, "password": PASSWORD})
 
     assert response.url == destination
 
@@ -76,7 +86,7 @@ def test_an_explicit_next_still_wins(client, user):
     """Someone sent to the login page from a deep link goes back to it."""
     response = client.post(
         reverse("accounts:login") + "?next=/calendar/",
-        {"username": PHONE, "password": PASSWORD},
+        {"username": EMAIL, "password": PASSWORD},
     )
 
     assert response.url == "/calendar/"
@@ -91,7 +101,9 @@ def test_the_header_offers_the_cabinet_to_whoever_has_one(client, user):
 
 
 def test_the_header_offers_no_cabinet_to_a_role_without_one(client):
-    admin = User.objects.create_user(phone="+998900000008", password=PASSWORD, role=Roles.ADMIN)
+    admin = User.objects.create_user(
+        email=email_for_role(Roles.ADMIN), password=PASSWORD, role=Roles.ADMIN
+    )
     client.force_login(admin)
 
     body = client.get("/").content.decode()
@@ -102,43 +114,38 @@ def test_the_header_offers_no_cabinet_to_a_role_without_one(client):
 
 def test_the_cabinet_is_a_signpost_not_a_gate(client):
     """Hiding the link is not the protection — the view is (TZ §18.2)."""
-    stranger = User.objects.create_user(phone="+998900000007", password=PASSWORD, role=Roles.JUDGE)
+    stranger = User.objects.create_user(
+        email=email_for_role(Roles.JUDGE), password=PASSWORD, role=Roles.JUDGE
+    )
     client.force_login(stranger)
 
     assert client.get("/team/").status_code == 403
 
 
-def test_login_accepts_unnormalized_phone(client, user):
-    """A person types the number the way they say it; the database holds one form."""
-    response = client.post(
-        reverse("accounts:login"), {"username": "90 000 00 01", "password": PASSWORD}
-    )
-    assert response.status_code == 302
-    assert client.session.get("_auth_user_id") == str(user.pk)
-
-
 @pytest.mark.parametrize(
     "raw",
     [
-        "900000001",
-        "90-000-00-01",
-        "998 90 000 00 01",
-        "+998900000001",
-        "8 90 000 00 01",
-        "  +998 90 000 00 01  ",
+        EMAIL,
+        EMAIL.upper(),
+        EMAIL.capitalize(),
+        f"  {EMAIL}  ",
+        f"\t{EMAIL.upper()} ",
     ],
 )
-def test_login_accepts_every_spelling_of_the_same_number(client, user, raw):
-    """All of these are the same number (`+998900000001`) written differently."""
+def test_login_accepts_every_spelling_of_the_same_address(client, user, raw):
+    """All of these are one account: the address is stored lower-cased and
+    `ModelBackend` looks for an EXACT match, so the spelling has to collapse
+    before the lookup — otherwise iOS Safari's auto-capitalised first letter
+    alone would lock a person out of their own account."""
     response = client.post(reverse("accounts:login"), {"username": raw, "password": PASSWORD})
 
     assert response.status_code == 302
     assert client.session.get("_auth_user_id") == str(user.pk)
 
 
-def test_login_rejects_garbage_phone_without_authenticating(client, user):
+def test_login_rejects_a_value_that_is_not_an_address_without_authenticating(client, user):
     response = client.post(
-        reverse("accounts:login"), {"username": "not-a-phone", "password": PASSWORD}
+        reverse("accounts:login"), {"username": "not-an-email", "password": PASSWORD}
     )
     assert response.status_code == 200
     assert response.context["form"].errors["username"]
@@ -155,18 +162,31 @@ def test_authenticated_user_is_redirected_away_from_login(client, user):
 
 def test_wrong_password_rerenders_with_error(client, user):
     response = client.post(
-        reverse("accounts:login"), {"username": PHONE, "password": "wrong-password"}
+        reverse("accounts:login"), {"username": EMAIL, "password": "wrong-password"}
     )
     assert response.status_code == 200
     assert response.context["form"].errors
     assert not response.wsgi_request.user.is_authenticated
 
 
+def test_login_error_message_does_not_say_which_field_was_wrong(client, user):
+    """An unknown address and a wrong password must be indistinguishable —
+    otherwise the login page becomes an account-enumeration oracle."""
+    unknown = client.post(reverse("accounts:login"), {"username": email(2), "password": PASSWORD})
+    wrong_password = client.post(
+        reverse("accounts:login"), {"username": EMAIL, "password": "wrong-password"}
+    )
+
+    message = unknown.context["form"].non_field_errors()
+    assert message == wrong_password.context["form"].non_field_errors()
+    assert message == ["Email address or password is incorrect."]
+
+
 def test_inactive_user_cannot_log_in(client, user):
     user.is_active = False
     user.save(update_fields=["is_active"])
 
-    response = client.post(reverse("accounts:login"), {"username": PHONE, "password": PASSWORD})
+    response = client.post(reverse("accounts:login"), {"username": EMAIL, "password": PASSWORD})
     assert response.status_code == 200
     assert response.context["form"].errors
     assert not response.wsgi_request.user.is_authenticated
@@ -179,44 +199,19 @@ def test_login_page_offers_no_self_service_reset(client):
     assert "Organizing Committee" in content
 
 
-# -- The phone box itself (apps/common/form_fields.py) ---------------------------
+# -- The email box itself (apps/common/form_fields.py) ------------------------
 
 
-def test_login_page_paints_a_country_code_that_cannot_be_deleted(client):
-    """`+998` is drawn beside the box, not inside its value — so there is
-    nothing for a person to delete, with or without JavaScript."""
+def test_login_page_offers_an_email_box_wired_for_password_managers(client):
+    """`autocomplete="username"` (NOT `email`) is what pairs the identifier
+    with `current-password` in a password manager, and `autocapitalize="none"`
+    stops iOS Safari from typing an address the database can never match."""
     content = client.get(reverse("accounts:login")).content.decode()
 
-    assert content.count('class="phone-prefix"') == 1
-    assert 'value="+998' not in content
-    assert 'placeholder="90 123 45 67"' in content
-    assert 'autocomplete="tel-national"' in content  # the code is a separate control
-
-
-def test_login_box_shows_only_the_national_part_after_a_wrong_password(client, user):
-    """A number the server could read comes back grouped and without the
-    country code, so the painted `+998` is never doubled on screen."""
-    response = client.post(
-        reverse("accounts:login"),
-        {"username": "+998 90 000 00 01", "password": "wrong-password"},
-    )
-    content = response.content.decode()
-
-    assert response.status_code == 200
-    assert 'value="90 000 00 01"' in content
-    assert 'value="+998' not in content
-
-
-def test_login_box_echoes_an_unreadable_number_exactly_as_typed(client, user):
-    """A value the server refused is redisplayed untouched: reshaping it would
-    hide the mistake the person has to fix."""
-    response = client.post(
-        reverse("accounts:login"), {"username": "+7 701 123 45 67", "password": PASSWORD}
-    )
-
-    assert response.status_code == 200
-    assert 'value="+7 701 123 45 67"' in response.content.decode()
-    assert client.session.get("_auth_user_id") is None
+    assert 'autocomplete="username"' in content
+    assert 'autocapitalize="none"' in content
+    assert 'inputmode="email"' in content
+    assert 'placeholder="name@example.com"' in content
 
 
 # -- Password change (FR-AUTH-003, D7) -------------------------------------------
@@ -266,17 +261,18 @@ def test_password_change_rejects_wrong_current_password(client, user):
     assert user.check_password(PASSWORD)
 
 
-def test_password_change_rejects_password_equal_to_own_phone(client, user):
-    """`UserAttributeSimilarityValidator` must look at `phone` now that `email`
-    is gone — otherwise a user could set their own number as their password."""
+def test_password_change_rejects_password_equal_to_own_email(client, user):
+    """`AUTH_PASSWORD_VALIDATORS[0]["OPTIONS"]["user_attributes"]` names
+    `email` — the default list names `username`, a field this model does not
+    have, and `getattr` would skip it in silence, leaving the check dead."""
     client.force_login(user)
 
     response = client.post(
         reverse("accounts:password-change"),
         {
             "old_password": PASSWORD,
-            "new_password1": PHONE,
-            "new_password2": PHONE,
+            "new_password1": EMAIL,
+            "new_password2": EMAIL,
         },
     )
 
@@ -284,6 +280,28 @@ def test_password_change_rejects_password_equal_to_own_phone(client, user):
     assert response.context["form"].errors
     user.refresh_from_db()
     assert user.check_password(PASSWORD)
+
+
+def test_password_cannot_be_similar_to_the_email(client):
+    """The validator splits the address on `\\W+`, so `aziza.karimova@…` also
+    blocks a password built out of `aziza` or `karimova` — not just the whole
+    address typed back verbatim."""
+    person = User.objects.create_user(email=NAMED_EMAIL, password=PASSWORD, role=Roles.TEAM)
+    client.force_login(person)
+
+    response = client.post(
+        reverse("accounts:password-change"),
+        {
+            "old_password": PASSWORD,
+            "new_password1": "aziza.karimova",
+            "new_password2": "aziza.karimova",
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.context["form"].errors["new_password2"]
+    person.refresh_from_db()
+    assert person.check_password(PASSWORD)
 
 
 def test_password_change_done_page_renders(client, user):

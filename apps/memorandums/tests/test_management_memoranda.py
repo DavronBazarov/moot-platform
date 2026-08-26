@@ -21,7 +21,7 @@ from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
-from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, member_phone, next_phone
+from apps.common.tests.helpers import ADMIN_ROLE, REP_ROLE, member_email, next_email
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
@@ -44,14 +44,14 @@ def season():
 @pytest.fixture
 def admin(client) -> User:
     user = User.objects.create_user(
-        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+        email=next_email(ADMIN_ROLE), password=PASSWORD, role=Roles.ADMIN
     )
     client.force_login(user)
     return user
 
 
 def make_approved_team(season, name="Digital Eagles", code=CODE) -> Team:
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     uni = Institution.get_or_create_by_name("Tashkent State University of Law")
     team = Team.objects.create(
         season=season,
@@ -62,7 +62,7 @@ def make_approved_team(season, name="Digital Eagles", code=CODE) -> Team:
         anonymous_code=code,
     )
     TeamMember.objects.create(
-        team=team, first_name="Aziz", last_name="Karimov", phone=member_phone()
+        team=team, first_name="Aziz", last_name="Karimov", email=member_email()
     )
     return team
 
@@ -109,7 +109,7 @@ def test_admin_sees_memorandum_list(client, admin, season, monkeypatch):
 
 def test_team_role_forbidden_on_list(client, season):
     team_user = User.objects.create_user(
-        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
+        email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 
@@ -121,9 +121,7 @@ def test_team_role_forbidden_on_list(client, season):
 def test_team_role_forbidden_on_detail(client, season):
     team = make_approved_team(season)
     memorandum = services.get_or_create_memorandum(team, Side.CLAIMANT)
-    other = User.objects.create_user(
-        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
-    )
+    other = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     client.force_login(other)
 
     response = client.get(reverse("memorandums_mgmt:detail", args=[memorandum.pk]))

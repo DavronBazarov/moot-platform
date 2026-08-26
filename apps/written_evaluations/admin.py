@@ -21,7 +21,7 @@ class WrittenAssignmentAdmin(admin.ModelAdmin):
     search_fields = [
         "memorandum__team__name",
         "memorandum__team__anonymous_code",
-        "judge__user__phone",
+        "judge__user__email",
     ]
     readonly_fields = [
         "memorandum",
@@ -43,7 +43,7 @@ class WrittenEvaluationAdmin(admin.ModelAdmin):
     search_fields = [
         "assignment__memorandum__team__name",
         "assignment__memorandum__team__anonymous_code",
-        "assignment__judge__user__phone",
+        "assignment__judge__user__email",
     ]
     readonly_fields = [
         "assignment",

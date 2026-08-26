@@ -23,11 +23,11 @@ from apps.certificates import services
 from apps.certificates.models import Certificate, CertificateType
 from apps.certificates.tasks import bulk_generate_certificates
 from apps.common.tests.helpers import (
-    ADMIN_PREFIX,
-    JUDGE_PREFIX,
-    REP_PREFIX,
-    member_phone,
-    next_phone,
+    ADMIN_ROLE,
+    JUDGE_ROLE,
+    REP_ROLE,
+    member_email,
+    next_email,
 )
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import JudgeProfile, JudgeStatus
@@ -46,14 +46,14 @@ def season():
 @pytest.fixture
 def admin(client) -> User:
     user = User.objects.create_user(
-        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+        email=next_email(ADMIN_ROLE), password=PASSWORD, role=Roles.ADMIN
     )
     client.force_login(user)
     return user
 
 
 def make_team(season, idx: int = 1) -> Team:
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=f"Team {idx}",
@@ -68,7 +68,7 @@ def make_team(season, idx: int = 1) -> Team:
 
 def test_team_role_forbidden(client, season):
     team_user = User.objects.create_user(
-        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
+        email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 
@@ -128,7 +128,7 @@ def test_revoke_view(client, admin, season):
 def test_bulk_generate_view_starts_background_task(client, admin, season):
     team = make_team(season, 1)
     TeamMember.objects.create(
-        team=team, first_name="Aziz", last_name="Karimov", phone=member_phone()
+        team=team, first_name="Aziz", last_name="Karimov", email=member_email()
     )
 
     response = client.post(
@@ -147,14 +147,14 @@ def test_bulk_generate_view_starts_background_task(client, admin, season):
 def test_bulk_generate_certificates_task(admin, season):
     team = make_team(season, 1)
     TeamMember.objects.create(
-        team=team, first_name="Aziz", last_name="Karimov", phone=member_phone()
+        team=team, first_name="Aziz", last_name="Karimov", email=member_email()
     )
     TeamMember.objects.create(
-        team=team, first_name="Malika", last_name="Yusupova", phone=member_phone()
+        team=team, first_name="Malika", last_name="Yusupova", email=member_email()
     )
     Coach.objects.create(team=team, first_name="Coach", last_name="Rustamov")
     judge_user = User.objects.create_user(
-        phone=next_phone(JUDGE_PREFIX), password=PASSWORD, role=Roles.JUDGE
+        email=next_email(JUDGE_ROLE), password=PASSWORD, role=Roles.JUDGE
     )
     JudgeProfile.objects.create(user=judge_user, status=JudgeStatus.APPROVED)
 
@@ -178,7 +178,7 @@ def test_bulk_generate_certificates_task(admin, season):
 def test_bulk_generate_reissues_after_revoke(admin, season):
     team = make_team(season, 1)
     TeamMember.objects.create(
-        team=team, first_name="Aziz", last_name="Karimov", phone=member_phone()
+        team=team, first_name="Aziz", last_name="Karimov", email=member_email()
     )
 
     bulk_generate_certificates.delay(season_id=str(season.pk), actor_id=str(admin.pk)).get()

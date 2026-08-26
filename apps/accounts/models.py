@@ -42,9 +42,9 @@ class User(UUIDModel, AbstractBaseUser, PermissionsMixin):
     ro'yxatdan o'tgan odam `foo@x.com` yozib kira olmay qolardi va sababi
     hech qayerda ko'rinmasdi. Normalizatsiya — `apps/common/email.py`.
 
-    `email_verified_at` — FR-AUTH-002. Tasdiqlanmagan hisob tizimga KIRA
-    OLADI, lekin ariza TOPSHIRA OLMAYDI (`apps/accounts/services.py`
-    `require_verified_email`).
+    `email_verified_at` — FR-AUTH-002 uchun. Tasdiqlash oqimining o'zi
+    (havola yuborish va tasdiqlanmaguncha ariza topshirishni to'sish) keyingi
+    fazada qo'shiladi; hozircha bu maydon faqat holatni saqlaydi.
     """
 
     email = models.EmailField(

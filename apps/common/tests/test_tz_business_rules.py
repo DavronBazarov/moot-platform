@@ -16,7 +16,7 @@ import pytest
 from django.db import IntegrityError
 
 from apps.accounts.models import Roles, User
-from apps.common.tests.helpers import REP_PREFIX, next_phone
+from apps.common.tests.helpers import REP_ROLE, next_email
 from apps.competitions.services import create_season_with_defaults
 from apps.teams.models import Coach, Team
 
@@ -26,7 +26,7 @@ pytestmark = pytest.mark.django_db
 def test_3_at_most_one_coach_per_team():
     """TZ FR-TEAM-003 (Nizom ustun): jamoaga ko'pi bilan 1 murabbiy."""
     season = create_season_with_defaults(name="S", year=2026, slug="s")
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
     team = Team.objects.create(season=season, name="T", representative_user=rep)
     Coach.objects.create(team=team, first_name="First", last_name="Coach")
     with pytest.raises(IntegrityError):

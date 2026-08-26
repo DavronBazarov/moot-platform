@@ -54,8 +54,18 @@ def _excel_safe(value: Any) -> Any:
     return value
 
 
-def _workbook(title: str, headers: list[str], rows: list[list[Any]]) -> Workbook:
-    """Builds a single-sheet workbook: bold frozen header row + data rows."""
+def _workbook(
+    title: str,
+    headers: list[str],
+    rows: list[list[Any]],
+    column_widths: dict[str, int] | None = None,
+) -> Workbook:
+    """Builds a single-sheet workbook: bold frozen header row + data rows.
+
+    `column_widths` overrides the default header-length-based width for
+    specific columns (keyed by header text) — e.g. an email address needs
+    more room than the header word alone would suggest.
+    """
     workbook = Workbook()
     sheet: Worksheet = workbook.active
     sheet.title = title[:31]  # Excel sheet-name length limit
@@ -65,10 +75,10 @@ def _workbook(title: str, headers: list[str], rows: list[list[Any]]) -> Workbook
     sheet.freeze_panes = "A2"
     for row in rows:
         sheet.append([_excel_safe(value) for value in row])
+    column_widths = column_widths or {}
     for index, header in enumerate(headers, start=1):
-        sheet.column_dimensions[sheet.cell(row=1, column=index).column_letter].width = max(
-            12, len(header) + 2
-        )
+        width = column_widths.get(header, max(12, len(header) + 2))
+        sheet.column_dimensions[sheet.cell(row=1, column=index).column_letter].width = width
     return workbook
 
 
@@ -108,14 +118,14 @@ def members_report(season: Season) -> Workbook:
         [
             member.team.name,
             f"{member.last_name} {member.first_name}".strip(),
-            member.phone,
+            member.email,
             member.get_study_level_display(),
             member.course,
         ]
         for member in members
     ]
-    headers = ["Team", "Full name", "Phone", "Level", "Course"]
-    return _workbook("Members", headers, rows)
+    headers = ["Team", "Full name", "Email", "Level", "Course"]
+    return _workbook("Members", headers, rows, column_widths={"Email": 28})
 
 
 # -- Judges (TZ §12.5) — season-independent -------------------------------------
@@ -126,7 +136,7 @@ def judges_report() -> Workbook:
     judges = (
         JudgeProfile.objects.select_related("user")
         .prefetch_related("expertises")
-        .order_by("user__phone")
+        .order_by("user__email")
     )
     rows = []
     for judge in judges:
@@ -135,7 +145,7 @@ def judges_report() -> Workbook:
         oral_count = judge.oral_rounds.count()
         rows.append(
             [
-                judge.user.phone,
+                judge.user.email,
                 judge.get_status_display(),
                 judge.organization,
                 judge.country,
@@ -145,7 +155,7 @@ def judges_report() -> Workbook:
             ]
         )
     headers = [
-        "Phone",
+        "Email",
         "Status",
         "Organization",
         "Country",
@@ -153,7 +163,7 @@ def judges_report() -> Workbook:
         "Written load",
         "Oral load",
     ]
-    return _workbook("Judges", headers, rows)
+    return _workbook("Judges", headers, rows, column_widths={"Email": 28})
 
 
 # -- Memoranda / written scores (TZ §12.8, FR-WEV) ------------------------------

@@ -5,7 +5,7 @@ from django.core.exceptions import ValidationError
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
-from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, member_phone, next_phone
+from apps.common.tests.helpers import ADMIN_ROLE, REP_ROLE, member_email, next_email
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.teams import services
@@ -21,11 +21,11 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
+    return User.objects.create_user(email=next_email(ADMIN_ROLE), password="x", role=Roles.ADMIN)
 
 
 def make_team(season, name="Team Alpha", institution=None, members=2):
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name=name,
@@ -38,7 +38,7 @@ def make_team(season, name="Team Alpha", institution=None, members=2):
             team=team,
             first_name=f"Name{i}",
             last_name=f"Surname{i}",
-            phone=member_phone(),
+            email=member_email(),
         )
     return team
 
@@ -124,13 +124,13 @@ def test_student_cannot_be_in_two_teams(season):
     services.submit_team(team_a, actor=team_a.representative_user)
 
     team_b = make_team(season, name="Team B")
-    # FR-TEAM-005 talabani AYNAN telefon raqami bo'yicha taniydi — shuning uchun
-    # dublikat "bir xil ism" emas, "bir xil raqam" bilan yaratiladi.
+    # FR-TEAM-005 talabani AYNAN email manzili bo'yicha taniydi — shuning uchun
+    # dublikat "bir xil ism" emas, "bir xil manzil" bilan yaratiladi.
     TeamMember.objects.create(
         team=team_b,
         first_name="Dup",
         last_name="Student",
-        phone=team_a.members.first().phone,
+        email=team_a.members.first().email,
     )
     with pytest.raises(ValidationError, match="already registered"):
         services.submit_team(team_b, actor=team_b.representative_user)

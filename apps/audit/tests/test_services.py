@@ -3,13 +3,13 @@ import pytest
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
 from apps.audit.services import log_action
-from apps.common.tests.helpers import ADMIN_PREFIX, next_phone
+from apps.common.tests.helpers import ADMIN_ROLE, next_email
 
 pytestmark = pytest.mark.django_db
 
 
 def test_log_action_with_object():
-    actor = User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
+    actor = User.objects.create_user(email=next_email(ADMIN_ROLE), password="x", role=Roles.ADMIN)
     entry = log_action(
         actor=actor,
         action="team.status_changed",

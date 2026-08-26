@@ -17,12 +17,7 @@ from django.forms import (
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
-from apps.common.form_fields import (
-    DEFAULT_COUNTRY,
-    DateTimeLocalField,
-    NormalizedEmailField,
-    UzPhoneField,
-)
+from apps.common.form_fields import DEFAULT_COUNTRY, DateTimeLocalField, NormalizedEmailField
 from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
 from apps.institutions.models import Institution
 from apps.judges.models import (
@@ -119,9 +114,9 @@ class JudgeSignupForm(ModelForm):
 class JudgeProfileForm(ModelForm):
     """Judge profile form (FR-JUD-001) — editable only while status is draft.
 
-    There is no `phone` field here: the judge's phone number now lives on
-    `User` as the login identifier (D4), and a second copy on the profile would
-    drift apart from it.
+    There is no `email` field here: the judge's address lives on the `User`
+    account, where it is the login identifier (D4). A second copy on the
+    profile would drift apart from it.
     """
 
     class Meta:

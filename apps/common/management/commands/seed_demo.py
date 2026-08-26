@@ -1,15 +1,20 @@
 """Demo mavsum va boshlang'ich ma'lumotlar (F11 vazifa 99).
 
 Ishlatish:
-    python manage.py seed_demo --admin-phone "+998 90 000 00 01" --admin-password <parol>
+    python manage.py seed_demo --admin-email admin@moot.uz --admin-password <parol>
 
-Ikkita hisob yaratiladi: administrator (`--admin-phone`) va superadministrator
-(`--superadmin-phone`) — ikkinchisisiz `/management/settings/` va boshqa
+Ikkita hisob yaratiladi: administrator (`--admin-email`) va superadministrator
+(`--superadmin-email`) — ikkinchisisiz `/management/settings/` va boshqa
 administratorning parolini tiklash ekranlari toza bazada ochilmaydi.
 
-Kirish identifikatori — telefon raqami (email loyihada yo'q,
-`docs/tz-chetlashish.md`). Raqam `apps.common.phone` orqali normallashtiriladi,
-ya'ni probel/defis bilan yozilgani ham qabul qilinadi.
+Kirish identifikatori — EMAIL manzili. Manzil `apps.common.email.normalize_email`
+orqali o'tadi, ya'ni katta harf/ortiqcha probel bilan yozilgani ham qabul
+qilinadi va bazaga doim kichik harfda tushadi.
+
+Bu buyruq beradigan sukut manzillar `@moot.uz` da — demo ishtirokchilar esa
+`@demo.moot.invalid` da (`apps.common.seed.participants`). Ikki makon ataylab
+ajratilgan: `seed_showcase --reset` demo domenni butunlay o'chiradi, ya'ni
+administratorga hech qachon tegmaydi.
 """
 
 import secrets
@@ -20,7 +25,7 @@ from django.core.management.base import BaseCommand, CommandError
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
-from apps.common.phone import normalize_uz_phone
+from apps.common.email import normalize_email
 from apps.competitions.models import DeadlineType, Season, SeasonDeadline, SeasonStatus
 from apps.competitions.services import create_season_with_defaults
 
@@ -43,8 +48,8 @@ class Command(BaseCommand):
     help = "Create the demo season, deadlines, an admin and a superadmin (idempotent)."
 
     def add_arguments(self, parser):
-        parser.add_argument("--admin-phone", default="+998900000001")
-        parser.add_argument("--superadmin-phone", default="+998900000002")
+        parser.add_argument("--admin-email", default="admin@moot.uz")
+        parser.add_argument("--superadmin-email", default="superadmin@moot.uz")
         parser.add_argument("--admin-password", default=None)
         parser.add_argument("--year", type=int, default=2026)
 
@@ -81,7 +86,7 @@ class Command(BaseCommand):
         # bazada bu ikki ekranga umuman kirib bo'lmaydi.
         self._ensure_user(
             options,
-            option="admin_phone",
+            option="admin_email",
             role=Roles.ADMIN,
             first_name="Competition",
             last_name="Admin",
@@ -89,7 +94,7 @@ class Command(BaseCommand):
         )
         self._ensure_user(
             options,
-            option="superadmin_phone",
+            option="superadmin_email",
             role=Roles.SUPERADMIN,
             first_name="Competition",
             last_name="Superadmin",
@@ -102,20 +107,23 @@ class Command(BaseCommand):
         """Bitta hisobni idempotent yaratadi (parolni faqat yangi hisob uchun chiqaradi)."""
         flag = "--" + option.replace("_", "-")
         try:
-            phone = normalize_uz_phone(options[option])
+            email = normalize_email(options[option])
         except ValidationError as exc:
             raise CommandError(f"{flag}: {'; '.join(exc.messages)}") from exc
 
-        if User.objects.filter(phone=phone).exists():
-            self.stdout.write(f"{label} user already exists: {phone}")
+        # `email` allaqachon normallashtirilgan (kichik harf), bazadagi qiymat
+        # ham shunday — ya'ni oddiy `=` AYNAN registrga sezgir bo'lmagan
+        # solishtiruv. `__iexact` ortiqcha bo'lardi va indeksdan foydalanmasdi.
+        if User.objects.filter(email=email).exists():
+            self.stdout.write(f"{label} user already exists: {email}")
             return
         password = options["admin_password"] or secrets.token_urlsafe(12)
         User.objects.create_user(
-            phone=phone,
+            email=email,
             password=password,
             role=role,
             first_name=first_name,
             last_name=last_name,
         )
         shown = password if options["admin_password"] is None else "(sizniki)"
-        self.stdout.write(self.style.SUCCESS(f"{label} user created: {phone} / parol: {shown}"))
+        self.stdout.write(self.style.SUCCESS(f"{label} user created: {email} / parol: {shown}"))

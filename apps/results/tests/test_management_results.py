@@ -18,7 +18,7 @@ import pytest
 from django.urls import reverse
 
 from apps.accounts.models import Roles, User
-from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, next_phone
+from apps.common.tests.helpers import ADMIN_ROLE, REP_ROLE, next_email
 from apps.competitions.services import create_season_with_defaults
 from apps.results import services
 from apps.results.models import Award, AwardType, ResultStatus, TeamSeasonResult
@@ -37,14 +37,14 @@ def season():
 @pytest.fixture
 def admin(client) -> User:
     user = User.objects.create_user(
-        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+        email=next_email(ADMIN_ROLE), password=PASSWORD, role=Roles.ADMIN
     )
     client.force_login(user)
     return user
 
 
 def make_team(season, idx: int = 1) -> Team:
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=f"Team {idx}",
@@ -82,7 +82,7 @@ def test_admin_sees_dashboard(client, admin, season):
 
 def test_team_role_forbidden(client, season):
     team_user = User.objects.create_user(
-        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
+        email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 

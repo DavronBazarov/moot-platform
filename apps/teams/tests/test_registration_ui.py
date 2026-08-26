@@ -13,6 +13,7 @@ from django.urls import reverse
 from django.utils import translation
 
 from apps.accounts.models import Roles, User
+from apps.common.tests.helpers import EMAIL_DOMAIN
 from apps.competitions.models import SeasonStatus
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
@@ -25,7 +26,7 @@ pytestmark = [
 ]
 
 PASSWORD = "correct-horse-battery"
-REP_PHONE = "+998900000001"
+REP_EMAIL = f"rep@{EMAIL_DOMAIN}"
 
 
 # -- Fixtures -------------------------------------------------------------------
@@ -44,7 +45,7 @@ def season():
 
 @pytest.fixture
 def rep_user() -> User:
-    return User.objects.create_user(phone=REP_PHONE, password=PASSWORD, role=Roles.TEAM)
+    return User.objects.create_user(email=REP_EMAIL, password=PASSWORD, role=Roles.TEAM)
 
 
 @pytest.fixture
@@ -59,7 +60,7 @@ def make_member(team: Team, index: int = 0, **overrides) -> TeamMember:
         "team": team,
         "first_name": f"Name{index}",
         "last_name": f"Surname{index}",
-        "phone": f"+99893{index:07d}",
+        "email": f"member{index}@{EMAIL_DOMAIN}",
         "study_level": "bachelor",
     }
     fields.update(overrides)
@@ -73,7 +74,7 @@ def test_signup_logs_user_in_immediately(client, season):
     response = client.post(
         reverse("teams:signup"),
         {
-            "phone": "+998901112233",
+            "email": f"ada@{EMAIL_DOMAIN}",
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -84,7 +85,7 @@ def test_signup_logs_user_in_immediately(client, season):
     assert response.status_code == 302
     assert response.url == reverse("teams:dashboard")
 
-    user = User.objects.get(phone="+998901112233")
+    user = User.objects.get(email=f"ada@{EMAIL_DOMAIN}")
     assert user.role == Roles.TEAM
     assert user.check_password("a-very-strong-passw0rd")
     # No verification gate: the account is usable at once.
@@ -95,7 +96,7 @@ def test_signup_creates_a_welcome_notification_instead_of_an_email(client, seaso
     client.post(
         reverse("teams:signup"),
         {
-            "phone": "+998901112233",
+            "email": f"ada@{EMAIL_DOMAIN}",
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -103,15 +104,15 @@ def test_signup_creates_a_welcome_notification_instead_of_an_email(client, seaso
         },
     )
 
-    user = User.objects.get(phone="+998901112233")
+    user = User.objects.get(email=f"ada@{EMAIL_DOMAIN}")
     assert Notification.objects.filter(user=user, type="account").exists()
 
 
-def test_signup_accepts_spaced_phone_and_stores_normalized(client, season):
+def test_signup_accepts_mixed_case_email_and_stores_normalized(client, season):
     response = client.post(
         reverse("teams:signup"),
         {
-            "phone": "90 111 22 33",
+            "email": "Ada.Lovelace@Example.TEST",
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -120,14 +121,14 @@ def test_signup_accepts_spaced_phone_and_stores_normalized(client, season):
     )
 
     assert response.status_code == 302
-    assert User.objects.filter(phone="+998901112233").exists()
+    assert User.objects.filter(email="ada.lovelace@example.test").exists()
 
 
-def test_signup_rejects_duplicate_phone(client, season, rep_user):
+def test_signup_rejects_duplicate_email(client, season, rep_user):
     response = client.post(
         reverse("teams:signup"),
         {
-            "phone": "90 000 00 01",  # same number as `rep_user`, written loosely
+            "email": REP_EMAIL.upper(),  # same address as `rep_user`, written in a different case
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -136,15 +137,15 @@ def test_signup_rejects_duplicate_phone(client, season, rep_user):
     )
 
     assert response.status_code == 200
-    assert response.context["form"].errors["phone"]
-    assert User.objects.filter(phone=REP_PHONE).count() == 1
+    assert response.context["form"].errors["email"]
+    assert User.objects.filter(email=REP_EMAIL).count() == 1
 
 
-def test_signup_rejects_invalid_phone(client, season):
+def test_signup_rejects_invalid_email(client, season):
     response = client.post(
         reverse("teams:signup"),
         {
-            "phone": "+7 701 123 45 67",
+            "email": "not-an-email",
             "first_name": "Ada",
             "last_name": "Lovelace",
             "password1": "a-very-strong-passw0rd",
@@ -153,13 +154,13 @@ def test_signup_rejects_invalid_phone(client, season):
     )
 
     assert response.status_code == 200
-    assert response.context["form"].errors["phone"]
+    assert response.context["form"].errors["email"]
     assert not User.objects.filter(first_name="Ada").exists()
 
 
-def test_signup_form_has_no_email_field(client):
+def test_signup_form_has_no_phone_field(client):
     response = client.get(reverse("teams:signup"))
-    assert "email" not in response.context["form"].fields
+    assert "phone" not in response.context["form"].fields
 
 
 def test_signup_shows_registration_closed_notice_without_current_season(client):
@@ -207,7 +208,9 @@ def test_approved_team_dashboard_links_to_its_work_pages(client, season, rep):
 
 
 def test_judge_gets_403_on_team_dashboard(client, season):
-    judge = User.objects.create_user(phone="+998930000001", password=PASSWORD, role=Roles.JUDGE)
+    judge = User.objects.create_user(
+        email=f"judge@{EMAIL_DOMAIN}", password=PASSWORD, role=Roles.JUDGE
+    )
     client.force_login(judge)
 
     response = client.get(reverse("teams:dashboard"))
@@ -225,7 +228,7 @@ def test_rep_can_create_team(client, season, rep):
             "institution": "Tashkent State University of Law",
             "country": "Uzbekistan",
             "city": "Tashkent",
-            "phone": "+998 71 200 00 00",
+            "contact_email": f"team-contact@{EMAIL_DOMAIN}",
             "consent_confirmed": "on",
         },
     )
@@ -257,7 +260,7 @@ def test_member_add_works(client, season, rep):
         {
             "first_name": "John",
             "last_name": "Doe",
-            "phone": "93 123 45 67",
+            "email": "John.Doe@Example.TEST",
             "study_level": "bachelor",
         },
     )
@@ -266,7 +269,7 @@ def test_member_add_works(client, season, rep):
     assert response.url == reverse("teams:members")
     assert team.members.filter(is_active=True).count() == 1
     member = team.members.get()
-    assert member.phone == "+998931234567"  # normalized on the way in
+    assert member.email == "john.doe@example.test"  # normalized (case-folded) on the way in
 
 
 def test_member_deactivate_soft_deletes(client, season, rep):
@@ -343,72 +346,70 @@ def test_coach_create_and_update(client, season, rep):
         "last_name": "One",
         "position": "",
         "institution": "",
-        "phone": "",
+        "email": "",
     }
     response = client.post(reverse("teams:coach"), coach_data)
     assert response.status_code == 302
     assert Coach.objects.filter(team=team).count() == 1
 
 
-# -- Telefon maydoni (UzPhoneField) ---------------------------------------------
+# -- Email maydoni (NormalizedEmailField) ---------------------------------------
 #
-# `+998` endi maydonning qiymati emas — yonida chizilgan yorliq
-# (`apps/common/form_fields.py`). Shuning uchun bu yerda ikki narsa qulflanadi:
-# ekranda prefiks bir marta ko'rinadi, bazaga esa raqam DOIM normallashgan
-# holda tushadi — foydalanuvchi uni qanday yozganidan qat'i nazar.
+# Manzil doim kichik harfda saqlanadi — foydalanuvchi uni qanday yozganidan
+# qat'i nazar (`apps/common/form_fields.py`).
 
 
-def test_team_contact_phone_is_stored_normalized(client, season, rep):
-    """Ilgari `Team.phone` xom holda saqlanardi; endi u ham boshqa raqamlar
-    kabi yagona ko'rinishda."""
+def test_team_contact_email_is_stored_normalized(client, season, rep):
+    """Ilgari `Team.contact_email` xom holda saqlanardi; endi u ham boshqa
+    manzillar kabi kichik harfda saqlanadi."""
     response = client.post(
         reverse("teams:apply"),
         {
             "name": "Team Alpha",
             "institution": "Tashkent State University of Law",
-            "phone": "+998 71 200 00 00",
+            "contact_email": "Team.Contact@Example.TEST",
             "consent_confirmed": "on",
         },
     )
 
     assert response.status_code == 302
     team = Team.objects.get(representative_user=rep, season=season)
-    assert team.phone == "+998712000000"
+    assert team.contact_email == "team.contact@example.test"
 
 
-def test_team_contact_phone_may_be_left_empty(client, season, rep):
+def test_team_contact_email_may_be_left_empty(client, season, rep):
     """Ixtiyoriy maydon — bo'sh qoldirilsa forma yiqilmaydi."""
     response = client.post(
         reverse("teams:apply"),
         {
             "name": "Team Alpha",
             "institution": "Tashkent State University of Law",
-            "phone": "",
+            "contact_email": "",
             "consent_confirmed": "on",
         },
     )
 
     assert response.status_code == 302
-    assert Team.objects.get(representative_user=rep, season=season).phone == ""
+    assert Team.objects.get(representative_user=rep, season=season).contact_email == ""
 
 
-def test_team_form_rejects_a_foreign_contact_phone(client, season, rep):
+def test_team_form_rejects_an_invalid_contact_email(client, season, rep):
     response = client.post(
         reverse("teams:apply"),
         {
             "name": "Team Alpha",
             "institution": "Tashkent State University of Law",
-            "phone": "+7 701 123 45 67",
+            "contact_email": "not-an-email",
             "consent_confirmed": "on",
         },
     )
 
     assert response.status_code == 200
-    assert response.context["form"].errors["phone"]
+    assert response.context["form"].errors["contact_email"]
     assert not Team.objects.filter(representative_user=rep).exists()
 
 
-def test_coach_phone_is_stored_normalized(client, season, rep):
+def test_coach_email_is_stored_normalized(client, season, rep):
     Team.objects.create(season=season, name="Team Alpha", representative_user=rep)
 
     response = client.post(
@@ -418,12 +419,12 @@ def test_coach_phone_is_stored_normalized(client, season, rep):
             "last_name": "One",
             "position": "",
             "institution": "",
-            "phone": "93 123 45 67",
+            "email": "Coach.One@Example.TEST",
         },
     )
 
     assert response.status_code == 302
-    assert Coach.objects.get().phone == "+998931234567"
+    assert Coach.objects.get().email == "coach.one@example.test"
 
 
 @pytest.fixture
@@ -431,61 +432,40 @@ def fresh_rate_limit():
     """`/register/` uchun soatiga 10 ta POST (`apps.common.middleware`), va
     hisoblagich butun test sessiyasi bo'ylab bitta — jamoa va hakam
     ro'yxatlari bir prefiksni bo'lishadi. Bu yerdagi testlar rate limitni emas,
-    telefon maydonini sinaydi, shuning uchun hisoblagich oldindan tozalanadi.
+    email maydonini sinaydi, shuning uchun hisoblagich oldindan tozalanadi.
     """
     cache.clear()
     yield
 
 
-def test_signup_page_paints_a_country_code_that_cannot_be_typed_over(client, season):
-    """Prefiks — `pointer-events-none` yorliq, `value` ning bir qismi emas:
-    o'chiriladigan narsaning o'zi yo'q."""
-    content = client.get(reverse("teams:signup")).content.decode()
-
-    assert content.count('class="phone-prefix"') == 1
-    assert 'value="+998' not in content
-    assert 'placeholder="90 123 45 67"' in content
-
-
-def test_signup_without_javascript_accepts_a_pasted_international_number(
+def test_signup_case_folds_email_and_allows_sign_in_with_either_spelling(
     client, season, fresh_rate_limit
 ):
-    """Maska bezak: JS o'chirilgan brauzerda ham to'liq raqam ishlaydi."""
-    response = client.post(
+    """Manzil bazada doim kichik harfda saqlanadi, lekin kirishda registr
+    ahamiyatsiz: `Alice@Example.COM` bilan ro'yxatdan o'tgan odam
+    `ALICE@example.com` bilan ham kira oladi (`EmailAuthenticationForm`,
+    `apps/accounts/forms.py`)."""
+    client.post(
         reverse("teams:signup"),
         {
-            "phone": "+998901112233",
-            "first_name": "Ada",
-            "last_name": "Lovelace",
+            "email": "Alice@Example.COM",
+            "first_name": "Alice",
+            "last_name": "Liddell",
             "password1": "a-very-strong-passw0rd",
             "password2": "a-very-strong-passw0rd",
         },
     )
+    client.logout()
 
-    assert response.status_code == 302
-    assert User.objects.filter(phone="+998901112233").exists()
+    user = User.objects.get(email="alice@example.com")
 
-
-def test_a_rejected_signup_shows_the_number_back_without_the_painted_prefix(
-    client, season, fresh_rate_limit
-):
-    """Xato bo'lganda yozilgani yo'qolmaydi — lekin `+998` ikkinchi marta
-    qiymatga tushib qolmaydi."""
     response = client.post(
-        reverse("teams:signup"),
-        {
-            "phone": "90 111 22 33",
-            "first_name": "Ada",
-            "last_name": "Lovelace",
-            "password1": "a-very-strong-passw0rd",
-            "password2": "different-passw0rd",
-        },
+        reverse("accounts:login"),
+        {"username": "ALICE@example.com", "password": "a-very-strong-passw0rd"},
     )
 
-    content = response.content.decode()
-    assert response.status_code == 200
-    assert 'value="90 111 22 33"' in content
-    assert 'value="+998' not in content
+    assert response.status_code == 302
+    assert client.session.get("_auth_user_id") == str(user.pk)
 
 
 # -- The country field starts filled in ---------------------------------------
@@ -523,7 +503,7 @@ def test_the_checklist_names_tasks_and_never_claims_they_are_done(season, rep_us
 
     assert labels == [
         "Fill in the team info",
-        "Members (2\u20134)",
+        "Members (2–4)",
         "Add a coach",
         "Upload member documents",
         "Submit application",

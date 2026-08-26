@@ -23,7 +23,7 @@ from apps.cases.models import (
     ClarificationQuestion,
     QuestionStatus,
 )
-from apps.common.tests.helpers import phone_for_role
+from apps.common.tests.helpers import email_for_role
 from apps.competitions.services import create_season_with_defaults
 from apps.teams.models import Team, TeamStatus
 
@@ -40,7 +40,7 @@ PASSWORD = "correct-horse-battery"  # noqa: S105
 
 
 def _make_user(role: str) -> User:
-    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
+    return User.objects.create_user(email=email_for_role(role), password=PASSWORD, role=role)
 
 
 @pytest.fixture

@@ -87,9 +87,9 @@ class RepresentativeSignupView(FormView):
 
     def form_valid(self, form: RepresentativeSignupForm) -> HttpResponse:
         user = form.save()
-        # Email verification is gone (FR-AUTH-002, docs/tz-chetlashish.md) and
-        # phone numbers are not verified either — the account goes straight into
-        # its cabinet, the application itself is moderated by hand.
+        # Signing up does not require confirming the email address first — the
+        # account goes straight into its cabinet, the application itself is
+        # moderated by hand.
         # `backend=` is required: AUTHENTICATION_BACKENDS holds two backends
         # (axes + ModelBackend) and `login()` cannot pick one on its own.
         login(self.request, user, backend="django.contrib.auth.backends.ModelBackend")
@@ -122,8 +122,8 @@ class RepresentativeRequiredMixin(LoginRequiredMixin):
     - Authenticated users with a role other than `Roles.TEAM` get a 403 (permission
       checks always happen server-side — TZ security invariant #3).
 
-    There is no verification gate: the identifier is a phone number and no
-    confirmation channel exists (`docs/tz-chetlashish.md`).
+    There is no verification gate here: reaching the cabinet does not require
+    confirming the email address first (`docs/tz-chetlashish.md`).
     """
 
     def _representative_guard(self, request: HttpRequest) -> HttpResponse | None:

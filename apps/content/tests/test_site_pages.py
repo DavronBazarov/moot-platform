@@ -13,7 +13,7 @@ from django.utils import translation
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
-from apps.common.tests.helpers import phone_for_role
+from apps.common.tests.helpers import email_for_role
 from apps.content.context_processors import site_settings
 from apps.content.models import FaqItem, SitePage, SitePageSlug, SiteSetting
 
@@ -23,7 +23,7 @@ PASSWORD = "correct-horse-battery"
 
 
 def make_user(role: str) -> User:
-    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
+    return User.objects.create_user(email=email_for_role(role), password=PASSWORD, role=role)
 
 
 @pytest.fixture(autouse=True)
@@ -341,8 +341,7 @@ def test_superadmin_saves_site_settings_and_it_is_audited(client):
             "address_uz": setting.address_uz,
             "address_ru": setting.address_ru,
             "address_en": setting.address_en,
-            "contact_email": "moot@tsul.uz",
-            "contact_phone": "+998 71 233 66 36",
+            "contact_email": "new-moot@tsul.uz",
             "telegram_url": "",
             "facebook_url": "",
             "instagram_url": "",
@@ -352,11 +351,11 @@ def test_superadmin_saves_site_settings_and_it_is_audited(client):
 
     assert response.status_code == 302
     assert SiteSetting.objects.count() == 1
-    assert SiteSetting.load().contact_phone == "+998 71 233 66 36"
+    assert SiteSetting.load().contact_email == "new-moot@tsul.uz"
 
     log = AuditLog.objects.get(action="content.settings.update")
     assert log.actor == superadmin
-    assert log.after_data == {"contact_phone": "+998 71 233 66 36"}
+    assert log.after_data == {"contact_email": "new-moot@tsul.uz"}
 
 
 def test_page_form_opens_when_the_row_was_never_created(client):

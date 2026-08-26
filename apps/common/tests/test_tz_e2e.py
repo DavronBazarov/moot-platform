@@ -19,11 +19,11 @@ from apps.cases.models import CaseFile, Clarification, ClarificationBatch, Quest
 from apps.certificates import services as cert_services
 from apps.certificates.models import CertificateType
 from apps.common.tests.helpers import (
-    ADMIN_PREFIX,
-    JUDGE_PREFIX,
-    REP_PREFIX,
-    member_phone,
-    next_phone,
+    ADMIN_ROLE,
+    JUDGE_ROLE,
+    REP_ROLE,
+    member_email,
+    next_email,
 )
 from apps.competitions.models import DeadlineType, SeasonDeadline, SeasonStatus
 from apps.competitions.services import create_season_with_defaults
@@ -68,7 +68,7 @@ def test_full_season_scenario(client, monkeypatch):
     monkeypatch.setattr(tasks, "_check_docx_metadata", lambda f, w: [])
 
     # 1. Admin mavsum ochadi
-    admin = User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
+    admin = User.objects.create_user(email=next_email(ADMIN_ROLE), password="x", role=Roles.ADMIN)
     season = create_season_with_defaults(
         name="Season 2026", year=2026, slug="s2026", is_current=True
     )
@@ -80,7 +80,7 @@ def test_full_season_scenario(client, monkeypatch):
     # 2-3. Ikki jamoa ro'yxatdan o'tadi va admin tasdiqlaydi; 4. shifr beriladi
     teams = []
     for i in (1, 2):
-        rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+        rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
         team = Team.objects.create(
             season=season,
             name=f"University Team {i}",
@@ -92,7 +92,7 @@ def test_full_season_scenario(client, monkeypatch):
                 team=team,
                 first_name=f"Student{i}{j}",
                 last_name=f"Surname{i}{j}",
-                phone=member_phone(),
+                email=member_email(),
             )
         Coach.objects.create(team=team, first_name="Coach", last_name=f"C{i}")
         team_services.submit_team(team, actor=rep)
@@ -141,7 +141,7 @@ def test_full_season_scenario(client, monkeypatch):
     judges = []
     for _i in range(4):
         user = User.objects.create_user(
-            phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE
+            email=next_email(JUDGE_ROLE), password="x", role=Roles.JUDGE
         )
         judges.append(JudgeProfile.objects.create(user=user, status=JudgeStatus.APPROVED))
     report = wev_services.assign_judges(season, actor=admin)

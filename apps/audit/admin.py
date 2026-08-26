@@ -9,7 +9,7 @@ class AuditLogAdmin(admin.ModelAdmin):
 
     list_display = ["created_at", "actor", "action", "object_type", "object_id"]
     list_filter = ["action", "object_type"]
-    search_fields = ["object_id", "reason", "actor__phone"]
+    search_fields = ["object_id", "reason", "actor__email"]
     readonly_fields = [f.name for f in AuditLog._meta.fields]
 
     def has_add_permission(self, request):

@@ -22,7 +22,7 @@ from apps.cases.models import (
     ClarificationBatch,
     ClarificationQuestion,
 )
-from apps.common.tests.helpers import JUDGE_PREFIX, REP_PREFIX, next_phone
+from apps.common.tests.helpers import JUDGE_ROLE, REP_ROLE, next_email
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.teams.models import Team, TeamStatus
@@ -43,7 +43,7 @@ def season():
 
 
 def make_team(season, status: str = TeamStatus.APPROVED, name: str = "Team") -> Team:
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=name,
@@ -130,7 +130,7 @@ def test_questions_page_requires_login(client, season):
 
 def test_non_team_role_gets_403_on_questions_page(client, season):
     judge = User.objects.create_user(
-        phone=next_phone(JUDGE_PREFIX), password=PASSWORD, role=Roles.JUDGE
+        email=next_email(JUDGE_ROLE), password=PASSWORD, role=Roles.JUDGE
     )
     client.force_login(judge)
 

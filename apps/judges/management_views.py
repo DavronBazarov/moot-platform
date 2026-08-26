@@ -65,7 +65,7 @@ def _redirect_to_detail(pk) -> HttpResponseRedirect:
 
 
 class JudgeListView(SearchableListView):
-    """Search by name / phone / organization / country; filter by status."""
+    """Search by name / email / organization / country; filter by status."""
 
     model = JudgeProfile
     template_name = "management/judges/list.html"
@@ -75,7 +75,7 @@ class JudgeListView(SearchableListView):
     search_fields = (
         "user__first_name",
         "user__last_name",
-        "user__phone",
+        "user__email",
         "organization",
         "country",
     )

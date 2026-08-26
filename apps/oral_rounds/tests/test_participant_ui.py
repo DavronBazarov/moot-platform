@@ -20,11 +20,11 @@ from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.common.tests.helpers import (
-    ADMIN_PREFIX,
-    JUDGE_PREFIX,
-    REP_PREFIX,
-    member_phone,
-    next_phone,
+    ADMIN_ROLE,
+    JUDGE_ROLE,
+    REP_ROLE,
+    member_email,
+    next_email,
 )
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
@@ -64,12 +64,12 @@ def season():
 @pytest.fixture
 def admin():
     return User.objects.create_user(
-        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+        email=next_email(ADMIN_ROLE), password=PASSWORD, role=Roles.ADMIN
     )
 
 
 def make_team(season, idx, institution=None, name=None):
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=name or f"Team {idx}",
@@ -82,13 +82,13 @@ def make_team(season, idx, institution=None, name=None):
 
 def make_member(team, idx=1, first="Aziz", last="Karimov"):
     return TeamMember.objects.create(
-        team=team, first_name=first, last_name=last, phone=member_phone()
+        team=team, first_name=first, last_name=last, email=member_email()
     )
 
 
 def make_judge(idx, max_oral=4):
     user = User.objects.create_user(
-        phone=next_phone(JUDGE_PREFIX), password=PASSWORD, role=Roles.JUDGE
+        email=next_email(JUDGE_ROLE), password=PASSWORD, role=Roles.JUDGE
     )
     return JudgeProfile.objects.create(
         user=user, status=JudgeStatus.APPROVED, max_oral_rounds=max_oral
@@ -232,7 +232,7 @@ def test_judge_rounds_requires_login(client):
 
 def test_judge_rounds_requires_judge_role(client, season):
     team_user = User.objects.create_user(
-        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
+        email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 

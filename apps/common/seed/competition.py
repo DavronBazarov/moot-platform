@@ -580,7 +580,7 @@ def _opponent(oral_round: OralRound, team: Team) -> Team:
 
 
 def _full_name(user: User) -> str:
-    """F.I.Sh., bo'lmasa telefon — `User.display_name` ayni shu qoidani beradi."""
+    """F.I.Sh., bo'lmasa email manzili — `User.display_name` ayni shu qoidani beradi."""
     return user.display_name
 
 

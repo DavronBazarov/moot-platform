@@ -14,7 +14,7 @@ import pytest
 from django.urls import reverse
 
 from apps.accounts.models import Roles, User
-from apps.common.tests.helpers import member_phone, phone_for_role
+from apps.common.tests.helpers import email_for_role, member_email
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
 from apps.teams import services as team_services
@@ -32,7 +32,7 @@ PASSWORD = "correct-horse-battery"
 
 
 def _make_user(role: str) -> User:
-    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
+    return User.objects.create_user(email=email_for_role(role), password=PASSWORD, role=role)
 
 
 @pytest.fixture
@@ -61,7 +61,7 @@ def make_submitted_team(season, name: str = "Team Alpha") -> Team:
             team=team,
             first_name=f"Name{i}",
             last_name=f"Surname{i}",
-            phone=member_phone(),
+            email=member_email(),
         )
     team_services.submit_team(team, actor=rep)
     return team
@@ -242,19 +242,19 @@ def test_detail_page_renders_members_coach_and_change_requests(client, admin, se
     assert "Swap a member" in body
 
 
-def test_detail_page_shows_phone_numbers_grouped_for_reading(client, admin, season):
-    """Baza raqamni bitta ko'rinishda saqlaydi, odam esa bo'lingan holda o'qiydi
-    — `{{ ...|uz_phone }}` (`apps/common/templatetags/ui.py`)."""
+def test_detail_page_shows_contact_and_coach_email(client, admin, season):
+    """Unlike phone numbers, an email address needs no reshaping to be
+    readable — the detail page must show it exactly as stored."""
     team = make_submitted_team(season)
-    team.phone = "+998712000000"
-    team.save(update_fields=["phone"])
-    Coach.objects.create(team=team, first_name="Jane", last_name="Doe", phone="+998931234567")
+    team.contact_email = "team-contact@example.test"
+    team.save(update_fields=["contact_email"])
+    Coach.objects.create(team=team, first_name="Jane", last_name="Doe", email="coach@example.test")
 
     body = client.get(reverse("teams_mgmt:detail", args=[team.pk])).content.decode()
 
-    assert "+998 71 200 00 00" in body
-    assert "+998 93 123 45 67" in body
-    assert "+998712000000" not in body
+    assert team.contact_email == "team-contact@example.test"
+    assert "team-contact@example.test" in body
+    assert "coach@example.test" in body
 
 
 def test_change_request_decision_recorded_with_audit(client, admin, season):

@@ -13,11 +13,20 @@ assignment and audit log behave exactly as they would for a real applicant.
 DIQQAT: faqat dev/demo muhiti uchun.
 
 Idempotency note: unlike ``content.py``, these models have no single season FK to key
-off (``JudgeProfile`` has none at all), so :func:`reset` identifies "its own" rows via
-the predictable phone numbers this module hands out (``+99890123XXXX`` for team
-representatives, ``+99893123XXXX`` for judges), scoped to ``season`` wherever the model
-allows it (teams). Universities are only removed once no team, in any season, still
-references them.
+off (``JudgeProfile`` has none at all), so :func:`reset` identifies "its own" rows by
+the e-mail domain every address in this module carries — ``@demo.moot.invalid``
+(:data:`DEMO_EMAIL_SUFFIX`) — scoped to ``season`` wherever the model allows it (teams).
+Universities are only removed once no team, in any season, still references them.
+
+Nega aynan domen (avval bu telefon prefiksi edi): ``.invalid`` — RFC 2606 bo'yicha
+band qilingan, hech qachon hal bo'lmaydigan TLD. Ya'ni (a) demo hisobga haqiqiy xat
+hech qachon ketmaydi, (b) :func:`reset` haqiqiy administratorni ADASHIB o'chira
+olmaydi: butun domen bizniki, holbuki ``+99890123…`` prefiksi nazariy jihatdan
+haqiqiy raqamga to'g'ri kelishi mumkin edi. Loyihada uchta ajratilgan makon:
+
+    testlar        ``@example.test``
+    demo           ``@demo.moot.invalid``   <- shu modul
+    admin CLI      ``@moot.uz``
 """
 
 from __future__ import annotations
@@ -29,7 +38,6 @@ from django.core.files.base import ContentFile
 from django.utils import timezone
 
 from apps.accounts.models import Roles, User
-from apps.common.phone import format_uz_phone
 from apps.institutions.models import Institution
 from apps.judges import services as judge_services
 from apps.judges.models import (
@@ -56,17 +64,17 @@ from apps.teams.models import (
 if TYPE_CHECKING:
     from apps.competitions.models import Season
 
-# Demo raqamlar: +998 <operator> 123 XX XX. Operator prefiksi rolni ajratadi va
-# :func:`reset` aynan shu prefiks bo'yicha "o'zi yaratgan" hisoblarni topadi —
-# shuning uchun haqiqiy hisoblar bu oraliqqa tushmasligi kerak.
-REP_PREFIX = "90"
-COACH_PREFIX = "91"
-JUDGE_PREFIX = "93"
-MEMBER_PREFIX = "94"
-TEAM_CONTACT_PREFIX = "95"
+# Demo manzillar: `<teg><indeks:04d>@demo.moot.invalid`. Rolni teg ajratadi,
+# butun domen esa :func:`reset` ning yagona kaliti — band qilingan `.invalid`
+# TLD tufayli haqiqiy hisob bu domenga hech qachon tushmaydi.
+DEMO_DOMAIN = "demo.moot.invalid"
+DEMO_EMAIL_SUFFIX = f"@{DEMO_DOMAIN}"
 
-TEAM_REP_PHONE_PREFIX = f"+998{REP_PREFIX}123"
-JUDGE_PHONE_PREFIX = f"+998{JUDGE_PREFIX}123"
+REP_TAG = "rep"
+COACH_TAG = "coach"
+JUDGE_TAG = "judge"
+MEMBER_TAG = "member"
+TEAM_TAG = "team"
 
 # --------------------------------------------------------------------------- universities
 
@@ -353,47 +361,44 @@ def _pdf(name: str, label: str) -> ContentFile:
     return ContentFile(body.encode(), name=name)
 
 
-def _phone(prefix: str, index: int) -> str:
-    """Normallashtirilgan demo raqam: `+998<prefix>123<index:04d>`.
+def _email(tag: str, index: int) -> str:
+    """Demo manzil: `<tag><index:04d>@demo.moot.invalid` — masalan `rep0001@…`.
 
-    `User.phone` va `TeamMember.phone` bazada AYNAN shu ko'rinishda saqlanadi
-    (DB `CheckConstraint` + `uz_phone_validator`), shuning uchun bu yerda
-    probel/defis bo'lishi mumkin emas. Ekranga chiqadigan erkin maydonlar
-    (`Team.phone`, `Coach.phone`) uchun :func:`_phone_display` bor.
+    DOIM kichik harfda: `User` dagi `user_email_is_lowercase` CheckConstraint aks
+    holda qatorni DB darajasida rad etadi. Manzil `apps.common.email` dan
+    o'tkazilmaydi ham — bu yerda hosil bo'lgan satr allaqachon normal ko'rinishda.
+
+    Domen — :func:`reset` ning yagona kaliti: shu suffiksi yo'q hisob demo
+    ma'lumot hisoblanmaydi va hech qachon o'chirilmaydi.
     """
-    return f"+998{prefix}123{index:04d}"
-
-
-def _phone_display(prefix: str, index: int) -> str:
-    """Validatorsiz, erkin ko'rinishdagi aloqa raqami: `+998 95 123 00 01`."""
-    return format_uz_phone(_phone(prefix, index))
+    return f"{tag}{index:04d}{DEMO_EMAIL_SUFFIX}"
 
 
 def demo_people_exist(season: Season) -> bool:
     """Whether this season already carries seeded participants.
 
-    The seeder hands out predictable phone numbers, so running it twice hits the
-    unique constraint on ``User.phone`` half-way through. Callers check this first
+    The seeder hands out predictable e-mail addresses, so running it twice hits the
+    unique constraint on ``User.email`` half-way through. Callers check this first
     and stop with a readable message instead.
     """
     return (
         Team.objects.filter(
-            season=season, representative_user__phone__startswith=TEAM_REP_PHONE_PREFIX
+            season=season, representative_user__email__endswith=DEMO_EMAIL_SUFFIX
         ).exists()
-        or User.objects.filter(role=Roles.JUDGE, phone__startswith=JUDGE_PHONE_PREFIX).exists()
+        or User.objects.filter(role=Roles.JUDGE, email__endswith=DEMO_EMAIL_SUFFIX).exists()
     )
 
 
 def reset(season: Season) -> None:
     """Remove this season's demo universities/teams/judges and their user accounts.
 
-    Team representatives are scoped by ``season`` *and* the predictable
-    ``+99890123XXXX`` phone number; ``JudgeProfile`` carries no season FK at all, so
-    demo judges are identified purely by their predictable ``+99893123XXXX`` number.
+    Team representatives are scoped by ``season`` *and* the ``@demo.moot.invalid``
+    address domain; ``JudgeProfile`` carries no season FK at all, so demo judges are
+    identified purely by that domain (plus ``role=JUDGE``, belt and braces).
     Universities are only deleted once no team, in any season, still references them.
     """
     demo_teams = Team.objects.filter(
-        season=season, representative_user__phone__startswith=TEAM_REP_PHONE_PREFIX
+        season=season, representative_user__email__endswith=DEMO_EMAIL_SUFFIX
     )
     institution_ids = list(
         demo_teams.exclude(institution=None).values_list("institution_id", flat=True).distinct()
@@ -403,7 +408,7 @@ def reset(season: Season) -> None:
     User.objects.filter(id__in=rep_ids).delete()
     # Cascades: JudgeProfile -> JudgeExpertise, JudgeDocument, JudgeAvailability,
     # ConflictDeclaration.
-    User.objects.filter(role=Roles.JUDGE, phone__startswith=JUDGE_PHONE_PREFIX).delete()
+    User.objects.filter(role=Roles.JUDGE, email__endswith=DEMO_EMAIL_SUFFIX).delete()
     for institution in Institution.objects.filter(id__in=institution_ids):
         if not institution.teams.exists():
             institution.delete()
@@ -444,11 +449,15 @@ def _seed_team(
 ) -> Team:
     rep_first, rep_last = spec["rep"]
     rep = User.objects.create_user(
-        phone=_phone(REP_PREFIX, index),
+        email=_email(REP_TAG, index),
         password=password,
         role=Roles.TEAM,
         first_name=rep_first,
         last_name=rep_last,
+        # Demo hisob tasdiqlangan holda tug'iladi: tasdiqlanmagan manzil ariza
+        # topshirishni to'sadi (FR-AUTH-002), ya'ni quyidagi `submit_team`
+        # umuman ishlamas edi.
+        email_verified_at=timezone.now(),
     )
 
     team = Team.objects.create(
@@ -456,7 +465,7 @@ def _seed_team(
         institution=institutions[spec["institution"]],
         name=spec["name"],
         representative_user=rep,
-        phone=_phone_display(TEAM_CONTACT_PREFIX, index),
+        contact_email=_email(TEAM_TAG, index),
         consent_confirmed=spec["consent"],
     )
 
@@ -466,9 +475,10 @@ def _seed_team(
             team=team,
             first_name=first,
             last_name=last,
-            # FR-TEAM-005 aynan shu raqam bo'yicha ishlaydi, ya'ni butun demo
-            # bazada takrorlanmasligi shart — indeks jamoa + o'rindan yig'iladi.
-            phone=_phone(MEMBER_PREFIX, index * 10 + position),
+            # FR-TEAM-005 aynan shu manzil bo'yicha ishlaydi (`Lower("email")`,
+            # mavsum kesimida), ya'ni butun demo bazada takrorlanmasligi shart —
+            # indeks jamoa + o'rindan yig'iladi: `member0011`, `member0012`, …
+            email=_email(MEMBER_TAG, index * 10 + position),
             study_level=study_level,
             course=course,
             student_document=_pdf(f"{slug}-student-id.pdf", f"{first} {last} — student ID"),
@@ -486,7 +496,7 @@ def _seed_team(
         last_name=coach_last,
         position=coach_position,
         institution=institutions[spec["institution"]].name,
-        phone=_phone_display(COACH_PREFIX, index),
+        email=_email(COACH_TAG, index),
     )
 
     _advance_team(team, rep, admin, spec["status"], spec)
@@ -517,11 +527,12 @@ def _advance_judge(
 def _seed_judge(spec: dict, index: int, admin: User, password: str) -> JudgeProfile:
     first, last = spec["name"]
     user = User.objects.create_user(
-        phone=_phone(JUDGE_PREFIX, index),
+        email=_email(JUDGE_TAG, index),
         password=password,
         role=Roles.JUDGE,
         first_name=first,
         last_name=last,
+        email_verified_at=timezone.now(),
     )
 
     profile = JudgeProfile.objects.create(
@@ -662,16 +673,15 @@ def seed_participants(season: Season, admin: User, *, password: str) -> dict:
     rest = [j for j in all_judges if j.status != JudgeStatus.APPROVED]
     ordered_judges = approved_first + rest
 
-    # Kirish identifikatori — telefon; jadval xom emas, o'qiladigan ko'rinishda
-    # chiqadi, chunki foydalanuvchi uni aynan shunday yozadi (forma
-    # `apps.common.phone` orqali baribir normallashtiradi).
+    # Kirish identifikatori — email manzili. Bazadagi qiymat allaqachon
+    # normal ko'rinishda (kichik harf), ya'ni foydalanuvchi uni AYNAN shu
+    # ko'rinishda teradi — alohida "chiroyli" format kerak emas.
     accounts = {
         "Jamoa vakillari": [
-            (team.representative_user.phone_display, f"{team.name} — {team.status}")
-            for team in all_teams
+            (team.representative_user.email, f"{team.name} — {team.status}") for team in all_teams
         ],
         "Hakamlar": [
-            (profile.user.phone_display, f"{profile.status} — {profile.organization}")
+            (profile.user.email, f"{profile.status} — {profile.organization}")
             for profile in ordered_judges
         ],
     }

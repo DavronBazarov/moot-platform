@@ -28,7 +28,7 @@ class JudgeProfile(BaseModel):
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="judge_profile"
     )
-    # D4: hakamning raqami — `judge.user.phone`. Bu yerda ikkinchi nusxa
+    # D4: hakamning manzili — `judge.user.email`. Bu yerda ikkinchi nusxa
     # saqlanmaydi, aks holda ikki qiymat vaqt o'tib ajralib ketardi.
     organization = models.CharField(_("organization"), max_length=255, blank=True)
     position = models.CharField(_("position"), max_length=255, blank=True)

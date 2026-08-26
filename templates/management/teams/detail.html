@@ -161,12 +161,12 @@
         <dd class="dl-value">{{ team.representative_user.display_name }}</dd>
       </div>
       <div>
-        <dt class="dl-label">{% translate "Representative phone" %}</dt>
-        <dd class="dl-value">{{ team.representative_user.phone_display }}</dd>
+        <dt class="dl-label">{% translate "Representative email" %}</dt>
+        <dd class="dl-value break-all">{{ team.representative_user.email }}</dd>
       </div>
       <div>
-        <dt class="dl-label">{% translate "Contact phone" %}</dt>
-        <dd class="dl-value">{{ team.phone|uz_phone|default:"—" }}</dd>
+        <dt class="dl-label">{% translate "Contact email" %}</dt>
+        <dd class="dl-value break-all">{{ team.contact_email|default:"—" }}</dd>
       </div>
       <div>
         <dt class="dl-label">{% translate "Consent confirmed" %}</dt>
@@ -200,7 +200,7 @@
           <thead>
             <tr>
               <th scope="col">{% translate "Name" %}</th>
-              <th scope="col">{% translate "Phone" %}</th>
+              <th scope="col">{% translate "Email" %}</th>
               <th scope="col">{% translate "Study level" %}</th>
               <th scope="col">{% translate "Course" %}</th>
               <th scope="col">{% translate "Active" %}</th>
@@ -211,7 +211,7 @@
             {% for member in members %}
               <tr>
                 <td class="cell-strong">{{ member.last_name }} {{ member.first_name }}</td>
-                <td class="whitespace-nowrap">{{ member.phone|uz_phone }}</td>
+                <td class="break-all">{{ member.email }}</td>
                 <td>{{ member.get_study_level_display }}</td>
                 <td>{{ member.course|default:"—" }}</td>
                 <td>{{ member.is_active|yesno:yesno_labels }}</td>
@@ -269,8 +269,8 @@
           <dd class="dl-value">{{ coach.institution|default:"—" }}</dd>
         </div>
         <div>
-          <dt class="dl-label">{% translate "Phone" %}</dt>
-          <dd class="dl-value">{{ coach.phone|uz_phone|default:"—" }}</dd>
+          <dt class="dl-label">{% translate "Email" %}</dt>
+          <dd class="dl-value break-all">{{ coach.email|default:"—" }}</dd>
         </div>
       </dl>
     {% else %}

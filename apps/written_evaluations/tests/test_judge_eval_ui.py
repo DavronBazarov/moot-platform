@@ -20,7 +20,7 @@ from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
-from apps.common.tests.helpers import ADMIN_PREFIX, JUDGE_PREFIX, REP_PREFIX, next_phone
+from apps.common.tests.helpers import ADMIN_ROLE, JUDGE_ROLE, REP_ROLE, next_email
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
@@ -66,13 +66,13 @@ def season():
 @pytest.fixture
 def admin():
     return User.objects.create_user(
-        phone=next_phone(ADMIN_PREFIX), password=PASSWORD, role=Roles.ADMIN
+        email=next_email(ADMIN_ROLE), password=PASSWORD, role=Roles.ADMIN
     )
 
 
 def make_judge(max_written: int = 4) -> JudgeProfile:
     user = User.objects.create_user(
-        phone=next_phone(JUDGE_PREFIX), password=PASSWORD, role=Roles.JUDGE
+        email=next_email(JUDGE_ROLE), password=PASSWORD, role=Roles.JUDGE
     )
     return JudgeProfile.objects.create(
         user=user, status=JudgeStatus.APPROVED, max_written_assignments=max_written
@@ -91,7 +91,7 @@ def make_team_with_memo(
     monkeypatch.setattr(tasks, "_check_pdf_metadata", lambda f, w: [])
     monkeypatch.setattr(tasks, "_check_docx_metadata", lambda f, w: [])
     code = f"IDL-2026-A{idx:04d}"
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM)
     team = Team.objects.create(
         season=season,
         name=team_name or f"Team {idx}",
@@ -140,7 +140,7 @@ def test_assignments_list_requires_login(client):
 
 def test_assignments_list_requires_judge_role(client, season):
     team_user = User.objects.create_user(
-        phone=next_phone(REP_PREFIX), password=PASSWORD, role=Roles.TEAM
+        email=next_email(REP_ROLE), password=PASSWORD, role=Roles.TEAM
     )
     client.force_login(team_user)
 

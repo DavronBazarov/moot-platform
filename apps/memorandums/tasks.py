@@ -30,16 +30,67 @@ def _clamav_scan(file_field) -> str:
     return {"OK": "clean", "FOUND": "infected"}.get(status, "error")
 
 
+# Ommaviy pochta xizmatlari. `gmail` HECH KIMNI oshkor qilmaydi — uni
+# taqiqlangan so'zga aylantirish deyarli har bir hujjatda yolg'on ogohlantirish
+# berardi va ro'yxatning qiymatini yo'q qilardi. Faqat KORPORATIV (ya'ni OTM)
+# domeni ma'lumot beradi.
+PUBLIC_MAIL_DOMAINS = frozenset(
+    {
+        "gmail",
+        "yandex",
+        "mail",
+        "outlook",
+        "hotmail",
+        "yahoo",
+        "proton",
+        "protonmail",
+        "icloud",
+    }
+)
+
+
+def _email_words(address: str) -> list[str]:
+    """Manzildan taqiqlangan so'zlarni ajratadi (lokal qism + korporativ domen).
+
+    NEGA BU YERDA — buni "ortiqcha" deb soddalashtirib tashlamang:
+
+    Identifikator TELEFONdan EMAILga ko'chgach, skanda ilgari BO'LMAGAN teshik
+    ochildi. `/Author` maydonidagi `+998901234567` hakamga hech narsa demasdi —
+    na familiya, na OTM. Manzil esa BIRDANIGA IKKITASINI beradi:
+
+    1. LOKAL QISM — familiyani ism/familiya skani ILG'AMAYDIGAN shaklda:
+       qisqartma, bosh harflar, transliteratsiya (`a.karimoff@`, `karim_a@`).
+       `TeamMember.last_name` = "Karimov" bo'yicha qidiruv bularni topmaydi.
+    2. DOMEN — OTMni. Va bu OTM nomi bo'yicha qidiruv HECH QACHON topa
+       olmaydigan yagona holat: `tsul` so'zi "Tashkent State University of Law"
+       satri ichida umuman uchramaydi.
+
+    `len > 3` qoidasi `com`, `uz`, `ru`, `edu` kabi bo'g'inlarni o'zi chetlab
+    o'tadi — ular hech kimni ko'rsatmaydi (XAVFSIZLIK INVARIANTI №1, FR-MEM-005).
+    """
+    local, __, domain = (address or "").lower().partition("@")
+    words = [w for w in re.split(r"[._+\-]", local) if len(w) > 3]
+    words += [
+        label for label in domain.split(".") if len(label) > 3 and label not in PUBLIC_MAIL_DOMAINS
+    ]
+    return words
+
+
 def _forbidden_words(memorandum) -> list[str]:
     words = [w.lower() for w in re.split(r"\W+", memorandum.team.name) if len(w) > 3]
     if memorandum.team.institution:
         words += [
             w.lower() for w in re.split(r"\W+", memorandum.team.institution.name) if len(w) > 3
         ]
+    # Jamoaning ochiq aloqa manzili ham o'sha OTM domenida bo'ladi.
+    words += _email_words(memorandum.team.contact_email)
     members = memorandum.team.members.filter(is_active=True)
     for member in members:
         words += [member.first_name.lower(), member.last_name.lower()]
-    return [w for w in words if len(w) > 3]
+        words += _email_words(member.email)
+    # Takrorlar endi odatiy hol (familiya ham manzil lokal qismida ham
+    # uchraydi), aks holda admin bir xil ogohlantirishni ikki marta ko'rardi.
+    return list(dict.fromkeys(w for w in words if len(w) > 3))
 
 
 def _check_pdf_metadata(file_field, forbidden: list[str]) -> list[str]:

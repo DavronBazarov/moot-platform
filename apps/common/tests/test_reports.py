@@ -35,7 +35,7 @@ from apps.accounts.models import Roles, User
 from apps.appeals.models import Appeal
 from apps.certificates.models import Certificate, CertificateType
 from apps.common import reports as reports_module
-from apps.common.tests.helpers import member_phone, phone_for_role
+from apps.common.tests.helpers import email_for_role, member_email
 from apps.competitions.models import SeasonStatus
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
@@ -60,7 +60,7 @@ PASSWORD = "correct-horse-battery"  # noqa: S105 — test fixture, not a real se
 
 
 def _make_user(role: str) -> User:
-    return User.objects.create_user(phone=phone_for_role(role), password=PASSWORD, role=role)
+    return User.objects.create_user(email=email_for_role(role), password=PASSWORD, role=role)
 
 
 def _build_full_season(settings, tmp_path, *, year: int = 2026, slug: str = "s26-reports"):
@@ -83,7 +83,7 @@ def _build_full_season(settings, tmp_path, *, year: int = 2026, slug: str = "s26
         submitted_at=timezone.now(),
     )
     member = TeamMember.objects.create(
-        team=team, first_name="Alice", last_name="Anderson", phone=member_phone(), course=3
+        team=team, first_name="Alice", last_name="Anderson", email=member_email(), course=3
     )
 
     judge_user_a = _make_user(Roles.JUDGE)
@@ -210,7 +210,7 @@ def test_members_report_builder(settings, tmp_path):
     assert [c.value for c in sheet[2]][:3] == [
         "Falcon Team",
         "Anderson Alice",
-        ctx["member"].phone,
+        ctx["member"].email,
     ]
 
 
@@ -218,9 +218,9 @@ def test_judges_report_builder_is_season_independent(settings, tmp_path):
     ctx = _build_full_season(settings, tmp_path)
     workbook = reports_module.judges_report()
     sheet = workbook.active
-    assert [c.value for c in sheet[1]][:2] == ["Phone", "Status"]
-    phones = {sheet.cell(row=r, column=1).value for r in range(2, sheet.max_row + 1)}
-    assert {ctx["judge_a"].user.phone, ctx["judge_b"].user.phone}.issubset(phones)
+    assert [c.value for c in sheet[1]][:2] == ["Email", "Status"]
+    emails = {sheet.cell(row=r, column=1).value for r in range(2, sheet.max_row + 1)}
+    assert {ctx["judge_a"].user.email, ctx["judge_b"].user.email}.issubset(emails)
 
 
 def test_memoranda_report_builder(settings, tmp_path):

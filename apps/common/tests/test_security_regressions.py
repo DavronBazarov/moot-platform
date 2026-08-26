@@ -10,7 +10,7 @@ from django.utils import timezone
 from apps.accounts.models import Roles, User
 from apps.certificates import services as cert_services
 from apps.certificates.models import CertificateType
-from apps.common.tests.helpers import ADMIN_PREFIX, JUDGE_PREFIX, REP_PREFIX, next_phone
+from apps.common.tests.helpers import ADMIN_ROLE, JUDGE_ROLE, REP_ROLE, next_email
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.judges.models import JudgeProfile, JudgeStatus
@@ -37,11 +37,11 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
+    return User.objects.create_user(email=next_email(ADMIN_ROLE), password="x", role=Roles.ADMIN)
 
 
 def make_team(season, idx=1):
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
     return Team.objects.create(
         season=season,
         name=f"Confidential Team {idx}",
@@ -95,15 +95,11 @@ def test_h1_flagged_memorandum_not_assigned(season, admin, monkeypatch):
     memorandum = upload(team, monkeypatch, flagged=True)
     assert memorandum.anonymity_status == AnonymityStatus.FLAGGED
     JudgeProfile.objects.create(
-        user=User.objects.create_user(
-            phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE
-        ),
+        user=User.objects.create_user(email=next_email(JUDGE_ROLE), password="x", role=Roles.JUDGE),
         status=JudgeStatus.APPROVED,
     )
     JudgeProfile.objects.create(
-        user=User.objects.create_user(
-            phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE
-        ),
+        user=User.objects.create_user(email=next_email(JUDGE_ROLE), password="x", role=Roles.JUDGE),
         status=JudgeStatus.APPROVED,
     )
     report = wev_services.assign_judges(season, actor=admin)
@@ -117,7 +113,7 @@ def test_h1_flagged_memorandum_pdf_blocked_for_judge(client, season, admin, monk
     for _i in (1, 2):
         JudgeProfile.objects.create(
             user=User.objects.create_user(
-                phone=next_phone(JUDGE_PREFIX), password="x", role=Roles.JUDGE
+                email=next_email(JUDGE_ROLE), password="x", role=Roles.JUDGE
             ),
             status=JudgeStatus.APPROVED,
         )

@@ -1,8 +1,9 @@
 """Boshqaruv panelidagi foydalanuvchilar bo'limi (TZ FR-AUTH-003, FR-AUTH-005).
 
-Email olib tashlangach parolni tiklashning YAGONA yo'li — shu ekran, shuning
-uchun uning ruxsat chegaralari (imtiyoz oshirish), audit izi va parolning
-hech qayerga sizib chiqmasligi shu yerda qo'riqlanadi.
+Bu ekran pochta qutisi o'lgan yoki xato yozilgan holatda parolni tiklashning
+YAGONA yo'li bo'lib qoladi, shuning uchun uning ruxsat chegaralari (imtiyoz
+oshirish), audit izi va parolning hech qayerga sizib chiqmasligi shu yerda
+qo'riqlanadi.
 """
 
 import pytest
@@ -18,19 +19,21 @@ pytestmark = pytest.mark.django_db
 PASSWORD = "correct-horse-battery"
 NEW_PASSWORD = "Tashkent-Moot-2026"
 
-# Telefon `+998` + 9 raqam ko'rinishida bo'lishi shart — buni DB CheckConstraint
-# ham tekshiradi, shuning uchun testlarda ham aynan shu ko'rinish ishlatiladi.
-PHONES = {
-    Roles.TEAM: "+998900000001",
-    Roles.JUDGE: "+998930000001",
-    Roles.ADMIN: "+998950000001",
-    Roles.SUPERADMIN: "+998950000002",
+# Manzil bazada DOIM kichik harfda saqlanadi — buni `user_email_is_lowercase`
+# CheckConstraint ham tekshiradi, shuning uchun testlarda ham aynan shu
+# ko'rinish ishlatiladi. Indekslar `AUTO_INDEX_BASE` dan kichik: avtomatik
+# hisoblagich bilan hech qachon to'qnashmaydi.
+EMAILS = {
+    Roles.TEAM: "rep0000001@example.test",
+    Roles.JUDGE: "judge0000001@example.test",
+    Roles.ADMIN: "admin0000001@example.test",
+    Roles.SUPERADMIN: "admin0000002@example.test",
 }
 
 
-def make_user(role: str, phone: str | None = None, **extra) -> User:
+def make_user(role: str, email: str | None = None, **extra) -> User:
     return User.objects.create_user(
-        phone=phone or PHONES[role], password=PASSWORD, role=role, **extra
+        email=email or EMAILS[role], password=PASSWORD, role=role, **extra
     )
 
 
@@ -68,7 +71,7 @@ def test_user_list_shows_users_to_admin(client):
 
     assert response.status_code == 200
     assert target in response.context["users"]
-    assert target.phone_display in response.content.decode()
+    assert target.email in response.content.decode()
 
 
 def test_user_list_filters_by_role(client):
@@ -80,17 +83,17 @@ def test_user_list_filters_by_role(client):
 
     assert response.status_code == 200
     assert list(response.context["users"]) == []
-    assert team_user.phone_display not in response.content.decode()
+    assert team_user.email not in response.content.decode()
 
 
-def test_user_list_searches_by_phone(client):
+def test_user_list_searches_by_email(client):
     admin = make_user(Roles.ADMIN)
     target = make_user(Roles.TEAM)
     client.force_login(admin)
 
-    response = client.get(reverse("accounts_mgmt:list"), {"q": "900000001"})
+    response = client.get(reverse("accounts_mgmt:list"), {"q": "rep0000001"})
 
-    # Admin o'z telefonini sarlavhada baribir ko'radi — jadval mazmuni
+    # Admin o'z manzilini sarlavhada baribir ko'radi — jadval mazmuni
     # (`users`) bo'yicha tekshiriladi, HTML matni bo'yicha emas.
     assert list(response.context["users"]) == [target]
 

@@ -1,3 +1,4 @@
+import io
 from datetime import timedelta
 from decimal import Decimal
 
@@ -8,7 +9,7 @@ from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
-from apps.common.tests.helpers import ADMIN_PREFIX, REP_PREFIX, member_phone, next_phone
+from apps.common.tests.helpers import ADMIN_ROLE, REP_ROLE, member_email, next_email
 from apps.competitions.models import DeadlineType, SeasonDeadline
 from apps.competitions.services import create_season_with_defaults
 from apps.institutions.models import Institution
@@ -29,12 +30,12 @@ def season():
 
 @pytest.fixture
 def admin():
-    return User.objects.create_user(phone=next_phone(ADMIN_PREFIX), password="x", role=Roles.ADMIN)
+    return User.objects.create_user(email=next_email(ADMIN_ROLE), password="x", role=Roles.ADMIN)
 
 
 @pytest.fixture
 def team(season):
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
     uni = Institution.get_or_create_by_name("Tashkent State University of Law")
     team = Team.objects.create(
         season=season,
@@ -45,7 +46,7 @@ def team(season):
         anonymous_code=CODE,
     )
     TeamMember.objects.create(
-        team=team, first_name="Aziz", last_name="Karimov", phone=member_phone()
+        team=team, first_name="Aziz", last_name="Karimov", email=member_email()
     )
     return team
 
@@ -151,7 +152,7 @@ def test_wrong_extension_rejected(team):
 
 
 def test_unapproved_team_blocked(season):
-    rep = User.objects.create_user(phone=next_phone(REP_PREFIX), password="x", role=Roles.TEAM)
+    rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
     draft = Team.objects.create(season=season, name="Draft", representative_user=rep)
     with pytest.raises(ValidationError, match="approved"):
         services.get_or_create_memorandum(draft, Side.CLAIMANT)
@@ -249,3 +250,63 @@ def test_metadata_check_runs_and_flags(team, monkeypatch):
     assert memorandum.anonymity_status == AnonymityStatus.FLAGGED
     version = memorandum.active_version
     assert version.metadata_check_result["issues"]
+
+
+# -- Email metadata teshigi (XAVFSIZLIK INVARIANTI №1) --------------------------
+#
+# Bu ikki test `_forbidden_words()` dagi manzil qoidasini ushlab turadi.
+# Identifikator telefondan email'ga ko'chgach, `/Author` maydoni birdan
+# familiya varianti VA OTM domenini oshkor qila boshladi — qoidani olib
+# tashlagan odam bu testlarni yiqitadi.
+
+
+def _pdf_with_author(author: str) -> SimpleUploadedFile:
+    """Haqiqiy PDF (pypdf o'qiy oladigan), `/Author` maydoni to'ldirilgan."""
+    from pypdf import PdfWriter
+
+    writer = PdfWriter()
+    writer.add_blank_page(width=200, height=200)
+    writer.add_metadata({"/Author": author})
+    buffer = io.BytesIO()
+    writer.write(buffer)
+    return SimpleUploadedFile(f"{CODE}-claimant.pdf", buffer.getvalue())
+
+
+def test_metadata_flags_member_email_local_part(team):
+    """Manzil lokal qismidagi familiya varianti ham ushlanadi.
+
+    "karimoff" `TeamMember.last_name` ("Karimov") bo'yicha qidiruvga TUSHMAYDI,
+    "tsul" esa OTM nomi ("Tashkent State University of Law") ichida umuman
+    uchramaydi — ikkalasi ham faqat manzil qoidasi tufayli topiladi.
+    """
+    from apps.memorandums import tasks
+
+    member = team.members.get()
+    member.email = "a.karimoff@tsul.uz"
+    member.save(update_fields=["email"])
+    memorandum = services.get_or_create_memorandum(team, Side.CLAIMANT)
+
+    forbidden = tasks._forbidden_words(memorandum)
+    assert "karimoff" in forbidden
+    assert "tsul" in forbidden
+    assert "karimoff" not in member.last_name.lower()
+    assert "tsul" not in team.institution.name.lower()
+
+    issues = tasks._check_pdf_metadata(_pdf_with_author("Prepared by a.karimoff"), forbidden)
+    assert issues == ["PDF metadata /Author contains 'karimoff'"]
+
+
+def test_public_mail_domain_is_not_flagged(team):
+    """`gmail` hech kimni ko'rsatmaydi — uni taqiqlangan so'zga aylantirish
+    deyarli har bir hujjatda yolg'on ogohlantirish berardi."""
+    from apps.memorandums import tasks
+
+    member = team.members.get()
+    member.email = "aziz@gmail.com"
+    member.save(update_fields=["email"])
+    memorandum = services.get_or_create_memorandum(team, Side.CLAIMANT)
+
+    forbidden = tasks._forbidden_words(memorandum)
+    assert "gmail" not in forbidden
+
+    assert tasks._check_pdf_metadata(_pdf_with_author("Exported via gmail.com"), forbidden) == []

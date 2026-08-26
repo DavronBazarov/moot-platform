@@ -37,7 +37,7 @@ class JudgeProfileAdmin(admin.ModelAdmin):
     search_fields = [
         "user__first_name",
         "user__last_name",
-        "user__phone",
+        "user__email",
         "organization",
         "country",
     ]
@@ -49,7 +49,7 @@ class JudgeProfileAdmin(admin.ModelAdmin):
 class JudgeExpertiseAdmin(admin.ModelAdmin):
     list_display = ["judge", "area", "note"]
     list_filter = ["area"]
-    search_fields = ["judge__user__phone"]
+    search_fields = ["judge__user__email"]
 
 
 @admin.register(JudgeDocument)
@@ -57,19 +57,19 @@ class JudgeDocumentAdmin(admin.ModelAdmin):
     exclude = ["file"]
     list_display = ["judge", "document_type", "verification_status", "created_at"]
     list_filter = ["document_type", "verification_status"]
-    search_fields = ["judge__user__phone"]
+    search_fields = ["judge__user__email"]
 
 
 @admin.register(JudgeAvailability)
 class JudgeAvailabilityAdmin(admin.ModelAdmin):
     list_display = ["judge", "start_at", "end_at", "available"]
     list_filter = ["available"]
-    search_fields = ["judge__user__phone"]
+    search_fields = ["judge__user__email"]
 
 
 @admin.register(ConflictDeclaration)
 class ConflictDeclarationAdmin(admin.ModelAdmin):
     list_display = ["judge", "season", "declaration_type", "has_conflict", "confirmed_at"]
     list_filter = ["declaration_type", "has_conflict", "season"]
-    search_fields = ["judge__user__phone"]
+    search_fields = ["judge__user__email"]
     readonly_fields = ["confirmed_at"]

@@ -5,7 +5,7 @@
 
 {% block management_content %}
 {% translate "Users" as page_title %}
-{% translate "Accounts sign in with a phone number; passwords are reset here." as page_subtitle %}
+{% translate "Accounts sign in with an email address; passwords are reset here." as page_subtitle %}
 {% include "management/includes/page_header.html" with title=page_title subtitle=page_subtitle %}
 
 <form method="get" class="card mb-6 flex flex-wrap items-end gap-3">
@@ -15,7 +15,7 @@
       <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5">
         {% icon "search" "h-5 w-5 text-gray-400" %}
       </div>
-      <input type="search" name="q" id="filter-q" value="{{ q }}" placeholder="{% translate 'Phone or name…' %}"
+      <input type="search" name="q" id="filter-q" value="{{ q }}" placeholder="{% translate 'Email or name…' %}"
              class="input pl-10">
     </div>
   </div>
@@ -46,7 +46,7 @@
     <table class="table">
       <thead>
         <tr>
-          <th scope="col">{% translate "Phone number" %}</th>
+          <th scope="col">{% translate "Email address" %}</th>
           <th scope="col">{% translate "Full name" %}</th>
           <th scope="col">{% translate "Role" %}</th>
           <th scope="col">{% translate "Status" %}</th>
@@ -57,7 +57,7 @@
       <tbody>
         {% for user_row in users %}
           <tr>
-            <td class="cell-code whitespace-nowrap py-2.5">{{ user_row.phone_display }}</td>
+            <td class="cell-code break-all py-2.5">{{ user_row.email }}</td>
             <td class="cell-strong py-2.5">{{ user_row.get_full_name|default:"—" }}</td>
             <td class="py-2.5">{{ user_row.get_role_display }}</td>
             <td class="py-2.5">

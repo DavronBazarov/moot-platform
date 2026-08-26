@@ -43,18 +43,18 @@ def _pretty_json(data: dict | None) -> str | None:
 
 
 class AuditLogListView(SearchableListView):
-    """`management/audit/` — search actor name/phone, object_id and action, filter
+    """`management/audit/` — search actor name/email, object_id and action, filter
     `?action=` (populated from distinct actions) and `?object_type=`."""
 
     model = AuditLog
     template_name = "management/audit/list.html"
     context_object_name = "audit_logs"
     # Jadvalda ijrochi ismi bilan ko'rsatiladi (`actor.display_name`), shuning
-    # uchun qidiruv ham ismni bilishi kerak — faqat telefon yetarli emas.
+    # uchun qidiruv ham ismni bilishi kerak — faqat email yetarli emas.
     search_fields = (
         "actor__first_name",
         "actor__last_name",
-        "actor__phone",
+        "actor__email",
         "object_id",
         "action",
     )
