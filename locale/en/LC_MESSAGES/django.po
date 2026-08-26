@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-25 09:48+0500\n"
+"POT-Creation-Date: 2026-08-26 16:32+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: English\n"
@@ -16,13 +16,20 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: apps/accounts/forms.py:31 apps/teams/forms.py:130 apps/teams/forms.py:215
-#: templates/management/accounts/detail.html:31
-#: templates/management/accounts/list.html:49
-msgid "Phone number"
+#: apps/accounts/forms.py:37
+msgid "Email address or password is incorrect."
 msgstr ""
 
-#: apps/accounts/forms.py:38 apps/judges/forms.py:56 apps/teams/forms.py:48
+#: apps/accounts/forms.py:38
+msgid "This account has been blocked. Contact the Organizing Committee."
+msgstr ""
+
+#: apps/accounts/forms.py:42 templates/management/accounts/detail.html:31
+#: templates/management/accounts/list.html:49
+msgid "Email address"
+msgstr ""
+
+#: apps/accounts/forms.py:49 apps/judges/forms.py:57 apps/teams/forms.py:50
 msgid "Password"
 msgstr ""
 
@@ -106,11 +113,11 @@ msgstr ""
 msgid "Account unblocked."
 msgstr ""
 
-#: apps/accounts/models.py:22
+#: apps/accounts/models.py:18
 msgid "Team Representative"
 msgstr ""
 
-#: apps/accounts/models.py:23 apps/certificates/models.py:15
+#: apps/accounts/models.py:19 apps/certificates/models.py:15
 #: templates/management/judges/conflicts.html:33
 #: templates/management/judges/detail.html:17
 #: templates/management/written_evaluations/assignment.html:28
@@ -120,34 +127,42 @@ msgstr ""
 msgid "Judge"
 msgstr ""
 
-#: apps/accounts/models.py:24
+#: apps/accounts/models.py:20
 msgid "Administrator"
 msgstr ""
 
-#: apps/accounts/models.py:25
+#: apps/accounts/models.py:21
 msgid "Superadministrator"
 msgstr ""
 
-#: apps/accounts/models.py:32 templates/teams/dashboard.html:4
+#: apps/accounts/models.py:28 templates/teams/dashboard.html:4
 #: templates/teams/dashboard.html:13 templates/teams/dashboard.html:32
 msgid "Team dashboard"
 msgstr ""
 
-#: apps/accounts/models.py:33 templates/judges/dashboard.html:4
+#: apps/accounts/models.py:29 templates/judges/dashboard.html:4
 #: templates/judges/dashboard.html:19
 msgid "Judge dashboard"
 msgstr ""
 
-#: apps/accounts/models.py:51 apps/teams/models.py:96
-msgid "phone number"
+#: apps/accounts/models.py:51
+msgid "email address"
 msgstr ""
 
-#: apps/accounts/models.py:56 apps/teams/models.py:88 apps/teams/models.py:133
+#: apps/accounts/models.py:55
+msgid "email verified at"
+msgstr ""
+
+#: apps/accounts/models.py:56 apps/teams/models.py:90 apps/teams/models.py:135
 msgid "first name"
 msgstr ""
 
-#: apps/accounts/models.py:57 apps/teams/models.py:89 apps/teams/models.py:134
+#: apps/accounts/models.py:57 apps/teams/models.py:91 apps/teams/models.py:136
 msgid "last name"
+msgstr ""
+
+#: apps/accounts/models.py:64
+msgid "interface language"
 msgstr ""
 
 #: apps/accounts/views.py:49
@@ -233,7 +248,7 @@ msgstr ""
 
 #: apps/appeals/models.py:17 apps/cases/models.py:42 apps/judges/models.py:18
 #: apps/memorandums/models.py:23 apps/oral_rounds/views.py:57
-#: apps/teams/models.py:17 apps/teams/models.py:147
+#: apps/teams/models.py:17 apps/teams/models.py:149
 #: apps/written_evaluations/views.py:43
 #: templates/management/memorandums/list.html:15
 msgid "Submitted"
@@ -254,7 +269,7 @@ msgid "Satisfied"
 msgstr ""
 
 #: apps/appeals/models.py:21 apps/cases/models.py:45 apps/judges/models.py:21
-#: apps/judges/models.py:100 apps/teams/models.py:21 apps/teams/models.py:149
+#: apps/judges/models.py:100 apps/teams/models.py:21 apps/teams/models.py:151
 msgid "Rejected"
 msgstr ""
 
@@ -284,7 +299,7 @@ msgstr ""
 
 #: apps/appeals/models.py:76 apps/content/models.py:19 apps/judges/models.py:70
 #: apps/judges/models.py:95 apps/oral_rounds/models.py:16
-#: apps/teams/models.py:81
+#: apps/teams/models.py:83
 msgid "Other"
 msgstr ""
 
@@ -300,7 +315,7 @@ msgstr ""
 msgid "Description is required."
 msgstr ""
 
-#: apps/appeals/services.py:67 apps/cases/services.py:84
+#: apps/appeals/services.py:67 apps/cases/services.py:95
 #: apps/judges/services.py:61
 #, python-format
 msgid "%(from_status)s → %(to_status)s is not allowed"
@@ -401,35 +416,35 @@ msgstr ""
 msgid "Case file published; approved teams notified."
 msgstr ""
 
-#: apps/cases/management_views.py:195
+#: apps/cases/management_views.py:199
 msgid "Select a valid target status."
 msgstr ""
 
-#: apps/cases/management_views.py:208
+#: apps/cases/management_views.py:212
 msgid "Question status updated."
 msgstr ""
 
-#: apps/cases/management_views.py:236
+#: apps/cases/management_views.py:240
 msgid "Draft clarification batch created."
 msgstr ""
 
-#: apps/cases/management_views.py:266 apps/cases/management_views.py:287
+#: apps/cases/management_views.py:270 apps/cases/management_views.py:291
 msgid "This batch is already published and can no longer be edited."
 msgstr ""
 
-#: apps/cases/management_views.py:271
+#: apps/cases/management_views.py:275
 msgid "Could not add clarification — please check the form."
 msgstr ""
 
-#: apps/cases/management_views.py:277
+#: apps/cases/management_views.py:281
 msgid "Clarification added to the batch."
 msgstr ""
 
-#: apps/cases/management_views.py:291
+#: apps/cases/management_views.py:295
 msgid "Clarification removed."
 msgstr ""
 
-#: apps/cases/management_views.py:309
+#: apps/cases/management_views.py:313
 msgid "Batch published; approved teams notified simultaneously."
 msgstr ""
 
@@ -453,7 +468,7 @@ msgid "language"
 msgstr ""
 
 #: apps/cases/models.py:23 apps/competitions/models.py:29
-#: apps/teams/models.py:157
+#: apps/teams/models.py:159
 msgid "description"
 msgstr ""
 
@@ -533,19 +548,19 @@ msgstr ""
 msgid "Question text is required."
 msgstr ""
 
-#: apps/cases/services.py:107
+#: apps/cases/services.py:118
 msgid "This batch is already published."
 msgstr ""
 
-#: apps/cases/services.py:109
+#: apps/cases/services.py:120
 msgid "Cannot publish an empty batch (no clarifications, no file)."
 msgstr ""
 
-#: apps/cases/services.py:132
+#: apps/cases/services.py:143
 msgid "Official clarifications published"
 msgstr ""
 
-#: apps/cases/services.py:134
+#: apps/cases/services.py:145
 #, python-format
 msgid ""
 "Official clarifications \"%(title)s\" have been published. All teams receive "
@@ -715,15 +730,15 @@ msgstr ""
 msgid "Reason is required to revoke a certificate."
 msgstr ""
 
+#: apps/common/email.py:37
+msgid "Enter a valid email address, for example name@example.com."
+msgstr ""
+
 #: apps/common/middleware.py:50
 msgid "Too many requests. Please try again later."
 msgstr ""
 
-#: apps/common/phone.py:28
-msgid "Enter an Uzbek phone number, for example +998 90 123 45 67."
-msgstr ""
-
-#: apps/common/templatetags/ui.py:110
+#: apps/common/templatetags/ui.py:108
 #: templates/management/cases/case_list.html:83
 #: templates/management/cases/case_list.html:84
 #: templates/management/certificates/templates.html:27
@@ -842,13 +857,13 @@ msgid "status"
 msgstr ""
 
 #: apps/competitions/models.py:35 apps/competitions/models.py:116
-#: apps/judges/forms.py:178 apps/judges/models.py:127
+#: apps/judges/forms.py:180 apps/judges/models.py:127
 #: apps/oral_rounds/models.py:95
 msgid "starts at"
 msgstr ""
 
 #: apps/competitions/models.py:36 apps/competitions/models.py:117
-#: apps/judges/forms.py:179 apps/judges/models.py:128
+#: apps/judges/forms.py:181 apps/judges/models.py:128
 msgid "ends at"
 msgstr ""
 
@@ -905,6 +920,7 @@ msgstr ""
 #: templates/management/appeals/list.html:4
 #: templates/management/appeals/list.html:7
 #: templates/management/includes/sidebar.html:121
+#: templates/teams/dashboard.html:236
 msgid "Appeals"
 msgstr ""
 
@@ -1023,7 +1039,7 @@ msgstr ""
 msgid "Document saved."
 msgstr ""
 
-#: apps/content/management_views.py:233 apps/teams/models.py:159
+#: apps/content/management_views.py:233 apps/teams/models.py:161
 msgid "document"
 msgstr ""
 
@@ -1326,7 +1342,7 @@ msgstr ""
 #: templates/management/content/faq_list.html:4
 #: templates/management/content/faq_list.html:7
 #: templates/management/includes/sidebar.html:153
-#: templates/public/about.html:52 templates/public/contact.html:108
+#: templates/public/about.html:52 templates/public/contact.html:95
 msgid "Frequently Asked Questions"
 msgstr ""
 
@@ -1406,35 +1422,31 @@ msgstr ""
 msgid "Address (English)"
 msgstr ""
 
-#: apps/content/models.py:349
+#: apps/content/models.py:349 templates/management/teams/detail.html:168
 msgid "Contact email"
 msgstr ""
 
-#: apps/content/models.py:350 templates/management/teams/detail.html:168
-msgid "Contact phone"
-msgstr ""
-
-#: apps/content/models.py:351
+#: apps/content/models.py:350
 msgid "Telegram"
 msgstr ""
 
-#: apps/content/models.py:352
+#: apps/content/models.py:351
 msgid "Facebook"
 msgstr ""
 
-#: apps/content/models.py:353
+#: apps/content/models.py:352
 msgid "Instagram"
 msgstr ""
 
-#: apps/content/models.py:354
+#: apps/content/models.py:353
 msgid "YouTube"
 msgstr ""
 
-#: apps/content/models.py:360 apps/content/models.py:361
+#: apps/content/models.py:359 apps/content/models.py:360
 msgid "site settings"
 msgstr ""
 
-#: apps/content/models.py:364 templates/includes/admin_bar.html:21
+#: apps/content/models.py:363 templates/includes/admin_bar.html:21
 #: templates/management/content/site_settings_form.html:4
 #: templates/management/content/site_settings_form.html:7
 #: templates/management/includes/sidebar.html:179
@@ -1458,35 +1470,35 @@ msgstr ""
 msgid "Cannot merge an institution into itself."
 msgstr ""
 
-#: apps/judges/forms.py:61 apps/teams/forms.py:53
+#: apps/judges/forms.py:62 apps/teams/forms.py:55
 msgid "Confirm password"
 msgstr ""
 
-#: apps/judges/forms.py:64 apps/teams/forms.py:56
+#: apps/judges/forms.py:65 apps/teams/forms.py:58
 msgid "Enter the same password again for confirmation."
 msgstr ""
 
-#: apps/judges/forms.py:81 apps/teams/forms.py:73
-msgid "An account with this phone number already exists."
+#: apps/judges/forms.py:83 apps/teams/forms.py:76
+msgid "An account with this email address already exists."
 msgstr ""
 
-#: apps/judges/forms.py:88 apps/teams/forms.py:80
+#: apps/judges/forms.py:90 apps/teams/forms.py:83
 msgid "Passwords do not match."
 msgstr ""
 
-#: apps/judges/forms.py:168
+#: apps/judges/forms.py:170
 msgid "CV, diploma or certificate. PDF/DOC/DOCX."
 msgstr ""
 
-#: apps/judges/forms.py:194
+#: apps/judges/forms.py:196
 msgid "End time must be after start time."
 msgstr ""
 
-#: apps/judges/forms.py:204
+#: apps/judges/forms.py:206
 msgid "(no code assigned)"
 msgstr ""
 
-#: apps/judges/forms.py:237 templates/management/appeals/list.html:41
+#: apps/judges/forms.py:239 templates/management/appeals/list.html:41
 #: templates/management/cases/questions_list.html:48
 #: templates/management/memorandums/list.html:129
 #: templates/management/results/dashboard.html:133
@@ -1500,7 +1512,7 @@ msgstr ""
 msgid "Team"
 msgstr ""
 
-#: apps/judges/forms.py:242 templates/management/memorandums/detail.html:58
+#: apps/judges/forms.py:244 templates/management/memorandums/detail.html:58
 #: templates/management/teams/detail.html:156
 #: templates/management/teams/detail.html:268
 #: templates/management/teams/list.html:53 templates/teams/team_form.html:42
@@ -1577,7 +1589,7 @@ msgid "Document verification status updated."
 msgstr ""
 
 #: apps/judges/models.py:20 apps/results/models.py:16 apps/teams/models.py:20
-#: apps/teams/models.py:148 templates/management/results/dashboard.html:74
+#: apps/teams/models.py:150 templates/management/results/dashboard.html:74
 msgid "Approved"
 msgstr ""
 
@@ -1589,7 +1601,7 @@ msgstr ""
 msgid "organization"
 msgstr ""
 
-#: apps/judges/models.py:34 apps/teams/models.py:135
+#: apps/judges/models.py:34 apps/teams/models.py:137
 msgid "position"
 msgstr ""
 
@@ -1766,7 +1778,7 @@ msgid ""
 "will contact you."
 msgstr ""
 
-#: apps/judges/services.py:85 apps/teams/services.py:139
+#: apps/judges/services.py:85 apps/teams/services.py:146
 #, python-format
 msgid "Cannot submit from status %(status)s"
 msgstr ""
@@ -2270,7 +2282,7 @@ msgid "— use suggested winner —"
 msgstr ""
 
 #: apps/oral_rounds/management_views.py:144
-#: apps/oral_rounds/management_views.py:490
+#: apps/oral_rounds/management_views.py:489
 #: apps/results/management_views.py:166 apps/results/management_views.py:189
 #: apps/results/management_views.py:223
 #: apps/written_evaluations/management_views.py:154
@@ -2328,31 +2340,31 @@ msgstr ""
 msgid "This round already has its full judge panel."
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:398
+#: apps/oral_rounds/management_views.py:397
 #, python-format
-msgid "Removed judge %(phone)s from the round."
+msgid "Removed judge %(email)s from the round."
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:407
+#: apps/oral_rounds/management_views.py:406
 #, python-format
 msgid "Timers ready (%(count)s segments)."
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:424
+#: apps/oral_rounds/management_views.py:423
 #, python-format
 msgid "Operator link issued — copy it now, it will not be shown again: %(url)s"
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:449
+#: apps/oral_rounds/management_views.py:448
 msgid "Round finalized."
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:494
+#: apps/oral_rounds/management_views.py:493
 #, python-format
 msgid "Venue \"%(name)s\" created."
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:514
+#: apps/oral_rounds/management_views.py:513
 #, python-format
 msgid "Venue \"%(name)s\" updated."
 msgstr ""
@@ -2705,32 +2717,32 @@ msgstr ""
 msgid "The final results have been published. Your team ranked #%(rank)s."
 msgstr ""
 
-#: apps/teams/forms.py:110
+#: apps/teams/forms.py:113
 msgid "Institution name"
 msgstr ""
 
-#: apps/teams/forms.py:111 templates/judges/profile_form.html:44
+#: apps/teams/forms.py:114 templates/judges/profile_form.html:44
 #: templates/management/institutions/list.html:40
 #: templates/management/judges/detail.html:145
 #: templates/management/judges/list.html:53
 msgid "Country"
 msgstr ""
 
-#: apps/teams/forms.py:112 templates/management/institutions/list.html:41
+#: apps/teams/forms.py:115 templates/management/institutions/list.html:41
 msgid "City"
 msgstr ""
 
-#: apps/teams/forms.py:115
+#: apps/teams/forms.py:118
 msgid ""
 "I confirm that the team and its members consent to the processing of their "
 "personal data for the purposes of this competition."
 msgstr ""
 
-#: apps/teams/forms.py:199
+#: apps/teams/forms.py:198
 msgid "Proof of student status. PDF/DOC/DOCX."
 msgstr ""
 
-#: apps/teams/forms.py:201
+#: apps/teams/forms.py:200
 msgid "Certified translation, for foreign-language documents."
 msgstr ""
 
@@ -2833,99 +2845,107 @@ msgstr ""
 msgid "team name"
 msgstr ""
 
-#: apps/teams/models.py:79
+#: apps/teams/models.py:39
+msgid "contact email"
+msgstr ""
+
+#: apps/teams/models.py:81
 msgid "Bachelor"
 msgstr ""
 
-#: apps/teams/models.py:80
+#: apps/teams/models.py:82
 msgid "Master"
 msgstr ""
 
-#: apps/teams/models.py:90
+#: apps/teams/models.py:92
 msgid "middle name"
 msgstr ""
 
-#: apps/teams/models.py:91
+#: apps/teams/models.py:93
 msgid "date of birth"
 msgstr ""
 
-#: apps/teams/models.py:101
-msgid "study level"
+#: apps/teams/models.py:101 apps/teams/models.py:139
+msgid "email"
 msgstr ""
 
 #: apps/teams/models.py:103
-msgid "course"
+msgid "study level"
 msgstr ""
 
 #: apps/teams/models.py:105
+msgid "course"
+msgstr ""
+
+#: apps/teams/models.py:107
 msgid "student document"
 msgstr ""
 
-#: apps/teams/models.py:113
+#: apps/teams/models.py:115
 msgid "translated document"
 msgstr ""
 
-#: apps/teams/models.py:136
+#: apps/teams/models.py:138
 msgid "institution"
 msgstr ""
 
-#: apps/teams/models.py:140
+#: apps/teams/models.py:142
 msgid "coaches"
 msgstr ""
 
-#: apps/teams/services.py:44
+#: apps/teams/services.py:45
 #, python-format
 msgid "%(before)s → %(after)s is not allowed"
 msgstr ""
 
-#: apps/teams/services.py:67
+#: apps/teams/services.py:68
 #, python-format
 msgid "Team must have at least %(min)s members (has %(count)s)."
 msgstr ""
 
-#: apps/teams/services.py:72
+#: apps/teams/services.py:73
 #, python-format
 msgid "Team must have at most %(max)s members (has %(count)s)."
 msgstr ""
 
-#: apps/teams/services.py:93
+#: apps/teams/services.py:99
 #, python-format
-msgid "Member %(name)s has an invalid phone number."
+msgid "Member %(name)s has an invalid email address."
 msgstr ""
 
-#: apps/teams/services.py:97
-msgid "Duplicate member phone numbers inside the team."
+#: apps/teams/services.py:103
+msgid "Duplicate member email addresses inside the team."
 msgstr ""
 
-#: apps/teams/services.py:111
+#: apps/teams/services.py:118
 #, python-format
-msgid "Student %(phone)s is already registered in another team this season."
+msgid "Student %(email)s is already registered in another team this season."
 msgstr ""
 
-#: apps/teams/services.py:129
+#: apps/teams/services.py:136
 msgid "This university has already reached its team limit for the season."
 msgstr ""
 
-#: apps/teams/services.py:144
+#: apps/teams/services.py:151
 msgid "Consent must be confirmed before submission."
 msgstr ""
 
-#: apps/teams/services.py:159
+#: apps/teams/services.py:166
 msgid "Application received — International Digital Law Moot"
 msgstr ""
 
-#: apps/teams/services.py:161
+#: apps/teams/services.py:168
 #, python-format
 msgid ""
 "Your team application \"%(name)s\" has been received and will be reviewed by "
 "the Organizing Committee."
 msgstr ""
 
-#: apps/teams/services.py:179
+#: apps/teams/services.py:186
 msgid "Application needs correction — International Digital Law Moot"
 msgstr ""
 
-#: apps/teams/services.py:180
+#: apps/teams/services.py:187
 #, python-format
 msgid ""
 "Your team application \"%(name)s\" was returned for correction:\n"
@@ -2933,29 +2953,29 @@ msgid ""
 "%(comment)s"
 msgstr ""
 
-#: apps/teams/services.py:192
+#: apps/teams/services.py:199
 msgid "Application decision — International Digital Law Moot"
 msgstr ""
 
-#: apps/teams/services.py:193
+#: apps/teams/services.py:200
 #, python-format
 msgid ""
 "We are sorry to inform you that your team application \"%(name)s\" was not "
 "approved."
 msgstr ""
 
-#: apps/teams/services.py:218
+#: apps/teams/services.py:225
 msgid "Application approved — International Digital Law Moot"
 msgstr ""
 
-#: apps/teams/services.py:220
+#: apps/teams/services.py:227
 #, python-format
 msgid ""
 "Congratulations! Your team \"%(name)s\" has been approved. Your anonymous "
 "code is %(code)s. Use it on all submitted documents."
 msgstr ""
 
-#: apps/teams/services.py:259
+#: apps/teams/services.py:266
 msgid "Reason is required to change an anonymous code."
 msgstr ""
 
@@ -3266,15 +3286,15 @@ msgid ""
 "organizers to reopen it."
 msgstr ""
 
-#: apps/written_evaluations/views.py:143
+#: apps/written_evaluations/views.py:142
 msgid "Evaluation not saved — check the highlighted fields."
 msgstr ""
 
-#: apps/written_evaluations/views.py:164
+#: apps/written_evaluations/views.py:162
 msgid "Evaluation submitted."
 msgstr ""
 
-#: apps/written_evaluations/views.py:164
+#: apps/written_evaluations/views.py:162
 msgid "Draft saved."
 msgstr ""
 
@@ -3581,7 +3601,7 @@ msgstr ""
 msgid "FAQ"
 msgstr ""
 
-#: templates/base.html:140 templates/public/contact.html:111
+#: templates/base.html:140 templates/public/contact.html:98
 msgid "Rules"
 msgstr ""
 
@@ -3657,6 +3677,7 @@ msgstr ""
 
 #: templates/cases/questions.html:4 templates/cases/questions.html:8
 #: templates/management/cases/questions_list.html:7
+#: templates/teams/dashboard.html:206
 msgid "Clarification questions"
 msgstr ""
 
@@ -3750,11 +3771,6 @@ msgstr ""
 
 #: templates/certificates/verify.html:113
 msgid "No certificate matches this number or code."
-msgstr ""
-
-#: templates/common/widgets/uz_phone.html:16
-msgid ""
-"Country code +998 is already filled in. Enter the remaining nine digits."
 msgstr ""
 
 #: templates/content/documents.html:4 templates/content/documents.html:16
@@ -4280,6 +4296,18 @@ msgid_plural "%(counter)s pending"
 msgstr[0] ""
 msgstr[1] ""
 
+#: templates/judges/dashboard.html:166
+#: templates/management/includes/sidebar.html:119
+msgid "Written evaluations"
+msgstr ""
+
+#: templates/judges/dashboard.html:179
+#: templates/management/includes/sidebar.html:120
+#: templates/oral_rounds/judge_rounds.html:4
+#: templates/oral_rounds/judge_rounds.html:10
+msgid "Oral rounds"
+msgstr ""
+
 #: templates/judges/documents_list.html:15
 msgid "Supporting documents"
 msgstr ""
@@ -4353,9 +4381,9 @@ msgstr ""
 #: templates/management/judges/detail.html:133
 #: templates/management/judges/list.html:49
 #: templates/management/teams/detail.html:203
-#: templates/management/teams/detail.html:272 templates/public/contact.html:59
-#: templates/teams/members_list.html:41
-msgid "Phone"
+#: templates/management/teams/detail.html:272 templates/public/contact.html:43
+#: templates/public/contact.html:91 templates/teams/members_list.html:41
+msgid "Email"
 msgstr ""
 
 #: templates/judges/profile_form.html:36
@@ -4474,8 +4502,8 @@ msgstr ""
 #: templates/management/accounts/detail.html:62
 msgid ""
 "The new password is shown once on the next screen and is never stored in "
-"readable form. Pass it to the user by phone; all of their active sessions "
-"will be signed out."
+"readable form. Hand it to the user over a channel you trust; all of their "
+"active sessions will be signed out."
 msgstr ""
 
 #: templates/management/accounts/detail.html:77
@@ -4495,7 +4523,7 @@ msgid ""
 msgstr ""
 
 #: templates/management/accounts/list.html:8
-msgid "Accounts sign in with a phone number; passwords are reset here."
+msgid "Accounts sign in with an email address; passwords are reset here."
 msgstr ""
 
 #: templates/management/accounts/list.html:13
@@ -4510,7 +4538,7 @@ msgid "Search"
 msgstr ""
 
 #: templates/management/accounts/list.html:18
-msgid "Phone or name…"
+msgid "Email or name…"
 msgstr ""
 
 #: templates/management/accounts/list.html:23
@@ -4531,7 +4559,7 @@ msgstr ""
 #: templates/management/accounts/password_result.html:19
 msgid ""
 "This password is shown only once and cannot be shown again. Copy it now and "
-"pass it to the user by phone."
+"hand it to the user over a channel you trust."
 msgstr ""
 
 #: templates/management/accounts/password_result.html:29
@@ -4614,6 +4642,7 @@ msgid "Decision (required for Satisfied / Rejected)"
 msgstr ""
 
 #: templates/management/appeals/detail.html:193
+#: templates/management/cases/questions_list.html:100
 msgid "No transitions available from this status."
 msgstr ""
 
@@ -4890,15 +4919,15 @@ msgstr ""
 msgid "Update status"
 msgstr ""
 
-#: templates/management/cases/questions_list.html:84
+#: templates/management/cases/questions_list.html:92
 msgid "Admin note (optional)"
 msgstr ""
 
-#: templates/management/cases/questions_list.html:87
+#: templates/management/cases/questions_list.html:95
 msgid "Apply"
 msgstr ""
 
-#: templates/management/cases/questions_list.html:97
+#: templates/management/cases/questions_list.html:110
 msgid "No questions found."
 msgstr ""
 
@@ -5409,17 +5438,8 @@ msgstr ""
 #: templates/memorandums/not_approved.html:11
 #: templates/memorandums/overview.html:4 templates/memorandums/overview.html:8
 #: templates/memorandums/upload.html:9 templates/memorandums/versions.html:9
+#: templates/teams/dashboard.html:216
 msgid "Memorandums"
-msgstr ""
-
-#: templates/management/includes/sidebar.html:119
-msgid "Written evaluations"
-msgstr ""
-
-#: templates/management/includes/sidebar.html:120
-#: templates/oral_rounds/judge_rounds.html:4
-#: templates/oral_rounds/judge_rounds.html:10
-msgid "Oral rounds"
 msgstr ""
 
 #: templates/management/includes/sidebar.html:131
@@ -5623,7 +5643,7 @@ msgid "Update workload"
 msgstr ""
 
 #: templates/management/judges/list.html:24
-msgid "Name, phone, organization…"
+msgid "Name, email, organization…"
 msgstr ""
 
 #: templates/management/judges/list.html:109
@@ -5849,6 +5869,7 @@ msgid "%(claimant)s vs %(respondent)s"
 msgstr ""
 
 #: templates/management/oral_rounds/round_detail.html:40
+#: templates/teams/dashboard.html:226
 msgid "Schedule"
 msgstr ""
 
@@ -6416,7 +6437,7 @@ msgid "Representative"
 msgstr ""
 
 #: templates/management/teams/detail.html:164
-msgid "Representative phone"
+msgid "Representative email"
 msgstr ""
 
 #: templates/management/teams/detail.html:172
@@ -6453,7 +6474,7 @@ msgstr ""
 #: templates/teams/change_request_form.html:11
 #: templates/teams/change_requests_list.html:4
 #: templates/teams/change_requests_list.html:14
-#: templates/teams/dashboard.html:206
+#: templates/teams/dashboard.html:246
 msgid "Change requests"
 msgstr ""
 
@@ -6494,7 +6515,7 @@ msgid "Override code"
 msgstr ""
 
 #: templates/management/teams/list.html:18
-msgid "Code, name, institution…"
+msgid "Code, name, institution, email…"
 msgstr ""
 
 #: templates/management/teams/list.html:58
@@ -7044,19 +7065,15 @@ msgstr ""
 msgid "No deadlines published for the current season yet."
 msgstr ""
 
-#: templates/public/contact.html:43 templates/public/contact.html:104
-msgid "Email"
-msgstr ""
-
-#: templates/public/contact.html:72
+#: templates/public/contact.html:59
 msgid "Address"
 msgstr ""
 
-#: templates/public/contact.html:81
+#: templates/public/contact.html:68
 msgid "Follow us"
 msgstr ""
 
-#: templates/public/contact.html:114
+#: templates/public/contact.html:101
 msgid "Edit contact details"
 msgstr ""
 
