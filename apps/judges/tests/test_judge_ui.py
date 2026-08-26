@@ -12,7 +12,7 @@ import pytest
 from django.core.cache import cache
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
-from django.utils import translation
+from django.utils import timezone, translation
 
 from apps.accounts.models import Roles, User
 from apps.common.tests.helpers import JUDGE_ROLE, REP_ROLE, next_email
@@ -55,7 +55,14 @@ def season():
 
 @pytest.fixture
 def judge_user() -> User:
-    return User.objects.create_user(email=JUDGE_EMAIL, password=PASSWORD, role=Roles.JUDGE)
+    # Manzil TASDIQLANGAN: tasdiqlanmagan hisob ariza topshira olmaydi
+    # (FR-AUTH-002, `apps.accounts.services.require_verified_email`).
+    return User.objects.create_user(
+        email=JUDGE_EMAIL,
+        password=PASSWORD,
+        role=Roles.JUDGE,
+        email_verified_at=timezone.now(),
+    )
 
 
 @pytest.fixture

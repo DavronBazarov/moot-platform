@@ -1,12 +1,15 @@
-"""Admin-facing user directory + password reset (TZ FR-AUTH-003, FR-AUTH-005).
+"""Admin-facing user directory (TZ FR-AUTH-002, FR-AUTH-003, FR-AUTH-005).
 
-YANGI FAYL. Email loyihadan olib tashlangach "parolni unutdim" tokenli oqimi
-yo'q: parolni faqat administrator tiklaydi va yangi parolni foydalanuvchiga
-telefon orqali aytadi (SMS TZ §11 qamroviga kirmaydi).
+Two of the three actions here exist BECAUSE the self-service flows can fail in
+a way nothing else can recover from: a mailbox that is dead, full, or was
+mistyped at sign-up swallows both the reset link and the confirmation link,
+and no amount of retrying fixes it. So an administrator can hand out a
+temporary password (shown once on screen, never mailed) and mark an address
+confirmed, both with a mandatory reason and an audit row.
 
-`apps/accounts/{views,forms,urls}.py` (ochiq kirish oqimi) boshqa vazifaning
-egaligida — bu modul faqat boshqaruv paneli uchun va o'z marshrut fayliga
-(`management_urls.py`) ega, xuddi `apps.judges.management_views` kabi.
+`apps/accounts/{views,forms,urls}.py` hold the public flow; this module is
+only for the management panel and has its own route file
+(`management_urls.py`), like `apps.judges.management_views`.
 """
 
 from __future__ import annotations
@@ -14,7 +17,6 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-from axes.utils import reset as axes_reset
 from django.contrib import messages
 from django.core.exceptions import PermissionDenied
 from django.db.models import QuerySet
@@ -27,9 +29,11 @@ from django.views.generic import DetailView
 from apps.accounts.management_forms import (
     AdminPasswordResetForm,
     UserActiveToggleForm,
+    UserVerifyEmailForm,
     generate_temp_password,
 )
 from apps.accounts.models import Roles, User
+from apps.accounts.services import SOURCE_ADMIN, clear_lockout, mark_email_verified
 from apps.audit.services import log_action
 from apps.common.permissions import RoleRequiredMixin
 from apps.content.management_views import SearchableListView
@@ -65,21 +69,8 @@ def can_manage_account(actor: User, target: User) -> bool:
     return actor.is_superuser or actor.role in MANAGEMENT_ROLES
 
 
-def _clear_lockout(target: User) -> None:
-    """django-axes blokini tozalaydi.
-
-    Blokirovkada turgan foydalanuvchi yangi parol bilan ham kira olmasdi —
-    administrator "parolni tikladim" deb aytadi, foydalanuvchi esa baribir
-    kira olmaydi va sabab ko'rinmaydi.
-    """
-    try:
-        axes_reset(username=target.email)
-    except Exception:  # noqa: BLE001 — axes yotsa ham parol tiklash oqimi to'xtamaydi
-        logger.exception("Could not reset axes lockout for user %s", target.pk)
-
-
 class UserListView(SearchableListView):
-    """`management/users/` — telefon/F.I.Sh. bo'yicha qidiruv, rol/holat filtri."""
+    """`management/users/` — manzil/F.I.Sh. bo'yicha qidiruv, rol/holat filtri."""
 
     model = User
     template_name = "management/accounts/list.html"
@@ -105,7 +96,7 @@ class UserListView(SearchableListView):
 
 
 class UserDetailView(ManagementRoleMixin, DetailView):
-    """Telefon, F.I.Sh., rol, holat, oxirgi kirish + parol tiklash formasi."""
+    """Manzil, F.I.Sh., rol, holat, oxirgi kirish + parol/tasdiqlash formalari."""
 
     model = User
     template_name = "management/accounts/detail.html"
@@ -116,6 +107,7 @@ class UserDetailView(ManagementRoleMixin, DetailView):
         target = self.object
         context.setdefault("form", AdminPasswordResetForm(target=target))
         context.setdefault("toggle_form", UserActiveToggleForm())
+        context.setdefault("verify_form", UserVerifyEmailForm())
         # Tugmani yashirish HIMOYA EMAS — view ham baribir tekshiradi (TZ §18.2).
         context["can_manage"] = can_manage_account(self.request.user, target)
         return context
@@ -132,7 +124,9 @@ class UserPasswordResetView(ManagementRoleMixin, View):
       1. `set_password` `get_session_auth_hash` ni o'zgartiradi — nishonning
          barcha jonli sessiyalari darhol bekor bo'ladi;
       2. parol qayta ko'rsatilmaydi (sahifa yangilansa yo'qoladi);
-      3. yangi parolni administrator telefon orqali yetkazadi.
+      3. yangi parolni administrator ishonchli kanal orqali yetkazadi —
+         XAT BILAN EMAS: parol tiklashning butun ma'nosi pochta qutisiga
+         kira olmayotgan odamga yordam berish.
     """
 
     def post(self, request: HttpRequest, pk) -> HttpResponse:
@@ -151,6 +145,7 @@ class UserPasswordResetView(ManagementRoleMixin, View):
                     "user_obj": target,
                     "form": form,
                     "toggle_form": UserActiveToggleForm(),
+                    "verify_form": UserVerifyEmailForm(),
                     "can_manage": True,
                 },
                 status=400,
@@ -169,7 +164,8 @@ class UserPasswordResetView(ManagementRoleMixin, View):
             reason=form.cleaned_data["reason"],
             request=request,
         )
-        # Email yo'q — kabinet bildirishnomasi YAGONA kanal (FR-NOT-002).
+        # Bildirishnoma + xat (FR-NOT-002). Xatda YANGI PAROL YO'Q — faqat
+        # "parolingiz tiklandi" fakti, ya'ni jurnalga ham hech narsa tushmaydi.
         notify_user(
             target,
             _("Your password was reset"),
@@ -179,7 +175,7 @@ class UserPasswordResetView(ManagementRoleMixin, View):
             ),
             notification_type="account",
         )
-        _clear_lockout(target)
+        clear_lockout(target)
 
         # Faqat AMAL tasdiqlanadi. Parolning O'ZI hech qachon `messages` ga
         # qo'yilmaydi — u sessiya/cookie storage'ida qolib ketardi (yuqoridagi
@@ -241,6 +237,53 @@ class UserActiveToggleView(ManagementRoleMixin, View):
                 notification_type="account",
             )
             # Blok davomida to'plangan muvaffaqiyatsiz urinishlar qolib ketmasin.
-            _clear_lockout(target)
+            clear_lockout(target)
             messages.success(request, _("Account unblocked."))
+        return redirect("accounts_mgmt:detail", pk=target.pk)
+
+
+class UserVerifyEmailView(ManagementRoleMixin, View):
+    """`POST management/users/<uuid:pk>/verify-email/` — FR-AUTH-002.
+
+    ONE-WAY ONLY. There is deliberately no "un-verify" button: it would let an
+    administrator switch off somebody's ability to submit an application while
+    leaving nothing on screen to explain it. Blocking an account at least says
+    "blocked"; a silently withdrawn confirmation looks like a broken button.
+
+    This exists for the failure mode email brought with it — a mailbox that is
+    dead, full, or was mistyped at sign-up — where no number of resends will
+    ever deliver the link and the administrator has confirmed the person's
+    identity some other way. Hence the mandatory reason.
+    """
+
+    def post(self, request: HttpRequest, pk) -> HttpResponseRedirect:
+        target = get_object_or_404(User, pk=pk)
+        if not can_manage_account(request.user, target):
+            raise PermissionDenied
+        form = UserVerifyEmailForm(request.POST)
+        if not form.is_valid():
+            messages.error(request, _("A reason is required."))
+            return redirect("accounts_mgmt:detail", pk=target.pk)
+
+        changed = mark_email_verified(
+            target,
+            source=SOURCE_ADMIN,
+            actor=request.user,
+            reason=form.cleaned_data["reason"],
+            request=request,
+        )
+        if not changed:
+            messages.info(request, _("This email address is already confirmed."))
+            return redirect("accounts_mgmt:detail", pk=target.pk)
+
+        notify_user(
+            target,
+            _("Your email address was confirmed"),
+            _(
+                "An administrator confirmed your email address. You can now submit "
+                "your application."
+            ),
+            notification_type="account",
+        )
+        messages.success(request, _("Email address marked as confirmed."))
         return redirect("accounts_mgmt:detail", pk=target.pk)

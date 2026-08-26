@@ -159,18 +159,27 @@ def test_l4_token_without_expiry_rejected(season, admin):
 # -- E1: loyihada email kanali umuman yo'q --------------------------------------
 
 
+# Chiquvchi pochta loyihaga qaytdi (TZ FR-AUTH-002/003, FR-NOT-001), lekin
+# BITTA eshik orqali. Quyidagi ikki test o'sha eshikni qo'riqlaydi.
 MAIL_MARKERS = ("send_mail(", "django.core.mail", "EmailMessage(", "get_connection(")
 SCANNED_ROOTS = ("apps", "config")
+# Yagona ruxsat etilgan modul. `django.contrib.auth` ning o'z parol tiklash
+# formasi ham pochta yuboradi, lekin biz uning `send_mail()` ini bekor qilib
+# navbatga yo'naltiramiz — ya'ni loyihaning o'z kodida chaqiruv shu yerda.
+MAIL_MODULE = "apps/notifications/email.py"
+# `config/settings/*.py` da `django.core.mail.backends…` — bu IMPORT emas,
+# backend yo'lining satri. Uni `test_settings_declare_a_mail_backend_per_environment`
+# alohida tekshiradi, shuning uchun bu skan sozlamalarga qaramaydi.
+SETTINGS_PREFIX = "config/settings/"
 
 
-def test_no_mail_is_sent_anywhere():
-    """Email is gone from the project (`docs/tz-chetlashish.md`).
+def test_django_mail_is_imported_in_exactly_one_module():
+    """Pochta loyihadan BITTA eshik orqali chiqadi.
 
-    `Notification` is the only channel left, so a stray `send_mail()` would go
-    nowhere: there is no SMTP configuration any more and the message would be
-    lost without a trace. Silent data loss is exactly what a regression test is
-    for, so this scans the source instead of a single call site — and it also
-    stops the deleted infrastructure from creeping back in one import at a time.
+    `django.core.mail` boshqa joyda ishlatilsa, o'sha xat `EmailLog` ni ham,
+    qayta urinish siyosatini ham, qabul qiluvchining tilini ham chetlab
+    o'tadi: yuboriladi, lekin hech qayerda qayd bo'lmaydi va yiqilsa hech kim
+    bilmaydi. Aynan shu jimgina yo'qolish uchun regressiya testi yoziladi.
     """
     from pathlib import Path
 
@@ -179,28 +188,61 @@ def test_no_mail_is_sent_anywhere():
     offenders = []
     for root in SCANNED_ROOTS:
         for path in (Path(settings.BASE_DIR) / root).rglob("*.py"):
-            if path.name == Path(__file__).name:
+            relative = str(path.relative_to(settings.BASE_DIR))
+            if (
+                path.name == Path(__file__).name
+                or relative == MAIL_MODULE
+                or relative.startswith(SETTINGS_PREFIX)
+            ):
                 continue
             text = path.read_text(encoding="utf-8")
             for marker in MAIL_MARKERS:
                 if marker in text:
-                    offenders.append(f"{path.relative_to(settings.BASE_DIR)}: {marker}")
+                    offenders.append(f"{relative}: {marker}")
 
-    assert not offenders, "mail sending is not allowed any more: " + ", ".join(offenders)
+    assert not offenders, (
+        f"mail may only leave through {MAIL_MODULE}, but also found: " + ", ".join(offenders)
+    )
 
 
-def test_settings_modules_declare_no_email_configuration():
-    """`settings.EMAIL_HOST` cannot be asserted on: Django's own global defaults
-    always define it. What must stay gone is the project *declaring* it — an
-    `EMAIL_BACKEND` line is how a deleted mail channel quietly comes back."""
+def test_email_log_never_stores_a_message_body():
+    """TZ §21: jurnalda parol ham, token ham turmaydi.
+
+    Tasdiqlash va parol tiklash xatlarida TIRIK token bo'ladi, `EmailLog` esa
+    `/management/emails/` da administratorga ochiq. Shuning uchun matn ustun
+    sifatida UMUMAN yo'q: jurnalda faqat shablon nomi va maxfiy bo'lmagan
+    kontekst turadi, matn esa yuborish paytida qayta render qilinadi.
+
+    Buni kod ko'rigi emas, modelning o'zi kafolatlashi kerak — shuning uchun
+    maydonlar ro'yxati aynan tekshiriladi.
+    """
+    from apps.notifications.models import EmailLog
+
+    field_names = {field.name for field in EmailLog._meta.get_fields()}
+    assert "body" not in field_names
+    assert "message" not in field_names
+    assert "html" not in field_names
+
+
+def test_settings_declare_a_mail_backend_per_environment():
+    """`EMAIL_BACKEND` har muhitda ALOHIDA e'lon qilinadi.
+
+    `base.py` da atayin yo'q: noto'g'ri muhitda jimgina haqiqiy SMTP'ga
+    urinib ketmasin. Test muhiti `locmem` bo'lishi shart — aks holda
+    `django.core.mail.outbox` bo'sh qoladi va xat testlari hech narsani
+    tekshirmaydi.
+    """
     from pathlib import Path
 
     from django.conf import settings
 
-    offenders = []
+    declared = {}
     for path in (Path(settings.BASE_DIR) / "config" / "settings").glob("*.py"):
-        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-            if line.startswith(("EMAIL_", "DEFAULT_FROM_EMAIL", "SERVER_EMAIL")):
-                offenders.append(f"{path.name}:{number}")
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.startswith("EMAIL_BACKEND"):
+                declared[path.stem] = line
 
-    assert not offenders, "email settings must not come back: " + ", ".join(offenders)
+    assert "base" not in declared, "EMAIL_BACKEND base.py da e'lon qilinmasligi kerak"
+    assert {"local", "production", "test"} <= set(declared)
+    assert "locmem" in declared["test"]
+    assert "smtp" in declared["production"]

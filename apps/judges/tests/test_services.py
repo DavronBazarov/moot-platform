@@ -1,6 +1,7 @@
 import pytest
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
@@ -28,7 +29,14 @@ def admin():
 
 @pytest.fixture
 def judge_profile():
-    user = User.objects.create_user(email=next_email(JUDGE_ROLE), password="x", role=Roles.JUDGE)
+    # Manzil TASDIQLANGAN: tasdiqlanmagan hisob ariza topshira olmaydi
+    # (FR-AUTH-002, `apps.accounts.services.require_verified_email`).
+    user = User.objects.create_user(
+        email=next_email(JUDGE_ROLE),
+        password="x",
+        role=Roles.JUDGE,
+        email_verified_at=timezone.now(),
+    )
     return JudgeProfile.objects.create(user=user, organization="Law Firm")
 
 

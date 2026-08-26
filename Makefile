@@ -2,7 +2,7 @@
         messages messages-compile messages-check
 
 up:
-	docker compose up -d --build db redis web worker beat tailwind
+	docker compose up -d --build db redis mailpit web worker beat tailwind
 
 down:
 	docker compose down

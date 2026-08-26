@@ -20,7 +20,9 @@ from django.views import View
 from django.views.generic import CreateView, FormView, TemplateView, UpdateView
 
 from apps.accounts.models import Roles
+from apps.accounts.services import send_verification_email
 from apps.common.badges import badge
+from apps.common.permissions import EmailVerifiedRequiredMixin
 from apps.competitions.models import SeasonStatus
 from apps.competitions.selectors import get_current_season
 from apps.notifications.services import ACCOUNT, notify_user
@@ -88,8 +90,9 @@ class RepresentativeSignupView(FormView):
     def form_valid(self, form: RepresentativeSignupForm) -> HttpResponse:
         user = form.save()
         # Signing up does not require confirming the email address first — the
-        # account goes straight into its cabinet, the application itself is
-        # moderated by hand.
+        # account goes straight into its cabinet; only SUBMITTING the
+        # application is gated on confirmation (FR-AUTH-002). A person who
+        # mistyped their address can therefore still get in and correct it.
         # `backend=` is required: AUTHENTICATION_BACKENDS holds two backends
         # (axes + ModelBackend) and `login()` cannot pick one on its own.
         login(self.request, user, backend="django.contrib.auth.backends.ModelBackend")
@@ -100,7 +103,16 @@ class RepresentativeSignupView(FormView):
             url=reverse("teams:dashboard"),
             notification_type=ACCOUNT,
         )
-        messages.success(self.request, _("Your account has been created."))
+        # Never raises — a dead relay must not turn a successful sign-up into
+        # a 500; the cabinet has a "send it again" button either way.
+        send_verification_email(user, request=self.request)
+        # The address is named on purpose: it is the last moment a typo is
+        # still cheap to notice, and the person is looking at the screen.
+        messages.success(
+            self.request,
+            _("Your account has been created. We sent a confirmation link to %(email)s.")
+            % {"email": user.email},
+        )
         return redirect("teams:dashboard")
 
     def form_invalid(self, form: RepresentativeSignupForm) -> HttpResponse:
@@ -475,7 +487,7 @@ def _service_error_messages(exc: Exception) -> list[str]:
     return [str(exc)]
 
 
-class SubmitView(RepresentativeRequiredMixin, View):
+class SubmitView(RepresentativeRequiredMixin, EmailVerifiedRequiredMixin, View):
     """`POST /team/submit/` — calls `services.submit_team`, never sets status itself."""
 
     def post(self, request: HttpRequest, *args: Any, **kwargs: Any) -> HttpResponse:

@@ -16,6 +16,11 @@ def healthz(request):
 urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("healthz/", healthz, name="healthz"),
+    # Google `redirect_uri` ni belgima-belgi solishtiradi, shuning uchun bu
+    # manzil BITTA va o'zgarmas bo'lishi kerak — til prefiksi bo'lmaydi.
+    # Alohida namespace: `apps.accounts.urls` allaqachon `accounts` nomini
+    # egallagan va bitta `app_name` ni ikki marta ulab bo'lmaydi.
+    path("accounts/google/", include("apps.accounts.oauth_urls")),
 ]
 
 # Qolgan hammasi til prefiksi bilan: asosiy til (uz) prefikssiz — "/",
@@ -57,6 +62,7 @@ urlpatterns += i18n_patterns(
     path("", include("apps.results.management_urls")),
     path("", include("apps.certificates.management_urls")),
     path("", include("apps.notifications.urls")),
+    path("", include("apps.notifications.management_urls")),
     path("", include("apps.accounts.management_urls")),
     path("", include("apps.audit.management_urls")),
     path("", include("apps.common.report_urls")),

@@ -1,0 +1,31 @@
+{% extends "emails/base.html" %}{% load i18n %}
+{% comment %}
+ FR-AUTH-002. `verify_url` bu shablonda YASALMAYDI va `EmailLog.context` da
+   ham saqlanmaydi — uni yuborish paytida `apps/accounts/emails.py` dagi
+   kontekst quruvchi `log.user` dan quradi (TZ §21). 
+{% endcomment %}
+{% block body %}
+  <p style="margin:0 0 12px 0; font-size:20px; font-weight:800; color:#111827;">
+    {% translate "Confirm your email address" %}
+  </p>
+  <p style="margin:0 0 16px 0;">
+    {% blocktranslate %}Your account is ready. Confirm this address so you can submit your application — until then everything else in your cabinet works as usual.{% endblocktranslate %}
+  </p>
+  {% if verify_url %}
+    <p style="margin:24px 0 0 0;">
+      <a href="{{ verify_url }}"
+         style="display:inline-block; background-color:#246BFD; color:#FFFFFF; font-weight:700;
+                text-decoration:none; padding:12px 22px; border-radius:12px;">
+        {% translate "Confirm email address" %}
+      </a>
+    </p>
+    <p style="margin:20px 0 0 0; color:#6B7280; font-size:13px; line-height:1.6;">
+      {% blocktranslate %}If the button does not work, copy this address into your browser:{% endblocktranslate %}
+      <br><span style="word-break:break-all;">{{ verify_url }}</span>
+    </p>
+  {% endif %}
+  <p style="margin:16px 0 0 0; color:#6B7280; font-size:13px; line-height:1.6;">
+    {% blocktranslate %}The link stops working after {{ expires_days }} days, and after you use it once.{% endblocktranslate %}
+    {% blocktranslate %}If you did not create this account, simply ignore this message.{% endblocktranslate %}
+  </p>
+{% endblock %}

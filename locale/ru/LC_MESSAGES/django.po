@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-26 16:32+0500\n"
+"POT-Creation-Date: 2026-08-26 17:27+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Russian\n"
@@ -16,38 +16,65 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
-#: apps/accounts/forms.py:37
+#: apps/accounts/emails.py:35
+msgid "Confirm your email address — International Digital Law Moot"
+msgstr ""
+"Подтверждение адреса электронной почты — International Digital Law Moot"
+
+#: apps/accounts/emails.py:36
+msgid "Reset your password — International Digital Law Moot"
+msgstr "Сброс пароля — International Digital Law Moot"
+
+#: apps/accounts/forms.py:44
 msgid "Email address or password is incorrect."
 msgstr "Неверный адрес электронной почты или пароль."
 
-#: apps/accounts/forms.py:38
+#: apps/accounts/forms.py:45 apps/accounts/services.py:273
 msgid "This account has been blocked. Contact the Organizing Committee."
 msgstr ""
 "Эта учётная запись заблокирована. Обратитесь в организационный комитет."
 
-#: apps/accounts/forms.py:42 templates/management/accounts/detail.html:31
+#: apps/accounts/forms.py:49 apps/accounts/forms.py:113
+#: templates/accounts/email_verify_status.html:4
+#: templates/accounts/email_verify_status.html:19
+#: templates/management/accounts/detail.html:31
 #: templates/management/accounts/list.html:49
 msgid "Email address"
 msgstr "Адрес электронной почты"
 
-#: apps/accounts/forms.py:49 apps/judges/forms.py:57 apps/teams/forms.py:50
+#: apps/accounts/forms.py:56 apps/judges/forms.py:57 apps/teams/forms.py:50
 msgid "Password"
 msgstr "Пароль"
 
-#: apps/accounts/management_forms.py:45
-#: templates/management/accounts/password_result.html:4
-#: templates/management/accounts/password_result.html:7
-#: templates/management/accounts/password_result.html:24
-msgid "New password"
-msgstr "Новый пароль"
+#: apps/accounts/forms.py:144
+msgid "New email address"
+msgstr "Новый адрес электронной почты"
 
-#: apps/accounts/management_forms.py:49
-msgid "Leave empty to generate a strong temporary password."
-msgstr "Оставьте пустым — будет создан надёжный временный пароль."
+#: apps/accounts/forms.py:148
+msgid "Current password"
+msgstr "Текущий пароль"
 
-#: apps/accounts/management_forms.py:52 apps/accounts/management_forms.py:78
-#: apps/appeals/management_forms.py:31 apps/appeals/management_forms.py:39
-#: apps/memorandums/management_forms.py:35
+#: apps/accounts/forms.py:151
+msgid "Confirm it is really you before the recovery address moves."
+msgstr ""
+"Подтвердите, что это действительно вы, прежде чем адрес для восстановления "
+"будет изменён."
+
+#: apps/accounts/forms.py:163 apps/accounts/services.py:192
+msgid "This is already your email address."
+msgstr "Это уже ваш адрес электронной почты."
+
+#: apps/accounts/forms.py:165 apps/accounts/services.py:195
+#: apps/judges/forms.py:83 apps/teams/forms.py:76
+msgid "An account with this email address already exists."
+msgstr "Учётная запись с этим адресом электронной почты уже существует."
+
+#: apps/accounts/forms.py:171
+msgid "Your current password was entered incorrectly."
+msgstr "Текущий пароль введён неверно."
+
+#: apps/accounts/management_forms.py:48 apps/appeals/management_forms.py:31
+#: apps/appeals/management_forms.py:39 apps/memorandums/management_forms.py:35
 #: apps/memorandums/management_forms.py:61
 #: apps/memorandums/management_forms.py:79 apps/teams/management_forms.py:66
 #: apps/written_evaluations/management_forms.py:44
@@ -62,19 +89,30 @@ msgstr "Оставьте пустым — будет создан надёжны
 msgid "Reason"
 msgstr "Причина"
 
-#: apps/accounts/management_forms.py:54 apps/accounts/management_forms.py:80
+#: apps/accounts/management_forms.py:50
 msgid "Recorded in the audit log (FR-AUD-002)."
 msgstr "Записывается в журнал аудита (FR-AUD-002)."
 
-#: apps/accounts/management_views.py:145
+#: apps/accounts/management_forms.py:67
+#: templates/management/accounts/password_result.html:4
+#: templates/management/accounts/password_result.html:7
+#: templates/management/accounts/password_result.html:24
+msgid "New password"
+msgstr "Новый пароль"
+
+#: apps/accounts/management_forms.py:71
+msgid "Leave empty to generate a strong temporary password."
+msgstr "Оставьте пустым — будет создан надёжный временный пароль."
+
+#: apps/accounts/management_views.py:139
 msgid "Could not reset the password. Please correct the errors below."
 msgstr "Пароль не сброшен. Исправьте ошибки ниже."
 
-#: apps/accounts/management_views.py:175
+#: apps/accounts/management_views.py:171
 msgid "Your password was reset"
 msgstr "Ваш пароль сброшен"
 
-#: apps/accounts/management_views.py:177
+#: apps/accounts/management_views.py:173
 msgid ""
 "An administrator reset your password. If this was not expected, contact the "
 "Organizing Committee immediately."
@@ -82,19 +120,19 @@ msgstr ""
 "Администратор сбросил ваш пароль. Если вы этого не ожидали, немедленно "
 "свяжитесь с Оргкомитетом."
 
-#: apps/accounts/management_views.py:187
+#: apps/accounts/management_views.py:183
 msgid "Password reset."
 msgstr "Пароль сброшен."
 
-#: apps/accounts/management_views.py:209
+#: apps/accounts/management_views.py:205 apps/accounts/management_views.py:265
 msgid "A reason is required."
 msgstr "Необходимо указать причину."
 
-#: apps/accounts/management_views.py:228
+#: apps/accounts/management_views.py:224
 msgid "Your account was blocked"
 msgstr "Ваша учётная запись заблокирована"
 
-#: apps/accounts/management_views.py:230
+#: apps/accounts/management_views.py:226
 msgid ""
 "An administrator temporarily blocked your account. Contact the Organizing "
 "Committee for details."
@@ -102,21 +140,41 @@ msgstr ""
 "Администратор временно заблокировал вашу учётную запись. За подробностями "
 "обратитесь в Оргкомитет."
 
-#: apps/accounts/management_views.py:235
+#: apps/accounts/management_views.py:231
 msgid "Account blocked."
 msgstr "Учётная запись заблокирована."
 
-#: apps/accounts/management_views.py:239
+#: apps/accounts/management_views.py:235
 msgid "Your account was unblocked"
 msgstr "Ваша учётная запись разблокирована"
 
-#: apps/accounts/management_views.py:240
+#: apps/accounts/management_views.py:236
 msgid "An administrator restored access to your account."
 msgstr "Администратор восстановил доступ к вашей учётной записи."
 
-#: apps/accounts/management_views.py:245
+#: apps/accounts/management_views.py:241
 msgid "Account unblocked."
 msgstr "Учётная запись разблокирована."
+
+#: apps/accounts/management_views.py:276
+msgid "This email address is already confirmed."
+msgstr "Этот адрес электронной почты уже подтверждён."
+
+#: apps/accounts/management_views.py:281
+msgid "Your email address was confirmed"
+msgstr "Ваш адрес электронной почты подтверждён"
+
+#: apps/accounts/management_views.py:283
+msgid ""
+"An administrator confirmed your email address. You can now submit your "
+"application."
+msgstr ""
+"Администратор подтвердил ваш адрес электронной почты. Теперь вы можете "
+"отправить заявку."
+
+#: apps/accounts/management_views.py:288
+msgid "Email address marked as confirmed."
+msgstr "Адрес электронной почты отмечен как подтверждённый."
 
 #: apps/accounts/models.py:18
 msgid "Team Representative"
@@ -170,21 +228,96 @@ msgstr "Фамилия"
 msgid "interface language"
 msgstr "язык интерфейса"
 
-#: apps/accounts/views.py:49
+#: apps/accounts/oauth_views.py:112
+msgid "Google sign-in was cancelled."
+msgstr "Вход через Google отменён."
+
+#: apps/accounts/oauth_views.py:118
+msgid ""
+"Google sign-in failed. Please sign in with your password or try again later."
+msgstr ""
+"Не удалось войти через Google. Войдите с паролем или попробуйте позже."
+
+#: apps/accounts/oauth_views.py:125
+msgid "The sign-in request expired. Please start again."
+msgstr "Срок запроса на вход истёк. Начните заново."
+
+#: apps/accounts/oauth_views.py:130 apps/accounts/oauth_views.py:137
+#: apps/accounts/oauth_views.py:143
+msgid "Could not reach Google. Please try again later."
+msgstr "Не удалось связаться с Google. Попробуйте позже."
+
+#: apps/accounts/oauth_views.py:153
+msgid ""
+"This Google account's email address is not confirmed. Please sign in with "
+"your password."
+msgstr ""
+"Адрес электронной почты этого аккаунта Google не подтверждён. Войдите с "
+"паролем."
+
+#: apps/accounts/oauth_views.py:171 apps/accounts/views.py:85
 msgid "Signed in."
 msgstr "Вы вошли в систему."
 
-#: apps/accounts/views.py:61
+#: apps/accounts/services.py:45
+msgid ""
+"Confirm your email address before submitting the application. Open your "
+"cabinet to resend the confirmation link."
+msgstr ""
+"Подтвердите адрес электронной почты перед отправкой заявки. Откройте "
+"кабинет, чтобы отправить ссылку для подтверждения ещё раз."
+
+#: apps/accounts/services.py:254
+msgid ""
+"No account is linked to this Google address. Please register in the usual "
+"way first."
+msgstr ""
+"К этому адресу Google не привязана учётная запись. Сначала зарегистрируйтесь"
+" обычным способом."
+
+#: apps/accounts/services.py:292
+msgid ""
+"This address belongs to a different Google account. Contact the Organizing "
+"Committee."
+msgstr ""
+"Этот адрес принадлежит другому аккаунту Google. Обратитесь в организационный"
+" комитет."
+
+#: apps/accounts/views.py:97
 msgid "Signed out."
 msgstr "Вы вышли из системы."
 
-#: apps/accounts/views.py:80
+#: apps/accounts/views.py:116
 msgid "Password changed."
 msgstr "Пароль изменён."
 
-#: apps/accounts/views.py:87
+#: apps/accounts/views.py:123
 msgid "Could not change the password. Please correct the errors below."
 msgstr "Пароль не изменён. Исправьте ошибки ниже."
+
+#: apps/accounts/views.py:164 apps/accounts/views.py:224
+msgid "Your email address is already confirmed."
+msgstr "Ваш адрес электронной почты уже подтверждён."
+
+#: apps/accounts/views.py:169
+#, python-format
+msgid "Confirmation link sent to %(email)s."
+msgstr "Ссылка для подтверждения отправлена на %(email)s."
+
+#: apps/accounts/views.py:185
+msgid "The email address was not changed."
+msgstr "Адрес электронной почты не изменён."
+
+#: apps/accounts/views.py:199
+#, python-format
+msgid "Email address updated. A confirmation link is on its way to %(email)s."
+msgstr ""
+"Адрес электронной почты обновлён. Ссылка для подтверждения отправляется на "
+"%(email)s."
+
+#: apps/accounts/views.py:217
+msgid "Your email address has been confirmed."
+msgstr "Ваш адрес электронной почты подтверждён."
 
 #: apps/appeals/forms.py:31 templates/appeals/list.html:42
 #, python-format
@@ -324,7 +457,7 @@ msgid "Description is required."
 msgstr "Описание обязательно."
 
 #: apps/appeals/services.py:67 apps/cases/services.py:95
-#: apps/judges/services.py:61
+#: apps/judges/services.py:62
 #, python-format
 msgid "%(from_status)s → %(to_status)s is not allowed"
 msgstr "Переход %(from_status)s → %(to_status)s не разрешён"
@@ -375,8 +508,8 @@ msgstr "Причина обязательна."
 #: apps/appeals/views.py:65 apps/appeals/views.py:96 apps/cases/views.py:114
 #: apps/memorandums/views.py:91 apps/memorandums/views.py:163
 #: apps/memorandums/views.py:252 apps/memorandums/views.py:287
-#: apps/teams/views.py:253 apps/teams/views.py:296 apps/teams/views.py:324
-#: apps/teams/views.py:432
+#: apps/teams/views.py:265 apps/teams/views.py:308 apps/teams/views.py:336
+#: apps/teams/views.py:444
 msgid "Create your team application first."
 msgstr "Сначала создайте заявку команды."
 
@@ -634,6 +767,8 @@ msgid "Award title"
 msgstr "Название награды"
 
 #: apps/certificates/management_forms.py:40
+#: templates/management/emails/list.html:67
+#: templates/management/emails/list.html:87
 msgid "Template"
 msgstr "Шаблон"
 
@@ -750,9 +885,13 @@ msgid "Enter a valid email address, for example name@example.com."
 msgstr ""
 "Введите корректный адрес электронной почты, например name@example.com."
 
-#: apps/common/middleware.py:50
+#: apps/common/middleware.py:84
 msgid "Too many requests. Please try again later."
 msgstr "Слишком много запросов. Пожалуйста, повторите попытку позже."
+
+#: apps/common/permissions.py:68
+msgid "Confirm your email address before submitting the application."
+msgstr "Подтвердите адрес электронной почты перед отправкой заявки."
 
 #: apps/common/templatetags/ui.py:108
 #: templates/management/cases/case_list.html:83
@@ -888,12 +1027,12 @@ msgstr "Окончание"
 msgid "current season"
 msgstr "Текущий сезон"
 
-#: apps/competitions/models.py:93 templates/accounts/login.html:58
+#: apps/competitions/models.py:93 templates/accounts/login.html:101
 #: templates/home.html:29
 msgid "Team Registration"
 msgstr "Регистрация команд"
 
-#: apps/competitions/models.py:94 templates/accounts/login.html:62
+#: apps/competitions/models.py:94 templates/accounts/login.html:105
 #: templates/home.html:34
 msgid "Judge Registration"
 msgstr "Регистрация судей"
@@ -1350,6 +1489,7 @@ msgid "About the Competition"
 msgstr "О конкурсе"
 
 #: apps/content/models.py:267 templates/base.html:107 templates/base.html:142
+#: templates/emails/base.html:40 templates/emails/base.txt:5
 #: templates/public/about.html:58 templates/teams/coach_form.html:51
 #: templates/teams/team_form.html:53
 msgid "Contact"
@@ -1467,7 +1607,7 @@ msgstr "настройки сайта"
 #: apps/content/models.py:363 templates/includes/admin_bar.html:21
 #: templates/management/content/site_settings_form.html:4
 #: templates/management/content/site_settings_form.html:7
-#: templates/management/includes/sidebar.html:179
+#: templates/management/includes/sidebar.html:180
 msgid "Site settings"
 msgstr "Настройки сайта"
 
@@ -1495,10 +1635,6 @@ msgstr "Подтвердите пароль"
 #: apps/judges/forms.py:65 apps/teams/forms.py:58
 msgid "Enter the same password again for confirmation."
 msgstr "Введите тот же пароль ещё раз для подтверждения."
-
-#: apps/judges/forms.py:83 apps/teams/forms.py:76
-msgid "An account with this email address already exists."
-msgstr "Учётная запись с этим адресом электронной почты уже существует."
 
 #: apps/judges/forms.py:90 apps/teams/forms.py:83
 msgid "Passwords do not match."
@@ -1760,11 +1896,11 @@ msgstr ""
 msgid "Leave this empty for a season-wide declaration."
 msgstr "Для декларации по сезону это поле остаётся пустым."
 
-#: apps/judges/services.py:24
+#: apps/judges/services.py:25
 msgid "Judge application received"
 msgstr "Заявка судьи получена"
 
-#: apps/judges/services.py:27
+#: apps/judges/services.py:28
 msgid ""
 "Your judge application has been received and will be reviewed by the "
 "Organizing Committee."
@@ -1772,28 +1908,29 @@ msgstr ""
 "Ваша заявка на участие в качестве судьи получена и будет рассмотрена "
 "Организационным комитетом."
 
-#: apps/judges/services.py:33
+#: apps/judges/services.py:34
+#: apps/notifications/tests/test_email_channel.py:82
 msgid "Judge application approved"
 msgstr "Заявка судьи одобрена"
 
-#: apps/judges/services.py:35
+#: apps/judges/services.py:36
 msgid "Congratulations! Your judge application has been approved."
 msgstr "Поздравляем! Ваша заявка на участие в качестве судьи одобрена."
 
-#: apps/judges/services.py:39
+#: apps/judges/services.py:40
 msgid "Judge application decision"
 msgstr "Решение по заявке судьи"
 
-#: apps/judges/services.py:41
+#: apps/judges/services.py:42
 msgid ""
 "We are sorry to inform you that your judge application was not approved."
 msgstr "К сожалению, ваша заявка на участие в качестве судьи не одобрена."
 
-#: apps/judges/services.py:44
+#: apps/judges/services.py:45
 msgid "Judge status update"
 msgstr "Изменение статуса судьи"
 
-#: apps/judges/services.py:46
+#: apps/judges/services.py:47
 msgid ""
 "Your judge status has been temporarily suspended. The Organizing Committee "
 "will contact you."
@@ -1801,133 +1938,136 @@ msgstr ""
 "Ваш статус судьи временно приостановлен. Организационный комитет свяжется с "
 "вами."
 
-#: apps/judges/services.py:85 apps/teams/services.py:146
+#: apps/judges/services.py:86 apps/teams/services.py:147
 #, python-format
 msgid "Cannot submit from status %(status)s"
 msgstr "Невозможно отправить из статуса %(status)s"
 
-#: apps/judges/services.py:88
+#: apps/judges/services.py:92
 msgid "At least one supporting document is required."
 msgstr "Требуется как минимум один подтверждающий документ."
 
-#: apps/judges/views.py:92 apps/teams/views.py:98
+#: apps/judges/views.py:93 apps/teams/views.py:101
 msgid "Welcome to the International Digital Law Moot"
 msgstr "Добро пожаловать на International Digital Law Moot"
 
-#: apps/judges/views.py:93
+#: apps/judges/views.py:94
 msgid "Your account has been created. Complete your judge profile here."
 msgstr "Учётная запись создана. Заполните анкету судьи здесь."
 
-#: apps/judges/views.py:97 apps/teams/views.py:103
-msgid "Your account has been created."
-msgstr "Учётная запись создана."
+#: apps/judges/views.py:103 apps/teams/views.py:113
+#, python-format
+msgid ""
+"Your account has been created. We sent a confirmation link to %(email)s."
+msgstr ""
+"Учётная запись создана. Мы отправили ссылку для подтверждения на %(email)s."
 
-#: apps/judges/views.py:104 apps/teams/views.py:110
+#: apps/judges/views.py:112 apps/teams/views.py:122
 msgid "Your account was not created. Please correct the highlighted fields."
 msgstr "Учётная запись не создана. Исправьте выделенные поля."
 
-#: apps/judges/views.py:152
+#: apps/judges/views.py:160
 msgid "Fill in the profile"
 msgstr "Заполнить профиль"
 
-#: apps/judges/views.py:153
+#: apps/judges/views.py:161
 msgid "Add at least one expertise area"
 msgstr "Добавить хотя бы одну область специализации"
 
-#: apps/judges/views.py:154
+#: apps/judges/views.py:162
 msgid "Upload at least one document"
 msgstr "Загрузить хотя бы один документ"
 
-#: apps/judges/views.py:155 apps/teams/views.py:163
+#: apps/judges/views.py:163 apps/teams/views.py:175
 #: templates/judges/dashboard.html:68 templates/teams/dashboard.html:122
 msgid "Submit application"
 msgstr "Отправить заявку"
 
-#: apps/judges/views.py:207
+#: apps/judges/views.py:215
 msgid "Your profile can no longer be edited."
 msgstr "Ваш профиль больше нельзя редактировать."
 
-#: apps/judges/views.py:212
+#: apps/judges/views.py:220
 msgid "Profile saved."
 msgstr "Профиль сохранён."
 
-#: apps/judges/views.py:217
+#: apps/judges/views.py:225
 msgid "The profile was not saved. Please correct the highlighted fields."
 msgstr "Профиль не сохранён. Исправьте выделенные поля."
 
-#: apps/judges/views.py:250 apps/judges/views.py:292
+#: apps/judges/views.py:258 apps/judges/views.py:300
 msgid "Expertise areas cannot be edited right now."
 msgstr "Сейчас области специализации редактировать нельзя."
 
-#: apps/judges/views.py:260
+#: apps/judges/views.py:268
 msgid "This expertise area has already been added."
 msgstr "Эта область специализации уже добавлена."
 
-#: apps/judges/views.py:262
+#: apps/judges/views.py:270
 msgid "The expertise area was not added — it is already on your list."
 msgstr "Область специализации не добавлена — она уже есть в вашем списке."
 
-#: apps/judges/views.py:265
+#: apps/judges/views.py:273
 msgid "Expertise added."
 msgstr "Специализация добавлена."
 
-#: apps/judges/views.py:270
+#: apps/judges/views.py:278
 msgid ""
 "The expertise area was not added. Please correct the highlighted fields."
 msgstr "Область специализации не добавлена. Исправьте выделенные поля."
 
-#: apps/judges/views.py:296
+#: apps/judges/views.py:304
 msgid "Expertise removed."
 msgstr "Специализация удалена."
 
-#: apps/judges/views.py:321 apps/judges/views.py:355
+#: apps/judges/views.py:329 apps/judges/views.py:363
 msgid "Documents cannot be edited right now."
 msgstr "Сейчас документы редактировать нельзя."
 
-#: apps/judges/views.py:328
+#: apps/judges/views.py:336
 msgid "Document uploaded."
 msgstr "Документ загружен."
 
-#: apps/judges/views.py:333
+#: apps/judges/views.py:341
 msgid "The document was not uploaded. Please correct the highlighted fields."
 msgstr "Документ не загружен. Исправьте выделенные поля."
 
-#: apps/judges/views.py:359
+#: apps/judges/views.py:367
 msgid "Document removed."
 msgstr "Документ удалён."
 
-#: apps/judges/views.py:383
+#: apps/judges/views.py:391
 msgid "Availability added."
 msgstr "График доступности добавлен."
 
-#: apps/judges/views.py:388
+#: apps/judges/views.py:396
 msgid ""
 "The availability window was not added. Please correct the highlighted "
 "fields."
 msgstr "Интервал доступности не добавлен. Исправьте выделенные поля."
 
-#: apps/judges/views.py:410
+#: apps/judges/views.py:418
 msgid "Availability removed."
 msgstr "График доступности удалён."
 
-#: apps/judges/views.py:435
+#: apps/judges/views.py:443
 msgid "Application submitted."
 msgstr "Заявка отправлена."
 
-#: apps/judges/views.py:462
+#: apps/judges/views.py:470
 msgid "No active season is configured right now."
 msgstr "Активный сезон сейчас не настроен."
 
-#: apps/judges/views.py:470
+#: apps/judges/views.py:478
 msgid "Declaration created."
 msgstr "Декларация создана."
 
-#: apps/judges/views.py:475
+#: apps/judges/views.py:483
 msgid ""
 "The declaration was not created. Please correct the highlighted fields."
 msgstr "Декларация не создана. Исправьте выделенные поля."
 
-#: apps/judges/views.py:505
+#: apps/judges/views.py:513
 msgid "Declaration confirmed."
 msgstr "Декларация подтверждена."
 
@@ -2207,27 +2347,47 @@ msgstr ""
 msgid "%(side)s AI declaration saved."
 msgstr "ИИ-декларация (%(side)s) сохранена."
 
-#: apps/notifications/services.py:96
+#: apps/notifications/management_views.py:105
+msgid "Only failed emails can be retried."
+msgstr "Повторить отправку можно только для неудачных писем."
+
+#: apps/notifications/management_views.py:119
+msgid "Email re-queued."
+msgstr "Письмо повторно поставлено в очередь."
+
+#: apps/notifications/models.py:41
+msgid "Queued"
+msgstr "В очереди"
+
+#: apps/notifications/models.py:42
+msgid "Sent"
+msgstr "Отправлено"
+
+#: apps/notifications/models.py:43
+msgid "Failed"
+msgstr "Не удалось"
+
+#: apps/notifications/services.py:126
 msgid "time to be announced"
 msgstr "время будет объявлено"
 
-#: apps/notifications/services.py:102
+#: apps/notifications/services.py:132
 msgid "venue to be announced"
 msgstr "место будет объявлено"
 
-#: apps/notifications/services.py:108
+#: apps/notifications/services.py:138
 msgid "code not assigned"
 msgstr "шифр не присвоен"
 
-#: apps/notifications/services.py:131
+#: apps/notifications/services.py:161
 msgid "Round schedule updated"
 msgstr "Расписание раунда обновлено"
 
-#: apps/notifications/services.py:131
+#: apps/notifications/services.py:161
 msgid "Round schedule published"
 msgstr "Расписание раунда опубликовано"
 
-#: apps/notifications/services.py:140
+#: apps/notifications/services.py:170
 #, python-format
 msgid ""
 "Round %(number)s of %(stage)s: %(when)s, %(where)s. Claimant %(claimant)s vs"
@@ -2236,7 +2396,7 @@ msgstr ""
 "Раунд %(number)s этапа %(stage)s: %(when)s, %(where)s. Истец %(claimant)s — "
 "ответчик %(respondent)s."
 
-#: apps/notifications/services.py:159
+#: apps/notifications/services.py:189
 #, python-format
 msgid ""
 "You are assigned to round %(number)s of %(stage)s: %(when)s, %(where)s. "
@@ -2245,28 +2405,37 @@ msgstr ""
 "Вы назначены на раунд %(number)s этапа %(stage)s: %(when)s, %(where)s. "
 "Команды: %(claimant)s — %(respondent)s."
 
-#: apps/notifications/services.py:183
+#: apps/notifications/services.py:213
 #, python-format
 msgid "Round %(number)s of %(stage)s has been finalized. Winner: %(winner)s."
 msgstr "Раунд %(number)s этапа %(stage)s завершён. Победитель: %(winner)s."
 
-#: apps/notifications/services.py:186
+#: apps/notifications/services.py:216
 msgid "not determined"
 msgstr "не определён"
 
-#: apps/notifications/services.py:188
+#: apps/notifications/services.py:218
 msgid "Round result confirmed"
 msgstr "Результат раунда подтверждён"
 
-#: apps/notifications/services.py:210
+#: apps/notifications/services.py:240
 msgid "Your certificate is ready"
 msgstr "Ваш сертификат готов"
 
-#: apps/notifications/services.py:211
+#: apps/notifications/services.py:241
 #, python-format
 msgid ""
 "Certificate %(serial)s has been issued to you. You can download it as a PDF."
 msgstr "Вам выдан сертификат %(serial)s. Вы можете скачать его в формате PDF."
+
+#: apps/notifications/tasks.py:127
+msgid "Outgoing mail is failing"
+msgstr "Исходящая почта не отправляется"
+
+#: apps/notifications/tasks.py:128
+#, python-format
+msgid "%(count)s messages could not be delivered in the last hour."
+msgstr "За последний час не доставлено писем: %(count)s."
 
 #: apps/notifications/views.py:63
 msgid "Notification marked as read."
@@ -2949,48 +3118,48 @@ msgstr "Вуз"
 msgid "coaches"
 msgstr "тренеры"
 
-#: apps/teams/services.py:45
+#: apps/teams/services.py:46
 #, python-format
 msgid "%(before)s → %(after)s is not allowed"
 msgstr "Переход %(before)s → %(after)s не разрешён"
 
-#: apps/teams/services.py:68
+#: apps/teams/services.py:69
 #, python-format
 msgid "Team must have at least %(min)s members (has %(count)s)."
 msgstr "В команде должно быть не менее %(min)s участников (сейчас %(count)s)."
 
-#: apps/teams/services.py:73
+#: apps/teams/services.py:74
 #, python-format
 msgid "Team must have at most %(max)s members (has %(count)s)."
 msgstr "В команде должно быть не более %(max)s участников (сейчас %(count)s)."
 
-#: apps/teams/services.py:99
+#: apps/teams/services.py:100
 #, python-format
 msgid "Member %(name)s has an invalid email address."
 msgstr "У участника %(name)s указан некорректный адрес электронной почты."
 
-#: apps/teams/services.py:103
+#: apps/teams/services.py:104
 msgid "Duplicate member email addresses inside the team."
 msgstr "Внутри команды повторяются адреса электронной почты участников."
 
-#: apps/teams/services.py:118
+#: apps/teams/services.py:119
 #, python-format
 msgid "Student %(email)s is already registered in another team this season."
 msgstr "Студент %(email)s уже зарегистрирован в другой команде в этом сезоне."
 
-#: apps/teams/services.py:136
+#: apps/teams/services.py:137
 msgid "This university has already reached its team limit for the season."
 msgstr "Этот вуз уже исчерпал лимит команд на сезон."
 
-#: apps/teams/services.py:151
+#: apps/teams/services.py:157
 msgid "Consent must be confirmed before submission."
 msgstr "Перед отправкой необходимо подтвердить согласие."
 
-#: apps/teams/services.py:166
+#: apps/teams/services.py:172
 msgid "Application received — International Digital Law Moot"
 msgstr "Заявка получена — International Digital Law Moot"
 
-#: apps/teams/services.py:168
+#: apps/teams/services.py:174
 #, python-format
 msgid ""
 "Your team application \"%(name)s\" has been received and will be reviewed by"
@@ -2999,11 +3168,11 @@ msgstr ""
 "Заявка вашей команды «%(name)s» получена и будет рассмотрена Организационным"
 " комитетом."
 
-#: apps/teams/services.py:186
+#: apps/teams/services.py:192
 msgid "Application needs correction — International Digital Law Moot"
 msgstr "Заявка требует исправления — International Digital Law Moot"
 
-#: apps/teams/services.py:187
+#: apps/teams/services.py:193
 #, python-format
 msgid ""
 "Your team application \"%(name)s\" was returned for correction:\n"
@@ -3014,11 +3183,11 @@ msgstr ""
 "\n"
 "%(comment)s"
 
-#: apps/teams/services.py:199
+#: apps/teams/services.py:205
 msgid "Application decision — International Digital Law Moot"
 msgstr "Решение по заявке — International Digital Law Moot"
 
-#: apps/teams/services.py:200
+#: apps/teams/services.py:206
 #, python-format
 msgid ""
 "We are sorry to inform you that your team application \"%(name)s\" was not "
@@ -3027,11 +3196,11 @@ msgstr ""
 "С сожалением сообщаем, что заявка вашей команды «%(name)s» не была "
 "утверждена."
 
-#: apps/teams/services.py:225
+#: apps/teams/services.py:231
 msgid "Application approved — International Digital Law Moot"
 msgstr "Заявка утверждена — International Digital Law Moot"
 
-#: apps/teams/services.py:227
+#: apps/teams/services.py:233
 #, python-format
 msgid ""
 "Congratulations! Your team \"%(name)s\" has been approved. Your anonymous "
@@ -3040,114 +3209,114 @@ msgstr ""
 "Поздравляем! Ваша команда «%(name)s» утверждена. Ваш шифр — %(code)s. "
 "Указывайте его во всех отправляемых документах."
 
-#: apps/teams/services.py:266
+#: apps/teams/services.py:272
 msgid "Reason is required to change an anonymous code."
 msgstr "Для изменения шифра необходима причина."
 
-#: apps/teams/views.py:99
+#: apps/teams/views.py:102
 msgid "Your account has been created. Complete your team application here."
 msgstr "Учётная запись создана. Заполните заявку команды здесь."
 
-#: apps/teams/views.py:154
+#: apps/teams/views.py:166
 msgid "Fill in the team info"
 msgstr "Заполнить данные команды"
 
-#: apps/teams/views.py:158
+#: apps/teams/views.py:170
 #, python-format
 msgid "Members (%(min)s–%(max)s)"
 msgstr "Участники (%(min)s–%(max)s)"
 
-#: apps/teams/views.py:161
+#: apps/teams/views.py:173
 msgid "Add a coach"
 msgstr "Добавить тренера"
 
-#: apps/teams/views.py:162
+#: apps/teams/views.py:174
 msgid "Upload member documents"
 msgstr "Загрузить документы участников"
 
-#: apps/teams/views.py:205 apps/teams/views.py:225
+#: apps/teams/views.py:217 apps/teams/views.py:237
 msgid "You already have a team application for this season."
 msgstr "У вас уже есть заявка команды на этот сезон."
 
-#: apps/teams/views.py:217
+#: apps/teams/views.py:229
 msgid "No active season is open for registration right now."
 msgstr "Сейчас нет активного сезона, открытого для регистрации."
 
-#: apps/teams/views.py:227
+#: apps/teams/views.py:239
 msgid "Application created. Add your team members next."
 msgstr "Заявка создана. Далее добавьте участников команды."
 
-#: apps/teams/views.py:234
+#: apps/teams/views.py:246
 msgid ""
 "The team application was not created. Please correct the highlighted fields."
 msgstr "Заявка команды не создана. Исправьте выделенные поля."
 
-#: apps/teams/views.py:256
+#: apps/teams/views.py:268
 msgid "This application can no longer be edited."
 msgstr "Эту заявку больше нельзя редактировать."
 
-#: apps/teams/views.py:272
+#: apps/teams/views.py:284
 msgid ""
 "The team application was not updated. Please correct the highlighted fields."
 msgstr "Заявка команды не обновлена. Исправьте выделенные поля."
 
-#: apps/teams/views.py:277
+#: apps/teams/views.py:289
 msgid "Application updated."
 msgstr "Заявка обновлена."
 
-#: apps/teams/views.py:327 apps/teams/views.py:371 apps/teams/views.py:408
+#: apps/teams/views.py:339 apps/teams/views.py:383 apps/teams/views.py:420
 msgid "Members cannot be edited right now."
 msgstr "Сейчас участников редактировать нельзя."
 
-#: apps/teams/views.py:340
+#: apps/teams/views.py:352
 msgid "Member added."
 msgstr "Участник добавлен."
 
-#: apps/teams/views.py:347
+#: apps/teams/views.py:359
 msgid "The member was not added. Please correct the highlighted fields."
 msgstr "Участник не добавлен. Исправьте выделенные поля."
 
-#: apps/teams/views.py:369 apps/teams/views.py:406 apps/teams/views.py:485
+#: apps/teams/views.py:381 apps/teams/views.py:418 apps/teams/views.py:497
 msgid "No team application found."
 msgstr "Заявка команды не найдена."
 
-#: apps/teams/views.py:390
+#: apps/teams/views.py:402
 msgid "The member was not updated. Please correct the highlighted fields."
 msgstr "Участник не обновлён. Исправьте выделенные поля."
 
-#: apps/teams/views.py:395
+#: apps/teams/views.py:407
 msgid "Member updated."
 msgstr "Данные участника обновлены."
 
-#: apps/teams/views.py:413
+#: apps/teams/views.py:425
 msgid "Member removed."
 msgstr "Участник удалён."
 
-#: apps/teams/views.py:444
+#: apps/teams/views.py:456
 msgid "The coach cannot be edited right now."
 msgstr "Сейчас данные тренера редактировать нельзя."
 
-#: apps/teams/views.py:452
+#: apps/teams/views.py:464
 msgid "Coach saved."
 msgstr "Тренер сохранён."
 
-#: apps/teams/views.py:457
+#: apps/teams/views.py:469
 msgid "The coach was not saved. Please correct the highlighted fields."
 msgstr "Тренер не сохранён. Исправьте выделенные поля."
 
-#: apps/teams/views.py:492
+#: apps/teams/views.py:504
 msgid "Application submitted"
 msgstr "Заявка отправлена"
 
-#: apps/teams/views.py:511 apps/teams/views.py:536
+#: apps/teams/views.py:523 apps/teams/views.py:548
 msgid "Change requests are only available for approved teams."
 msgstr "Запросы на изменение доступны только утверждённым командам."
 
-#: apps/teams/views.py:549
+#: apps/teams/views.py:561
 msgid "Change request submitted."
 msgstr "Запрос на изменение отправлен."
 
-#: apps/teams/views.py:556
+#: apps/teams/views.py:568
 msgid ""
 "The change request was not submitted. Please correct the highlighted fields."
 msgstr "Запрос на изменение не отправлен. Исправьте выделенные поля."
@@ -3373,33 +3542,169 @@ msgstr "Оценка подана."
 msgid "Draft saved."
 msgstr "Черновик сохранён."
 
-#: templates/accounts/login.html:4 templates/accounts/login.html:12
-#: templates/accounts/login.html:51 templates/judges/signup.html:36
-#: templates/teams/signup.html:54
-msgid "Sign in"
-msgstr "Вход"
+#: templates/accounts/email_verify_invalid.html:4
+msgid "Link is not valid"
+msgstr "Ссылка недействительна"
 
+#: templates/accounts/email_verify_invalid.html:9
+#: templates/accounts/email_verify_status.html:16
 #: templates/accounts/login.html:9
 #: templates/accounts/password_change_done.html:9
-#: templates/accounts/password_change_form.html:9 templates/base.html:10
+#: templates/accounts/password_change_form.html:9
+#: templates/accounts/password_reset_complete.html:9
+#: templates/accounts/password_reset_confirm.html:9
+#: templates/accounts/password_reset_done.html:16
+#: templates/accounts/password_reset_form.html:9 templates/base.html:10
 #: templates/judges/signup.html:9
 #: templates/management/includes/sidebar.html:42 templates/teams/signup.html:9
 msgid "Tashkent State University of Law"
 msgstr "Ташкентский государственный юридический университет"
 
-#: templates/accounts/login.html:43
+#: templates/accounts/email_verify_invalid.html:15
 msgid ""
-"Forgot your password? Contact the Organizing Committee — an administrator "
-"will reset it for you."
+"This confirmation link is not valid any more. It expires after a few days, "
+"it stops working once it has been used, and changing your email address "
+"replaces it with a new one."
 msgstr ""
-"Забыли пароль? Обратитесь в Оргкомитет — администратор сбросит его для вас."
+"Эта ссылка для подтверждения больше недействительна. Её срок истекает через "
+"несколько дней, она перестаёт работать после первого использования, а при "
+"смене адреса электронной почты заменяется новой."
 
-#: templates/accounts/login.html:56
+#: templates/accounts/email_verify_invalid.html:19
+msgid "Sign in and ask for a new link from your cabinet."
+msgstr "Войдите в систему и запросите новую ссылку в своём кабинете."
+
+#: templates/accounts/email_verify_invalid.html:22
+msgid "Send a new link"
+msgstr "Отправить новую ссылку"
+
+#: templates/accounts/email_verify_status.html:23
+msgid "Your address"
+msgstr "Ваш адрес"
+
+#: templates/accounts/email_verify_status.html:27
+#: templates/judges/conflicts_list.html:36
+#: templates/management/accounts/list.html:32
+#: templates/management/accounts/list.html:52
+#: templates/management/appeals/list.html:23
+#: templates/management/appeals/list.html:42
+#: templates/management/cases/batch_list.html:25
+#: templates/management/cases/questions_list.html:18
+#: templates/management/cases/questions_list.html:49
+#: templates/management/certificates/list.html:80
+#: templates/management/content/faq_list.html:23
+#: templates/management/content/news_list.html:22
+#: templates/management/content/pages_list.html:18
+#: templates/management/emails/list.html:58
+#: templates/management/emails/list.html:89
+#: templates/management/judges/list.html:29
+#: templates/management/judges/list.html:51
+#: templates/management/memorandums/detail.html:66
+#: templates/management/memorandums/list.html:94
+#: templates/management/memorandums/list.html:131
+#: templates/management/oral_rounds/round_detail.html:106
+#: templates/management/oral_rounds/rounds.html:40
+#: templates/management/oral_rounds/rounds.html:68
+#: templates/management/results/dashboard.html:140
+#: templates/management/seasons/detail.html:60
+#: templates/management/seasons/list.html:21
+#: templates/management/teams/list.html:23
+#: templates/management/teams/list.html:55
+#: templates/management/written_evaluations/list.html:106
+#: templates/management/written_evaluations/list.html:140
+#: templates/oral_rounds/team_schedule.html:36
+#: templates/written_evaluations/assignments_list.html:28
+msgid "Status"
+msgstr "Статус"
+
+#: templates/accounts/email_verify_status.html:30
+#: templates/management/accounts/detail.html:38
+msgid "Confirmed"
+msgstr "Подтверждено"
+
+#: templates/accounts/email_verify_status.html:32
+#: templates/management/accounts/detail.html:40
+msgid "Not confirmed"
+msgstr "Не подтверждено"
+
+#: templates/accounts/email_verify_status.html:42
+msgid ""
+"This address is confirmed. You can submit your application and you can "
+"recover your password on your own."
+msgstr ""
+"Этот адрес подтверждён. Вы можете отправить заявку и самостоятельно "
+"восстановить пароль."
+
+#: templates/accounts/email_verify_status.html:49
+msgid ""
+"We sent a confirmation link to this address. Open it to finish — until then "
+"you can fill in your application but not submit it. Check the spam folder as"
+" well."
+msgstr ""
+"Мы отправили ссылку для подтверждения на этот адрес. Откройте её, чтобы "
+"завершить, — до этого заявку можно заполнять, но не отправить. Проверьте "
+"также папку «Спам»."
+
+#: templates/accounts/email_verify_status.html:56
+msgid "Send the link again"
+msgstr "Отправить ссылку ещё раз"
+
+#: templates/accounts/email_verify_status.html:64
+msgid "Change the email address"
+msgstr "Смена адреса электронной почты"
+
+#: templates/accounts/email_verify_status.html:66
+msgid ""
+"This is also the address you sign in with, and the one a password reset link"
+" goes to. Confirming it starts over after a change."
+msgstr ""
+"С этого же адреса выполняется вход, и на него приходит ссылка для сброса "
+"пароля. После смены подтверждение начинается заново."
+
+#: templates/accounts/email_verify_status.html:90
+msgid "Change the address"
+msgstr "Изменить адрес"
+
+#: templates/accounts/login.html:4 templates/accounts/login.html:12
+#: templates/accounts/login.html:64
+#: templates/accounts/password_reset_complete.html:21
+#: templates/accounts/password_reset_form.html:43
+#: templates/judges/signup.html:36 templates/teams/signup.html:54
+msgid "Sign in"
+msgstr "Вход"
+
+#: templates/accounts/login.html:52
+msgid "Forgot your password?"
+msgstr "Забыли пароль?"
+
+#: templates/accounts/login.html:55
+msgid ""
+"Cannot reach that mailbox any more? Contact the Organizing Committee — an "
+"administrator will reset it for you."
+msgstr ""
+"Больше нет доступа к этому почтовому ящику? Обратитесь в Оргкомитет — "
+"администратор сбросит пароль для вас."
+
+#: templates/accounts/login.html:70
+msgid "or"
+msgstr "или"
+
+#: templates/accounts/login.html:89
+msgid "Sign in with Google"
+msgstr "Войти через Google"
+
+#: templates/accounts/login.html:93
+msgid "Only for accounts that are already registered."
+msgstr "Только для уже зарегистрированных учётных записей."
+
+#: templates/accounts/login.html:99
 msgid "Not registered yet?"
 msgstr "Ещё не зарегистрированы?"
 
 #: templates/accounts/password_change_done.html:4
 #: templates/accounts/password_change_done.html:16
+#: templates/accounts/password_reset_complete.html:4
+#: templates/accounts/password_reset_complete.html:16
 msgid "Password updated"
 msgstr "Пароль обновлён"
 
@@ -3423,6 +3728,92 @@ msgstr "Смена пароля"
 #: templates/accounts/password_change_form.html:14
 msgid "Enter your current password once and the new one twice."
 msgstr "Введите текущий пароль один раз, а новый — дважды."
+
+#: templates/accounts/password_reset_complete.html:18
+msgid "Your new password is ready. Sign in with it now."
+msgstr "Новый пароль готов. Войдите с ним прямо сейчас."
+
+#: templates/accounts/password_reset_confirm.html:4
+#: templates/accounts/password_reset_confirm.html:13
+#: templates/emails/password_reset.html:18
+msgid "Choose a new password"
+msgstr "Выберите новый пароль"
+
+#: templates/accounts/password_reset_confirm.html:15
+msgid ""
+"Enter the new password twice. You will be signed in with it afterwards."
+msgstr "Введите новый пароль дважды. После этого вы войдёте в систему с ним."
+
+#: templates/accounts/password_reset_confirm.html:39
+msgid "Save the new password"
+msgstr "Сохранить новый пароль"
+
+#: templates/accounts/password_reset_confirm.html:48
+msgid ""
+"This password reset link is not valid any more. It expires after a few days,"
+" and it stops working once it has been used."
+msgstr ""
+"Эта ссылка для сброса пароля больше недействительна. Её срок истекает через "
+"несколько дней, и она перестаёт работать после первого использования."
+
+#: templates/accounts/password_reset_confirm.html:52
+msgid "Ask for a new link"
+msgstr "Запросить новую ссылку"
+
+#: templates/accounts/password_reset_done.html:4
+#: templates/accounts/password_reset_done.html:23
+msgid "Check your mail"
+msgstr "Проверьте почту"
+
+#: templates/accounts/password_reset_done.html:25
+msgid ""
+"If an account exists for the address you entered, a link to choose a new "
+"password is on its way. It may take a few minutes to arrive — check the spam"
+" folder too."
+msgstr ""
+"Если для указанного адреса существует учётная запись, ссылка для выбора "
+"нового пароля уже в пути. Письмо может идти несколько минут — проверьте "
+"также папку «Спам»."
+
+#: templates/accounts/password_reset_done.html:28
+msgid "Back to sign in"
+msgstr "Вернуться ко входу"
+
+#: templates/accounts/password_reset_done.html:33
+msgid ""
+"Cannot reach that mailbox any more? Contact the Organizing Committee — an "
+"administrator can reset the password for you."
+msgstr ""
+"Больше нет доступа к этому почтовому ящику? Обратитесь в Оргкомитет — "
+"администратор может сбросить пароль для вас."
+
+#: templates/accounts/password_reset_form.html:4
+#: templates/management/accounts/detail.html:68
+#: templates/management/accounts/detail.html:79
+msgid "Reset password"
+msgstr "Сброс пароля"
+
+#: templates/accounts/password_reset_form.html:12
+#: templates/emails/password_reset.html:8
+#: templates/emails/password_reset.txt:3
+msgid "Reset your password"
+msgstr "Сбросьте пароль"
+
+#: templates/accounts/password_reset_form.html:14
+msgid ""
+"Enter the email address you signed in with. We will send you a link to "
+"choose a new password."
+msgstr ""
+"Введите адрес электронной почты, с которым вы входите. Мы отправим ссылку "
+"для выбора нового пароля."
+
+#: templates/accounts/password_reset_form.html:35
+msgid "Send the link"
+msgstr "Отправить ссылку"
+
+#: templates/accounts/password_reset_form.html:41
+msgid "Remembered it?"
+msgstr "Вспомнили пароль?"
 
 #: templates/appeals/form.html:4 templates/appeals/list.html:10
 msgid "New appeal"
@@ -3577,6 +3968,7 @@ msgstr "Уведомления"
 #: templates/management/content/sponsors_list.html:4
 #: templates/management/dashboard.html:4
 #: templates/management/dashboard.html:10
+#: templates/management/emails/list.html:4
 #: templates/management/institutions/list.html:4
 #: templates/management/institutions/merge.html:4
 #: templates/management/judges/conflicts.html:4
@@ -3872,6 +4264,7 @@ msgstr "Положение, правила, критерии оценки и д�
 #: templates/management/cases/case_list.html:33
 #: templates/management/cases/questions_list.html:38
 #: templates/management/certificates/list.html:67
+#: templates/management/emails/list.html:76
 #: templates/management/institutions/list.html:29
 #: templates/management/judges/conflicts.html:15
 #: templates/management/judges/conflicts.html:24
@@ -3896,6 +4289,8 @@ msgstr "Фильтр"
 #: templates/management/certificates/list.html:41
 #: templates/management/certificates/list.html:52
 #: templates/management/certificates/list.html:61
+#: templates/management/emails/list.html:60
+#: templates/management/emails/list.html:69
 #: templates/management/judges/list.html:31
 #: templates/management/memorandums/list.html:76
 #: templates/management/memorandums/list.html:87
@@ -4000,6 +4395,7 @@ msgstr "Постраничная навигация по новостям"
 #: templates/content/news_list.html:82
 #: templates/management/accounts/list.html:104
 #: templates/management/audit/list.html:101
+#: templates/management/emails/list.html:151
 #: templates/management/includes/pagination.html:11
 #: templates/notifications/list.html:77
 msgid "Previous"
@@ -4013,6 +4409,7 @@ msgstr "Страница %(num)s из %(total)s"
 #: templates/content/news_list.html:92
 #: templates/management/accounts/list.html:110
 #: templates/management/audit/list.html:107
+#: templates/management/emails/list.html:157
 #: templates/management/includes/pagination.html:17
 #: templates/notifications/list.html:85
 msgid "Next"
@@ -4082,6 +4479,69 @@ msgstr "Перейти на сайт"
 #: templates/content/sponsors.html:52
 msgid "No sponsors listed yet."
 msgstr "Спонсоры пока не указаны."
+
+#: templates/emails/base.html:38 templates/emails/base.txt:4
+msgid "This message was sent automatically — please do not reply to it."
+msgstr ""
+"Это письмо отправлено автоматически — пожалуйста, не отвечайте на него."
+
+#: templates/emails/generic.html:15 templates/emails/generic.txt:7
+msgid "Open in the cabinet"
+msgstr "Открыть в кабинете"
+
+#: templates/emails/password_reset.html:11
+#: templates/emails/password_reset.txt:5
+msgid ""
+"Somebody asked to reset the password for this address. Choose a new one "
+"here:"
+msgstr ""
+"Кто-то запросил сброс пароля для этого адреса. Выберите новый пароль здесь:"
+
+#: templates/emails/password_reset.html:22
+#: templates/emails/verify_email.html:23
+msgid "If the button does not work, copy this address into your browser:"
+msgstr "Если кнопка не работает, скопируйте этот адрес в браузер:"
+
+#: templates/emails/password_reset.html:27
+#: templates/emails/password_reset.txt:9 templates/emails/verify_email.html:28
+#: templates/emails/verify_email.txt:9
+#, python-format
+msgid ""
+"The link stops working after %(expires_days)s days, and after you use it "
+"once."
+msgstr ""
+"Ссылка перестаёт работать через %(expires_days)s дней, а также после первого"
+" использования."
+
+#: templates/emails/password_reset.html:28
+#: templates/emails/password_reset.txt:10
+msgid ""
+"If you did not ask for this, ignore this message — your password stays as it"
+" is."
+msgstr ""
+"Если вы этого не запрашивали, проигнорируйте это письмо — пароль останется "
+"прежним."
+
+#: templates/emails/verify_email.html:9 templates/emails/verify_email.txt:3
+msgid "Confirm your email address"
+msgstr "Подтвердите адрес электронной почты"
+
+#: templates/emails/verify_email.html:12 templates/emails/verify_email.txt:5
+msgid ""
+"Your account is ready. Confirm this address so you can submit your "
+"application — until then everything else in your cabinet works as usual."
+msgstr ""
+"Ваша учётная запись готова. Подтвердите этот адрес, чтобы отправить заявку, "
+"— до тех пор всё остальное в кабинете работает как обычно."
+
+#: templates/emails/verify_email.html:19
+msgid "Confirm email address"
+msgstr "Подтвердить адрес"
+
+#: templates/emails/verify_email.html:29 templates/emails/verify_email.txt:10
+msgid "If you did not create this account, simply ignore this message."
+msgstr ""
+"Если вы не создавали эту учётную запись, просто проигнорируйте это письмо."
 
 #: templates/home.html:40 templates/public/about.html:30
 #: templates/written_evaluations/assignments_list.html:8
@@ -4212,6 +4672,7 @@ msgstr "Примечание"
 #: templates/management/content/opportunities_list.html:24
 #: templates/management/content/pages_list.html:20
 #: templates/management/content/sponsors_list.html:24
+#: templates/management/emails/list.html:93
 #: templates/management/judges/detail.html:66
 #: templates/management/judges/detail.html:207
 #: templates/management/oral_rounds/rounds.html:70
@@ -4283,38 +4744,6 @@ msgstr "Конфликт?"
 #: templates/teams/coach_form.html:39 templates/teams/member_form.html:35
 msgid "Details"
 msgstr "Подробности"
-
-#: templates/judges/conflicts_list.html:36
-#: templates/management/accounts/list.html:32
-#: templates/management/accounts/list.html:52
-#: templates/management/appeals/list.html:23
-#: templates/management/appeals/list.html:42
-#: templates/management/cases/batch_list.html:25
-#: templates/management/cases/questions_list.html:18
-#: templates/management/cases/questions_list.html:49
-#: templates/management/certificates/list.html:80
-#: templates/management/content/faq_list.html:23
-#: templates/management/content/news_list.html:22
-#: templates/management/content/pages_list.html:18
-#: templates/management/judges/list.html:29
-#: templates/management/judges/list.html:51
-#: templates/management/memorandums/detail.html:66
-#: templates/management/memorandums/list.html:94
-#: templates/management/memorandums/list.html:131
-#: templates/management/oral_rounds/round_detail.html:106
-#: templates/management/oral_rounds/rounds.html:40
-#: templates/management/oral_rounds/rounds.html:68
-#: templates/management/results/dashboard.html:140
-#: templates/management/seasons/detail.html:60
-#: templates/management/seasons/list.html:21
-#: templates/management/teams/list.html:23
-#: templates/management/teams/list.html:55
-#: templates/management/written_evaluations/list.html:106
-#: templates/management/written_evaluations/list.html:140
-#: templates/oral_rounds/team_schedule.html:36
-#: templates/written_evaluations/assignments_list.html:28
-msgid "Status"
-msgstr "Статус"
 
 #: templates/judges/conflicts_list.html:50
 msgid "Whole season"
@@ -4479,6 +4908,7 @@ msgstr ""
 "комитетом."
 
 #: templates/judges/profile_form.html:32
+#: templates/management/accounts/detail.html:35
 #: templates/management/judges/detail.html:133
 #: templates/management/judges/list.html:49
 #: templates/management/teams/detail.html:203
@@ -4582,26 +5012,21 @@ msgstr "Активен"
 msgid "Blocked"
 msgstr "Заблокирован"
 
-#: templates/management/accounts/detail.html:35
+#: templates/management/accounts/detail.html:45
 #: templates/management/accounts/list.html:50
 msgid "Full name"
 msgstr "Полное имя"
 
-#: templates/management/accounts/detail.html:39
+#: templates/management/accounts/detail.html:49
 #: templates/management/accounts/list.html:53
 msgid "Last login"
 msgstr "Последний вход"
 
-#: templates/management/accounts/detail.html:43
+#: templates/management/accounts/detail.html:53
 msgid "Registered"
 msgstr "Зарегистрирован"
 
-#: templates/management/accounts/detail.html:58
-#: templates/management/accounts/detail.html:69
-msgid "Reset password"
-msgstr "Сброс пароля"
-
-#: templates/management/accounts/detail.html:62
+#: templates/management/accounts/detail.html:72
 msgid ""
 "The new password is shown once on the next screen and is never stored in "
 "readable form. Hand it to the user over a channel you trust; all of their "
@@ -4611,17 +5036,36 @@ msgstr ""
 "в читаемом виде. Передайте его пользователю по надёжному каналу; все его "
 "активные сессии будут завершены."
 
-#: templates/management/accounts/detail.html:77
-#: templates/management/accounts/detail.html:84
+#: templates/management/accounts/detail.html:93
+msgid "Mark the email address as confirmed"
+msgstr "Отметить адрес электронной почты как подтверждённый"
+
+#: templates/management/accounts/detail.html:97
+msgid ""
+"Use this only when the mailbox itself cannot receive the link — a dead "
+"address, a typo at sign-up — and you have confirmed the person's identity "
+"another way. This cannot be undone."
+msgstr ""
+"Используйте это только тогда, когда сам почтовый ящик не может получить "
+"ссылку — адрес не работает или в нём опечатка, допущенная при регистрации, —"
+" и вы подтвердили личность человека другим способом. Отменить это действие "
+"невозможно."
+
+#: templates/management/accounts/detail.html:104
+msgid "Mark as confirmed"
+msgstr "Отметить как подтверждённый"
+
+#: templates/management/accounts/detail.html:113
+#: templates/management/accounts/detail.html:120
 msgid "Block account"
 msgstr "Заблокировать учётную запись"
 
-#: templates/management/accounts/detail.html:77
-#: templates/management/accounts/detail.html:88
+#: templates/management/accounts/detail.html:113
+#: templates/management/accounts/detail.html:124
 msgid "Unblock account"
 msgstr "Разблокировать учётную запись"
 
-#: templates/management/accounts/detail.html:98
+#: templates/management/accounts/detail.html:134
 msgid ""
 "You cannot change this account. Your own password is changed from your "
 "profile, and privileged accounts can only be managed by a "
@@ -4638,6 +5082,7 @@ msgstr ""
 #: templates/management/accounts/list.html:13
 #: templates/management/audit/list.html:12
 #: templates/management/cases/case_list.html:12
+#: templates/management/emails/list.html:47
 #: templates/management/includes/list_toolbar.html:5
 #: templates/management/institutions/list.html:18
 #: templates/management/judges/list.html:18
@@ -4661,6 +5106,7 @@ msgstr "Пользователи не найдены."
 
 #: templates/management/accounts/list.html:98
 #: templates/management/audit/list.html:95
+#: templates/management/emails/list.html:145
 #, python-format
 msgid "Page %(number)s of %(pages)s (%(total)s total)"
 msgstr "Страница %(number)s из %(pages)s (всего %(total)s)"
@@ -5104,6 +5550,7 @@ msgid "Revoked only"
 msgstr "Только аннулированные"
 
 #: templates/management/certificates/list.html:76
+#: templates/management/emails/list.html:85
 msgid "Recipient"
 msgstr "Получатель"
 
@@ -5462,6 +5909,62 @@ msgstr "Публичные документы"
 #: templates/management/seasons/list.html:11
 msgid "New season"
 msgstr "Новый сезон"
+
+#: templates/management/emails/list.html:4
+#: templates/management/emails/list.html:7
+#: templates/management/includes/sidebar.html:177
+msgid "Email log"
+msgstr "Журнал писем"
+
+#: templates/management/emails/list.html:8
+msgid "Whether outgoing mail is actually being delivered."
+msgstr "Доходят ли исходящие письма на самом деле."
+
+#: templates/management/emails/list.html:16
+msgid "Queued (last 24h)"
+msgstr "В очереди (за 24 ч)"
+
+#: templates/management/emails/list.html:26
+msgid "Sent (last 24h)"
+msgstr "Отправлено (за 24 ч)"
+
+#: templates/management/emails/list.html:36
+msgid "Failed (last 24h)"
+msgstr "Не удалось (за 24 ч)"
+
+#: templates/management/emails/list.html:53
+msgid "Recipient or subject…"
+msgstr "Получатель или тема…"
+
+#: templates/management/emails/list.html:86
+msgid "Subject"
+msgstr "Тема"
+
+#: templates/management/emails/list.html:88
+#: templates/management/seasons/detail.html:80
+msgid "Language"
+msgstr "Язык"
+
+#: templates/management/emails/list.html:90
+msgid "Attempts"
+msgstr "Попытки"
+
+#: templates/management/emails/list.html:91
+msgid "Sent at"
+msgstr "Отправлено"
+
+#: templates/management/emails/list.html:92
+msgid "Error"
+msgstr "Ошибка"
+
+#: templates/management/emails/list.html:119
+#: templates/management/emails/list.html:120
+msgid "Retry"
+msgstr "Повторить"
+
+#: templates/management/emails/list.html:131
+msgid "No email log entries found."
+msgstr "Записи журнала писем не найдены."
 
 #: templates/management/includes/lang_tabs.html:55
 msgid "Required"
@@ -6472,10 +6975,6 @@ msgstr "Текущий сезон"
 #: templates/management/seasons/detail.html:76
 msgid "Timezone"
 msgstr "Часовой пояс"
-
-#: templates/management/seasons/detail.html:80
-msgid "Language"
-msgstr "Язык"
 
 #: templates/management/seasons/detail.html:88
 msgid "Ends at"
@@ -7565,30 +8064,6 @@ msgstr "Назад к назначениям"
 #~ msgid "Verify your email"
 #~ msgstr "Подтвердите электронную почту"
 
-#~ msgid "Only failed emails can be retried."
-#~ msgstr "Повторить отправку можно только для неудачных писем."
-
-#~ msgid "Email re-queued."
-#~ msgstr "Письмо повторно поставлено в очередь."
-
-#~ msgid "Queued"
-#~ msgstr "В очереди"
-
-#~ msgid "Sent"
-#~ msgstr "Отправлено"
-
-#~ msgid "Failed"
-#~ msgstr "Не удалось"
-
-#~ msgid "Forgot your password?"
-#~ msgstr "Забыли пароль?"
-
-#~ msgid "Set a new password"
-#~ msgstr "Установите новый пароль"
-
-#~ msgid "Link invalid"
-#~ msgstr "Ссылка недействительна"
-
 #~ msgid ""
 #~ "This password reset link is invalid or has already been used. Please request"
 #~ " a new one."
@@ -7599,29 +8074,12 @@ msgstr "Назад к назначениям"
 #~ msgid "Request new link"
 #~ msgstr "Запросить новую ссылку"
 
-#~ msgid "Check your email"
-#~ msgstr "Проверьте почту"
-
 #~ msgid ""
 #~ "If an account exists with the email you entered, we have sent instructions "
 #~ "for resetting your password. The link will expire after a limited time."
 #~ msgstr ""
 #~ "Если аккаунт с указанным email существует, мы отправили инструкции по сбросу"
 #~ " пароля. Срок действия ссылки ограничен."
-
-#~ msgid "Back to sign in"
-#~ msgstr "Вернуться ко входу"
-
-#~ msgid "Reset your password"
-#~ msgstr "Сбросьте пароль"
-
-#~ msgid ""
-#~ "Enter your account email and we will send you a link to reset your password."
-#~ msgstr ""
-#~ "Введите email вашего аккаунта, и мы отправим ссылку для сброса пароля."
-
-#~ msgid "Send reset link"
-#~ msgstr "Отправить ссылку"
 
 #~ msgid "Verification failed"
 #~ msgstr "Проверка не пройдена"
@@ -7652,13 +8110,6 @@ msgstr "Назад к назначениям"
 #, python-format
 #~ msgid "Your email, in case you've forgotten: %(username)s"
 #~ msgstr "Ваш адрес электронной почты, если вы его забыли: %(username)s"
-
-#~ msgid ""
-#~ "If you did not request this, you can safely ignore this email — your "
-#~ "password will not be changed."
-#~ msgstr ""
-#~ "Если вы не запрашивали это, просто проигнорируйте письмо — ваш пароль не "
-#~ "будет изменён."
 
 #, python-format
 #~ msgid "Hello %(email)s,"
@@ -7698,30 +8149,6 @@ msgstr "Назад к назначениям"
 #~ "Электронная почта вашего аккаунта ещё не подтверждена. Найдите во входящих "
 #~ "ссылку для подтверждения, отправленную при регистрации, затем вернитесь в "
 #~ "панель управления судьи."
-
-#~ msgid "Email log"
-#~ msgstr "Журнал писем"
-
-#~ msgid "Recipient or subject…"
-#~ msgstr "Получатель или тема…"
-
-#~ msgid "Subject"
-#~ msgstr "Тема"
-
-#~ msgid "Attempts"
-#~ msgstr "Попытки"
-
-#~ msgid "Sent at"
-#~ msgstr "Отправлено"
-
-#~ msgid "Error"
-#~ msgstr "Ошибка"
-
-#~ msgid "Retry"
-#~ msgstr "Повторить"
-
-#~ msgid "No email log entries found."
-#~ msgstr "Записи журнала писем не найдены."
 
 #, python-format
 #~ msgid ""

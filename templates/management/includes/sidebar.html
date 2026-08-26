@@ -161,17 +161,18 @@ Faol holat `request.path` bo'yicha — til prefiksi (/ru/...) bilan ham ishlaydi
       <li class="nav-node">
         <button type="button" data-collapse-toggle="grp-oversight"
                 aria-controls="grp-oversight" class="nav-group-label group"
-                aria-expanded="{% if '/management/reports' in p or '/management/users' in p or '/management/audit' in p or '/management/settings' in p %}true{% else %}false{% endif %}">
+                aria-expanded="{% if '/management/reports' in p or '/management/users' in p or '/management/audit' in p or '/management/emails' in p or '/management/settings' in p %}true{% else %}false{% endif %}">
           {% icon "shield-check" "nav-icon" %}
           <span class="nav-label">{% translate "Oversight" %}</span>
           {% icon "chevron-down" "nav-caret" %}
         </button>
-        <ul id="grp-oversight" class="nav-flyout{% if '/management/reports' in p or '/management/users' in p or '/management/audit' in p or '/management/settings' in p %}{% else %} hidden{% endif %}">
+        <ul id="grp-oversight" class="nav-flyout{% if '/management/reports' in p or '/management/users' in p or '/management/audit' in p or '/management/emails' in p or '/management/settings' in p %}{% else %} hidden{% endif %}">
           <li class="nav-flyout-title" aria-hidden="true">{% translate "Oversight" %}</li>
           <li><a href="{% url 'reports:hub' %}" class="nav-sub {% if '/management/reports/' in p and 'statistics' not in p %}nav-sub-active{% endif %}">{% translate "Reports" %}</a></li>
           <li><a href="{% url 'reports:statistics' %}" class="nav-sub {% if 'statistics' in p %}nav-sub-active{% endif %}">{% translate "Statistics" %}</a></li>
           <li><a href="{% url 'accounts_mgmt:list' %}" class="nav-sub {% if '/management/users' in p %}nav-sub-active{% endif %}">{% translate "Users" %}</a></li>
           <li><a href="{% url 'audit_mgmt:list' %}" class="nav-sub {% if '/management/audit' in p %}nav-sub-active{% endif %}">{% translate "Audit log" %}</a></li>
+          <li><a href="{% url 'notifications_mgmt:emails-list' %}" class="nav-sub {% if '/management/emails' in p %}nav-sub-active{% endif %}">{% translate "Email log" %}</a></li>
           {# Sayt sozlamalari faqat superadministratorda — view ham shu chegarani serverda tekshiradi. #}
           {% if user.is_site_admin %}
             <li><a href="{% url 'content_mgmt:site_settings' %}" class="nav-sub {% if '/management/settings' in p %}nav-sub-active{% endif %}">{% translate "Site settings" %}</a></li>

@@ -26,27 +26,44 @@ Reja va progress: `PLAN.md` (112 vazifa, 13 faza) — vazifa bajarilganda checkb
 - Barcha hisob-kitoblar serverda, `Decimal` bilan; frontenddan kelgan jami/reytingga ishonilmaydi (§10.18-19)
 - PK: UUID. Sanalar: timezone-aware, default `Asia/Tashkent`. Ballar: `DecimalField`
 
-## Identifikator va xabar kanali (TZ dan chetlashish)
+## Identifikator va xabar kanali
 
-- **Foydalanuvchi identifikatori — telefon raqami**, email emas.
-  `USERNAME_FIELD = "phone"`, bazada doim `+998XXXXXXXXX` (13 belgi) —
-  buni `User` dagi `CheckConstraint` kafolatlaydi, `max_length` esa 32
-  (foydalanuvchi probel/defis bilan yozgan xom qiymat formaga sig'ishi kerak).
-- **Yagona normalizatsiya nuqtasi — `apps/common/phone.py`**
-  (`normalize_uz_phone`, `uz_phone_validator`, `format_uz_phone`).
-  Forma, menejer, django-axes hook'i — hammasi aynan shu funksiyani chaqiradi.
-  Boshqa joyda raqamni "qo'lda" tozalash TAQIQLANADI: bitta joy chetlab
-  o'tsa kirish jimgina uzilib qoladi.
-- **Loyihada email YO'Q.** Xat yuborilmaydi, `EmailLog` yo'q, SMTP sozlamasi
-  yo'q. Yagona xabar kanali — `Notification` (`notify_user`, FR-NOT-002).
-  Yangi hodisa qo'shsang, unga `notify_user` chaqiruvi ham qo'sh.
-  Yagona istisno — `SiteSetting.contact_email`: bu tashkilotning ochiq
-  aloqa rekviziti, foydalanuvchi identifikatori emas.
-- Email tasdiqlash va o'z-o'zidan parol tiklash **yo'q**: parolni administrator
-  `/management/users/<pk>/reset-password/` orqali tiklaydi, foydalanuvchi esa
-  `/accounts/password/` da o'zgartiradi.
-- **Chetlashishlar rasmiy qayd:** `docs/tz-chetlashish.md` — TZ ning qaysi
-  bandi o'zgardi, nega va qanday xavf qabul qilindi. Autentifikatsiya,
+- **Foydalanuvchi identifikatori — email manzili** (TZ FR-AUTH-001, §12.1).
+  `USERNAME_FIELD = "email"`, bazada DOIM butunlay kichik harfda — buni
+  `User` dagi `user_email_is_lowercase` CheckConstraint kafolatlaydi.
+  Nega muhim: `ModelBackend` `get_by_natural_key()` orqali AYNIQ moslikni
+  qidiradi, ya'ni aralash registr saqlansa `Foo@x.com` bilan ro'yxatdan
+  o'tgan odam `foo@x.com` yozib kira olmay qolardi.
+- **Yagona normalizatsiya nuqtasi — `apps/common/email.py`**
+  (`normalize_email`). Forma, menejer, django-axes hook'i va Google orqali
+  kirish — hammasi aynan shu funksiyani chaqiradi. Boshqa joyda manzilni
+  "qo'lda" tozalash TAQIQLANADI: bitta joy chetlab o'tsa kirish jimgina
+  uzilib qoladi. Formada `NormalizedEmailField` ishlatiladi.
+  Gmail nuqta/plus alias'lari ATAYLAB birlashtirilmaydi — universitet
+  domenida `a.b@` va `ab@` ikki xil odam.
+- **Har hodisa ikki kanaldan ketadi.** `notify_user()` BITTA chaqiruvda
+  kabinet yozuvini ham, xatni ham yaratadi. Ular alohida funksiya bo'lsa,
+  yangi hodisa yozgan odam ertami-kechmi birini unutadi va buni hech kim
+  sezmaydi. `email=False` — faqat shovqinli hodisalar uchun, har ishlatilishi
+  izoh bilan asoslanadi.
+- **Pochta loyihadan BITTA eshik orqali chiqadi — `apps/notifications/email.py`.**
+  `django.core.mail` ni boshqa joyda import qilish taqiqlanadi va buni
+  regressiya testi qo'riqlaydi. Yuborish har doim fon vazifasi orqali
+  (`send_email_task`), so'rov ichida emas.
+- **`EmailLog` xat MATNINI saqlamaydi** va `body` ustuni umuman yo'q
+  (TZ §21): tasdiqlash va parol tiklash xatlarida tirik token bo'ladi,
+  jurnal esa `/management/emails/` da administratorga ochiq. Jurnalda faqat
+  shablon nomi va maxfiy bo'lmagan kontekst; matn yuborish paytida qayta
+  render qilinadi. Token `CONTEXT_BUILDERS` orqali o'sha payt yasaladi.
+- **Xat qabul qiluvchining tilida** ketadi (`User.language`). "Yuborish
+  paytidagi faol til" noto'g'ri bo'lardi: hodisalarning ko'pini administrator
+  boshlaydi, ya'ni jamoa administratorning tilida xat olardi.
+- Parolni tiklashning IKKI yo'li bor va ikkalasi ham kerak: foydalanuvchi
+  o'zi (`/accounts/password/reset/`, FR-AUTH-003) va administrator
+  (`/management/users/<pk>/reset-password/`) — ikkinchisi pochta qutisi
+  o'lgan yoki xato yozilgan holatda yagona chiqish yo'li. Vaqtinchalik parol
+  ekranda bir marta ko'rsatiladi va HECH QACHON xat bilan yuborilmaydi.
+- **Chetlashishlar rasmiy qayd:** `docs/tz-chetlashish.md`. Autentifikatsiya,
   bildirishnoma yoki aloqa maydonlariga tegadigan har o'zgarishda uni yangila.
 
 ## Xavfsizlik invariantlari (har o'zgarishda tekshir)

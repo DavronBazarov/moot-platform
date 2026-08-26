@@ -4,10 +4,10 @@ Generated from `config/urls.py` and the `urls.py` / `management_urls.py` / `file
 `report_urls.py` files it includes. All prefixes below are mounted at the site root (no shared
 `/en/` or `/api/` prefix — TZ §14.2/§26 explicitly forbids a REST API / SPA).
 
-Access column legend: **Public** = no login required · **Team** = logged-in user with
-`role=team` (the team representative) · **Judge** = `role=judge` · **Admin** = `role=admin` or
-`role=superadmin` (or any Django superuser) · **Token** = no login, a single-use/time-limited
-signed link instead.
+Access column legend: **Public** = no login required · **Logged in** = any authenticated account,
+regardless of role · **Team** = logged-in user with `role=team` (the team representative) ·
+**Judge** = `role=judge` · **Admin** = `role=admin` or `role=superadmin` (or any Django superuser) ·
+**Token** = no login, a single-use/time-limited signed link instead.
 
 Every route in the Admin-access rows below is additionally gated server-side by
 `RoleRequiredMixin`/`role_required` (`apps/common/permissions.py`) — hiding a button in a template
@@ -36,14 +36,41 @@ is never the only protection (TZ §18.2, CLAUDE.md invariant 3).
 
 ## Authentication
 
-| Prefix | App / urls file | Purpose |
-|---|---|---|
-| `/accounts/login/`, `/accounts/logout/` | `apps.accounts.urls` | Session login/logout — the username field is the **phone number** (`+998XXXXXXXXX`) |
-| `/accounts/password/`, `/accounts/password/done/` | `apps.accounts.urls` | Change your own password (the only self-service password route) |
+All routes below live inside `i18n_patterns` under the `accounts/` prefix (`apps.accounts.urls`,
+`app_name="accounts"`) — a mailed link therefore already carries the recipient's own language
+prefix and lands without a redirect.
 
-> There is no email-verification route and no self-service password reset: the platform sends no
-> email at all. A forgotten password is reset by an administrator at
-> `/management/users/<uuid:pk>/reset-password/`. See `docs/tz-chetlashish.md` (FR-AUTH-002, FR-AUTH-003).
+| Prefix | URL name | Access | Purpose |
+|---|---|---|---|
+| `/accounts/login/` | `accounts:login` | Public | Session login — the username field is the **email address** |
+| `/accounts/logout/` | `accounts:logout` | Public | Session logout |
+| `/accounts/password/` | `accounts:password-change` | Logged in | Change your own password |
+| `/accounts/password/done/` | `accounts:password-change-done` | Logged in | Confirmation screen after a change |
+| `/accounts/password/reset/` | `accounts:password-reset` | Public | Self-service reset — request a mailed link (rate-limited, FR-AUTH-003) |
+| `/accounts/password/reset/done/` | `accounts:password-reset-done` | Public | "Check your inbox" confirmation screen |
+| `/accounts/password/reset/<uidb64>/<token>/` | `accounts:password-reset-confirm` | Token | Choose a new password from the mailed link |
+| `/accounts/password/reset/complete/` | `accounts:password-reset-complete` | Public | Reset finished, sign in with the new password |
+| `/accounts/verify/` | `accounts:verify-email-status` | Logged in | "Is my address confirmed" status page, with the resend/change forms |
+| `/accounts/verify/resend/` | `accounts:verify-email-resend` | Logged in | POST — send the confirmation link again (rate-limited) |
+| `/accounts/verify/change/` | `accounts:email-change` | Logged in | POST — move the account to a corrected address; restarts confirmation |
+| `/accounts/verify/<uidb64>/<token>/` | `accounts:verify-email` | Token | The confirmation link from the mail — deliberately open to anonymous visitors |
+| `/accounts/google/start/` | `google_oauth:start` | Public, **POST only** | Begins the Google sign-in redirect. GET would be a login-CSRF vector, so it is a form |
+| `/accounts/google/callback/` | `google_oauth:callback` | Public | Where Google returns. **Outside `i18n_patterns`** — Google matches `redirect_uri` byte for byte |
+
+> An **unconfirmed** account can sign in and use its cabinet; only *submitting* a team or judge
+> application is gated on confirmation (FR-AUTH-002). A forgotten password is normally self-service
+> above; an administrator can also reset one at `/management/users/<uuid:pk>/reset-password/` when a
+> mailbox is unreachable — see `docs/tz-chetlashish.md`.
+>
+> The two `google_oauth:` routes live in their **own namespace**, not in `accounts:`. One
+> `app_name` cannot be mounted twice: the first `include()` in the list wins the whole namespace,
+> and every `accounts:login` reverse would silently break. They also carry no language prefix, for
+> the reason in the table. With `GOOGLE_OAUTH_CLIENT_ID` unset both return **404** and the button
+> is not rendered.
+>
+> ⚠️ The three literal `verify/…` routes are registered **before** the `verify/<uidb64>/<token>/`
+> route in `apps/accounts/urls.py`: a `<str:uidb64>` converter would otherwise swallow `resend` and
+> `change` as if they were a `uidb64` value.
 
 ## Team cabinet (`role=team`)
 
@@ -113,15 +140,19 @@ is never the only protection (TZ §18.2, CLAUDE.md invariant 3).
 | `/management/appeals/...` | `apps.appeals.management_urls` | Appeal review, status decisions, penalties, evidence download |
 | `/management/results/...` | `apps.results.management_urls` | Calculate/advance results workflow, awards |
 | `/management/certificates/...` | `apps.certificates.management_urls` | Certificate generation (single/bulk), revocation, templates |
-| `/management/users/` | `apps.accounts.management_urls` | User list (search by phone/name, filter by role and status) |
-| `/management/users/<uuid:pk>/` | `apps.accounts.management_urls` | User card |
+| `/management/users/` | `apps.accounts.management_urls` | User list (search by email/name, filter by role and status) |
+| `/management/users/<uuid:pk>/` | `apps.accounts.management_urls` | User card, including email-confirmation status |
 | `/management/users/<uuid:pk>/reset-password/` | `apps.accounts.management_urls` | Administrator password reset (POST) — reason required, audited (`user.password_reset`), one-time password shown once, django-axes lockout cleared |
 | `/management/users/<uuid:pk>/toggle-active/` | `apps.accounts.management_urls` | Block / unblock an account (POST, FR-AUTH-005) — reason required, audited (`user.blocked` / `user.unblocked`) |
-
-> Both write routes refuse (403) when the actor targets themselves, and an ordinary `admin` may not
-> touch an `admin`/`superadmin`/superuser account — only a `superadmin` may. Enforced server-side.
+| `/management/users/<uuid:pk>/verify-email/` | `apps.accounts.management_urls` | Mark an address confirmed by hand (POST, FR-AUTH-002) — reason required, audited (`user.email_verified`), one-way only (no "unconfirm") |
+| `/management/emails/` | `apps.notifications.management_urls` | Outgoing-mail log (`EmailLog`) — filter by status/template, 24h queued/sent/failed summary |
+| `/management/emails/<uuid:pk>/retry/` | `apps.notifications.management_urls` | Re-queue a `failed` email (POST) — no-op with a message for any other status |
 | `/management/audit/...` | `apps.audit.management_urls` | Read-only audit log viewer |
 | `/management/reports/...` | `apps.common.report_urls` | Reports hub, XLSX downloads, cross-season statistics |
+
+> Both `/management/users/...` write routes above refuse (403) when the actor targets themselves,
+> and an ordinary `admin` may not touch an `admin`/`superadmin`/superuser account (this includes
+> `verify-email/`) — only a `superadmin` may. Enforced server-side.
 
 ## Notifications (any authenticated user)
 

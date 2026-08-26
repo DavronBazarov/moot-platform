@@ -10,7 +10,7 @@ pytest-django's `urls` marker, pointing at this module itself.
 import pytest
 from django.core.cache import cache
 from django.urls import reverse
-from django.utils import translation
+from django.utils import timezone, translation
 
 from apps.accounts.models import Roles, User
 from apps.common.tests.helpers import EMAIL_DOMAIN
@@ -45,7 +45,14 @@ def season():
 
 @pytest.fixture
 def rep_user() -> User:
-    return User.objects.create_user(email=REP_EMAIL, password=PASSWORD, role=Roles.TEAM)
+    # Manzil TASDIQLANGAN: tasdiqlanmagan hisob ariza topshira olmaydi
+    # (FR-AUTH-002, `apps.accounts.services.require_verified_email`).
+    return User.objects.create_user(
+        email=REP_EMAIL,
+        password=PASSWORD,
+        role=Roles.TEAM,
+        email_verified_at=timezone.now(),
+    )
 
 
 @pytest.fixture

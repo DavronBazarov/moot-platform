@@ -20,7 +20,9 @@ from django.views import View
 from django.views.generic import FormView, TemplateView
 
 from apps.accounts.models import Roles
+from apps.accounts.services import send_verification_email
 from apps.common.badges import badge
+from apps.common.permissions import EmailVerifiedRequiredMixin
 from apps.competitions.selectors import get_current_season
 from apps.judges import services
 from apps.judges.forms import (
@@ -81,9 +83,8 @@ class JudgeSignupView(FormView):
     def form_valid(self, form: JudgeSignupForm) -> HttpResponse:
         user = form.save()
         JudgeProfile.objects.create(user=user)
-        # No verification step (FR-AUTH-002 dropped, docs/tz-chetlashish.md):
-        # the judge lands in the cabinet immediately and the application is
-        # moderated by hand afterwards.
+        # The judge lands in the cabinet immediately; only SUBMITTING the
+        # application waits for the address to be confirmed (FR-AUTH-002).
         # `backend=` is required: AUTHENTICATION_BACKENDS holds two backends
         # (axes + ModelBackend) and `login()` cannot pick one on its own.
         login(self.request, user, backend="django.contrib.auth.backends.ModelBackend")
@@ -94,7 +95,14 @@ class JudgeSignupView(FormView):
             url=reverse("judges:dashboard"),
             notification_type=ACCOUNT,
         )
-        messages.success(self.request, _("Your account has been created."))
+        # Never raises — a dead relay must not turn a successful sign-up into
+        # a 500; the cabinet has a "send it again" button either way.
+        send_verification_email(user, request=self.request)
+        messages.success(
+            self.request,
+            _("Your account has been created. We sent a confirmation link to %(email)s.")
+            % {"email": user.email},
+        )
         return redirect("judges:dashboard")
 
     def form_invalid(self, form: JudgeSignupForm) -> HttpResponse:
@@ -420,7 +428,7 @@ def _service_error_messages(exc: Exception) -> list[str]:
     return [str(exc)]
 
 
-class SubmitView(JudgeRequiredMixin, View):
+class SubmitView(JudgeRequiredMixin, EmailVerifiedRequiredMixin, View):
     """`POST /judge/submit/` — calls `services.submit_application`, never sets
     status itself.
     """

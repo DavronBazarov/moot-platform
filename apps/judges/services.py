@@ -6,6 +6,7 @@ from django.utils.text import format_lazy
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
 
+from apps.accounts.services import require_verified_email
 from apps.audit.services import log_action
 from apps.judges.models import ConflictDeclaration, JudgeProfile, JudgeStatus
 from apps.notifications.services import notify_user
@@ -84,6 +85,9 @@ def submit_application(profile: JudgeProfile, actor, request=None) -> JudgeProfi
         raise InvalidTransition(
             _("Cannot submit from status %(status)s") % {"status": profile.status}
         )
+    # FR-AUTH-002 — `apps.teams.services.submit_team` dagi kabi: biriktirish,
+    # jadval va baholash muddati haqidagi xabarlar aynan shu manzilga ketadi.
+    require_verified_email(profile.user)
     if not profile.documents.exists():
         raise ValidationError(_("At least one supporting document is required."))
     profile.submitted_at = timezone.now()

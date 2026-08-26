@@ -17,7 +17,7 @@ reports, a full audit log, and season archiving.
 | Background jobs | Celery + Redis (worker + beat) |
 | File security | ClamAV (antivirus scan), private (non-web-served) storage for all submitted documents |
 | PDF / reports | WeasyPrint (certificates), openpyxl (XLSX exports), qrcode |
-| Auth hardening | django-axes (login rate limiting / lockout), phone-number login (`+998XXXXXXXXX`) |
+| Auth hardening | django-axes (login rate limiting / lockout), email login with confirmation and self-service password reset |
 | Dev/prod runtime | Docker Compose, Gunicorn, Nginx, Whitenoise |
 
 Architecture is a modular Django monolith (16 apps under `apps/`) with a strict
@@ -39,12 +39,13 @@ of (or in addition to) `createsuperuser` — it idempotently creates a demo seas
 deadlines and one admin user:
 
 ```bash
-docker compose run --rm web python manage.py seed_demo --admin-phone +998900000001 --admin-password <password>
+docker compose run --rm web python manage.py seed_demo --admin-email admin@moot.uz --admin-password <password>
 ```
 
 The app is then available at **http://localhost:8350** (or `http://192.168.100.250:8350` on the
-LAN). Users sign in with an Uzbek **phone number** (`+998XXXXXXXXX`), not an email address — the
-platform sends no email at all, see [`docs/tz-chetlashish.md`](docs/tz-chetlashish.md).
+LAN). Users sign in with an **email address**, confirm it through a link, and reset a forgotten
+password by mail. In development every message is caught by the `mailpit` container and readable at
+**http://127.0.0.1:8025** — nothing leaves the machine.
 
 Useful `make` targets (see `Makefile`):
 
@@ -78,8 +79,8 @@ Detailed guides live under [`docs/`](docs/):
 - [`docs/business-formulas.md`](docs/business-formulas.md) — penalty, scoring, 30/70, tie-break formulas with worked examples
 - [`docs/acceptance-checklist.md`](docs/acceptance-checklist.md) — the 25 TZ §25 acceptance criteria and how to verify each
 - [`docs/tz-chetlashish.md`](docs/tz-chetlashish.md) — **o'zbekcha**: the formal record of every deviation from
-  the technical specification (phone login instead of email, no outgoing mail, admin-driven password
-  reset); read it before touching authentication, notifications or contact fields
+  the technical specification (today: Google Sign-In, which the spec does not mention, and the
+  email-normalisation rules); read it before touching authentication, notifications or contact fields
 
 Project rules: see `CLAUDE.md`. Implementation roadmap: see `PLAN.md`. Requirements source: the
 technical specification (TZ), `international_digital_law_moot_texnik_topshiriq (1).md`.

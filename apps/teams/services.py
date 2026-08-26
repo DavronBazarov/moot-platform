@@ -12,6 +12,7 @@ from django.db.models.functions import Lower
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
+from apps.accounts.services import require_verified_email
 from apps.audit.services import log_action
 from apps.common.email import normalize_email
 from apps.notifications.services import notify_user
@@ -144,6 +145,11 @@ def submit_team(team: Team, actor, request=None) -> Team:
     ensure_not_archived(team.season)
     if team.status not in (TeamStatus.DRAFT, TeamStatus.NEEDS_CORRECTION):
         raise InvalidTransition(_("Cannot submit from status %(status)s") % {"status": team.status})
+    # FR-AUTH-002. Tekshiruv AYNAN shu yerda, view'da emas: butun tanlov
+    # davomida tashkilotchi vakil bilan faqat shu manzil orqali bog'lanadi
+    # (tuzatishga qaytarish, natijalar, raund jadvali), ya'ni tasdiqlanmagan
+    # manzil bilan qabul qilingan ariza — yetib bormaydigan yozishmalar.
+    require_verified_email(team.representative_user)
     validate_team_composition(team)
     validate_student_uniqueness(team)
     validate_university_limit(team)

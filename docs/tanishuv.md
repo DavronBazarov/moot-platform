@@ -218,36 +218,39 @@ bir necha daqiqa.
 (ofis tarmog'idan tashqarida bo'lsangiz avval SSH tunnel oching:
 `ssh -p 62250 -N -L 8350:127.0.0.1:8350 dev1@195.158.6.58`)
 
-**Kirish telefon raqami bilan.** Tizimda email yo'q — foydalanuvchi
-identifikatori **telefon raqami** (`/accounts/login/` dagi maydon shuni
-so'raydi). Raqamni xohlagan ko'rinishda yozsangiz bo'ladi — `90 123 45 67`,
-`+998 90 123-45-67`, `998901234567` — hammasi bir xil hisobga olib boradi.
-Sababi va TZ dan chetlashish qaydi: `docs/tz-chetlashish.md`.
+**Kirish email manzili bilan.** Foydalanuvchi identifikatori — **email
+manzili** (`/accounts/login/` dagi maydon shuni so'raydi). Katta yoki kichik
+harfda yozishingiz farqi yo'q — `Rep0001@Demo.Moot.Invalid` va
+`rep0001@demo.moot.invalid` bitta hisobga olib boradi, chunki manzil bazada
+doim kichik harfda saqlanadi. Sababi va TZ dan chetlashish qaydi:
+`docs/tz-chetlashish.md`.
 
-**Hisoblar.** Kirish **telefon raqami** bilan — email yo'q. Raqamni xohlagan
-ko'rinishda yozsangiz bo'ladi: `+998901230001`, `90 123 00 01`, `901230001` —
-hammasi bir xil ishlaydi.
+**Hisoblar.** Kirish **email manzili** bilan. Manzilni katta-kichik harfda
+aralashtirib yozsangiz ham bir xil ishlaydi — normalizatsiya
+`apps/common/email.py` da bitta joyda bajariladi.
 
 Quyidagi jadvaldagi **yorliq** (`rep8`, `judge1`, `admin` …) — bu hujjatning
 o'z qisqartmasi, tizimga kiritiladigan qiymat emas. Kirish uchun o'ng
-ustundagi telefon raqami teriladi.
+ustundagi email manzili teriladi.
 
-| Rol | Yorliq | Telefon (kirish) | Parol | Nima uchun foydali |
+| Rol | Yorliq | Email (kirish) | Parol | Nima uchun foydali |
 |---|---|---|---|---|
-| Jamoa | `rep8` | `+998 90 123 00 08` | `MootDemo2026!` | `draft` holat — hamma narsa tahrirlanadi |
-| Jamoa | `rep3` | `+998 90 123 00 03` | `MootDemo2026!` | kechikish jarimasi 3 ball ko'rinadi |
-| Jamoa | `rep1` | `+998 90 123 00 01` | `MootDemo2026!` | to'liq yo'l: memorandum + natija + jarima |
-| Hakam | `judge1` | `+998 93 123 00 01` | `MootDemo2026!` | tasdiqlangan manfaatlar to'qnashuvi bor |
-| Hakam | `judge4` | `+998 93 123 00 04` | `MootDemo2026!` | tahrirlanadigan baholash varaqasi bor |
-| Administrator | `admin` | `+998 90 000 00 01` | `MootAdmin2026!` | butun boshqaruv paneli |
-| Superadministrator | `superadmin` | `+998 90 000 00 02` | `MootAdmin2026!` | qo'shimcha: sayt sozlamalari |
+| Jamoa | `rep8` | `rep0008@demo.moot.invalid` | `MootDemo2026!` | `draft` holat — hamma narsa tahrirlanadi |
+| Jamoa | `rep3` | `rep0003@demo.moot.invalid` | `MootDemo2026!` | kechikish jarimasi 3 ball ko'rinadi |
+| Jamoa | `rep1` | `rep0001@demo.moot.invalid` | `MootDemo2026!` | to'liq yo'l: memorandum + natija + jarima |
+| Hakam | `judge1` | `judge0001@demo.moot.invalid` | `MootDemo2026!` | tasdiqlangan manfaatlar to'qnashuvi bor |
+| Hakam | `judge4` | `judge0004@demo.moot.invalid` | `MootDemo2026!` | tahrirlanadigan baholash varaqasi bor |
+| Administrator | `admin` | `admin@moot.uz` | `MootAdmin2026!` | butun boshqaruv paneli |
+| Superadministrator | `superadmin` | `superadmin@moot.uz` | `MootAdmin2026!` | qo'shimcha: sayt sozlamalari |
 
-> **Raqamlarni qayerdan olasiz.** Demo raqamlar `seed_demo` tomonidan bir
-> naqsh bo'yicha beriladi. Aniq ro'yxatni administrator sifatida
-> **`/management/users/`** sahifasida ko'rasiz — u yerda rol bo'yicha
-> filtrlab, ism bo'yicha qidirasiz. **Namoyishdan oldin bu jadvalni
-> to'ldirib qo'ying** va raqamlarni yorliqqa saqlang; sahna ustida qidirib
-> o'tirmang.
+> **Manzillarni qayerdan olasiz.** Demo manzillar `<rol><tartib-raqami>@demo.moot.invalid`
+> naqshi bilan `seed_showcase` tomonidan beriladi (`admin`/`superadmin` esa
+> `seed_demo`dan, `@moot.uz` da) — bu domen RFC 2606 bo'yicha band qilingan va
+> hech qachon hal bo'lmaydi, ya'ni demo hisobga haqiqiy xat hech qachon
+> ketmaydi. Aniq ro'yxatni administrator sifatida **`/management/users/`**
+> sahifasida ko'rasiz — u yerda rol bo'yicha filtrlab, ism bo'yicha
+> qidirasiz. **Namoyishdan oldin bu jadvalni to'ldirib qo'ying** va
+> manzillarni yorliqqa saqlang; sahna ustida qidirib o'tirmang.
 
 **To'rtta ogohlantirish — boshlashdan oldin o'qing:**
 
@@ -257,10 +260,13 @@ ustundagi telefon raqami teriladi.
 2. **5 marta noto'g'ri parol → 15 daqiqa blok.** Parolni ehtiyot bo'lib kiriting.
 3. **Taymer operator havolalari 2026-08-14 da muddati tugagan.** 6-bosqichda
    yangisini o'zingiz olasiz.
-4. **"Parolni unutdim" havolasi yo'q.** Platforma xat yubormaydi, shuning uchun
-   parolni foydalanuvchi o'zi tiklay olmaydi — buni administrator
-   `/management/users/<id>/reset-password/` orqali qiladi. Demo hisoblarning
-   paroli yuqorida yozilgan, uni yo'qotmang.
+4. **"Parolni unutdim" endi ishlaydi, lekin demo hisoblar uchun ishlatmang.**
+   `/accounts/password/reset/` xat yuboradi (dev muhitida — mailpit'ga,
+   `http://127.0.0.1:8025`), ammo demo manzillar `.invalid` domenida — u yerga
+   hech qachon xat yetib bormaydi. Demo hisoblarning paroli yuqorida yozilgan,
+   uni yo'qotmang. Haqiqiy hisob uchun bu yo'l ishlaydi; pochta qutisi o'lgan
+   yoki xato yozilgan bo'lsa, zaxira yo'l — administrator
+   `/management/users/<id>/reset-password/` orqali.
 
 ---
 
@@ -268,27 +274,30 @@ ustundagi telefon raqami teriladi.
 
 **Kim:** hech kim (chiqib turing) · **Manzil:** `/register/team/`
 
-Yangi jamoa vakili sifatida hisob oching: **telefon raqami, ism, familiya,
-parol.** Raqamni odatdagidek yozing — `90 123 45 67` bo'lsa ham bo'ladi.
+Yangi jamoa vakili sifatida hisob oching: **email manzili, ism, familiya,
+parol.**
 
-**Nima bo'ladi:** hech qanday tasdiqlash havolasi, hech qanday xat, hech
-qanday kutish yo'q — **darhol kabinetga tushasiz** va `/notifications/` da
-sizni xush kelibsiz bildirishnomasi kutib turadi.
+**Nima bo'ladi:** hech qanday kutish yo'q — **darhol kabinetga tushasiz** va
+`/notifications/` da sizni xush kelibsiz bildirishnomasi kutib turadi. Fonda
+esa tasdiqlash havolasi bilan xat navbatga qo'yiladi (dev muhitida u
+tashqariga chiqmaydi — mailpit ushlab qoladi, `http://127.0.0.1:8025`).
 
-**Nega shunday:** platformadan tashqariga umuman xabar ketmaydi. Ishonch email
-tasdiqlashdan emas, **qo'lda moderatsiyadan** keladi: hisob ochish — hali
-ishtirok etish emas, ariza baribir administrator ko'rigidan o'tadi va talabalik
-hujjati talab qilinadi.
+**Nega shunday:** hisob darhol ochilishi va ariza topshirish — ikki xil
+narsa. Manzilni tasdiqlamasdan ham kabinetga kirib, arizani to'ldirish
+mumkin — faqat **topshirish** (`/team/submit/`) tasdiqlangan manzil talab
+qiladi (FR-AUTH-002). Ishonch shunda ham email tasdiqlashning o'zidan emas,
+**qo'lda moderatsiyadan** keladi: ariza baribir administrator ko'rigidan
+o'tadi va talabalik hujjati talab qilinadi.
 
-**Sinab ko'ring:** o'sha raqamni boshqacha ko'rinishda yozib (masalan
-probelsiz) yana bir hisob ochishga urinib ko'ring — *"bu telefon raqami bilan
-hisob allaqachon mavjud"* xatosi chiqadi. Yozilish shakli qoidani chetlab
-o'tishga imkon bermaydi: bitta raqamga bitta hisob.
+**Sinab ko'ring:** o'sha manzilni boshqa registrda yozib (masalan katta
+harflar bilan) yana bir hisob ochishga urinib ko'ring — *"bu email manzili
+bilan hisob allaqachon mavjud"* xatosi chiqadi. Registr qoidani chetlab
+o'tishga imkon bermaydi: bitta manzilga bitta hisob.
 
-> ⚠️ Faqat O'zbekiston raqamlari (`+998`) qabul qilinadi. Chet ellik
-> ishtirokchiga hisobni administrator ochib beradi — bu bilib turib qabul
-> qilingan cheklov, `docs/tz-chetlashish.md` §10 da qayd etilgan. Savol
-> berilsa ayting, yashirmang.
+> Mailpit'da xatni oching va tasdiqlash havolasini bosing — manzil
+> **tasdiqlangan** deb belgilanadi. `/management/emails/` da esa administrator
+> shu xatning yuborilganini (holati: `queued` → `sent`) kuzatib boradi.
+> Batafsil ketma-ketlik: `docs/rollar-boyicha-sinov.md`.
 
 > Bu sinov hisobi demo ma'lumotda qolib ketadi. Namoyishdan keyin uni
 > `/management/users/` ro'yxatidan toping va **bloklab** qo'ying (sabab:
@@ -446,8 +455,10 @@ Bu yerda tashkilotchi nomi, rasmiy email, manzil va ijtimoiy tarmoq havolalari
 turadi — uch tilda.
 
 > Bu yerdagi email — **tashkilotning ochiq rekviziti**, saytda ko'rsatiladigan
-> aloqa manzili. Foydalanuvchi identifikatori emas va unga platforma xat
-> yubormaydi: bu — loyihada qolgan yagona email maydoni.
+> aloqa manzili (`SiteSetting.contact_email`). Bu foydalanuvchi identifikatori
+> emas — u har bir hisobning o'z `email` maydonida, bu yerdan mustaqil turadi.
+> Platforma bu manzilga ham, boshqa hech qaysi manzilga ham xat yubormaydi —
+> bu faqat **ko'rsatiladigan** rekvizit, kirish yoki xabar kanali emas.
 
 **Sinab ko'ring:** emailni o'zgartiring va saqlang, keyin `/contact/` va
 istalgan sahifaning altbilimiga qarang — darhol yangilangan bo'ladi.
@@ -468,13 +479,14 @@ istalgan sahifaning altbilimiga qarang — darhol yangilangan bo'ladi.
 > chalkashtiradigan joylarga izoh.
 >
 > **Manzillar va HTTP javoblari 2026-08-20 kuni jonli tizimda
-> (`http://localhost:8350`) tekshirilgan.** Istisno: kirish telefon raqamiga
-> o'tgandan keyin qo'shilgan qatorlar (**X7a**, **X13**, **X13a**) — ular
-> namoyishdan oldin qayta tekshirilishi kerak.
+> (`http://localhost:8350`) tekshirilgan.** Istisno: telefondan email kirishga
+> o'tgandan keyin qayta yozilgan qatorlar (**X4**, **X5**, **X7**, **X7a**,
+> **X10**, **X13**, **X13b**) — ular namoyishdan oldin qayta tekshirilishi
+> kerak.
 >
-> Kirish **telefon raqami** bilan. Jamoa va hakam paroli — `MootDemo2026!`,
+> Kirish **email manzili** bilan. Jamoa va hakam paroli — `MootDemo2026!`,
 > administrator va superadministrator paroli — `MootAdmin2026!`
-> bilan (raqamlar Tayyorgarlik bo'limidagi jadvalda). Kabinet manzillariga
+> bilan (manzillar Tayyorgarlik bo'limidagi jadvalda). Kabinet manzillariga
 > menyudan havola yo'q — ularni **qo'lda terasiz** yoki oldindan yorliqqa
 > qo'yasiz (3.2-bo'limga qarang).
 
@@ -521,8 +533,9 @@ istalgan sahifaning altbilimiga qarang — darhol yangilangan bo'ladi.
 1. **`/admin/` ni ochmang** — demo `DEBUG=True` rejimida ishlaydi va 404 sahifasi butun URL xaritasini oshkor qiladi. O'rniga `/django-admin/` (X5).
 2. **Muddatni uzaytirish formasini yubormang** (M6) — 4 ta jamoaga bildirishnoma ketadi.
 3. **Qayta biriktirishda faqat `judge1` ni tanlang** (N3) — boshqasi tanlansa amal haqiqatan bajariladi.
-4. **Bloklash sinovini faqat soxta telefon raqami bilan** qiling (X7) — mavjud
-   hisobning raqamini ishlatsangiz demoni o'zingiz 15 daqiqaga to'xtatasiz.
+4. **Bloklash sinovini faqat mavjud bo'lmagan email bilan** qiling (X7) —
+   haqiqiy hisobning manzilini ishlatsangiz demoni o'zingiz 15 daqiqaga
+   to'xtatasiz.
 5. **`/certificates/verify/` ga ketma-ket ko'p so'rov yubormang** — o'zingizni 10 daqiqaga bloklaysiz (X12).
 6. **403 sahifalari bezaksiz** ("403 Forbidden", 135 bayt) — bu nosozlik emas, serverning rad javobi. Oldindan aytib qo'ying.
 
@@ -619,19 +632,19 @@ istalgan sahifaning altbilimiga qarang — darhol yangilangan bo'ladi.
 | **X1** | Ma'lumot qayerda yotadi, chet elga chiqadimi? | Hammasi shu serverning o'zida; sahifa ochilganda brauzer birorta tashqi manzilga so'rov yubormaydi, hatto shriftlar ham saytning o'zidan yuklanadi | loginsiz | `/` → F12 → **Network** → sahifani yangilang | Ro'yxatdagi barcha so'rovlar faqat `localhost:8350`: `/static/css/app.css`, `/static/js/vendor/…`, lokal `.woff2` shriftlar |
 | **X2** | Talabaning guvohnomasini kim ocha oladi? | Har bir fayl ruxsat tekshiruvidan o'tib beriladi — boshqa jamoa vakili ham, hakam ham 403 oladi | `rep3`, keyin `judge1` | `/files/members/ec38344d-…/student/` (o'ziniki) va `/files/members/0832b982-…/student/` (begona) | O'zinikida fayl tushadi (`student-document-Xolmatova.pdf`), begonasida — **"403 Forbidden"**; hakamda **ikkalasi ham 403** |
 | **X3** | Rollar orasida haqiqiy chegara bormi, tugma yashirilganmi? | Chegara **serverda** — har sahifa kirishda rolni o'zi tekshiradi, tugma yashirish himoya hisoblanmaydi | `rep3` | `/judge/assignments/` · `/management/audit/` · `/management/` | Uchalasida ham bezaksiz **"403 Forbidden"** (135 baytlik server javobi) |
-| **X4** | Administratorning ustida kim bor? | Administrator musobaqani boshqaradi, lekin universitetning rasmiy rekvizitlariga qo'l tekiza olmaydi — buni faqat superadministrator ochadi | `admin`, keyin `superadmin` | `/management/settings/` (ikkalasi bilan) | `admin` → **403**; `superadmin` → **"Sayt sozlamalari"**: contact_email/phone, telegram/facebook/instagram/youtube, organizer_name va address — uch tilda |
-| **X5** | Django'ning o'z admin paneli ochiq qolmaganmi? | Panel odatiy manzilda emas va unga hozir **hech kim** — administrator ham, superadministrator ham — kira olmaydi | `admin` | **`/django-admin/`** | *"You are authenticated as +998…, but are not authorized to access this page."* (Django foydalanuvchini telefon raqami bilan ko'rsatadi — identifikator shu) ⚠️ **`/admin/` ni ochmang** |
+| **X4** | Administratorning ustida kim bor? | Administrator musobaqani boshqaradi, lekin universitetning rasmiy rekvizitlariga qo'l tekiza olmaydi — buni faqat superadministrator ochadi | `admin`, keyin `superadmin` | `/management/settings/` (ikkalasi bilan) | `admin` → **403**; `superadmin` → **"Sayt sozlamalari"**: contact_email, telegram/facebook/instagram/youtube, organizer_name va address — uch tilda |
+| **X5** | Django'ning o'z admin paneli ochiq qolmaganmi? | Panel odatiy manzilda emas va unga hozir **hech kim** — administrator ham, superadministrator ham — kira olmaydi | `admin` | **`/django-admin/`** | *"You are authenticated as admin@moot.uz, but are not authorized to access this page."* (Django foydalanuvchini email manzili bilan ko'rsatadi — identifikator shu) ⚠️ **`/admin/` ni ochmang** |
 | **X6** | Parol siyosati qanday, 2FA bormi? | Parol kamida 10 belgi va tizim keng tarqalgan parollarni rad etadi; **ikki bosqichli tasdiqlash hozircha yo'q** | loginsiz | `/register/team/` (parol sifatida `abc123`) | **"This password is too short. It must contain at least 10 characters."** + **"This password is too common."** (⚠️ inglizcha) |
-| **X7** | Parolni ketma-ket terib topib bo'ladimi? | Yo'q — 5 ta noto'g'ri urinishdan keyin kirish 15 daqiqaga bloklanadi | loginsiz, **soxta telefon** bilan | `/accounts/login/` (`+998900000099` — mavjud bo'lmagan raqam) | **"Account locked: too many login attempts. Please try again later."** (HTTP 429) |
-| **X7a** | Raqamni boshqacha yozib cheklovni chetlab o'tsa bo'ladimi? | Yo'q — urinishlar raqamning **yozilish shakli bo'yicha emas, raqamning o'zi bo'yicha** hisoblanadi | loginsiz, **soxta telefon** bilan | `/accounts/login/`: `+998900000099`, keyin `900000099`, keyin `998 90 000 00 99` — aralashtirib 5 marta | Beshinchi urinishdan keyin **bir xil blok**: shakl o'zgargani hisobni yangilamaydi |
+| **X7** | Parolni ketma-ket terib topib bo'ladimi? | Yo'q — 5 ta noto'g'ri urinishdan keyin kirish 15 daqiqaga bloklanadi | loginsiz, **mavjud bo'lmagan email** bilan | `/accounts/login/` (`nonexistent@demo.moot.invalid` — mavjud bo'lmagan manzil) | **"Account locked: too many login attempts. Please try again later."** (HTTP 429) |
+| **X7a** | Manzilni boshqa registrda yozib cheklovni chetlab o'tsa bo'ladimi? | Yo'q — urinishlar manzilning **yozilish registri bo'yicha emas, normallashtirilgan (kichik harf) shakli bo'yicha** hisoblanadi (`apps/accounts/auth_hooks.py`) | loginsiz, **mavjud bo'lmagan email** bilan | `/accounts/login/`: `nonexistent@demo.moot.invalid`, keyin `Nonexistent@Demo.Moot.Invalid`, keyin `NONEXISTENT@DEMO.MOOT.INVALID` — aralashtirib 5 marta | Beshinchi urinishdan keyin **bir xil blok**: registr o'zgargani hisobni yangilamaydi |
 | **X8** | Jurnal yuritiladimi? Uni o'zgartirib bo'ladimi? | Har muhim amal auditga tushadi (hozir 1200 dan ortiq yozuv) va bu jurnalda tahrirlash ham, o'chirish ham **umuman ko'zda tutilmagan** | `admin` | `/management/audit/` → `/management/audit/c0880231-…/` | Ustunlar: Amal · Bajaruvchi · Obyekt · Vaqt · Sabab; yozuvda **Oldin/Keyin** JSON + sabab + bajaruvchi; sahifada **Tahrirlash/O'chirish tugmasi yo'q** |
 | **X9** | Jurnalda IP bormi? | IP va brauzer yoziladi — lekin demo yozuvlari skript orqali yaratilgani uchun eski qatorlarda bo'sh; jonli bajarilgan amalda ikkalasi ham ko'rinadi | `admin` | `/management/audit/020d8010-a050-4d87-bdbb-d02d089a21bf/` (yoki eng yangi yozuv) | `rounds.operator_token_issued` · **IP manzil `172.22.0.1`** · **User agent** |
-| **X10** | Audit **hamma narsani** yozadimi? | Musobaqa jarayoni to'liq yoziladi; sayt kontentidan sahifalar, savol-javob va sozlamalar yoziladi, **yangilik/hujjat/media tahriri esa hozircha yo'q** | `admin` | `/management/audit/` → "Obyekt turi" filtri; `?action=content.settings.update` | Filtrda 16 obyekt turi (Team, Memorandum, Penalty, Certificate…) — **NewsPost, FAQ, Document yo'q**; sozlama yozuvida `Oldin {"contact_phone": ""}` → `Keyin {…}` |
+| **X10** | Audit **hamma narsani** yozadimi? | Musobaqa jarayoni to'liq yoziladi; sayt kontentidan sahifalar, savol-javob va sozlamalar yoziladi, **yangilik/hujjat/media tahriri esa hozircha yo'q** | `admin` | `/management/audit/` → "Obyekt turi" filtri; `?action=content.settings.update` | Filtrda 16 obyekt turi (Team, Memorandum, Penalty, Certificate…) — **NewsPost, FAQ, Document yo'q**; sozlama yozuvida `Oldin {"contact_email": ""}` → `Keyin {…}` |
 | **X11** | Shaxsiy ma'lumotga rozilik olinadimi? "Meni o'chiring" desa? | Ariza formasida majburiy rozilik belgisi bor; mavsum arxivlanganda ma'lumot **o'chirilmaydi — faqat "faqat o'qish" holatiga o'tadi** | `rep8` | `/team/edit/` | Belgilangan katakcha: *"Jamoa va uning a'zolari ushbu tanlov maqsadida shaxsiy ma'lumotlarini qayta ishlashga rozilik berishini tasdiqlayman."* |
 | **X12** | Robot bilan minglab so'rov yuborsa? | Cheklov bor (sertifikat tekshirish — 10 daqiqada 60 so'rov), **lekin ruscha/inglizcha manzil orqali chetlab o'tiladi** — bu bizga ma'lum, tuzatish ro'yxatida | loginsiz | `/certificates/verify/?code=…` | 61-so'rovdan boshlab: **"So'rovlar juda ko'p. Iltimos, keyinroq qayta urinib ko'ring."** (429). ⚠️ **Namoyishda sinamang** |
-| **X13** | Foydalanuvchi parolini unutsa nima bo'ladi? | Platforma xat yubormaydi, shuning uchun o'zi tiklay olmaydi — **administrator tiklaydi**, sabab ko'rsatib; parol bir marta ekranda chiqadi va hech qayerga (auditga ham, logga ham) saqlanmaydi | `admin` | `/management/users/` → foydalanuvchi → **Parolni tiklash** | Ro'yxat ustunlari: Ism · Telefon · Rol · Holat. Tiklash formasida **Sabab majburiy**; natija sahifasida vaqtinchalik parol **bir marta** (sahifa yangilansa yo'qoladi); auditda `user.password_reset` — sabab bor, parol yo'q. ⚠️ **Demo hisoblarning parolini tiklamang** — jadvaldagi parol ishlamay qoladi va barcha sessiyalari uziladi |
+| **X13** | Foydalanuvchi parolini unutsa nima bo'ladi? | Endi **o'zi tiklaydi** — `/accounts/password/reset/` xat yuboradi; demo manzillar `.invalid` domenida bo'lgani uchun bu yerda ko'rsatib bo'lmaydi. Pochta qutisi o'lgan yoki xato yozilgan holat uchun **administrator ham tiklay oladi**, sabab ko'rsatib; parol bir marta ekranda chiqadi va hech qayerga (auditga ham, logga ham) saqlanmaydi | `admin` | `/management/users/` → foydalanuvchi → **Parolni tiklash** | Ro'yxat ustunlari: Ism · Email · Rol · Holat. Tiklash formasida **Sabab majburiy**; natija sahifasida vaqtinchalik parol **bir marta** (sahifa yangilansa yo'qoladi); auditda `user.password_reset` — sabab bor, parol yo'q. ⚠️ **Demo hisoblarning parolini tiklamang** — jadvaldagi parol ishlamay qoladi va barcha sessiyalari uziladi |
 | **X13a** | Oddiy administrator superadministratorni "egallab" ololmaydimi? | Yo'q — administrator boshqa administrator yoki superadministratorning parolini tiklay ham, bloklay ham olmaydi; buni faqat superadministrator qiladi. O'z hisobiga ham ta'sir qila olmaydi. Tekshiruv **serverda**, tugmani yashirish bilan emas | `admin` | `/management/users/<superadmin id>/` | Kartochkada tugmalar ko'rinmaydi; formani qo'lda yuborishga urinilsa **403** |
-| **X13b** | Soxta raqam bilan ochilgan hisobni nima qilamiz? | Hisob **bloklanadi** — o'chirilmaydi: kirish yopiladi, ma'lumot va tarix qoladi. Sabab majburiy, amal auditda `user.blocked` bo'lib turadi, foydalanuvchiga bildirishnoma ketadi | `admin` | `/management/users/` → foydalanuvchi → **Bloklash** | Sababsiz yuborilsa: **"A reason is required."**; blokdan chiqarilganda kirish urinishlari hisobi ham tozalanadi |
+| **X13b** | Soxta email bilan ochilgan hisobni nima qilamiz? | Hisob **bloklanadi** — o'chirilmaydi: kirish yopiladi, ma'lumot va tarix qoladi. Sabab majburiy, amal auditda `user.blocked` bo'lib turadi, foydalanuvchiga bildirishnoma ketadi | `admin` | `/management/users/` → foydalanuvchi → **Bloklash** | Sababsiz yuborilsa: **"A reason is required."**; blokdan chiqarilganda kirish urinishlari hisobi ham tozalanadi |
 
 ---
 
@@ -701,7 +714,7 @@ Teng ball holati · diskvalifikatsiya qilingan jamoa · anonimlik bo'yicha belgi
 
 ### Hech qachon aytilmaydigan jumlalar
 
-❌ "Hujjat **matnini** ham tizim tekshiradi" (faqat fayl xossalari) · ❌ "Hakam bayroq qo'ysa memorandum avtomatik belgilanadi" · ❌ "Yashirilgan konfliktni tizim topadi" · ❌ "Qayta biriktirilgan hakamning bali avtomatik chiqib ketadi" · ❌ "Jamoa o'z natijalar sahifasida jarimani ko'radi" · ❌ "Og'zaki bahoni admin qayta ocha oladi" · ❌ "Taymerning har bir amali audit jurnalida ko'rinadi" · ❌ "Har bir amal auditga tushadi" (kontent bo'limi uchun noto'g'ri) · ❌ "Muddat o'tsa ro'yxatdan o'tish yopiladi" · ❌ "Foydalanuvchiga email yuboriladi" (umuman yuborilmaydi) · ❌ "Telefon raqami SMS bilan tasdiqlanadi" · ❌ "Foydalanuvchi parolini o'zi tiklay oladi".
+❌ "Hujjat **matnini** ham tizim tekshiradi" (faqat fayl xossalari) · ❌ "Hakam bayroq qo'ysa memorandum avtomatik belgilanadi" · ❌ "Yashirilgan konfliktni tizim topadi" · ❌ "Qayta biriktirilgan hakamning bali avtomatik chiqib ketadi" · ❌ "Jamoa o'z natijalar sahifasida jarimani ko'radi" · ❌ "Og'zaki bahoni admin qayta ocha oladi" · ❌ "Taymerning har bir amali audit jurnalida ko'rinadi" · ❌ "Har bir amal auditga tushadi" (kontent bo'limi uchun noto'g'ri) · ❌ "Muddat o'tsa ro'yxatdan o'tish yopiladi" · ❌ "Email tasdiqlanmasa tizimga kira olmaydi" (kira oladi, faqat ariza **topshira** olmaydi) · ❌ "Administrator foydalanuvchining email manzilini o'zgartira oladi" (faqat "tasdiqlangan" deb belgilaydi — manzilning o'zini faqat egasi o'zgartiradi) · ❌ "Xat matni jurnalda saqlanadi" (`EmailLog` da `body` ustuni yo'q, TZ §21).
 
 ---
 
@@ -722,7 +735,7 @@ Sahifalarni ko'rganda chalkashtirmaslik uchun:
 | Ko'rasiz | Haqiqat |
 |---|---|
 | Memorandum fayllari bo'sh (4 bayt) | Demo stub. Haqiqiy tizimda PDF yuklanadi |
-| Demo hisoblarning telefon raqamlari ketma-ket va bir naqshda | Seed ma'lumoti shunday yaratilgan; haqiqiy tizimda har kim o'z raqamini kiritadi |
+| Demo hisoblarning email manzillari ketma-ket va bir naqshda (`rep0001@demo.moot.invalid` kabi) | Seed ma'lumoti shunday yaratilgan, ataylab hech qachon hal bo'lmaydigan `.invalid` domenda (RFC 2606); haqiqiy tizimda har kim o'z manzilini kiritadi |
 | Taymer havolalari muddati tugagan | Normal — muddati 8 soat, demo esa avvalroq yaratilgan |
 | Muqova rasmlari | Wikimedia Commons'dan olingan vaqtinchalik rasmlar; ishga tushirishdan oldin universitetning o'z suratlariga almashtiriladi |
 | Superadministrator hisobi | Shu hujjat uchun qo'lda yaratildi; demo ma'lumotda mavjud emas edi |
@@ -742,25 +755,28 @@ deyish — noto'g'ri raqam aytishdan yaxshiroq:
   lekin memorandum topshirishda **talab qilinmaydi**.
 - **Audit hamma narsani yozadimi.** Musobaqa jarayoni to'liq yoziladi, lekin
   **sayt kontentini tahrirlash hozircha auditga tushmaydi**.
-- **Telefon raqami tasdiqlanadimi.** Yo'q. SMS texnik topshiriqning
-  §26, 11-bandi bilan qamrovdan tashqarida, shuning uchun raqamga kod
-  yuborilmaydi — u **faqat identifikator**. Begona odam boshqa birovning
-  raqamiga hisob ochishi nazariy jihatdan mumkin; buning oldini ariza
-  moderatsiyasi, hujjat talabi va hisobni bloklash imkoniyati oladi.
-  Rasmiy qayd: `docs/tz-chetlashish.md` §4.2.
-- **Chet ellik ishtirokchi o'zi ro'yxatdan o'ta oladimi.** Hozircha **yo'q** —
-  faqat `+998` raqamlari qabul qilinadi. Vaqtinchalik yechim: hisobni
-  administrator ochib beradi. Cheklov bitta faylda (`apps/common/phone.py`)
-  turadi, kengaytirish bazani o'zgartirmasdan bajariladi — lekin **qachon**
-  kengaytirilishi hali kelishilmagan (`docs/tz-chetlashish.md` §10).
-- **Foydalanuvchi platformaga kirmasa xabardor bo'ladimi.** Yo'q. Xat
-  yuborilmaydi, yagona kanal — kabinet bildirishnomasi. Muddatlar ochiq
-  kalendarda e'lon qilinadi, muhim xabarlar esa odatdagi rasmiy kanallar
-  orqali dublikat qilinadi — lekin bu **tashkiliy** yechim, texnik emas.
+- **Email manzili tasdiqlanadimi.** Ha (FR-AUTH-002) — ro'yxatdan o'tganda
+  tasdiqlash havolasi bilan xat navbatga qo'yiladi. Lekin bu **kirishni**
+  emas, faqat **ariza topshirishni** to'sadi: tasdiqlanmagan hisob kabinetga
+  kira oladi va arizani to'ldira oladi, `require_verified_email` faqat
+  `/team/submit/` va `/judge/submit/` bosqichida ishlaydi. Pochta qutisi
+  o'lgan yoki manzil xato yozilgan holat uchun ikkita chiqish yo'li bor:
+  odam o'zi kabinetdan manzilni tuzatadi, yoki administrator uni
+  `/management/users/<pk>/verify-email/` orqali sabab ko'rsatib
+  tasdiqlangan deb belgilaydi. Qabul qilingan xavflar:
+  `docs/tz-chetlashish.md` §9.
+- **Foydalanuvchi platformaga kirmasa xabardor bo'ladimi.** Endi **ha** —
+  `notify_user()` har hodisada BITTA chaqiruvda kabinet yozuvini ham, xatni
+  ham yaratadi (dual-kanal, CLAUDE.md). Pochta loyihadan bitta eshik orqali
+  chiqadi — `apps/notifications/email.py`; boshqa joyda `django.core.mail`
+  ishlatilishi regressiya testi bilan taqiqlangan. Muddatlar bundan tashqari
+  ochiq kalendarda ham e'lon qilinadi.
 - **"Raund jadvali e'lon qilindi" va "sertifikat tayyor" xabarlari
   yuboriladimi.** Hozircha **yo'q** — ikkalasi ham TZ FR-NOT-001 da bor,
-  lekin bugun hech qanday kanali yo'q. Bu ochiq bo'shliq sifatida qayd
-  etilgan (`docs/tz-chetlashish.md` §5.2) va tuzatish ro'yxatida turibdi.
+  lekin bugun `notify_user()` ularning birortasida ham chaqirilmaydi
+  (`apps/oral_rounds/services.py`, `apps/certificates/services.py`). Bu FR-NOT-001
+  ning "Qisman" deb belgilangan qamrovining bir qismi
+  (`docs/tz-chetlashish.md` §3) va tuzatish ro'yxatida turibdi.
 
 # Ilova C — keyingi o'qish
 

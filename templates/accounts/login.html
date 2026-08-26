@@ -39,17 +39,58 @@
         {% for error in form.password.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
       </div>
 
+      {% comment %}
+      Parolni tiklashning IKKI yo'li ham shu yerda ko'rinadi va ikkalasi ham
+      kerak. Havola — odatiy yo'l; administrator esa pochta qutisi o'lgan yoki
+      ro'yxatdan o'tishda xato yozilgan holatda YAGONA chiqish yo'li bo'lib
+      qoladi, ya'ni aloqa manzili ikkinchi darajali satr sifatida qoladi.
+      {% endcomment %}
       <div class="rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-500">
-        {% translate "Forgot your password? Contact the Organizing Committee — an administrator will reset it for you." %}
-        {% if site_settings.contact_email %}
-          <span class="font-semibold text-gray-700">{{ site_settings.contact_email }}</span>
-        {% endif %}
+        <a href="{% url 'accounts:password-reset' %}"
+           class="font-bold text-primary-600 hover:underline">
+          {% translate "Forgot your password?" %}
+        </a>
+        <p class="mt-1">
+          {% translate "Cannot reach that mailbox any more? Contact the Organizing Committee — an administrator will reset it for you." %}
+          {% if site_settings.contact_email %}
+            <span class="font-semibold text-gray-700">{{ site_settings.contact_email }}</span>
+          {% endif %}
+        </p>
       </div>
 
       {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
 
       <button type="submit" class="btn btn-primary btn-lg w-full">{% translate "Sign in" %}</button>
     </form>
+
+    {% if google_login_enabled %}
+      <div class="mt-6 flex items-center gap-3">
+        <span class="h-px flex-1 bg-gray-200"></span>
+        <span class="text-xs font-bold uppercase tracking-wide text-gray-400">{% translate "or" %}</span>
+        <span class="h-px flex-1 bg-gray-200"></span>
+      </div>
+
+      {% comment %}
+        POST, GET emas: GET bo'lsa istalgan sahifadagi rasm shu manzilni
+        chaqira olardi (login-CSRF) va cheklovni yeb qo'yardi.
+
+        Logotip `{% icon %}` emas, alohida statik SVG: ikonka registrida brend
+        belgisi yo'q va `{% icon %}` hamma narsani `currentColor` bilan
+        chizadi, Google brend qoidasi esa "G" ni qayta bo'yashni taqiqlaydi.
+        CSP `img-src 'self'` — bu o'z faylimiz, ruxsat bor.
+      {% endcomment %}
+      <form method="post" action="{% url 'google_oauth:start' %}" class="mt-4">
+        {% csrf_token %}
+        {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+        <button type="submit" class="btn btn-outline btn-lg w-full">
+          <img src="{% static 'img/google-g.svg' %}" alt="" class="h-5 w-5" aria-hidden="true">
+          {% translate "Sign in with Google" %}
+        </button>
+      </form>
+      <p class="mt-2 text-center text-xs text-gray-500">
+        {% translate "Only for accounts that are already registered." %}
+      </p>
+    {% endif %}
   </div>
 
   <p class="mt-6 text-sm text-gray-500">

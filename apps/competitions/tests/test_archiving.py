@@ -1,5 +1,6 @@
 import pytest
 from django.core.exceptions import ValidationError
+from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
@@ -21,7 +22,14 @@ def test_archive_season_read_only():
     assert not season.is_current
     assert AuditLog.objects.filter(action="season.archived").exists()
 
-    rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
+    # Manzil TASDIQLANGAN: tasdiqlanmagan hisob ariza topshira olmaydi
+    # (FR-AUTH-002).
+    rep = User.objects.create_user(
+        email=next_email(REP_ROLE),
+        password="x",
+        role=Roles.TEAM,
+        email_verified_at=timezone.now(),
+    )
     team = Team.objects.create(
         season=season,
         name="Late Team",

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load i18n static ui %}
+
+{% block title %}{% translate "Email address" %} — International Digital Law Moot{% endblock %}
+
+{% comment %}
+FR-AUTH-002. Bu sahifa tasdiqlanmagan odam uchun YAGONA chiqish yo'li, shuning
+uchun unda ikkala tugma ham bor: havolani qayta yuborish va manzilni tuzatish.
+Ro'yxatdan o'tishda manzilni xato yozgan odam aynan shu yerda o'zi to'g'irlaydi
+— aks holda unga administratordan boshqa hech kim yordam bera olmasdi.
+{% endcomment %}
+
+{% block content %}
+<div class="mx-auto flex max-w-lg flex-col items-center py-8">
+  <img src="{% static 'img/logo_uz-512.png' %}" class="mb-6 h-16 w-16"
+       alt="{% translate 'Tashkent State University of Law' %}">
+
+  <div class="card w-full">
+    <h1 class="page-title">{% translate "Email address" %}</h1>
+
+    <dl class="dl mt-6">
+      <div>
+        <dt class="dl-label">{% translate "Your address" %}</dt>
+        <dd class="dl-value break-all">{{ user.email }}</dd>
+      </div>
+      <div>
+        <dt class="dl-label">{% translate "Status" %}</dt>
+        <dd class="dl-value">
+          {% if user.is_email_verified %}
+            <span class="{% badge_class 'green' %}">{% translate "Confirmed" %}</span>
+          {% else %}
+            <span class="{% badge_class 'amber' %}">{% translate "Not confirmed" %}</span>
+          {% endif %}
+        </dd>
+      </div>
+    </dl>
+
+    {% if user.is_email_verified %}
+      <div class="alert alert-success mt-6" role="status">
+        <span class="mt-px flex-shrink-0">{% icon "shield-check" %}</span>
+        <div class="flex-1">
+          {% translate "This address is confirmed. You can submit your application and you can recover your password on your own." %}
+        </div>
+      </div>
+    {% else %}
+      <div class="alert alert-warning mt-6" role="alert">
+        <span class="mt-px flex-shrink-0">{% icon "mail" %}</span>
+        <div class="flex-1">
+          {% translate "We sent a confirmation link to this address. Open it to finish — until then you can fill in your application but not submit it. Check the spam folder as well." %}
+        </div>
+      </div>
+
+      <form method="post" action="{% url 'accounts:verify-email-resend' %}" class="mt-5">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-primary w-full">
+          {% icon "refresh" "h-5 w-5" %}{% translate "Send the link again" %}
+        </button>
+      </form>
+    {% endif %}
+  </div>
+
+  {# ── Manzilni o'zgartirish ──────────────────────────────────────────── #}
+  <div class="card mt-6 w-full">
+    <h2 class="card-title">{% translate "Change the email address" %}</h2>
+    <p class="mt-3 text-sm text-gray-500">
+      {% translate "This is also the address you sign in with, and the one a password reset link goes to. Confirming it starts over after a change." %}
+    </p>
+
+    {% if form.non_field_errors %}
+      <div class="alert alert-error mt-5" role="alert">
+        <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+        <div class="flex-1">
+          {% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <form method="post" action="{% url 'accounts:email-change' %}" class="mt-5 space-y-5" novalidate>
+      {% csrf_token %}
+      {% for field in form %}
+        <div>
+          <label for="{{ field.id_for_label }}" class="label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.help_text %}<p class="help">{{ field.help_text }}</p>{% endif %}
+          {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+      {% endfor %}
+
+      <button type="submit" class="btn btn-secondary w-full">
+        {% icon "mail" "h-5 w-5" %}{% translate "Change the address" %}
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

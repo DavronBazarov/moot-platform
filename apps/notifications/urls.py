@@ -1,8 +1,7 @@
 """User-facing notification routes (TZ FR-NOT-002).
 
-Wired into `config/urls.py`. There is no management counterpart any more —
-the admin-facing email log was removed together with email itself
-(`docs/tz-chetlashish.md`).
+Wired into `config/urls.py`. The admin-facing email log is a separate
+include — `apps.notifications.management_urls` (`notifications_mgmt`).
 """
 
 from django.urls import path

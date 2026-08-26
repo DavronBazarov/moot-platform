@@ -5,14 +5,14 @@ The identifier is an email address, stored lower-cased and matched exactly, so
 this module also guards what a person is allowed to type: mixed case and stray
 whitespace must reach the same account.
 
-Email verification (FR-AUTH-002) and the mail-based password reset are not
-wired up yet — the routes still do not exist (see the last test). Until they
-do, an administrator resets a forgotten password from the management panel
-(`test_management_accounts.py`).
+Email verification (FR-AUTH-002) lives in `test_email_verification.py` and the
+mail-based reset in `test_password_reset.py`; the administrator-driven reset,
+which stays as the way back from a dead mailbox, is in
+`test_management_accounts.py`.
 """
 
 import pytest
-from django.urls import NoReverseMatch, reverse
+from django.urls import reverse
 
 from apps.accounts.models import Roles, User
 from apps.common.tests.helpers import TEST_PASSWORD, email, email_for_role
@@ -308,15 +308,3 @@ def test_password_change_done_page_renders(client, user):
     client.force_login(user)
     response = client.get(reverse("accounts:password-change-done"))
     assert response.status_code == 200
-
-
-# -- Removed routes ---------------------------------------------------------------
-
-
-@pytest.mark.parametrize(
-    "name",
-    ["verify-email", "password-reset", "password-reset-done", "password-reset-confirm"],
-)
-def test_email_era_routes_are_gone(name):
-    with pytest.raises(NoReverseMatch):
-        reverse(f"accounts:{name}")

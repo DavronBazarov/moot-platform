@@ -1,9 +1,9 @@
 """Yagona bildirishnoma xizmati (TZ FR-NOT-001..003).
 
-Email loyihadan butunlay olib tashlangan (`docs/tz-chetlashish.md`), shu
-sababli kabinet ichidagi `Notification` — foydalanuvchiga xabar yetkazishning
-YAGONA kanali. Hodisa yuz berganda shu moduldagi funksiya chaqirilmasa,
-foydalanuvchi u haqda hech qayerdan bilmaydi.
+Bitta hodisa — IKKITA kanal: kabinet ichidagi `Notification` va xat.
+Ikkalasini AYNAN shu funksiya yaratadi. Ular alohida chaqiruv bo'lsa, yangi
+hodisa yozgan odam ertami-kechmi birini unutadi va buni hech kim sezmaydi:
+xat ketmaydi, xatolik ham chiqmaydi. Bitta funksiya buni imkonsiz qiladi.
 
 Anonimlik invarianti: hakamga yuboriladigan matnda jamoa yoki OTM nomi
 BO'LMAYDI — faqat `Team.anonymous_code`. Shuning uchun raund xabarlari
@@ -37,22 +37,41 @@ def notify_user(
     body: str,
     url: str = "",
     notification_type: str = "general",
+    *,
+    email: bool = True,
+    email_template: str | None = None,
 ) -> Notification | None:
-    """Bitta foydalanuvchiga kabinet bildirishnomasi yozadi.
+    """Bitta foydalanuvchiga kabinet yozuvi + xat.
 
     `user` bo'sh bo'lsa (masalan, jamoaning vakili o'chirilgan) yozuv
     yaratilmaydi — chaqiruvchi jarayon esa to'xtamaydi, faqat log qoladi.
+
+    `email=False` — faqat SHOVQINLI hodisalar uchun va har ishlatilishi izoh
+    bilan asoslanadi: takrorlanadigan deadline eslatmasi, administratorlarga
+    ketadigan yig'ma digest, va pochta ishlamayotgani haqidagi ogohlantirish
+    (u xat yuborsa, o'lik relay cheksiz yiqilgan xat yasagan bo'lardi).
     """
     if user is None:
         logger.warning("notify_user called without a recipient: %s", subject)
         return None
-    return Notification.objects.create(
+    notification = Notification.objects.create(
         user=user,
         type=notification_type,
         title=subject,
         message=body,
         url=url,
     )
+    if email:
+        from apps.notifications.email import GENERIC_TEMPLATE, queue_email
+
+        queue_email(
+            user,
+            subject,
+            template=email_template or GENERIC_TEMPLATE,
+            context={"body": body, "url": url},
+            notification=notification,
+        )
+    return notification
 
 
 def notify_users(
@@ -61,6 +80,9 @@ def notify_users(
     body: str,
     url: str = "",
     notification_type: str = "general",
+    *,
+    email: bool = True,
+    email_template: str | None = None,
 ) -> list[Notification]:
     """Bir nechta foydalanuvchiga bir xil xabar.
 
@@ -74,7 +96,15 @@ def notify_users(
         if user is None or user.pk in seen:
             continue
         seen.add(user.pk)
-        notification = notify_user(user, subject, body, url, notification_type)
+        notification = notify_user(
+            user,
+            subject,
+            body,
+            url,
+            notification_type,
+            email=email,
+            email_template=email_template,
+        )
         if notification is not None:
             created.append(notification)
     return created

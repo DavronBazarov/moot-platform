@@ -3,38 +3,48 @@
 ## 1. Register
 
 Go to **`/register/team/`** to create your account as the team's responsible representative
-(**phone number** + password). Write the number however you normally would — `90 123 45 67`,
-`+998 90 123-45-67`, `998901234567` all work; it is stored in one canonical form. Only Uzbek
-(`+998`) numbers are accepted; if your team is based abroad, contact the organizing committee and an
-administrator will open the account for you.
+(**email address** + password). This address is also your login identifier — it is not
+case-sensitive (`Name@Example.com` and `name@example.com` sign in to the same account), and it can
+be any working address; there is no country restriction.
 
-There is nothing to confirm and no link to click — **you are signed in immediately** and land in
-your cabinet. Your account is not the same thing as your entry: the team application itself is
+**You are signed in immediately** and land in your cabinet — no waiting. In the background, though,
+a confirmation link is sent to the address you registered with. Open it before you try to submit
+your application (step 2 below): an unconfirmed account can still sign in, browse the cabinet, and
+fill everything in, but **submitting** the application is blocked until the address is confirmed
+(`/accounts/verify/` shows the status and lets you resend the link, or correct a mistyped address).
+Your account is not the same thing as your entry either way: the team application itself is
 reviewed by hand (step 2). Only one team per representative per season is allowed.
 
-**If you forget your password:** the platform sends no email, so there is no self-service reset.
-Contact the organizing committee (the phone number is on the login page) and an administrator will
-issue you a temporary password. Change it right away at **`/accounts/password/`**.
+**If you forget your password:** go to **`/accounts/password/reset/`** — a reset link is emailed to
+you. If your mailbox is dead or you mistyped your address at sign-up, contact the organizing
+committee instead; an administrator can issue you a temporary password (and, if needed, mark your
+address confirmed from their side). Change any temporary password right away at
+**`/accounts/password/`**.
 
 ## 2. Create and submit your application
 
 From your dashboard (**`/team/`**):
 
-1. **`/team/apply/`** — team name, university, country, city, official contact phone.
+1. **`/team/apply/`** — team name, university, country, city, an optional official contact email
+   (separate from your own login address).
 2. **`/team/members/add/`** — add **2 to 4** students, each with: last name, first name, middle
-   name (if any), birth date, **phone number**, study level, course, a document proving student
-   status (`student_document`), and — if your team is foreign — a translated copy of that document
-   (`translated_document`). A student's phone number can only be used in one team per season, and
-   the check ignores formatting — `90 123 45 67` and `+998901234567` count as the same student.
-3. **`/team/coach/`** — add at most **one** coach (name, position, institution, contact info).
-4. Confirm consent, then **`/team/submit/`**. The form is validated server-side: 2–4 active members,
-   no duplicate student phone numbers inside or across teams this season, and your university's team quota
-   for the season (usually one team per university, admin-configurable) not already reached.
+   name (if any), birth date, **email address** (required), study level, course, a document proving
+   student status (`student_document`), and — if your team is foreign — a translated copy of that
+   document (`translated_document`). A student's email address can only be used in one team per
+   season — this is the key that enforces "one student, one team" — and the check is
+   case-insensitive: `Name@Example.com` and `name@example.com` count as the same student.
+3. **`/team/coach/`** — add at most **one** coach (name, position, institution, an optional contact
+   email).
+4. Confirm consent, then **`/team/submit/`**. The form is validated server-side: your own email
+   address must be confirmed (see step 1), 2–4 active members, no duplicate student email addresses
+   inside or across teams this season, and your university's team quota for the season (usually one
+   team per university, admin-configurable) not already reached.
 
 Your application then moves through **Draft → Submitted → Under Review**, and the organizing
 committee either **Approves** it, sends it back **Needs Correction** (with a comment — fix and
-resubmit), or **Rejects** it. You'll get an in-cabinet notification (**`/notifications/`**) at every
-step — that is the only channel, so check it regularly; nothing is sent outside the platform.
+resubmit), or **Rejects** it. You'll get both an in-cabinet notification (**`/notifications/`**) and
+an email at every step — check the cabinet regularly regardless, since a handful of routine events
+(such as a repeated deadline reminder) are cabinet-only by design.
 
 **After approval, you cannot change your team's composition yourself** — submit a
 **`/team/change-requests/new/`** request instead (visible at **`/team/change-requests/`**), which an

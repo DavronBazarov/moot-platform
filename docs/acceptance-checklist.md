@@ -6,18 +6,18 @@ walked through live, against a deployed environment, as the final MVP acceptance
 same order as §24.5's end-to-end scenario (season → registration → codes → case → memoranda →
 assignment → evaluation → rounds → results → certificates).
 
-> **One criterion is verified differently from the way TZ §25 words it.** Criterion 21 says "email
-> notifications are sent"; the platform sends no email at all — every message is delivered as an
-> in-cabinet notification instead. The reasoning, the risks accepted and the formal record are in
-> [`docs/tz-chetlashish.md`](tz-chetlashish.md). Criteria 26 and 27 are **additions**, not part of
-> TZ §25: they cover the administrator password reset that replaced the email-based one, and the
-> account blocking required by TZ FR-AUTH-005 that had never been implemented before.
+> **Criteria 26 and 27 are additions**, not part of TZ §25: the administrator-driven password reset
+> (which stays alongside the self-service one, because it is the only recovery when the mailbox
+> itself is unreachable) and the account blocking required by TZ FR-AUTH-005, which had never been
+> implemented before. Everything else follows §25 as written. The remaining deviations from the
+> specification — Google Sign-In, and the email-normalisation rules — are recorded in
+> [`docs/tz-chetlashish.md`](tz-chetlashish.md).
 
 - [ ] **1. All main roles can log in.** Log in at `/accounts/login/` as a team representative, a
       judge, an administrator, and a superadmin account; confirm each reaches their own cabinet
-      (`/team/`, `/judge/`, `/management/`) without error. The username field is the **phone
-      number**; type the same account's number in two different shapes (`+998901234567` and
-      `90 123 45 67`) and confirm both log in.
+      (`/team/`, `/judge/`, `/management/`) without error. The username field is the **email
+      address**; type the same account's address in two different letter cases
+      (`alice@example.com` and `ALICE@Example.com`) and confirm both log in.
 - [ ] **2. Permissions pass their tests.** Run `make test` (permission tests, TZ §24.3 / PLAN task
       92); manually confirm a `team`-role user gets `403 Forbidden` on any `/management/...` URL and
       a `judge`-role user cannot open another judge's `/judge/assignments/<pk>/`.
@@ -84,12 +84,17 @@ assignment → evaluation → rounds → results → certificates).
       manually visiting `/certificates/verify/` with the serial number) confirms the certificate.
 - [ ] **20. The Opportunities information page works.** Public `/opportunities/` lists entries
       managed at `/management/opportunities/`.
-- [ ] **21. Notifications are delivered.** *(Verified differently from TZ §25's wording — see the
-      note at the top and `docs/tz-chetlashish.md` §5.)* Trigger any status change that calls
-      `notify_user` (team approval, judge assignment, appeal decision, etc.); log in as the
-      recipient and confirm a new **unread** entry appears at `/notifications/` with the right title,
-      body and link. No mail is sent and there is no outgoing-mail log to check — the in-cabinet
-      notification is the single channel (TZ FR-NOT-002).
+- [ ] **21. Email notifications are delivered (TZ §25, criterion 21).** Trigger any status change
+      that calls `notify_user` (team approval, judge assignment, appeal decision, etc.). Then check
+      **both** channels, because one call feeds both: log in as the recipient and confirm a new
+      **unread** entry at `/notifications/` (FR-NOT-002), and open `/management/emails/` and confirm
+      the matching row reached `sent` with a `Message-ID`. In development the message itself is
+      readable in mailpit at http://127.0.0.1:8025. Confirm it arrives **in the recipient's
+      language**, not the language of the administrator who triggered it.
+- [ ] **21a. A dead relay does not break the platform.** Stop the `mailpit` container (or point
+      `EMAIL_HOST` at nothing) and approve a team. The action must still succeed, the in-cabinet
+      notification must still appear, and `/management/emails/` must show the row as `failed` with
+      the SMTP error and a working **Retry** button.
 - [ ] **22. The audit log records important changes.** After any of the above admin actions, check
       `/management/audit/` for a matching `AuditLog` entry (actor, action, before/after, reason where
       applicable) — see FR-AUD-002's list of mandatory-logged actions.
@@ -104,7 +109,7 @@ assignment → evaluation → rounds → results → certificates).
       mobile viewport width and a desktop width — Tailwind's responsive utility classes should keep
       layouts usable at both.
 - [ ] **26. An administrator can reset a password (addition, not in TZ §25).** As an administrator,
-      open `/management/users/`, find an account by phone number, and reset its password at
+      open `/management/users/`, find an account by email address, and reset its password at
       `/management/users/<pk>/reset-password/` with a reason. Confirm: the temporary password is
       shown **once** on the result page; `/management/audit/` has a matching entry carrying the
       reason but **no password** anywhere in it (TZ §21); the target user has a *"Your password was

@@ -1,0 +1,5 @@
+{% load i18n %}INTERNATIONAL DIGITAL LAW MOOT
+{% block body %}{% endblock %}
+--
+{% blocktranslate %}This message was sent automatically — please do not reply to it.{% endblocktranslate %}{% if site_settings.contact_email %}
+{% translate "Contact" %}: {{ site_settings.contact_email }}{% endif %}

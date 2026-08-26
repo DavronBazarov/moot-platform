@@ -2,26 +2,31 @@
 
 ## 1. Register
 
-Go to **`/register/judge/`** to create your account (**phone number** + password). Write the number
-however you normally would — `90 123 45 67`, `+998 90 123-45-67`, `998901234567` all work; it is
-stored in one canonical form. Only Uzbek (`+998`) numbers are accepted; if you are based abroad,
-contact the organizing committee and an administrator will open the account for you.
+Go to **`/register/judge/`** to create your account (**email address** + password). This address is
+also your login identifier — it is not case-sensitive (`Name@Example.com` and `name@example.com`
+sign in to the same account), and there is no country restriction on it.
 
-There is nothing to confirm and no link to click — **you are signed in immediately** and land in
-your cabinet. Your account is not your accreditation: the application itself is reviewed by hand
+**You are signed in immediately** and land in your cabinet — no waiting. In the background, though,
+a confirmation link is sent to the address you registered with. Open it before you try to submit
+your application (step 3 below): an unconfirmed account can still sign in, browse the cabinet, and
+fill everything in, but **submitting** the application is blocked until the address is confirmed
+(`/accounts/verify/` shows the status and lets you resend the link, or correct a mistyped address).
+Your account is not your accreditation either way: the application itself is reviewed by hand
 (step 3).
 
-**If you forget your password:** the platform sends no email, so there is no self-service reset.
-Contact the organizing committee (the phone number is on the login page) and an administrator will
-issue you a temporary password. Change it right away at **`/accounts/password/`**.
+**If you forget your password:** go to **`/accounts/password/reset/`** — a reset link is emailed to
+you. If your mailbox is dead or you mistyped your address at sign-up, contact the organizing
+committee instead; an administrator can issue you a temporary password (and, if needed, mark your
+address confirmed from their side). Change any temporary password right away at
+**`/accounts/password/`**.
 
 ## 2. Complete your profile and documents
 
 Log in and go to your dashboard at **`/judge/`**. Before submitting, fill in:
 
 - **`/judge/profile/`** — your professional profile (organization, position, country, experience,
-  biography, languages). Your phone number is **not** here: it is your login identifier and is held
-  on the account itself.
+  biography, languages). Your email address is **not** here: it is your login identifier and is
+  held on the account itself.
 - **`/judge/expertise/`** — areas of legal expertise (add/remove entries).
 - **`/judge/documents/`** — upload at least one supporting document (CV, diploma, or certificate).
   **At least one document is required before you can submit** — the system will reject submission
@@ -33,8 +38,8 @@ Log in and go to your dashboard at **`/judge/`**. Before submitting, fill in:
 
 Once your profile is complete, go to **`/judge/submit/`**. This moves your application from `Draft`
 to `Submitted`. The organizing committee then moves it to `Under Review` and finally `Approved` or
-`Rejected` — you'll get an in-cabinet notification (`/notifications/`) at each step; that is the
-only channel, so check it regularly, nothing is sent outside the platform. If
+`Rejected` — you'll get both an in-cabinet notification (`/notifications/`) and an email at each
+step; check the cabinet regardless, since a handful of routine events are cabinet-only by design. If
 approved, an administrator also sets your workload caps (maximum written assignments and maximum
 oral rounds) — you cannot be assigned more than these limits.
 

@@ -12,10 +12,19 @@ from django.urls import translate_url
 from django.utils.translation import gettext as _
 from django.utils.translation.trans_real import get_language_from_path
 
-# path prefiksi → (maksimal so'rov, oyna soniyalarda) — faqat POST uchun
+# path prefiksi → (maksimal so'rov, oyna soniyalarda) — faqat POST uchun.
+#
+# TARTIB MUHIM: middleware birinchi mos kelgan prefiksda to'xtaydi (`break`),
+# ya'ni uzunroq prefiks kaltasidan OLDIN turishi kerak. `/accounts/password/`
+# yuqorida bo'lsa, `/accounts/password/reset/` ning limiti umuman ishlamas edi.
 POST_LIMITS: dict[str, tuple[int, int]] = {
     "/register/": (10, 3600),
+    # Anonim, ochiq va XAT YUBORADIGAN endpoint — ya'ni cheklovsiz qolsa
+    # begona pochta qutisiga xat bombardimon qilish vositasi.
+    "/accounts/password/reset/": (5, 3600),
     "/accounts/password/": (5, 3600),
+    "/accounts/verify/": (5, 3600),
+    "/accounts/google/start/": (10, 3600),
     "/team/questions/": (20, 3600),
     "/team/memorandums/": (30, 3600),
     "/team/appeals/": (10, 3600),
@@ -23,7 +32,28 @@ POST_LIMITS: dict[str, tuple[int, int]] = {
 # GET uchun (ochiq qidiruv endpointi)
 GET_LIMITS: dict[str, tuple[int, int]] = {
     "/certificates/verify/": (60, 600),
+    # `state` allaqachon himoya qiladi; bu ikkinchi qatlam.
+    "/accounts/google/callback/": (30, 3600),
 }
+
+
+def strip_language_prefix(path: str) -> str:
+    """`/ru/accounts/password/` → `/accounts/password/`.
+
+    Sayt manzillarining aksariyati `i18n_patterns` ichida, ya'ni `request.path`
+    ikki holatdan uchtasida til prefiksi bilan keladi. Prefiksni kesmasdan
+    solishtirilganda `POST_LIMITS` dagi HAR BIR yozuv `/ru/` va `/en/` ostida
+    jimgina ishlamay qolardi: sahifa ochiladi, limit esa hech qachon
+    hisoblanmaydi va buni hech kim sezmaydi.
+
+    Prefiks uzunligi qaytgan til kodidan EMAS, yo'lning birinchi bo'lagidan
+    olinadi: `get_language_from_path` `/en/` uchun sozlamaga qarab `en-gb`
+    kabi variantni qaytarishi mumkin va uzunlik bo'yicha kesish yo'lni buzardi.
+    """
+    if get_language_from_path(path) is None:
+        return path
+    _language, _slash, remainder = path[1:].partition("/")
+    return f"/{remainder}"
 
 
 class RateLimitMiddleware:
@@ -36,9 +66,13 @@ class RateLimitMiddleware:
             if request.method == "POST"
             else (GET_LIMITS if request.method == "GET" else {})
         )
+        path = strip_language_prefix(request.path)
         for prefix, (max_requests, window) in limits.items():
-            if request.path.startswith(prefix):
+            if path.startswith(prefix):
                 ip = request.META.get("REMOTE_ADDR", "unknown")
+                # Kalit AYNAN prefiks bo'yicha — ya'ni tildan xoli. `/ru/` va
+                # `/` bitta hisoblagichni bo'lishadi; aks holda cheklovni
+                # aylanib o'tish uchun til prefiksini almashtirish yetardi.
                 key = f"ratelimit:{prefix}:{request.method}:{ip}"
                 try:
                     count = cache.get_or_set(key, 0, timeout=window)
@@ -72,7 +106,16 @@ class PreferredLanguageRedirectMiddleware:
     """
 
     # i18n_patterns dan tashqaridagi manzillar — tegilmaydi
-    EXEMPT_PREFIXES = ("/i18n/", "/healthz/", "/django-admin/", "/static/")
+    # `/accounts/google/` — Google qaytaradigan manzil. `moot_language`
+    # cookie'si ru/en bo'lsa bu middleware uni `/ru/...` ga 302 qilardi,
+    # Google'ga ro'yxatdan o'tkazilgan manzil esa bitta va prefikssiz.
+    EXEMPT_PREFIXES = (
+        "/i18n/",
+        "/healthz/",
+        "/django-admin/",
+        "/static/",
+        "/accounts/google/",
+    )
 
     def __init__(self, get_response):
         self.get_response = get_response

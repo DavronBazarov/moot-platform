@@ -2,6 +2,7 @@ import re
 
 import pytest
 from django.core.exceptions import ValidationError
+from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
@@ -25,7 +26,14 @@ def admin():
 
 
 def make_team(season, name="Team Alpha", institution=None, members=2):
-    rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
+    # Manzil TASDIQLANGAN: tasdiqlanmagan hisob ariza topshira olmaydi
+    # (FR-AUTH-002, `apps.accounts.services.require_verified_email`).
+    rep = User.objects.create_user(
+        email=next_email(REP_ROLE),
+        password="x",
+        role=Roles.TEAM,
+        email_verified_at=timezone.now(),
+    )
     team = Team.objects.create(
         season=season,
         name=name,

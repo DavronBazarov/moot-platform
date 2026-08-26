@@ -147,26 +147,48 @@ Har faza Workflow orqali bajariladi: mustaqil vazifalar parallel fan-out (bir ap
 - [x] **99.** LAN deploy `:8350` + seed data + demo mavsum
 - [x] **100.** Hujjatlar: README, deploy/backup yo'riqnoma, admin/hakam/jamoa qo'llanmalari + 25 ta qabul mezoni checklist (§25, §30)
 
-### F12 — Email → telefon: identifikator almashtirish (101–112)
+### F12 — Email → telefon: identifikator almashtirish (101–112) — BAJARILGAN, KEYIN QAYTARILGAN
 
-TZ dan chetlashish. Buyurtmachi qarori: ro'yxatdan o'tish sodda bo'lsin, email
-loyihadan **butunlay** olib tashlansin. Rasmiy qayd: `docs/tz-chetlashish.md`
-(FR-AUTH-001/002/003, FR-NOT-001, FR-TEAM-005 + `Team.contact_email`,
-`TeamMember.email`, `Coach.email`, `Certificate.recipient_email` maydonlari).
-Yagona istisno — `SiteSetting.contact_email` (tashkilotning ochiq rekviziti).
+Buyurtmachi qarori bilan email loyihadan butunlay olib tashlangan edi. **2026-08-26 da
+bu qaror bekor qilindi** — F13 ga qarang. Bandlar tarixiy yozuv sifatida qoladi:
+ular bajarilgan, keyin teskariga o'girilgan.
 
-- [ ] **101.** `apps/common/phone.py` — yagona normalizatsiya nuqtasi (`normalize_uz_phone`, `UzPhoneValidator`, `format_uz_phone`) + testlar
-- [ ] **102.** `User.phone` (`USERNAME_FIELD`, `unique`, DB `CheckConstraint`), `email`/`email_verified_at` o'chadi + migratsiyalar
-- [ ] **103.** django-axes `AXES_USERNAME_CALLABLE` — cheklov normalizatsiyadan keyingi raqam bo'yicha hisoblanadi (FR-AUTH-006 buzilmasin)
-- [ ] **104.** Kirish va ro'yxatdan o'tish formalari telefonga o'tadi; email tasdiqlash to'sig'i olib tashlanadi — foydalanuvchi darhol kabinetga kiradi (FR-AUTH-002 bekor)
-- [ ] **105.** `/accounts/password/` — foydalanuvchi o'z parolini o'zgartiradi (loyihada umuman yo'q edi)
-- [ ] **106.** `/management/users/` + administrator parol tiklashi (sabab majburiy, audit, bir martalik parol, axes blokini tozalash, imtiyoz oshirishga qarshi tekshiruv) (FR-AUTH-003 o'rniga) **+ hisobni bloklash/blokdan chiqarish — FR-AUTH-005 shu paytgacha umuman bajarilmagan edi**
-- [ ] **107.** Email infratuzilmasini olib tashlash: `EmailLog`, `send_email_task`, `/management/emails/`, `EMAIL_*` sozlamalari, mailpit, `templates/emails/`
-- [ ] **108.** FR-NOT-001 dagi ochiq bo'shliqlarni yopish: "raund jadvali e'lon qilindi/o'zgardi" va "sertifikat tayyor" bildirishnomalari (`docs/tz-chetlashish.md` §5.2)
-- [ ] **109.** Aloqa maydonlari: `TeamMember.email` → `phone`, `Team.contact_email`/`Coach.email`/`Certificate.recipient_email` o'chadi; `JudgeProfile.phone` dublikati olib tashlanadi
-- [ ] **110.** FR-TEAM-005 takroriylik tekshiruvi telefon bo'yicha (normalizatsiyadan keyin) + sertifikat qidiruvi `recipient_reference` orqali
-- [ ] **111.** Seed, hisobotlar, shablonlar va 439 testni telefonga o'tkazish (`apps/common/tests/helpers.py` — yagona `make_user` manbai)
-- [ ] **112.** Hujjatlar: `docs/tz-chetlashish.md` (YANGI), CLAUDE.md, README, url-map, deploy, jamoa/hakam/admin qo'llanmalari, qabul checklisti (21-mezon qayta ta'riflandi + 26-band), `docs/tanishuv.md`
+- [x] **101–112.** Telefon identifikatori, `apps/common/phone.py`, email
+  infratuzilmasini olib tashlash, aloqa maydonlari, seed va testlar, hujjatlar.
+  Tafsilot: `git log --oneline f9c4b29` va o'sha davrdagi `docs/tz-chetlashish.md`.
+
+### F13 — Telefon → email: TZ ga qaytish + Google Sign-In (113–124)
+
+**Nega.** Telefon TZ dan chetlashish edi va loyihaning o'z hujjati uni «Yuqori»
+xavf deb qayd qilgan: `+998` majburiyligi **chet ellik ishtirokchini mustaqil
+ro'yxatdan o'tishdan to'sardi**, holbuki tanlov xalqaro. Ikkinchi sabab —
+tashqi xabar kanali umuman yo'q edi: foydalanuvchi saytga kirmasa, deadline
+haqida ham, arizasi tasdiqlangani haqida ham hech narsa bilmasdi.
+
+Bu faza TZ ning FR-AUTH-001/002/003, FR-NOT-001 va §12.1/§12.4 bandlarini
+tiklaydi. Google Sign-In esa TZ da yo'q — u yangi chetlashish
+(`docs/tz-chetlashish.md`).
+
+**Faza A — identifikator (bajarildi)**
+
+- [x] **113.** `apps/common/email.py` — yagona normalizatsiya nuqtasi + `NormalizedEmailField`
+- [x] **114.** `User.email` (`USERNAME_FIELD`, unique, kichik harf `CheckConstraint`), `email_verified_at`, `language`, `google_sub` + qo'lda yozilgan migratsiya
+- [x] **115.** `Team.contact_email`, `TeamMember.email`, `Coach.email` qaytdi; `SiteSetting.contact_phone` o'chdi; FR-TEAM-005 email bo'yicha (`Lower()`)
+- [x] **116.** Telefon infratuzilmasi butunlay o'chdi (`phone.py`, `UzPhoneField`, JS maska, CSS, filtr, ikonka, 2 test moduli)
+- [x] **117.** Seed `@demo.moot.invalid` domeniga o'tdi, `--admin-email` flaglari; testlar `@example.test` ga
+- [x] **118.** Anonimlik skani kengaytirildi: email lokal qismi va domeni PDF metama'lumotida familiya **va** OTM ni oshkor qiladi
+- [x] **119.** uz/ru tarjimalari
+
+**Faza B — pochta infratuzilmasi**
+
+- [ ] **120.** `EMAIL_*` sozlamalari, mailpit (dev), `EmailLog` (`body` ustunisiz), `apps/notifications/email.py` — pochta chiqadigan yagona eshik
+- [ ] **121.** `send_email_task` + `requeue_stale_emails` / `alert_failed_emails` / `purge_email_logs`; `notify_user` bitta chaqiruvda ikki kanal
+- [x] **122.** Email tasdiqlash (FR-AUTH-002) va o'z-o'zidan parol tiklash (FR-AUTH-003); `/management/emails/` jurnali
+- [x] **123.** `RateLimitMiddleware` til prefiksida ishlamayotgani tuzatildi + yangi cheklovlar
+
+**Faza C — Google Sign-In**
+
+- [ ] **124.** Standart kutubxona bilan OAuth 2.0 (yangi paketsiz); faqat MAVJUD hisobga kirish, hisob ochmaydi
 
 ## Verifikatsiya
 

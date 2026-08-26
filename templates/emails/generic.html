@@ -1,0 +1,19 @@
+{% extends "emails/base.html" %}{% load i18n %}
+{% comment %}
+  14 ta FR-NOT-001 hodisasining hammasi shu shablondan o'tadi: har biri
+  allaqachon tayyor `subject` + `body` beradi, ya'ni yangi hodisa uchun
+  yangi shablon KERAK EMAS.
+{% endcomment %}
+{% block body %}
+  <p style="margin:0 0 12px 0; font-size:20px; font-weight:800; color:#111827;">{{ subject }}</p>
+  <p style="margin:0 0 16px 0; white-space:pre-line;">{{ body }}</p>
+  {% if url %}
+    <p style="margin:24px 0 0 0;">
+      <a href="{{ site_url }}{{ url }}"
+         style="display:inline-block; background-color:#246BFD; color:#FFFFFF; font-weight:700;
+                text-decoration:none; padding:12px 22px; border-radius:12px;">
+        {% translate "Open in the cabinet" %}
+      </a>
+    </p>
+  {% endif %}
+{% endblock %}

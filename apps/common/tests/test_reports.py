@@ -60,7 +60,14 @@ PASSWORD = "correct-horse-battery"  # noqa: S105 — test fixture, not a real se
 
 
 def _make_user(role: str) -> User:
-    return User.objects.create_user(email=email_for_role(role), password=PASSWORD, role=role)
+    # Manzil TASDIQLANGAN: tasdiqlanmagan hisob ariza topshira olmaydi
+    # (FR-AUTH-002).
+    return User.objects.create_user(
+        email=email_for_role(role),
+        password=PASSWORD,
+        role=role,
+        email_verified_at=timezone.now(),
+    )
 
 
 def _build_full_season(settings, tmp_path, *, year: int = 2026, slug: str = "s26-reports"):

@@ -69,8 +69,8 @@ AXES_FAILURE_LIMIT = 5
 AXES_COOLOFF_TIME = 0.25  # soat — 15 daqiqa
 AXES_LOCKOUT_PARAMETERS = [["username", "ip_address"]]
 AXES_RESET_ON_SUCCESS = True
-# Telefon o'nlab ko'rinishda yoziladi — normallashtirmasa bloklashni chetlab
-# o'tish mumkin (apps/accounts/auth_hooks.py dagi izohga qarang).
+# Manzilni registrni o'zgartirib yozish mumkin — normallashtirmasa bloklashni
+# chetlab o'tish mumkin (apps/accounts/auth_hooks.py dagi izohga qarang).
 AXES_USERNAME_CALLABLE = "apps.accounts.auth_hooks.axes_username"
 
 ROOT_URLCONF = "config.urls"
@@ -156,6 +156,32 @@ LOGOUT_REDIRECT_URL = "home"
 # yuborish" tugmasi bor.
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 24 * 3  # 3 kun
 
+# ── Chiquvchi pochta (TZ §31, FR-NOT-001) ────────────────────────────────────
+# `EMAIL_BACKEND` bu yerda ATAYIN yo'q — u har muhitda alohida e'lon qilinadi,
+# aks holda noto'g'ri muhitda jimgina haqiqiy SMTP'ga urinib ketilardi.
+EMAIL_HOST = env("EMAIL_HOST", default="mailpit")
+EMAIL_PORT = env.int("EMAIL_PORT", default=1025)
+EMAIL_HOST_USER = env("EMAIL_HOST_USER", default="")
+EMAIL_HOST_PASSWORD = env("EMAIL_HOST_PASSWORD", default="")
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=False)
+# Worker SMTP javobini kutib osilib qolmasin.
+EMAIL_TIMEOUT = 20
+DEFAULT_FROM_EMAIL = env("DEFAULT_FROM_EMAIL", default="noreply@moot.tsul.uz")
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+
+# Xatdagi havolalar MUTLAQ bo'lishi kerak, servis qatlamida esa `request` yo'q.
+# `django.contrib.sites` o'rnatilmagan — bitta sozlama yetarli.
+SITE_BASE_URL = env("SITE_BASE_URL", default="http://localhost:8350").rstrip("/")
+
+# Jurnal cheksiz o'smasin (`apps.notifications.tasks.purge_email_logs`).
+EMAIL_LOG_RETENTION_DAYS = env.int("EMAIL_LOG_RETENTION_DAYS", default=180)
+
+# ── Google orqali kirish (TZ da yo'q — `docs/tz-chetlashish.md` §4) ──────────
+# Bo'sh bo'lsa tugma UMUMAN render qilinmaydi va manzillar 404 beradi, ya'ni
+# testlar ham, rekvizitsiz muhit ham hech qanday xatosiz ishlaydi.
+GOOGLE_OAUTH_CLIENT_ID = env("GOOGLE_OAUTH_CLIENT_ID", default="")
+GOOGLE_OAUTH_CLIENT_SECRET = env("GOOGLE_OAUTH_CLIENT_SECRET", default="")
+
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 CSRF_COOKIE_HTTPONLY = True
@@ -183,6 +209,21 @@ CELERY_BEAT_SCHEDULE = {
     "remind-written-deadlines": {
         "task": "apps.written_evaluations.tasks.remind_written_deadlines",
         "schedule": 60.0 * 60 * 6,  # har 6 soatda
+    },
+    # Broker yotganda `queue_email` jimgina o'tib ketadi va qator `queued`
+    # bo'lib qoladi — hech kim uni olmaydi. Shularni qaytadan navbatga qo'yadi.
+    "requeue-stale-emails": {
+        "task": "apps.notifications.tasks.requeue_stale_emails",
+        "schedule": 60.0 * 30,  # har 30 daqiqada
+    },
+    # TZ §21 monitoring bandi 9 — "Email yuborish xatolari".
+    "alert-failed-emails": {
+        "task": "apps.notifications.tasks.alert_failed_emails",
+        "schedule": 60.0 * 60,  # soatiga bir marta
+    },
+    "purge-email-logs": {
+        "task": "apps.notifications.tasks.purge_email_logs",
+        "schedule": 60.0 * 60 * 24,  # kuniga bir marta
     },
 }
 

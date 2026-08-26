@@ -13,6 +13,7 @@ from apps.accounts.management_views import (
     UserDetailView,
     UserListView,
     UserPasswordResetView,
+    UserVerifyEmailView,
 )
 
 app_name = "accounts_mgmt"
@@ -29,5 +30,10 @@ urlpatterns = [
         "management/users/<uuid:pk>/toggle-active/",
         UserActiveToggleView.as_view(),
         name="toggle-active",
+    ),
+    path(
+        "management/users/<uuid:pk>/verify-email/",
+        UserVerifyEmailView.as_view(),
+        name="verify-email",
     ),
 ]

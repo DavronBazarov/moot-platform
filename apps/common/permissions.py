@@ -1,7 +1,10 @@
 from functools import wraps
 
+from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
+from django.shortcuts import redirect
+from django.utils.translation import gettext as _
 
 
 def role_required(*roles):
@@ -38,4 +41,31 @@ class RoleRequiredMixin(LoginRequiredMixin):
             return self.handle_no_permission()
         if not (request.user.is_superuser or request.user.role in self.allowed_roles):
             raise PermissionDenied
+        return super().dispatch(request, *args, **kwargs)
+
+
+class EmailVerifiedRequiredMixin(LoginRequiredMixin):
+    """CBV mixin: a friendly detour for an account whose address is unconfirmed.
+
+    This is COURTESY, NOT the guard. The invariant itself lives in
+    `apps.accounts.services.require_verified_email`, called from the
+    `→ SUBMITTED` transitions in `apps.teams.services` and
+    `apps.judges.services` — that is the only place every door passes through
+    (both cabinets, the seed script, the management panel, the shell).
+
+    What this adds is that a person clicking "Submit" lands on the page that
+    can fix the problem, instead of on their dashboard with a red banner.
+    Order it AFTER the role mixin (`class SubmitView(RepresentativeRequiredMixin,
+    EmailVerifiedRequiredMixin, View)`), so a judge poking at `/team/submit/`
+    still gets 403 rather than an invitation to confirm their address.
+    """
+
+    def dispatch(self, request, *args, **kwargs):
+        user = request.user
+        if user.is_authenticated and not user.is_email_verified:
+            messages.error(
+                request,
+                _("Confirm your email address before submitting the application."),
+            )
+            return redirect("accounts:verify-email-status")
         return super().dispatch(request, *args, **kwargs)

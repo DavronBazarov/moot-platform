@@ -1,11 +1,13 @@
-"""Administrator-facing account forms (TZ FR-AUTH-003 dan chetlashish).
+"""Administrator-facing account forms (TZ FR-AUTH-002, 003, 005).
 
-YANGI FAYL. `apps/accounts/forms.py` (kirish va ro'yxatdan o'tish formalari)
-boshqa vazifaning egaligida — bu modul faqat boshqaruv paneli uchun.
+`apps/accounts/forms.py` holds the public sign-in flow; this module is only
+for the management panel.
 
-Email loyihadan olib tashlangach parolni "o'zim tiklayman" oqimi (tokenli xat)
-yo'q. O'rniga administrator yangi parol beradi va uni foydalanuvchiga telefon
-orqali aytadi (SMS ham yo'q — TZ §11).
+The administrator-driven password reset stays even though the self-service one
+exists now. It is the only way back when the mailbox itself is dead or was
+mistyped at sign-up — a failure mode that arrived WITH email and that the
+phone identifier never had. The temporary password is shown once on screen and
+is never put into a mail.
 """
 
 from __future__ import annotations
@@ -33,7 +35,23 @@ def generate_temp_password(length: int = TEMP_PASSWORD_LENGTH) -> str:
     return "".join(secrets.choice(UNAMBIGUOUS_ALPHABET) for _ in range(length))
 
 
-class AdminPasswordResetForm(forms.Form):
+class AdminReasonForm(forms.Form):
+    """Base for every administrator action that must justify itself.
+
+    The reason is mandatory (FR-AUD-002): an audit row without one answers
+    "who and when" but never "why", which is the only question anybody
+    actually asks months later. Declaring the field once means a new
+    administrator action cannot quietly ship without it.
+    """
+
+    reason = forms.CharField(
+        label=_("Reason"),
+        widget=forms.Textarea(attrs={"rows": 3, "class": TEXTAREA_CLASSES}),
+        help_text=_("Recorded in the audit log (FR-AUD-002)."),
+    )
+
+
+class AdminPasswordResetForm(AdminReasonForm):
     """Administrator parolni tiklashi (TZ FR-AUTH-003 o'rniga).
 
     `new_password` bo'sh qoldirilsa xavfsiz vaqtinchalik parol generatsiya
@@ -41,17 +59,16 @@ class AdminPasswordResetForm(forms.Form):
     faqat javob sahifasida BIR MARTA ko'rsatiladi.
     """
 
+    # Inherited fields come first by default, so the order is restated here:
+    # the password box belongs above the reason, where it was.
+    field_order = ["new_password", "reason"]
+
     new_password = forms.CharField(
         label=_("New password"),
         required=False,
         strip=False,
         widget=forms.PasswordInput(attrs={"autocomplete": "new-password", "class": INPUT_CLASSES}),
         help_text=_("Leave empty to generate a strong temporary password."),
-    )
-    reason = forms.CharField(
-        label=_("Reason"),
-        widget=forms.Textarea(attrs={"rows": 3, "class": TEXTAREA_CLASSES}),
-        help_text=_("Recorded in the audit log (FR-AUD-002)."),
     )
 
     def __init__(self, *args, target: User, **kwargs) -> None:
@@ -67,15 +84,19 @@ class AdminPasswordResetForm(forms.Form):
         return password
 
 
-class UserActiveToggleForm(forms.Form):
-    """FR-AUTH-005: hisobni vaqtincha bloklash / blokdan chiqarish.
+class UserActiveToggleForm(AdminReasonForm):
+    """FR-AUTH-005: hisobni vaqtincha bloklash / blokdan chiqarish."""
 
-    Sabab majburiy — audit yozuvi sababsiz qolsa, keyinchalik "nega bloklangan"
-    degan savolga javob beradigan manba qolmaydi (FR-AUD-002).
+
+class UserVerifyEmailForm(AdminReasonForm):
+    """FR-AUTH-002: administrator manzilni "tasdiqlangan" deb belgilaydi.
+
+    Faqat BIR TOMONLAMA — "tasdiqni bekor qilish" tugmasi ataylab yo'q. U
+    bo'lsa, administrator ariza topshirishni to'sib qo'ya olardi va bu
+    bloklashdan farqli o'laroq hech qanday tushunarli iz qoldirmasdi:
+    foydalanuvchi kabinetga kiradi, hammasi joyida ko'rinadi, lekin
+    "Yuborish" ishlamaydi.
+
+    Bu yo'l pochta qutisi o'lgan yoki universitet relayi xatni yutib yuborgan
+    holat uchun kerak — ya'ni aynan email joriy qilgan nosozlik turi uchun.
     """
-
-    reason = forms.CharField(
-        label=_("Reason"),
-        widget=forms.Textarea(attrs={"rows": 3, "class": TEXTAREA_CLASSES}),
-        help_text=_("Recorded in the audit log (FR-AUD-002)."),
-    )

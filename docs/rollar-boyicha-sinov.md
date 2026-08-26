@@ -51,14 +51,14 @@ Chalkashmaslikning eng oson yo'li: **rolni almashtirganda avval chiqing**
 
 ### 0.3 Mavjud hisoblar
 
-| Rol | Telefon | Parol |
+| Rol | Email | Parol |
 |---|---|---|
-| Superadministrator | `+998 90 000 00 02` | `MootAdmin2026!` |
-| Administrator | `+998 90 000 00 01` | `MootAdmin2026!` |
+| Superadministrator | `superadmin@moot.uz` | `MootAdmin2026!` |
+| Administrator | `admin@moot.uz` | `MootAdmin2026!` |
 
-Kirish **telefon raqami** bilan. Raqamni xohlagan ko'rinishda yozing —
-`90 000 00 02`, `900000002`, `+998900000002` — hammasi ishlaydi. `+998`
-maydonning yonida turadi va uni o'chirib bo'lmaydi.
+Kirish **email manzili** bilan. Katta-kichik harfni aralashtirib yozsangiz
+ham farqi yo'q — `Admin@Moot.Uz` va `admin@moot.uz` bitta hisobga olib
+boradi, chunki manzil bazada doim kichik harfda saqlanadi.
 
 ### 0.4 Yuklash uchun fayllar
 
@@ -88,7 +88,7 @@ har safar to'liq manzil yozilgan.
 
 ## Qism 1 — Superadministrator: mavsumni yaratish
 
-**Kim:** `+998 90 000 00 02` / `MootAdmin2026!`
+**Kim:** `superadmin@moot.uz` / `MootAdmin2026!`
 
 ### 1.1 Mavsum
 
@@ -190,18 +190,18 @@ saytda ko'rinadi.
 
 **Manzil:** `http://localhost:8350/management/settings/`
 
-Bu yerda tashkilotchi nomi, aloqa telefoni, manzil va ijtimoiy tarmoq
+Bu yerda tashkilotchi nomi, aloqa emaili, manzil va ijtimoiy tarmoq
 havolalari — uch tilda. Bittasini o'zgartiring va saqlang, keyin istalgan
 sahifaning **altbilimiga** qarang: darhol yangilangan.
 
-**Sinab ko'ring:** keyinroq administrator (`+998 90 000 00 01`) bilan kirib
+**Sinab ko'ring:** keyinroq administrator (`admin@moot.uz`) bilan kirib
 shu manzilni oching — **403** olasiz. Bu ikki rol o'rtasidagi yagona farq.
 
 ---
 
 ## Qism 2 — Administrator: fabulani e'lon qilish
 
-**Kim:** `+998 90 000 00 01` / `MootAdmin2026!`
+**Kim:** `admin@moot.uz` / `MootAdmin2026!`
 (chiqing va boshqa hisob bilan kiring)
 
 **Manzil:** `http://localhost:8350/management/cases/add/`
@@ -233,27 +233,53 @@ fabulaga tuzatish kiritish odatiy hol.
 **Manzil:** `http://localhost:8350/register/team/`
 
 ```
-Telefon raqami     97 500 10 01
+Email manzili      rep-a@sinov.moot.invalid
 First name         Nodira
 Last name          Karimova
 Parol              MootTest2027!
 Parolni tasdiqlang MootTest2027!
 ```
 
+**Nega aynan shu domen.** Ushbu qo'llanmadagi mock manzillarning hammasi
+`@sinov.moot.invalid` da tugaydi. Bu, demo ma'lumotnikidek
+(`@demo.moot.invalid`), RFC 2606 bo'yicha band qilingan va hech qachon hal
+bo'lmaydigan domen — haqiqiy xat bu yerga hech qachon ketmaydi. Muhimi:
+u `seed_demo` (`@moot.uz`), `seed_showcase` (`@demo.moot.invalid`) va
+avtomatik testlar (`@example.test`) ishlatadigan domenlarning **birortasi
+bilan ham to'qnashmaydi** — shuning uchun bu hujjatdagi hisoblarni sizniki
+ekanini bir qarashda tanish, va Ilova C dagi buyruq bilan boshqa hech
+narsaga tegmasdan, faqat ularni o'chirish mumkin.
+
 **Nima bo'ladi:** akkaunt yaratiladi va siz **darhol tizimga kirasiz** —
-tasdiqlash havolasi yo'q, email yo'q. Bosh sahifaga tushasiz.
+bosh sahifaga tushasiz. Fonda esa tasdiqlash havolasi bilan xat navbatga
+qo'yiladi — uni keyingi qadamda ochasiz.
 
-**Nimaga e'tibor bering:** telefon maydoniga faqat 9 raqam yozdingiz.
-`+998` yonida turibdi va uni o'chirib bo'lmaydi. Parol kamida 10 belgi
-bo'lishi va telefon raqamingizga o'xshamasligi kerak.
+**Nimaga e'tibor bering:** parol kamida 10 belgi bo'lishi va email
+manzilingizga o'xshamasligi kerak.
 
-### 3.2 Kabinetga o'tish
+### 3.2 Email manzilni tasdiqlash
+
+**Manzil:** `http://127.0.0.1:8025` (mailpit — dev muhitida barcha chiquvchi
+xatlar shu yerda ushlanadi, tashqariga hech narsa chiqmaydi)
+
+`rep-a@sinov.moot.invalid` ga yozilgan xatni toping va undagi tasdiqlash
+havolasini bosing.
+
+**Nima bo'ladi:** manzil **tasdiqlangan** deb belgilanadi. Buni topshirishdan
+oldin qilib qo'ying — 3.7-qadamda (Topshirish) nega kerakligini ko'rasiz.
+
+> **Nazorat qiling.** Administrator oynasida
+> `http://localhost:8350/management/emails/` ni oching — shu xatning holatini
+> (`queued` → `sent`) shu yerdan kuzatasiz, muvaffaqiyatsiz bo'lsa — **Retry**
+> tugmasi bilan qayta navbatga qo'yasiz.
+
+### 3.3 Kabinetga o'tish
 
 **Manzil:** `http://localhost:8350/team/` ← **qo'lda tering**
 
 Bu yerda «Application progress» ro'yxati bor. Hozir hammasi bo'sh.
 
-### 3.3 Ariza
+### 3.4 Ariza
 
 **Manzil:** `http://localhost:8350/team/apply/`
 
@@ -262,7 +288,7 @@ Name                 Oxus Advocates
 Institution name     Bukhara State University
 Country              Uzbekistan
 City                 Bukhara
-Telefon raqami       97 500 40 01
+Contact email        team-a@sinov.moot.invalid
 ☑ I confirm that the team and its members consent to the processing…
 ```
 
@@ -273,7 +299,7 @@ normallashtirib solishtiradi.
 
 **Rozilik belgisi majburiy** — u belgilanmasa ariza topshirilmaydi.
 
-### 3.4 A'zolar — uchta talaba
+### 3.5 A'zolar — uchta talaba
 
 **Manzil:** `http://localhost:8350/team/members/add/`
 
@@ -285,7 +311,7 @@ First name      Sardor
 Last name       Tursunov
 Middle name     Baxtiyorovich
 Birth date      2004-03-12
-Telefon raqami  97 500 20 01
+Email manzili   member-a1@sinov.moot.invalid
 Study level     Bachelor
 Course          3
 Student document   (istalgan PDF — ixtiyoriy)
@@ -295,7 +321,7 @@ First name      Malika
 Last name       Yo'ldosheva
 Middle name     Anvarovna
 Birth date      2003-11-05
-Telefon raqami  97 500 20 02
+Email manzili   member-a2@sinov.moot.invalid
 Study level     Bachelor
 Course          4
 
@@ -304,20 +330,21 @@ First name      Jasur
 Last name       Ochilov
 Middle name     Ravshanovich
 Birth date      2002-07-22
-Telefon raqami  97 500 20 03
+Email manzili   member-a3@sinov.moot.invalid
 Study level     Master
 Course          1
 ```
 
-**Nimaga e'tibor bering:** har talabaning **telefoni** so'raladi. Bu shunchaki
-aloqa uchun emas — **«bir talaba bir mavsumda faqat bitta jamoada»** qoidasi
-aynan shu raqam bo'yicha tekshiriladi.
+**Nimaga e'tibor bering:** har talabaning **email manzili** so'raladi va u
+**majburiy** (talabaning login identifikatori emas, shunchaki aloqa uchun ham
+emas) — **«bir talaba bir mavsumda faqat bitta jamoada»** qoidasi (FR-TEAM-005)
+aynan shu manzil bo'yicha tekshiriladi.
 
-**Sinab ko'ring:** to'rtinchi a'zoni `97 500 20 01` raqami bilan qo'shing va
-arizani topshirmoqchi bo'ling — *«Duplicate member phone numbers inside the
-team»* xatosi chiqadi. Keyin uni o'chirib tashlang.
+**Sinab ko'ring:** to'rtinchi a'zoni `member-a1@sinov.moot.invalid` manzili
+bilan qo'shing va arizani topshirmoqchi bo'ling — *«Duplicate member email
+addresses inside the team»* xatosi chiqadi. Keyin uni o'chirib tashlang.
 
-### 3.5 Murabbiy
+### 3.6 Murabbiy
 
 **Manzil:** `http://localhost:8350/team/coach/`
 
@@ -326,16 +353,22 @@ First name      Dilshod
 Last name       Rahimov
 Position        Yuridik fakultet dotsenti
 Institution     Bukhara State University
-Telefon raqami  97 500 30 01
+Email manzili   coach-a@sinov.moot.invalid
 ```
 
-Jamoada **ko'pi bilan bitta** murabbiy bo'ladi — bu bazada qat'iy.
+Jamoada **ko'pi bilan bitta** murabbiy bo'ladi — bu bazada qat'iy. (Murabbiy
+manzili ixtiyoriy — bo'sh qoldirsangiz ham bo'ladi.)
 
-### 3.6 Topshirish
+### 3.7 Topshirish
 
 `http://localhost:8350/team/` ga qayting va **«Submit application»** bosing.
 
 **Nima bo'ladi:** holat `draft` → `submitted`. Endi ariza tahrirlanmaydi.
+
+**Agar 3.2-qadamni o'tkazib yuborgan bo'lsangiz:** tugma xato beradi —
+*«Confirm your email address before submitting the application»*. Bu tekshiruv
+brauzerda emas, serverda (FR-AUTH-002): tasdiqlanmagan manzil bilan ariza
+topshirib bo'lmaydi. Mailpit'ga qaytib havolani bosing, keyin qayta urining.
 
 **Nimaga e'tibor bering — bu muhim:** dashboarddagi ro'yxat 5 ta band
 ko'rsatadi, lekin server ulardan faqat to'rttasini tekshiradi:
@@ -386,14 +419,23 @@ bilan jamoaga qaytaradi va jamoa uni yana tahrirlay oladi.
 **Manzil:** `http://localhost:8350/register/judge/`
 
 ```
-Telefon raqami     97 600 10 01
+Email manzili      judge-1@sinov.moot.invalid
 First name         Bahodir
 Last name          Ismoilov
 Parol              MootTest2027!
 Parolni tasdiqlang MootTest2027!
 ```
 
-### 5.2 Profil
+### 5.2 Email manzilni tasdiqlash
+
+**Manzil:** `http://127.0.0.1:8025` (mailpit)
+
+`judge-1@sinov.moot.invalid` ga yozilgan xatni toping va tasdiqlash
+havolasini bosing — 5.7-qadamda (Topshirish) bu shart bo'ladi. Xohlasangiz
+administrator oynasida `http://localhost:8350/management/emails/` dan
+yuborilganini tekshiring (3.2-qadamga qarang).
+
+### 5.3 Profil
 
 **Manzil:** `http://localhost:8350/judge/profile/`
 
@@ -408,10 +450,10 @@ Biography              Raqamli huquq va shaxsiy ma'lumotlar himoyasi
 Languages              Uzbek, Russian, English
 ```
 
-**Nimaga e'tibor bering:** bu yerda telefon maydoni **yo'q** — u akkauntga
+**Nimaga e'tibor bering:** bu yerda email maydoni **yo'q** — u akkauntga
 tegishli va profil formasida takrorlanmaydi. Yon tomonda faqat ko'rsatiladi.
 
-### 5.3 Ekspertiza
+### 5.4 Ekspertiza
 
 **Manzil:** `http://localhost:8350/judge/expertise/`
 
@@ -426,7 +468,7 @@ Ettita soha bor: Digital / IT Law · International Law · Arbitration ·
 Data Protection & Privacy · Intellectual Property · Commercial Law · Other.
 Bir sohani ikki marta qo'shib bo'lmaydi.
 
-### 5.4 Hujjat — **yagona majburiy qadam**
+### 5.5 Hujjat — **yagona majburiy qadam**
 
 **Manzil:** `http://localhost:8350/judge/documents/`
 
@@ -439,7 +481,7 @@ Fayl          namuna-cv.pdf
 arizani topshirish uchun server **faqat shuni** talab qiladi — kamida bitta
 hujjat. Profilsiz va ekspertizasiz ham topshirsa bo'ladi.
 
-### 5.5 Bandlik
+### 5.6 Bandlik
 
 **Manzil:** `http://localhost:8350/judge/availability/`
 
@@ -453,7 +495,7 @@ Note        Og'zaki raundlar haftasi
 Bu bo'lim **istalgan vaqtda** tahrirlanadi — ariza tasdiqlangandan keyin
 ham. Qolgan bo'limlar esa topshirilgach qulflanadi.
 
-### 5.6 Manfaatlar to'qnashuvi
+### 5.7 Manfaatlar to'qnashuvi
 
 **Manzil:** `http://localhost:8350/judge/conflicts/`
 
@@ -478,11 +520,15 @@ memorandumini ham, uning og'zaki raundini ham olmaydi. Sizda esa jami
 `Only 2 eligible judges found, 3 required` xatosi bilan to'xtaydi. Shuning
 uchun 2027 mavsumida jamoasi bo'lmagan OTM tanlanadi.
 
-### 5.7 Topshirish
+### 5.8 Topshirish
 
 `http://localhost:8350/judge/` → **«Submit application»**
 
-### 5.8 Qolgan ikki hakamni bir buyruq bilan
+**Agar 5.2-qadamni o'tkazib yuborgan bo'lsangiz:** tugma xato beradi — email
+manzil tasdiqlanmaguncha ariza topshirilmaydi (FR-AUTH-002), xuddi 3.7-qadamdagi
+jamoa arizasi kabi.
+
+### 5.9 Qolgan ikki hakamni bir buyruq bilan
 
 Og'zaki raund uchun **toq sonli** hakam kerak (standart 3 ta), yozma
 baholashda esa har memorandumga 2 hakam biriktiriladi. Qolgan ikkitasini
@@ -490,18 +536,22 @@ qo'lda to'ldirish yangi narsa ko'rsatmaydi — serverda:
 
 ```bash
 cd /home/dev1/moot-platform && docker compose exec -T web python manage.py shell -c "
+from django.utils import timezone
 from apps.accounts.models import User, Roles
 from apps.judges.models import JudgeProfile, JudgeExpertise, JudgeDocument, ExpertiseArea, JudgeStatus
 from apps.judges.services import submit_application
 from django.core.files.base import ContentFile
 spec = [
-    ('+998976001002', 'Kamola',  'Rasulova', 'Xalqaro huquq markazi', 'Uzbekistan',  8, ExpertiseArea.INTERNATIONAL_LAW),
-    ('+998976001003', 'Rustam',  'Aliyev',   'Toshkent arbitraj markazi', 'Uzbekistan', 14, ExpertiseArea.ARBITRATION),
+    ('judge-2@sinov.moot.invalid', 'Kamola',  'Rasulova', 'Xalqaro huquq markazi', 'Uzbekistan',  8, ExpertiseArea.INTERNATIONAL_LAW),
+    ('judge-3@sinov.moot.invalid', 'Rustam',  'Aliyev',   'Toshkent arbitraj markazi', 'Uzbekistan', 14, ExpertiseArea.ARBITRATION),
 ]
 pdf = open('docs/namunalar/namuna-memorandum.pdf','rb').read()
-for phone, first, last, org, country, years, area in spec:
-    u, _ = User.objects.get_or_create(phone=phone, defaults={'role': Roles.JUDGE, 'first_name': first, 'last_name': last})
-    u.set_password('MootTest2027!'); u.role = Roles.JUDGE; u.save()
+for email, first, last, org, country, years, area in spec:
+    # email_verified_at bu yerda darhol o'rnatiladi: submit_application()
+    # require_verified_email() ni chaqiradi (FR-AUTH-002), aks holda pastdagi
+    # submit_application() chaqiruvi xato beradi.
+    u, _ = User.objects.get_or_create(email=email, defaults={'role': Roles.JUDGE, 'first_name': first, 'last_name': last, 'email_verified_at': timezone.now()})
+    u.set_password('MootTest2027!'); u.role = Roles.JUDGE; u.email_verified_at = timezone.now(); u.save()
     p, _ = JudgeProfile.objects.get_or_create(user=u)
     p.organization, p.country, p.years_of_experience = org, country, years
     p.status = JudgeStatus.DRAFT; p.save()
@@ -511,7 +561,7 @@ for phone, first, last, org, country, years, area in spec:
         d.file.save(f'{last.lower()}-cv.pdf', ContentFile(pdf), save=True)
     if p.status == JudgeStatus.DRAFT:
         submit_application(p, actor=u)
-    print(phone, p.status)
+    print(email, p.status)
 "
 ```
 
@@ -747,13 +797,13 @@ from apps.institutions.models import Institution
 from apps.teams.models import Team, TeamMember, TeamStatus
 from apps.teams.services import approve_team
 s = Season.objects.get(slug='idlm-2027')
-u, _ = User.objects.get_or_create(phone='+998975001002', defaults={'role': Roles.TEAM, 'first_name': 'Zulfiya', 'last_name': 'Seytnazarova'})
+u, _ = User.objects.get_or_create(email='rep-b@sinov.moot.invalid', defaults={'role': Roles.TEAM, 'first_name': 'Zulfiya', 'last_name': 'Seytnazarova'})
 u.set_password('MootTest2027!'); u.role = Roles.TEAM; u.save()
 # country/city Team da emas, Institution da saqlanadi
 inst = Institution.get_or_create_by_name('Karakalpak State University', country='Uzbekistan', city='Nukus')
-t, _ = Team.objects.get_or_create(season=s, representative_user=u, defaults={'name': 'Amudarya Jurists', 'institution': inst, 'phone': '+998975004002', 'consent_confirmed': True})
-for first, last, phone in [('Aziz','Qalandarov','+998975002011'), ('Gulnora','Bekmurodova','+998975002012')]:
-    TeamMember.objects.get_or_create(team=t, phone=phone, defaults={'first_name': first, 'last_name': last, 'study_level': 'bachelor'})
+t, _ = Team.objects.get_or_create(season=s, representative_user=u, defaults={'name': 'Amudarya Jurists', 'institution': inst, 'contact_email': 'team-b@sinov.moot.invalid', 'consent_confirmed': True})
+for first, last, email in [('Aziz','Qalandarov','member-b1@sinov.moot.invalid'), ('Gulnora','Bekmurodova','member-b2@sinov.moot.invalid')]:
+    TeamMember.objects.get_or_create(team=t, email=email, defaults={'first_name': first, 'last_name': last, 'study_level': 'bachelor'})
 if t.status != TeamStatus.APPROVED:
     t.status = TeamStatus.UNDER_REVIEW; t.save()
     approve_team(t, actor=User.objects.filter(role=Roles.ADMIN).first())
@@ -987,43 +1037,47 @@ Is current ☑
 
 ### Hisoblar
 
-| Rol | Telefon | Parol |
+Barcha mock manzillar `@sinov.moot.invalid` da — nega aynan shu domen: 3.1
+qadamiga qarang. Bu, demo va test domenlaridan mustaqil bo'lgani uchun,
+Ilova C dagi tozalash buyrug'ini aniq va xavfsiz qiladi.
+
+| Rol | Email | Parol |
 |---|---|---|
-| Superadministrator | `+998 90 000 00 02` | `MootAdmin2026!` |
-| Administrator | `+998 90 000 00 01` | `MootAdmin2026!` |
-| Jamoa A vakili — Nodira Karimova | `+998 97 500 10 01` | `MootTest2027!` |
-| Jamoa B vakili — Zulfiya Seytnazarova | `+998 97 500 10 02` | `MootTest2027!` |
-| Hakam 1 — Bahodir Ismoilov | `+998 97 600 10 01` | `MootTest2027!` |
-| Hakam 2 — Kamola Rasulova | `+998 97 600 10 02` | `MootTest2027!` |
-| Hakam 3 — Rustam Aliyev | `+998 97 600 10 03` | `MootTest2027!` |
+| Superadministrator | `superadmin@moot.uz` | `MootAdmin2026!` |
+| Administrator | `admin@moot.uz` | `MootAdmin2026!` |
+| Jamoa A vakili — Nodira Karimova | `rep-a@sinov.moot.invalid` | `MootTest2027!` |
+| Jamoa B vakili — Zulfiya Seytnazarova | `rep-b@sinov.moot.invalid` | `MootTest2027!` |
+| Hakam 1 — Bahodir Ismoilov | `judge-1@sinov.moot.invalid` | `MootTest2027!` |
+| Hakam 2 — Kamola Rasulova | `judge-2@sinov.moot.invalid` | `MootTest2027!` |
+| Hakam 3 — Rustam Aliyev | `judge-3@sinov.moot.invalid` | `MootTest2027!` |
 
 ### Jamoa A — Oxus Advocates
 ```
 Institution   Bukhara State University
 Country       Uzbekistan          City   Bukhara
-Team phone    +998 97 500 40 01
+Team email    team-a@sinov.moot.invalid
 
 A'zolar:
-  Sardor  Tursunov    Baxtiyorovich  2004-03-12  +998 97 500 20 01  Bachelor  3
-  Malika  Yo'ldosheva Anvarovna      2003-11-05  +998 97 500 20 02  Bachelor  4
-  Jasur   Ochilov     Ravshanovich   2002-07-22  +998 97 500 20 03  Master    1
+  Sardor  Tursunov    Baxtiyorovich  2004-03-12  member-a1@sinov.moot.invalid  Bachelor  3
+  Malika  Yo'ldosheva Anvarovna      2003-11-05  member-a2@sinov.moot.invalid  Bachelor  4
+  Jasur   Ochilov     Ravshanovich   2002-07-22  member-a3@sinov.moot.invalid  Master    1
 
 Murabbiy:
-  Dilshod Rahimov · Yuridik fakultet dotsenti · +998 97 500 30 01
+  Dilshod Rahimov · Yuridik fakultet dotsenti · coach-a@sinov.moot.invalid
 ```
 
 ### Jamoa B — Amudarya Jurists
 ```
 Institution   Karakalpak State University
 Country       Uzbekistan          City   Nukus
-Team phone    +998 97 500 40 02
+Team email    team-b@sinov.moot.invalid
 
 A'zolar:
-  Aziz    Qalandarov    +998 97 500 20 11  Bachelor  4
-  Gulnora Bekmurodova   +998 97 500 20 12  Bachelor  3
+  Aziz    Qalandarov    member-b1@sinov.moot.invalid  Bachelor  4
+  Gulnora Bekmurodova   member-b2@sinov.moot.invalid  Bachelor  3
 
 Murabbiy:
-  Otabek Nurmatov · Kafedra mudiri · +998 97 500 30 02
+  Otabek Nurmatov · Kafedra mudiri · coach-b@sinov.moot.invalid
 ```
 
 ### Hakamlar
@@ -1092,10 +1146,10 @@ Baza butunlay tozalanadi va demo ma'lumot qaytadan yaratiladi. Sizning
 cd /home/dev1/moot-platform
 docker compose down
 docker volume rm moot-platform_pgdata
-docker compose up -d db redis web worker beat tailwind
+docker compose up -d db redis mailpit web worker beat tailwind
 sleep 10
 docker compose exec -T web python manage.py migrate
-docker compose exec -T web python manage.py seed_demo --admin-phone '+998900000001' --admin-password 'MootAdmin2026!'
+docker compose exec -T web python manage.py seed_demo --admin-email 'admin@moot.uz' --admin-password 'MootAdmin2026!'
 docker compose exec -T web python manage.py seed_showcase --reset
 ```
 
@@ -1107,7 +1161,7 @@ docker compose exec -T web python manage.py seed_showcase --reset
 cd /home/dev1/moot-platform && docker compose exec -T web python manage.py shell -c "
 from apps.accounts.models import User
 from apps.competitions.models import Season
-User.objects.filter(phone__startswith='+99897').delete()
+User.objects.filter(email__endswith='@sinov.moot.invalid').delete()
 Season.objects.filter(slug='idlm-2027').delete()
 s = Season.objects.get(slug='idlm-2026'); s.is_current = True; s.save()
 print('tozalandi, joriy mavsum:', s.name)
@@ -1124,4 +1178,4 @@ print('tozalandi, joriy mavsum:', s.name)
 | Barcha formulalar, ishlangan misollar bilan | `docs/business-formulas.md` |
 | Qaysi manzil qaysi rolga ochiq | `docs/url-map.md` |
 | Administrator mavsum davomida nima qiladi | `docs/admin-guide.md` |
-| Nega email yo'q, telefon bilan kiriladi | `docs/tz-chetlashish.md` |
+| Autentifikatsiya va pochta bo'yicha TZ dan chetlashishlar | `docs/tz-chetlashish.md` |

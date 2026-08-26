@@ -32,3 +32,8 @@ STORAGES = {
     "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
+
+# Production: haqiqiy SMTP relay. TLS standart holda YOQIQ — sozlama
+# unutilsa xat ochiq kanalda ketib qolmasligi kerak.
+EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_USE_TLS = env.bool("EMAIL_USE_TLS", default=True)

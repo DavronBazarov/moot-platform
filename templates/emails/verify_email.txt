@@ -1,0 +1,11 @@
+{% extends "emails/base.txt" %}{% load i18n %}
+{% block body %}
+{% translate "Confirm your email address" %}
+
+{% blocktranslate %}Your account is ready. Confirm this address so you can submit your application — until then everything else in your cabinet works as usual.{% endblocktranslate %}
+{% if verify_url %}
+{{ verify_url }}
+{% endif %}
+{% blocktranslate %}The link stops working after {{ expires_days }} days, and after you use it once.{% endblocktranslate %}
+{% blocktranslate %}If you did not create this account, simply ignore this message.{% endblocktranslate %}
+{% endblock %}

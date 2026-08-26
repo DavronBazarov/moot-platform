@@ -9,9 +9,11 @@
 - A TLS certificate / reverse proxy in front of the stack if serving over the public internet — see
   [Nginx / TLS](#nginx--tls) below; production settings assume HTTPS is terminated somewhere.
 
-> **No mail infrastructure is required.** The platform sends no email: there is no SMTP relay, no
-> `EMAIL_*` setting and no outgoing-mail queue. Users are identified by phone number and every
-> message is delivered as an in-cabinet notification. See `docs/tz-chetlashish.md`.
+> **An SMTP relay IS required.** Users are identified by their email address, they confirm it
+> through a link (TZ FR-AUTH-002) and they reset forgotten passwords by mail (FR-AUTH-003). With no
+> working relay nobody can complete registration on their own. Every event still also writes an
+> in-cabinet notification, so the platform keeps working — but the outside channel is silent.
+> See [Mail](#mail) below.
 
 ## Environment variables
 
@@ -72,28 +74,108 @@ administrator account, since no seed superuser is created automatically:
 docker compose -f docker-compose.prod.yml exec web python manage.py createsuperuser
 ```
 
-`createsuperuser` uses **`phone`** as the username field (`AUTH_USER_MODEL = "accounts.User"`,
-`USERNAME_FIELD = "phone"`) and automatically sets `role=superadmin`, `is_staff=True`,
-`is_superuser=True` (see `apps/accounts/managers.py`). Pass the number in the normalized form, with
-no spaces:
+`createsuperuser` uses **`email`** as the username field (`AUTH_USER_MODEL = "accounts.User"`,
+`USERNAME_FIELD = "email"`) and automatically sets `role=superadmin`, `is_staff=True`,
+`is_superuser=True` (see `apps/accounts/managers.py`):
 
 ```bash
 docker compose -f docker-compose.prod.yml exec web \
-    python manage.py createsuperuser --phone +998901234567
+    python manage.py createsuperuser --email admin@moot.tsul.uz
 ```
 
-Only Uzbek numbers are accepted and everything is stored as `+998XXXXXXXXX` — a database
-`CheckConstraint` enforces that shape, so a differently formatted value is rejected outright rather
-than saved. Interactive input is normalized for you (`90 123 45 67`, `998901234567`, `8 90 123 45 67`
-all resolve to the same number); the `--phone` flag in non-interactive mode is safest with the
-canonical form.
+The address is stored **entirely in lower case** — a database `CheckConstraint`
+(`user_email_is_lowercase`) enforces that, so `Admin@Moot.TSUL.uz` is normalized on the way in and
+signing in later works whichever way it is typed. Normalization has exactly one home,
+`apps/common/email.py`.
 
-**Keep the output of the first `migrate` run.** The migration that introduces the phone field prints
-the accounts it had to fill with a placeholder number; those accounts cannot log in until an
-administrator gives them their real number.
+A superuser created this way starts **unconfirmed** (`email_verified_at` is empty). That does not
+block signing in or using the management panel — only submitting a team or judge application is
+gated on confirmation, and an administrator can confirm any account from
+`/management/users/<pk>/`.
 
 The `web` container also exposes `GET /healthz/` (plain `{"status": "ok"}` JSON, no auth), which
 the compose healthcheck and any external uptime monitor should poll.
+
+### Mail
+
+Outgoing mail leaves the project through exactly one module,
+`apps/notifications/email.py`, and always through the Celery worker — never inside a web request,
+so a slow or dead relay can never turn a successful action into a 500.
+
+| Variable | Purpose |
+|---|---|
+| `EMAIL_HOST` / `EMAIL_PORT` | The relay. Dev defaults to the `mailpit` container on `1025`. |
+| `EMAIL_HOST_USER` / `EMAIL_HOST_PASSWORD` | Relay credentials. For Gmail this is the account address plus a 16-character **app password** (a normal account password will not work, and the account needs 2-step verification enabled). |
+| `EMAIL_USE_TLS` | `false` for mailpit, `true` in production — `config/settings/production.py` defaults it to `true` so a forgotten variable cannot silently downgrade the connection. |
+| `DEFAULT_FROM_EMAIL` | The envelope sender, e.g. `noreply@moot.tsul.uz`. |
+| `SITE_BASE_URL` | Absolute base for the links inside messages, e.g. `https://moot.tsul.uz`. There is no `request` in the service layer, so this is where confirmation and reset links get their host. **Wrong value = links that go nowhere.** |
+| `EMAIL_LOG_RETENTION_DAYS` | How long `EmailLog` rows are kept (default 180). |
+
+### Deliverability
+
+The envelope domain needs **SPF**, **DKIM** and a **DMARC** record, or university mailboxes will
+bin the messages without a bounce. Gmail's SMTP relay signs with its own DKIM and has a **daily
+limit of roughly 500 messages** — fine for a first season, not for a large mailing.
+
+### Development
+
+`make up` starts a `mailpit` container. Nothing leaves the machine: open
+**http://127.0.0.1:8025** to read what was sent (from another host:
+`ssh -L 8025:127.0.0.1:8025 <server>`). Both ports are bound to `127.0.0.1` on purpose — an open
+SMTP relay must not appear on the LAN.
+
+### Smoke test
+
+```bash
+docker compose run --rm web python manage.py shell -c "
+from apps.accounts.models import User
+from apps.notifications.services import notify_user
+notify_user(User.objects.filter(is_superuser=True).first(), 'Test', 'Delivery check')"
+```
+
+Then check `/management/emails/`: the row should turn from `queued` to `sent` and carry a
+`Message-ID` you can search for in the relay's own logs. A `failed` row shows the SMTP error, and
+the **Retry** button re-queues it.
+
+> `EmailLog` deliberately has **no `body` column** (TZ §21). Confirmation and reset messages carry a
+> live token, and the log is readable by any administrator — so the text is re-rendered at send
+> time and never stored. Do not "improve" this by adding the column back; a regression test fails
+> if you do.
+
+### Google Sign-In
+
+Optional. With `GOOGLE_OAUTH_CLIENT_ID` / `GOOGLE_OAUTH_CLIENT_SECRET` unset the button is not
+rendered at all and both routes return 404 — nothing breaks, and the test suite runs with no
+credentials.
+
+The flow is a plain server-side OAuth 2.0 redirect written against the standard library; **no new
+package was added**, and it loads no Google JavaScript, so `deploy/nginx.conf`'s Content-Security-Policy
+needs no change. It only ever signs in an **account that already exists** — it never creates one and
+never assigns a role.
+
+Set up, in order:
+
+1. A **Google Cloud project** → *APIs & Services* → *OAuth consent screen*: External, app name,
+   support email, the authorised domain (`tsul.uz`), and Privacy Policy / Terms URLs (the site has
+   `/page/<slug>/` pages for these). Scopes are `openid` and `email` only — both non-sensitive, so
+   **no Google verification review is required**.
+2. *Credentials* → *Create OAuth client ID* → **Web application**. Authorized redirect URIs:
+
+   | Environment | Redirect URI |
+   |---|---|
+   | development | `http://localhost:8350/accounts/google/callback/` |
+   | production | `https://moot.tsul.uz/accounts/google/callback/` |
+
+   Leave *Authorized JavaScript origins* empty — the flow uses none.
+3. Put the client ID and secret in `.env` and restart `web`.
+
+> **`http://192.168.100.250:8350` will always fail** with `redirect_uri_mismatch`. Google refuses a
+> private IP as a redirect URI, and plain HTTP only for `localhost`/`127.0.0.1`. To try it on the
+> LAN box, tunnel: `ssh -L 8350:127.0.0.1:8350 <server>` and open `http://localhost:8350/`.
+
+The callback path deliberately sits **outside** `i18n_patterns` — Google compares `redirect_uri`
+byte for byte, and a language prefix would mean registering three URIs per environment. The
+person's language is carried through the flow in the session instead.
 
 ### Nginx / TLS
 
@@ -131,24 +213,28 @@ cache) throttles other sensitive endpoints per client IP:
 | Path prefix | Method | Limit |
 |---|---|---|
 | `/register/` | POST | 10 / hour |
-| `/accounts/password-reset/` | POST | 5 / hour |
+| `/accounts/password/reset/` | POST | 5 / hour |
+| `/accounts/password/` | POST | 5 / hour |
+| `/accounts/verify/` | POST | 5 / hour |
 | `/team/questions/` | POST | 20 / hour |
 | `/team/memorandums/` | POST | 30 / hour |
 | `/team/appeals/` | POST | 10 / hour |
 | `/certificates/verify/` | GET | 60 / 10 min |
 
+The language prefix is stripped before matching, so `/ru/accounts/password/reset/` and
+`/accounts/password/reset/` share one counter. Order matters: the middleware stops at the first
+matching prefix, so `/accounts/password/reset/` is listed **before** `/accounts/password/` — the
+other way round its own limit would never be reached.
+
 A client that exceeds a limit gets a plain `429 Too Many Requests`. If the cache backend is
 unreachable, the middleware fails open (does not block) rather than taking the site down — so this
 is a best-effort throttle, not a hard guarantee, and depends on Redis being up.
 
-> ⚠️ **The `/accounts/password-reset/` rule is dead.** Password reset by email was removed (see
-> `docs/tz-chetlashish.md` §4.3) and that route no longer exists, so the rule matches nothing. It is
-> harmless but misleading, and the two routes that replaced it — `/accounts/password/` (change your
-> own password) and `/management/users/<pk>/reset-password/` (administrator reset) — are **not**
-> throttled by this middleware today. The administrator route is behind an admin/superadmin
-> permission check, and `/accounts/password/` requires the current password plus django-axes covers
-> `/accounts/login/`, so this is not an open door — but the prefix list in
-> `apps.common.middleware.RateLimitMiddleware` should be updated.
+> **This was broken until 2026-08-26.** The middleware compared `request.path`, which carries the
+> language prefix — so `/ru/…` and `/en/…` matched nothing and **every** limit was unenforced on two
+> thirds of the site's URLs. Harmless while the throttled endpoints all required a login; a
+> mail-bomb amplifier the moment `/accounts/password/reset/` became anonymous and mail-sending.
+> `apps.common.middleware.strip_language_prefix()` fixes it and a test covers the prefixed path.
 
 ### LAN development stack (`docker-compose.yml`)
 

@@ -14,6 +14,7 @@ from __future__ import annotations
 import pytest
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.urls import reverse
+from django.utils import timezone
 
 from apps.accounts.models import Roles, User
 from apps.audit.models import AuditLog
@@ -33,7 +34,14 @@ PASSWORD = "correct-horse-battery"
 
 
 def _make_user(role: str) -> User:
-    return User.objects.create_user(email=email_for_role(role), password=PASSWORD, role=role)
+    # Manzil TASDIQLANGAN: tasdiqlanmagan hisob ariza topshira olmaydi
+    # (FR-AUTH-002, `apps.accounts.services.require_verified_email`).
+    return User.objects.create_user(
+        email=email_for_role(role),
+        password=PASSWORD,
+        role=role,
+        email_verified_at=timezone.now(),
+    )
 
 
 @pytest.fixture

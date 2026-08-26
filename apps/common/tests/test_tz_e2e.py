@@ -80,7 +80,14 @@ def test_full_season_scenario(client, monkeypatch):
     # 2-3. Ikki jamoa ro'yxatdan o'tadi va admin tasdiqlaydi; 4. shifr beriladi
     teams = []
     for i in (1, 2):
-        rep = User.objects.create_user(email=next_email(REP_ROLE), password="x", role=Roles.TEAM)
+        # Manzil TASDIQLANGAN: tasdiqlanmagan hisob ariza topshira olmaydi
+        # (FR-AUTH-002).
+        rep = User.objects.create_user(
+            email=next_email(REP_ROLE),
+            password="x",
+            role=Roles.TEAM,
+            email_verified_at=timezone.now(),
+        )
         team = Team.objects.create(
             season=season,
             name=f"University Team {i}",

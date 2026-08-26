@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load i18n static ui %}
+
+{% block title %}{% translate "Link is not valid" %} — International Digital Law Moot{% endblock %}
+
+{% block content %}
+<div class="mx-auto flex max-w-md flex-col items-center py-8">
+  <img src="{% static 'img/logo_uz-512.png' %}" class="mb-6 h-16 w-16"
+       alt="{% translate 'Tashkent State University of Law' %}">
+
+  <div class="card w-full">
+    <div class="alert alert-error" role="alert">
+      <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
+      <div class="flex-1">
+        {% translate "This confirmation link is not valid any more. It expires after a few days, it stops working once it has been used, and changing your email address replaces it with a new one." %}
+      </div>
+    </div>
+    <p class="mt-5 text-sm text-gray-500">
+      {% translate "Sign in and ask for a new link from your cabinet." %}
+    </p>
+    <a href="{% url 'accounts:verify-email-status' %}" class="btn btn-primary mt-6 w-full">
+      {% icon "mail" "h-5 w-5" %}{% translate "Send a new link" %}
+    </a>
+  </div>
+</div>
+{% endblock %}

@@ -16,3 +16,9 @@ LANGUAGE_CODE = "en"
 
 # Lokal/test: ClamAV konteynerисиz ishlash uchun skan o'tkazib yuboriladi
 CLAMAV_FAIL_OPEN = True
+
+# `django.core.mail.outbox` faqat shu backend bilan to'ladi.
+EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
+
+# Xatdagi havolalar testda barqaror bo'lsin.
+SITE_BASE_URL = "http://testserver"

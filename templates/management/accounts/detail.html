@@ -32,6 +32,16 @@
         <dd class="dl-value break-all">{{ user_obj.email }}</dd>
       </div>
       <div>
+        <dt class="dl-label">{% translate "Email" %}</dt>
+        <dd class="dl-value">
+          {% if user_obj.is_email_verified %}
+            <span class="{% badge_class 'green' %}">{% translate "Confirmed" %}</span>
+          {% else %}
+            <span class="{% badge_class 'amber' %}">{% translate "Not confirmed" %}</span>
+          {% endif %}
+        </dd>
+      </div>
+      <div>
         <dt class="dl-label">{% translate "Full name" %}</dt>
         <dd class="dl-value">{{ user_obj.get_full_name|default:"—" }}</dd>
       </div>
@@ -69,6 +79,31 @@
         </button>
       </form>
     </section>
+
+    {# ── Email tasdiqlash (FR-AUTH-002) ───────────────────────────────── #}
+    {% if not user_obj.is_email_verified %}
+      {% comment %}
+      FAQAT BIR TOMONLAMA — "tasdiqni bekor qilish" tugmasi ataylab yo'q: u
+      foydalanuvchining ariza topshirishini jimgina to'sib qo'yardi va
+      bloklashdan farqli o'laroq ekranda hech qanday sabab ko'rinmasdi.
+      {% endcomment %}
+      <section class="card">
+        <h2 class="card-title">{% translate "Mark the email address as confirmed" %}</h2>
+        <div class="alert alert-warning mt-4" role="alert">
+          <span class="mt-px flex-shrink-0">{% icon "exclamation-circle" %}</span>
+          <div class="flex-1">
+            {% translate "Use this only when the mailbox itself cannot receive the link — a dead address, a typo at sign-up — and you have confirmed the person's identity another way. This cannot be undone." %}
+          </div>
+        </div>
+        <form method="post" action="{% url 'accounts_mgmt:verify-email' user_obj.pk %}" class="mt-5 space-y-5">
+          {% csrf_token %}
+          {% include "management/includes/form_fields.html" with form=verify_form %}
+          <button type="submit" class="btn btn-primary">
+            {% icon "shield-check" "h-5 w-5" %}{% translate "Mark as confirmed" %}
+          </button>
+        </form>
+      </section>
+    {% endif %}
 
     {# ── Bloklash / blokdan chiqarish (FR-AUTH-005) ───────────────────── #}
     <section class="card">

@@ -1,0 +1,8 @@
+{% extends "emails/base.txt" %}{% load i18n %}
+{% block body %}
+{{ subject }}
+
+{{ body }}
+{% if url %}
+{% translate "Open in the cabinet" %}: {{ site_url }}{{ url }}
+{% endif %}{% endblock %}
