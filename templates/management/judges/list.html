@@ -21,7 +21,7 @@
         {% icon "search" "h-5 w-5 text-gray-400" %}
       </div>
       <input type="search" name="q" id="filter-q" value="{{ q }}"
-             placeholder="{% translate 'Phone, organization, country…' %}"
+             placeholder="{% translate 'Name, phone, organization…' %}"
              class="input pl-10">
     </div>
   </div>
@@ -63,7 +63,17 @@
               <a href="{% url 'judges_mgmt:detail' judge.pk %}"
                  class="cell-strong transition hover:text-primary-600">{{ judge.user.phone_display }}</a>
             </td>
-            <td>{{ judge.user.first_name }} {{ judge.user.last_name }}</td>
+            <td>
+              {% with full_name=judge.user.get_full_name %}
+                {% if full_name %}
+                  {# Ism ham kartochkaga olib boradi, jamoalar ro'yxatidagi kabi. #}
+                  <a href="{% url 'judges_mgmt:detail' judge.pk %}"
+                     class="transition hover:text-primary-600">{{ full_name }}</a>
+                {% else %}
+                  <span class="text-gray-400">—</span>
+                {% endif %}
+              {% endwith %}
+            </td>
             <td>
               {% if judge.status == "approved" %}
                 <span class="{% badge_class 'green' %}">{{ judge.get_status_display }}</span>

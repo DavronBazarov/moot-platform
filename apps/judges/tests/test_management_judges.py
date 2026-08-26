@@ -69,6 +69,37 @@ def test_admin_sees_judge_list(client, admin):
     assert profile.user.phone_display in response.content.decode()
 
 
+def test_judge_list_search_finds_a_judge_by_name(client, admin):
+    """Ism ro'yxatning birinchi ustuni — qidiruv uni topa olishi shart."""
+    wanted = make_submitted_judge()
+    wanted.user.first_name, wanted.user.last_name = "Kamola", "Rasulova"
+    wanted.user.save(update_fields=["first_name", "last_name"])
+    other = make_submitted_judge()
+    other.user.first_name, other.user.last_name = "Rustam", "Aliyev"
+    other.user.save(update_fields=["first_name", "last_name"])
+
+    for query in ("Kamola", "kamola", "Rasulova"):
+        body = client.get(reverse("judges_mgmt:list"), {"q": query}).content.decode()
+        assert wanted.user.phone_display in body, query
+        assert other.user.phone_display not in body, query
+
+
+def test_judge_list_links_the_name_to_the_detail_page(client, admin):
+    """Ism ham, telefon ham kartochkaga olib boradi."""
+    profile = make_submitted_judge()
+    profile.user.first_name, profile.user.last_name = "Kamola", "Rasulova"
+    profile.user.save(update_fields=["first_name", "last_name"])
+    detail_url = reverse("judges_mgmt:detail", args=[profile.pk])
+
+    body = client.get(reverse("judges_mgmt:list")).content.decode()
+
+    assert f">{profile.user.phone_display}</a>" in body
+    assert ">Kamola Rasulova</a>" in body
+    assert body.count(detail_url) >= 2
+    # `{# … #}` bir qatordan oshsa Django uni izoh emas, matn deb chiqaradi.
+    assert "{#" not in body
+
+
 def test_team_role_forbidden_on_list(client):
     team_user = _make_user(Roles.TEAM)
     client.force_login(team_user)

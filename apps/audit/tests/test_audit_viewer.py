@@ -69,6 +69,24 @@ def test_search_filters_by_actor_phone(client):
     assert actions == ["team.approved"]
 
 
+def test_search_filters_by_actor_name(client):
+    """Jadvalda ijrochi ismi ko'rinadi, demak qidiruv ham ismni bilishi kerak."""
+    admin = _make_user(Roles.ADMIN)
+    admin.first_name, admin.last_name = "Kamola", "Rasulova"
+    admin.save(update_fields=["first_name", "last_name"])
+    other_admin = _make_user(Roles.ADMIN)
+    other_admin.first_name, other_admin.last_name = "Rustam", "Aliyev"
+    other_admin.save(update_fields=["first_name", "last_name"])
+    log_action(actor=admin, action="team.approved", object_type="Team", object_id="1")
+    log_action(actor=other_admin, action="team.rejected", object_type="Team", object_id="2")
+    client.force_login(admin)
+
+    for query in ("Kamola", "rasulova"):
+        response = client.get(reverse("audit_mgmt:list"), {"q": query})
+        actions = [entry.action for entry in response.context["audit_logs"]]
+        assert actions == ["team.approved"], query
+
+
 def test_action_filter(client):
     admin = _make_user(Roles.ADMIN)
     log_action(actor=admin, action="team.approved", object_type="Team", object_id="1")

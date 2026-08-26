@@ -34,7 +34,13 @@ class JudgeDocumentInline(admin.TabularInline):
 class JudgeProfileAdmin(admin.ModelAdmin):
     list_display = ["user", "status", "organization", "country", "submitted_at", "approved_at"]
     list_filter = ["status", "country"]
-    search_fields = ["user__phone", "organization", "country"]
+    search_fields = [
+        "user__first_name",
+        "user__last_name",
+        "user__phone",
+        "organization",
+        "country",
+    ]
     readonly_fields = ["submitted_at", "approved_at", "approved_by"]
     inlines = [JudgeExpertiseInline, JudgeDocumentInline]
 

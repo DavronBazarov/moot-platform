@@ -79,6 +79,21 @@ def test_admin_sees_team_list(client, admin, season):
     assert "Team Alpha" in response.content.decode()
 
 
+def test_team_list_search_finds_a_team_by_anonymous_code(client, admin, season):
+    """Shifr jadvalda ustun bo'lib turadi — qidiruv uni topishi shart."""
+    wanted = make_submitted_team(season, name="Team Alpha")
+    team_services.start_review(wanted, actor=admin)
+    team_services.approve_team(wanted, actor=admin)
+    wanted.refresh_from_db()
+    other = make_submitted_team(season, name="Team Beta")
+
+    response = client.get(reverse("teams_mgmt:list"), {"q": wanted.anonymous_code})
+
+    names = [team.name for team in response.context["teams"]]
+    assert names == [wanted.name]
+    assert other.name not in names
+
+
 def test_team_role_forbidden_on_list(client):
     team_user = _make_user(Roles.TEAM)
     client.force_login(team_user)

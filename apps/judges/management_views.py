@@ -65,12 +65,20 @@ def _redirect_to_detail(pk) -> HttpResponseRedirect:
 
 
 class JudgeListView(SearchableListView):
-    """Search by phone / organization / country; filter by status."""
+    """Search by name / phone / organization / country; filter by status."""
 
     model = JudgeProfile
     template_name = "management/judges/list.html"
     context_object_name = "judges"
-    search_fields = ("user__phone", "organization", "country")
+    # Ism birinchi ustunda turadi, shuning uchun qidiruvda ham bo'lishi shart —
+    # `apps/accounts/management_views.py` dagi foydalanuvchilar ro'yxati kabi.
+    search_fields = (
+        "user__first_name",
+        "user__last_name",
+        "user__phone",
+        "organization",
+        "country",
+    )
 
     def get_queryset(self) -> QuerySet:
         queryset = (
