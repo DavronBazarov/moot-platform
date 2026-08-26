@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 11:19+0500\n"
+"POT-Creation-Date: 2026-08-25 09:48+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Russian\n"
@@ -14,9 +14,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
-"n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
-"(n%100>=11 && n%100<=14)? 2 : 3);\n"
+"Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
 
 #: apps/accounts/forms.py:31 apps/teams/forms.py:130 apps/teams/forms.py:215
 #: templates/management/accounts/detail.html:31
@@ -60,11 +58,15 @@ msgstr "Причина"
 msgid "Recorded in the audit log (FR-AUD-002)."
 msgstr "Записывается в журнал аудита (FR-AUD-002)."
 
-#: apps/accounts/management_views.py:172
+#: apps/accounts/management_views.py:145
+msgid "Could not reset the password. Please correct the errors below."
+msgstr "Пароль не сброшен. Исправьте ошибки ниже."
+
+#: apps/accounts/management_views.py:175
 msgid "Your password was reset"
 msgstr "Ваш пароль сброшен"
 
-#: apps/accounts/management_views.py:174
+#: apps/accounts/management_views.py:177
 msgid ""
 "An administrator reset your password. If this was not expected, contact the "
 "Organizing Committee immediately."
@@ -72,15 +74,19 @@ msgstr ""
 "Администратор сбросил ваш пароль. Если вы этого не ожидали, немедленно "
 "свяжитесь с Оргкомитетом."
 
-#: apps/accounts/management_views.py:202
+#: apps/accounts/management_views.py:187
+msgid "Password reset."
+msgstr "Пароль сброшен."
+
+#: apps/accounts/management_views.py:209
 msgid "A reason is required."
 msgstr "Необходимо указать причину."
 
-#: apps/accounts/management_views.py:221
+#: apps/accounts/management_views.py:228
 msgid "Your account was blocked"
 msgstr "Ваша учётная запись заблокирована"
 
-#: apps/accounts/management_views.py:223
+#: apps/accounts/management_views.py:230
 msgid ""
 "An administrator temporarily blocked your account. Contact the Organizing "
 "Committee for details."
@@ -88,19 +94,19 @@ msgstr ""
 "Администратор временно заблокировал вашу учётную запись. За подробностями "
 "обратитесь в Оргкомитет."
 
-#: apps/accounts/management_views.py:228
+#: apps/accounts/management_views.py:235
 msgid "Account blocked."
 msgstr "Учётная запись заблокирована."
 
-#: apps/accounts/management_views.py:232
+#: apps/accounts/management_views.py:239
 msgid "Your account was unblocked"
 msgstr "Ваша учётная запись разблокирована"
 
-#: apps/accounts/management_views.py:233
+#: apps/accounts/management_views.py:240
 msgid "An administrator restored access to your account."
 msgstr "Администратор восстановил доступ к вашей учётной записи."
 
-#: apps/accounts/management_views.py:238
+#: apps/accounts/management_views.py:245
 msgid "Account unblocked."
 msgstr "Учётная запись разблокирована."
 
@@ -148,6 +154,22 @@ msgstr "Имя"
 msgid "last name"
 msgstr "Фамилия"
 
+#: apps/accounts/views.py:49
+msgid "Signed in."
+msgstr "Вы вошли в систему."
+
+#: apps/accounts/views.py:61
+msgid "Signed out."
+msgstr "Вы вышли из системы."
+
+#: apps/accounts/views.py:80
+msgid "Password changed."
+msgstr "Пароль изменён."
+
+#: apps/accounts/views.py:87
+msgid "Could not change the password. Please correct the errors below."
+msgstr "Пароль не изменён. Исправьте ошибки ниже."
+
 #: apps/appeals/forms.py:31 templates/appeals/list.html:42
 #, python-format
 msgid "%(stage)s — Round %(number)s"
@@ -191,12 +213,14 @@ msgstr "Баллы"
 msgid "Type"
 msgstr "Тип"
 
-#: apps/appeals/management_views.py:56 apps/certificates/management_views.py:68
+#: apps/appeals/management_views.py:56
+#: apps/certificates/management_views.py:68
 #: apps/oral_rounds/management_views.py:72 apps/results/management_views.py:63
 msgid "General"
 msgstr "Общее"
 
-#: apps/appeals/management_views.py:58 apps/certificates/management_views.py:70
+#: apps/appeals/management_views.py:58
+#: apps/certificates/management_views.py:70
 #: apps/oral_rounds/management_views.py:74 apps/results/management_views.py:65
 msgid "Invalid input."
 msgstr "Некорректные данные."
@@ -215,8 +239,9 @@ msgid "Penalty deactivated."
 msgstr "Штраф деактивирован."
 
 #: apps/appeals/models.py:17 apps/cases/models.py:42 apps/judges/models.py:18
-#: apps/memorandums/models.py:23 apps/teams/models.py:17
-#: apps/teams/models.py:147 apps/written_evaluations/views.py:43
+#: apps/memorandums/models.py:23 apps/oral_rounds/views.py:57
+#: apps/teams/models.py:17 apps/teams/models.py:147
+#: apps/written_evaluations/views.py:43
 #: templates/management/memorandums/list.html:15
 msgid "Submitted"
 msgstr "Отправлено"
@@ -264,9 +289,9 @@ msgstr "Нарушение анонимности"
 msgid "Ethics Violation"
 msgstr "Нарушение этики"
 
-#: apps/appeals/models.py:76 apps/content/models.py:19 apps/judges/models.py:70
-#: apps/judges/models.py:95 apps/oral_rounds/models.py:16
-#: apps/teams/models.py:81
+#: apps/appeals/models.py:76 apps/content/models.py:19
+#: apps/judges/models.py:70 apps/judges/models.py:95
+#: apps/oral_rounds/models.py:16 apps/teams/models.py:81
 msgid "Other"
 msgstr "Другое"
 
@@ -283,7 +308,7 @@ msgid "Description is required."
 msgstr "Описание обязательно."
 
 #: apps/appeals/services.py:67 apps/cases/services.py:84
-#: apps/judges/services.py:55
+#: apps/judges/services.py:61
 #, python-format
 msgid "%(from_status)s → %(to_status)s is not allowed"
 msgstr "Переход %(from_status)s → %(to_status)s не разрешён"
@@ -324,7 +349,8 @@ msgstr "Применён штраф — International Digital Law Moot"
 #, python-format
 msgid ""
 "A penalty of %(points)s points has been applied to your team: %(reason)s"
-msgstr "К вашей команде применён штраф в размере %(points)s баллов: %(reason)s"
+msgstr ""
+"К вашей команде применён штраф в размере %(points)s баллов: %(reason)s"
 
 #: apps/appeals/services.py:150
 msgid "Reason is required."
@@ -332,9 +358,9 @@ msgstr "Причина обязательна."
 
 #: apps/appeals/views.py:65 apps/appeals/views.py:96 apps/cases/views.py:114
 #: apps/memorandums/views.py:91 apps/memorandums/views.py:163
-#: apps/memorandums/views.py:239 apps/memorandums/views.py:274
-#: apps/teams/views.py:223 apps/teams/views.py:258 apps/teams/views.py:286
-#: apps/teams/views.py:378
+#: apps/memorandums/views.py:252 apps/memorandums/views.py:287
+#: apps/teams/views.py:253 apps/teams/views.py:296 apps/teams/views.py:324
+#: apps/teams/views.py:432
 msgid "Create your team application first."
 msgstr "Сначала создайте заявку команды."
 
@@ -367,39 +393,51 @@ msgstr "Новый статус"
 msgid "Admin note"
 msgstr "Заметка администратора"
 
+#: apps/cases/management_views.py:109
+msgid "Case file saved as a draft — not published yet."
+msgstr "Фабула сохранена как черновик — ещё не опубликована."
+
 #: apps/cases/management_views.py:129
+msgid "Case file updated."
+msgstr "Фабула обновлена."
+
+#: apps/cases/management_views.py:139
 msgid "This case file version has already been published."
 msgstr "Эта версия файла фабулы уже опубликована."
 
-#: apps/cases/management_views.py:132
+#: apps/cases/management_views.py:142
 msgid "Case file published; approved teams notified."
 msgstr "Файл фабулы опубликован; утверждённые команды уведомлены."
 
-#: apps/cases/management_views.py:185
+#: apps/cases/management_views.py:195
 msgid "Select a valid target status."
 msgstr "Выберите допустимый целевой статус."
 
-#: apps/cases/management_views.py:198
+#: apps/cases/management_views.py:208
 msgid "Question status updated."
 msgstr "Статус вопроса обновлён."
 
-#: apps/cases/management_views.py:251 apps/cases/management_views.py:272
+#: apps/cases/management_views.py:236
+msgid "Draft clarification batch created."
+msgstr "Черновик пакета разъяснений создан."
+
+#: apps/cases/management_views.py:266 apps/cases/management_views.py:287
 msgid "This batch is already published and can no longer be edited."
 msgstr "Этот пакет уже опубликован и больше не может быть отредактирован."
 
-#: apps/cases/management_views.py:256
+#: apps/cases/management_views.py:271
 msgid "Could not add clarification — please check the form."
 msgstr "Не удалось добавить разъяснение — проверьте форму."
 
-#: apps/cases/management_views.py:262
+#: apps/cases/management_views.py:277
 msgid "Clarification added to the batch."
 msgstr "Разъяснение добавлено в пакет."
 
-#: apps/cases/management_views.py:276
+#: apps/cases/management_views.py:291
 msgid "Clarification removed."
 msgstr "Разъяснение удалено."
 
-#: apps/cases/management_views.py:294
+#: apps/cases/management_views.py:309
 msgid "Batch published; approved teams notified simultaneously."
 msgstr "Пакет опубликован; утверждённые команды уведомлены одновременно."
 
@@ -520,8 +558,8 @@ msgstr "Опубликованы официальные разъяснения"
 #: apps/cases/services.py:134
 #, python-format
 msgid ""
-"Official clarifications \"%(title)s\" have been published. All teams receive "
-"this notification at the same time."
+"Official clarifications \"%(title)s\" have been published. All teams receive"
+" this notification at the same time."
 msgstr ""
 "Официальные разъяснения «%(title)s» опубликованы. Все команды получают это "
 "уведомление одновременно."
@@ -664,11 +702,11 @@ msgstr "HTML-шаблон"
 
 #: apps/certificates/models.py:42
 msgid ""
-"Django template: {{ recipient_name }}, {{ role }}, {{ team_name }}, "
-"{{ season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
+"Django template: {{ recipient_name }}, {{ role }}, {{ team_name }}, {{ "
+"season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
 msgstr ""
-"Шаблон Django: {{ recipient_name }}, {{ role }}, {{ team_name }}, "
-"{{ season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
+"Шаблон Django: {{ recipient_name }}, {{ role }}, {{ team_name }}, {{ "
+"season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
 
 #: apps/certificates/models.py:47
 msgid "background image"
@@ -915,11 +953,47 @@ msgstr "Описание (английский)"
 msgid "This season is archived and read-only."
 msgstr "Этот сезон находится в архиве и доступен только для чтения."
 
-#: apps/competitions/views.py:72
+#: apps/competitions/views.py:50
+msgid "Season created."
+msgstr "Сезон создан."
+
+#: apps/competitions/views.py:54 apps/competitions/views.py:98
+msgid "Season set as current."
+msgstr "Сезон отмечен как текущий."
+
+#: apps/competitions/views.py:59
+msgid "Could not create the season. Please correct the errors below."
+msgstr "Сезон не создан. Исправьте ошибки ниже."
+
+#: apps/competitions/views.py:83
 #, python-format
 msgid "Season \"%(name)s\" has been archived and is now read-only."
 msgstr ""
 "Сезон «%(name)s» перемещён в архив и теперь доступен только для чтения."
+
+#: apps/competitions/views.py:96
+msgid "Season updated."
+msgstr "Сезон обновлён."
+
+#: apps/competitions/views.py:103
+msgid "Could not save the season. Please correct the errors below."
+msgstr "Сезон не сохранён. Исправьте ошибки ниже."
+
+#: apps/competitions/views.py:134
+msgid "Deadline created."
+msgstr "Срок создан."
+
+#: apps/competitions/views.py:139
+msgid "Could not create the deadline. Please correct the errors below."
+msgstr "Срок не создан. Исправьте ошибки ниже."
+
+#: apps/competitions/views.py:161
+msgid "Deadline updated."
+msgstr "Срок обновлён."
+
+#: apps/competitions/views.py:166
+msgid "Could not save the deadline. Please correct the errors below."
+msgstr "Срок не сохранён. Исправьте ошибки ниже."
 
 #: apps/content/management_forms.py:40
 msgid "Uzbek"
@@ -937,51 +1011,111 @@ msgstr "Английский"
 msgid "Markdown is supported: **bold**, [link](/rules/), lists."
 msgstr "Поддерживается markdown: **жирный**, [ссылка](/rules/), списки."
 
-#: apps/content/management_views.py:136
+#: apps/content/management_views.py:151
 msgid "item"
 msgstr "элемент"
 
-#: apps/content/management_views.py:181
+#: apps/content/management_views.py:179
+msgid "News post added."
+msgstr "Новость добавлена."
+
+#: apps/content/management_views.py:192
+msgid "News post saved."
+msgstr "Новость сохранена."
+
+#: apps/content/management_views.py:198
 msgid "news post"
 msgstr "новость"
 
-#: apps/content/management_views.py:213 apps/teams/models.py:159
+#: apps/content/management_views.py:199
+msgid "News post deleted."
+msgstr "Новость удалена."
+
+#: apps/content/management_views.py:218
+msgid "Document added."
+msgstr "Документ добавлен."
+
+#: apps/content/management_views.py:227
+msgid "Document saved."
+msgstr "Документ сохранён."
+
+#: apps/content/management_views.py:233 apps/teams/models.py:159
 msgid "document"
 msgstr "Документ"
 
-#: apps/content/management_views.py:245
+#: apps/content/management_views.py:234
+msgid "Document deleted."
+msgstr "Документ удалён."
+
+#: apps/content/management_views.py:253
+msgid "Media item added."
+msgstr "Медиафайл добавлен."
+
+#: apps/content/management_views.py:262
+msgid "Media item saved."
+msgstr "Медиафайл сохранён."
+
+#: apps/content/management_views.py:268
 msgid "media item"
 msgstr "медиаматериал"
 
-#: apps/content/management_views.py:277
+#: apps/content/management_views.py:269
+msgid "Media item deleted."
+msgstr "Медиафайл удалён."
+
+#: apps/content/management_views.py:288
+msgid "Sponsor added."
+msgstr "Спонсор добавлен."
+
+#: apps/content/management_views.py:297
+msgid "Sponsor saved."
+msgstr "Спонсор сохранён."
+
+#: apps/content/management_views.py:303
 msgid "sponsor"
 msgstr "спонсор"
 
-#: apps/content/management_views.py:309
+#: apps/content/management_views.py:304
+msgid "Sponsor deleted."
+msgstr "Спонсор удалён."
+
+#: apps/content/management_views.py:323
+msgid "Opportunity added."
+msgstr "Возможность добавлена."
+
+#: apps/content/management_views.py:332
+msgid "Opportunity saved."
+msgstr "Возможность сохранена."
+
+#: apps/content/management_views.py:338
 msgid "opportunity"
 msgstr "возможность"
 
-#: apps/content/management_views.py:362
+#: apps/content/management_views.py:339
+msgid "Opportunity deleted."
+msgstr "Возможность удалена."
+
+#: apps/content/management_views.py:392
 msgid "Page saved."
 msgstr "Страница сохранена."
 
-#: apps/content/management_views.py:392
+#: apps/content/management_views.py:422
 msgid "Question added."
 msgstr "Вопрос добавлен."
 
-#: apps/content/management_views.py:414
+#: apps/content/management_views.py:444
 msgid "Question saved."
 msgstr "Вопрос сохранён."
 
-#: apps/content/management_views.py:421
+#: apps/content/management_views.py:451
 msgid "question"
 msgstr "вопрос"
 
-#: apps/content/management_views.py:441
+#: apps/content/management_views.py:471
 msgid "Question deleted."
 msgstr "Вопрос удалён."
 
-#: apps/content/management_views.py:473
+#: apps/content/management_views.py:503
 msgid "Site settings saved."
 msgstr "Настройки сайта сохранены."
 
@@ -1197,7 +1331,7 @@ msgstr "возможности"
 msgid "About the Competition"
 msgstr "О конкурсе"
 
-#: apps/content/models.py:267 templates/base.html:107 templates/base.html:143
+#: apps/content/models.py:267 templates/base.html:107 templates/base.html:142
 #: templates/public/about.html:58 templates/teams/coach_form.html:51
 #: templates/teams/team_form.html:53
 msgid "Contact"
@@ -1377,8 +1511,8 @@ msgstr "(шифр не присвоен)"
 #: templates/management/written_evaluations/list.html:136
 #: templates/management/written_evaluations/scores.html:34
 #: templates/oral_rounds/judge_rounds.html:30
-#: templates/oral_rounds/team_schedule.html:9 templates/results/public.html:101
-#: templates/teams/team_form.html:35
+#: templates/oral_rounds/team_schedule.html:9
+#: templates/results/public.html:101 templates/teams/team_form.html:35
 msgid "Team"
 msgstr "Команда"
 
@@ -1414,47 +1548,47 @@ msgstr "Максимум письменных назначений"
 msgid "Max oral rounds"
 msgstr "Максимум устных раундов"
 
-#: apps/judges/management_views.py:137
+#: apps/judges/management_views.py:145
 msgid "Judge application moved to Under Review."
 msgstr "Заявка судьи переведена в статус «На проверке»."
 
-#: apps/judges/management_views.py:149
+#: apps/judges/management_views.py:157
 msgid "Judge approved."
 msgstr "Судья утверждён."
 
-#: apps/judges/management_views.py:158 apps/teams/management_views.py:173
+#: apps/judges/management_views.py:166 apps/teams/management_views.py:181
 msgid "A rejection reason is required."
 msgstr "Необходимо указать причину отклонения."
 
-#: apps/judges/management_views.py:167
+#: apps/judges/management_views.py:175
 msgid "Judge application rejected."
 msgstr "Заявка судьи отклонена."
 
-#: apps/judges/management_views.py:176
+#: apps/judges/management_views.py:184
 msgid "A suspension reason is required."
 msgstr "Необходимо указать причину приостановки."
 
-#: apps/judges/management_views.py:185
+#: apps/judges/management_views.py:193
 msgid "Judge suspended."
 msgstr "Судья отстранён."
 
-#: apps/judges/management_views.py:199
+#: apps/judges/management_views.py:207
 msgid "Judge reinstated."
 msgstr "Судья восстановлен."
 
-#: apps/judges/management_views.py:208
+#: apps/judges/management_views.py:216
 msgid "Enter valid workload limits (0-50)."
 msgstr "Введите корректные лимиты нагрузки (0-50)."
 
-#: apps/judges/management_views.py:217
+#: apps/judges/management_views.py:225
 msgid "Workload limits updated."
 msgstr "Лимиты нагрузки обновлены."
 
-#: apps/judges/management_views.py:233
+#: apps/judges/management_views.py:241
 msgid "Select verify or reject."
 msgstr "Выберите: проверить или отклонить."
 
-#: apps/judges/management_views.py:247
+#: apps/judges/management_views.py:255
 msgid "Document verification status updated."
 msgstr "Статус проверки документа обновлён."
 
@@ -1605,107 +1739,181 @@ msgstr "Для декларации по вузу это поле остаётс
 msgid ""
 "A season-wide declaration cannot carry a conflict. Name the team or the "
 "institution instead."
-msgstr "Декларация по сезону не может нести конфликт. Укажите команду или вуз."
+msgstr ""
+"Декларация по сезону не может нести конфликт. Укажите команду или вуз."
 
 #: apps/judges/models.py:205 apps/judges/models.py:207
 msgid "Leave this empty for a season-wide declaration."
 msgstr "Для декларации по сезону это поле остаётся пустым."
 
-#: apps/judges/services.py:79 apps/teams/services.py:139
+#: apps/judges/services.py:24
+msgid "Judge application received"
+msgstr "Заявка судьи получена"
+
+#: apps/judges/services.py:27
+msgid ""
+"Your judge application has been received and will be reviewed by the "
+"Organizing Committee."
+msgstr ""
+"Ваша заявка на участие в качестве судьи получена и будет рассмотрена "
+"Организационным комитетом."
+
+#: apps/judges/services.py:33
+msgid "Judge application approved"
+msgstr "Заявка судьи одобрена"
+
+#: apps/judges/services.py:35
+msgid "Congratulations! Your judge application has been approved."
+msgstr "Поздравляем! Ваша заявка на участие в качестве судьи одобрена."
+
+#: apps/judges/services.py:39
+msgid "Judge application decision"
+msgstr "Решение по заявке судьи"
+
+#: apps/judges/services.py:41
+msgid ""
+"We are sorry to inform you that your judge application was not approved."
+msgstr "К сожалению, ваша заявка на участие в качестве судьи не одобрена."
+
+#: apps/judges/services.py:44
+msgid "Judge status update"
+msgstr "Изменение статуса судьи"
+
+#: apps/judges/services.py:46
+msgid ""
+"Your judge status has been temporarily suspended. The Organizing Committee "
+"will contact you."
+msgstr ""
+"Ваш статус судьи временно приостановлен. Организационный комитет свяжется с "
+"вами."
+
+#: apps/judges/services.py:85 apps/teams/services.py:139
 #, python-format
 msgid "Cannot submit from status %(status)s"
 msgstr "Невозможно отправить из статуса %(status)s"
 
-#: apps/judges/services.py:82
+#: apps/judges/services.py:88
 msgid "At least one supporting document is required."
 msgstr "Требуется как минимум один подтверждающий документ."
 
-#: apps/judges/views.py:77 apps/teams/views.py:84
+#: apps/judges/views.py:92 apps/teams/views.py:98
 msgid "Welcome to the International Digital Law Moot"
 msgstr "Добро пожаловать на International Digital Law Moot"
 
-#: apps/judges/views.py:78
+#: apps/judges/views.py:93
 msgid "Your account has been created. Complete your judge profile here."
 msgstr "Учётная запись создана. Заполните анкету судьи здесь."
 
-#: apps/judges/views.py:82 apps/teams/views.py:89
+#: apps/judges/views.py:97 apps/teams/views.py:103
 msgid "Your account has been created."
 msgstr "Учётная запись создана."
 
-#: apps/judges/views.py:129
+#: apps/judges/views.py:104 apps/teams/views.py:110
+msgid "Your account was not created. Please correct the highlighted fields."
+msgstr "Учётная запись не создана. Исправьте выделенные поля."
+
+#: apps/judges/views.py:152
 msgid "Fill in the profile"
 msgstr "Заполнить профиль"
 
-#: apps/judges/views.py:130
+#: apps/judges/views.py:153
 msgid "Add at least one expertise area"
 msgstr "Добавить хотя бы одну область специализации"
 
-#: apps/judges/views.py:131
+#: apps/judges/views.py:154
 msgid "Upload at least one document"
 msgstr "Загрузить хотя бы один документ"
 
-#: apps/judges/views.py:132 apps/teams/views.py:141
+#: apps/judges/views.py:155 apps/teams/views.py:163
 #: templates/judges/dashboard.html:68 templates/teams/dashboard.html:122
 msgid "Submit application"
 msgstr "Отправить заявку"
 
-#: apps/judges/views.py:184
+#: apps/judges/views.py:207
 msgid "Your profile can no longer be edited."
 msgstr "Ваш профиль больше нельзя редактировать."
 
-#: apps/judges/views.py:189
+#: apps/judges/views.py:212
 msgid "Profile saved."
 msgstr "Профиль сохранён."
 
-#: apps/judges/views.py:222 apps/judges/views.py:256
+#: apps/judges/views.py:217
+msgid "The profile was not saved. Please correct the highlighted fields."
+msgstr "Профиль не сохранён. Исправьте выделенные поля."
+
+#: apps/judges/views.py:250 apps/judges/views.py:292
 msgid "Expertise areas cannot be edited right now."
 msgstr "Сейчас области специализации редактировать нельзя."
 
-#: apps/judges/views.py:232
+#: apps/judges/views.py:260
 msgid "This expertise area has already been added."
 msgstr "Эта область специализации уже добавлена."
 
-#: apps/judges/views.py:234
+#: apps/judges/views.py:262
+msgid "The expertise area was not added — it is already on your list."
+msgstr "Область специализации не добавлена — она уже есть в вашем списке."
+
+#: apps/judges/views.py:265
 msgid "Expertise added."
 msgstr "Специализация добавлена."
 
-#: apps/judges/views.py:260
+#: apps/judges/views.py:270
+msgid ""
+"The expertise area was not added. Please correct the highlighted fields."
+msgstr "Область специализации не добавлена. Исправьте выделенные поля."
+
+#: apps/judges/views.py:296
 msgid "Expertise removed."
 msgstr "Специализация удалена."
 
-#: apps/judges/views.py:285 apps/judges/views.py:314
+#: apps/judges/views.py:321 apps/judges/views.py:355
 msgid "Documents cannot be edited right now."
 msgstr "Сейчас документы редактировать нельзя."
 
-#: apps/judges/views.py:292
+#: apps/judges/views.py:328
 msgid "Document uploaded."
 msgstr "Документ загружен."
 
-#: apps/judges/views.py:318
+#: apps/judges/views.py:333
+msgid "The document was not uploaded. Please correct the highlighted fields."
+msgstr "Документ не загружен. Исправьте выделенные поля."
+
+#: apps/judges/views.py:359
 msgid "Document removed."
 msgstr "Документ удалён."
 
-#: apps/judges/views.py:342
+#: apps/judges/views.py:383
 msgid "Availability added."
 msgstr "График доступности добавлен."
 
-#: apps/judges/views.py:364
+#: apps/judges/views.py:388
+msgid ""
+"The availability window was not added. Please correct the highlighted "
+"fields."
+msgstr "Интервал доступности не добавлен. Исправьте выделенные поля."
+
+#: apps/judges/views.py:410
 msgid "Availability removed."
 msgstr "График доступности удалён."
 
-#: apps/judges/views.py:389
+#: apps/judges/views.py:435
 msgid "Application submitted."
 msgstr "Заявка отправлена."
 
-#: apps/judges/views.py:416
+#: apps/judges/views.py:462
 msgid "No active season is configured right now."
 msgstr "Активный сезон сейчас не настроен."
 
-#: apps/judges/views.py:424
+#: apps/judges/views.py:470
 msgid "Declaration created."
 msgstr "Декларация создана."
 
-#: apps/judges/views.py:454
+#: apps/judges/views.py:475
+msgid ""
+"The declaration was not created. Please correct the highlighted fields."
+msgstr "Декларация не создана. Исправьте выделенные поля."
+
+#: apps/judges/views.py:505
 msgid "Declaration confirmed."
 msgstr "Декларация подтверждена."
 
@@ -1794,7 +2002,11 @@ msgstr "Выберите корректный статус анонимност�
 msgid "Anonymity status updated."
 msgstr "Статус анонимности обновлён."
 
-#: apps/memorandums/management_views.py:247
+#: apps/memorandums/management_views.py:234
+msgid "Deadline not extended — check the highlighted fields and try again."
+msgstr "Срок не продлён — проверьте выделенные поля и попробуйте снова."
+
+#: apps/memorandums/management_views.py:250
 msgid "Deadline extended for all approved teams; notifications sent."
 msgstr "Срок продлён для всех утверждённых команд; уведомления отправлены."
 
@@ -1858,8 +2070,7 @@ msgstr "Имя файла должно содержать ваш шифр %(code
 
 #: apps/memorandums/services.py:98
 #, python-format
-msgid ""
-"File name must not reveal your team or university (\"%(word)s\"): %(name)s"
+msgid "File name must not reveal your team or university (\"%(word)s\"): %(name)s"
 msgstr ""
 "Имя файла не должно раскрывать вашу команду или вуз (\"%(word)s\"): %(name)s"
 
@@ -1870,8 +2081,8 @@ msgstr "Этот меморандум дисквалифицирован на п
 #: apps/memorandums/services.py:133
 #, python-format
 msgid ""
-"Submissions are closed: more than %(max_hours)s hours past the deadline. The "
-"team is disqualified from the written stage."
+"Submissions are closed: more than %(max_hours)s hours past the deadline. The"
+" team is disqualified from the written stage."
 msgstr ""
 "Приём закрыт: с момента истечения срока прошло более %(max_hours)s часов. "
 "Команда дисквалифицирована на письменном этапе."
@@ -1936,17 +2147,48 @@ msgstr ""
 "В связи с подтверждённой технической неполадкой срок (%(deadline_type)s) "
 "продлён до %(new_ends_at)s для всех команд."
 
-#: apps/memorandums/views.py:159 apps/memorandums/views.py:235
-#: apps/memorandums/views.py:270
+#: apps/memorandums/views.py:57
+msgid "Under review by organizers"
+msgstr "На рассмотрении у организаторов"
+
+#: apps/memorandums/views.py:159 apps/memorandums/views.py:248
+#: apps/memorandums/views.py:283
 msgid "Unknown memorandum side."
 msgstr "Неизвестная сторона меморандума."
 
-#: apps/memorandums/views.py:203
+#: apps/memorandums/views.py:176
+msgid "Memorandum not uploaded — check the highlighted fields and try again."
+msgstr ""
+"Меморандум не загружен — проверьте выделенные поля и попробуйте снова."
+
+#: apps/memorandums/views.py:190
+msgid "Upload rejected — this memorandum can no longer be submitted."
+msgstr "Загрузка отклонена — этот меморандум больше нельзя подать."
+
+#: apps/memorandums/views.py:207
+msgid "Memorandum not uploaded — the files did not pass validation."
+msgstr "Меморандум не загружен — файлы не прошли проверку."
+
+#: apps/memorandums/views.py:212
 #, python-format
 msgid "%(side)s memorandum uploaded — version %(version)s."
 msgstr "Меморандум (%(side)s) загружен — версия %(version)s."
 
-#: apps/memorandums/views.py:297
+#: apps/memorandums/views.py:217
+msgid ""
+"The uploaded files are being scanned — the result appears on this page "
+"shortly."
+msgstr ""
+"Загруженные файлы проверяются — результат появится на этой странице в "
+"ближайшее время."
+
+#: apps/memorandums/views.py:304
+msgid "AI declaration not saved — check the highlighted fields and try again."
+msgstr ""
+"Декларация об использовании ИИ не сохранена — проверьте выделенные поля и "
+"попробуйте снова."
+
+#: apps/memorandums/views.py:313
 #, python-format
 msgid "%(side)s AI declaration saved."
 msgstr "ИИ-декларация (%(side)s) сохранена."
@@ -1974,8 +2216,8 @@ msgstr "Расписание раунда опубликовано"
 #: apps/notifications/services.py:140
 #, python-format
 msgid ""
-"Round %(number)s of %(stage)s: %(when)s, %(where)s. Claimant %(claimant)s vs "
-"respondent %(respondent)s."
+"Round %(number)s of %(stage)s: %(when)s, %(where)s. Claimant %(claimant)s vs"
+" respondent %(respondent)s."
 msgstr ""
 "Раунд %(number)s этапа %(stage)s: %(when)s, %(where)s. Истец %(claimant)s — "
 "ответчик %(respondent)s."
@@ -2012,7 +2254,11 @@ msgid ""
 "Certificate %(serial)s has been issued to you. You can download it as a PDF."
 msgstr "Вам выдан сертификат %(serial)s. Вы можете скачать его в формате PDF."
 
-#: apps/notifications/views.py:73
+#: apps/notifications/views.py:63
+msgid "Notification marked as read."
+msgstr "Уведомление отмечено как прочитанное."
+
+#: apps/notifications/views.py:74
 msgid "All notifications marked as read."
 msgstr "Все уведомления отмечены как прочитанные."
 
@@ -2065,7 +2311,7 @@ msgid "— use suggested winner —"
 msgstr "— предложенный победитель —"
 
 #: apps/oral_rounds/management_views.py:144
-#: apps/oral_rounds/management_views.py:485
+#: apps/oral_rounds/management_views.py:490
 #: apps/results/management_views.py:166 apps/results/management_views.py:189
 #: apps/results/management_views.py:223
 #: apps/written_evaluations/management_views.py:154
@@ -2106,39 +2352,54 @@ msgstr "Этот этап не настроен для жеребьёвки по
 msgid "Unknown team code(s): %(codes)s"
 msgstr "Неизвестные коды команд: %(codes)s"
 
-#: apps/oral_rounds/management_views.py:350
+#: apps/oral_rounds/management_views.py:306
+msgid "Round created."
+msgstr "Раунд создан."
+
+#: apps/oral_rounds/management_views.py:355
 msgid "Round schedule updated."
 msgstr "Расписание раунда обновлено."
 
-#: apps/oral_rounds/management_views.py:366
+#: apps/oral_rounds/management_views.py:371
 #, python-format
 msgid "Assigned %(count)s judge(s)."
 msgstr "Назначено судей: %(count)s."
 
-#: apps/oral_rounds/management_views.py:369
+#: apps/oral_rounds/management_views.py:374
 msgid "This round already has its full judge panel."
 msgstr "У этого раунда уже полный состав судейской коллегии."
 
-#: apps/oral_rounds/management_views.py:393
+#: apps/oral_rounds/management_views.py:398
 #, python-format
 msgid "Removed judge %(phone)s from the round."
 msgstr "Судья %(phone)s удалён из раунда."
 
-#: apps/oral_rounds/management_views.py:402
+#: apps/oral_rounds/management_views.py:407
 #, python-format
 msgid "Timers ready (%(count)s segments)."
 msgstr "Таймеры готовы (%(count)s сегментов)."
 
-#: apps/oral_rounds/management_views.py:419
+#: apps/oral_rounds/management_views.py:424
 #, python-format
-msgid "Operator link issued — copy it now, it will not be shown again: %(url)s"
+msgid ""
+"Operator link issued — copy it now, it will not be shown again: %(url)s"
 msgstr ""
 "Ссылка оператора выдана — скопируйте её сейчас, повторно она показана не "
 "будет: %(url)s"
 
-#: apps/oral_rounds/management_views.py:444
+#: apps/oral_rounds/management_views.py:449
 msgid "Round finalized."
 msgstr "Раунд финализирован."
+
+#: apps/oral_rounds/management_views.py:494
+#, python-format
+msgid "Venue \"%(name)s\" created."
+msgstr "Площадка «%(name)s» создана."
+
+#: apps/oral_rounds/management_views.py:514
+#, python-format
+msgid "Venue \"%(name)s\" updated."
+msgstr "Площадка «%(name)s» обновлена."
 
 #: apps/oral_rounds/models.py:12
 msgid "Qualifying"
@@ -2367,6 +2628,14 @@ msgstr ""
 msgid "Winner must be one of the round's teams."
 msgstr "Победитель должен быть одной из команд раунда."
 
+#: apps/oral_rounds/views.py:55
+msgid "Not started"
+msgstr "Не начата"
+
+#: apps/oral_rounds/views.py:56 apps/written_evaluations/views.py:41
+msgid "In progress"
+msgstr "В процессе"
+
 #: apps/oral_rounds/views.py:131 apps/oral_rounds/views.py:142
 msgid "Invalid or expired token."
 msgstr "Токен недействителен или истёк."
@@ -2379,15 +2648,19 @@ msgstr "Некорректное тело запроса."
 msgid "Unknown timer segment."
 msgstr "Неизвестный сегмент таймера."
 
-#: apps/oral_rounds/views.py:281
+#: apps/oral_rounds/views.py:244
+msgid "This evaluation has already been submitted."
+msgstr "Эта оценка уже подана."
+
+#: apps/oral_rounds/views.py:282
 msgid "Oral evaluation submitted."
 msgstr "Устная оценка отправлена."
 
-#: apps/oral_rounds/views.py:347 templates/oral_rounds/team_schedule.html:74
+#: apps/oral_rounds/views.py:348 templates/oral_rounds/team_schedule.html:74
 msgid "Won"
 msgstr "Победа"
 
-#: apps/oral_rounds/views.py:347 templates/oral_rounds/team_schedule.html:76
+#: apps/oral_rounds/views.py:348 templates/oral_rounds/team_schedule.html:76
 msgid "Lost"
 msgstr "Поражение"
 
@@ -2477,7 +2750,8 @@ msgstr "Результаты опубликованы — International Digital 
 #: apps/results/services.py:217
 #, python-format
 msgid "The final results have been published. Your team ranked #%(rank)s."
-msgstr "Итоговые результаты опубликованы. Ваша команда заняла #%(rank)s место."
+msgstr ""
+"Итоговые результаты опубликованы. Ваша команда заняла #%(rank)s место."
 
 #: apps/teams/forms.py:110
 msgid "Institution name"
@@ -2514,7 +2788,8 @@ msgstr "Заверенный перевод — для документов на
 msgid "Comment for the team"
 msgstr "Комментарий для команды"
 
-#: apps/teams/management_forms.py:43 templates/management/teams/detail.html:131
+#: apps/teams/management_forms.py:43
+#: templates/management/teams/detail.html:131
 msgid "Disqualification reason"
 msgstr "Причина дисквалификации"
 
@@ -2522,7 +2797,8 @@ msgstr "Причина дисквалификации"
 msgid "Withdrawal reason"
 msgstr "Причина выхода из конкурса"
 
-#: apps/teams/management_forms.py:64 templates/management/teams/detail.html:340
+#: apps/teams/management_forms.py:64
+#: templates/management/teams/detail.html:340
 msgid "New code"
 msgstr "Новый шифр"
 
@@ -2530,12 +2806,14 @@ msgstr "Новый шифр"
 msgid "decision"
 msgstr "Решение"
 
-#: apps/teams/management_forms.py:78 templates/management/judges/detail.html:81
+#: apps/teams/management_forms.py:78
+#: templates/management/judges/detail.html:81
 #: templates/management/teams/detail.html:89
 msgid "Approve"
 msgstr "Утвердить"
 
-#: apps/teams/management_forms.py:79 templates/management/judges/detail.html:91
+#: apps/teams/management_forms.py:79
+#: templates/management/judges/detail.html:91
 #: templates/management/judges/detail.html:237
 #: templates/management/teams/detail.html:110
 msgid "Reject"
@@ -2545,51 +2823,51 @@ msgstr "Отклонить"
 msgid "Comment"
 msgstr "Комментарий"
 
-#: apps/teams/management_views.py:134
+#: apps/teams/management_views.py:142
 msgid "Team moved to Under Review."
 msgstr "Команда переведена в статус «На проверке»."
 
-#: apps/teams/management_views.py:146
+#: apps/teams/management_views.py:154
 msgid "Team approved; anonymous code assigned."
 msgstr "Команда утверждена; шифр присвоен."
 
-#: apps/teams/management_views.py:155
+#: apps/teams/management_views.py:163
 msgid "A comment is required to request corrections."
 msgstr "Для запроса исправлений необходим комментарий."
 
-#: apps/teams/management_views.py:164
+#: apps/teams/management_views.py:172
 msgid "Team returned for correction."
 msgstr "Команда возвращена на исправление."
 
-#: apps/teams/management_views.py:182
+#: apps/teams/management_views.py:190
 msgid "Team rejected."
 msgstr "Команда отклонена."
 
-#: apps/teams/management_views.py:191
+#: apps/teams/management_views.py:199
 msgid "A disqualification reason is required."
 msgstr "Необходима причина дисквалификации."
 
-#: apps/teams/management_views.py:200
+#: apps/teams/management_views.py:208
 msgid "Team disqualified."
 msgstr "Команда дисквалифицирована."
 
-#: apps/teams/management_views.py:214
+#: apps/teams/management_views.py:222
 msgid "Team withdrawn."
 msgstr "Команда снялась с конкурса."
 
-#: apps/teams/management_views.py:223
+#: apps/teams/management_views.py:231
 msgid "A new code is required."
 msgstr "Необходим новый шифр."
 
-#: apps/teams/management_views.py:236
+#: apps/teams/management_views.py:244
 msgid "Anonymous code updated."
 msgstr "Шифр обновлён."
 
-#: apps/teams/management_views.py:247
+#: apps/teams/management_views.py:255
 msgid "Select a decision (approve or reject)."
 msgstr "Выберите решение (утвердить или отклонить)."
 
-#: apps/teams/management_views.py:267
+#: apps/teams/management_views.py:275
 msgid "Change request decision recorded."
 msgstr "Решение по запросу на изменение зафиксировано."
 
@@ -2695,11 +2973,11 @@ msgstr "Заявка получена — International Digital Law Moot"
 #: apps/teams/services.py:161
 #, python-format
 msgid ""
-"Your team application \"%(name)s\" has been received and will be reviewed by "
-"the Organizing Committee."
+"Your team application \"%(name)s\" has been received and will be reviewed by"
+" the Organizing Committee."
 msgstr ""
-"Заявка вашей команды «%(name)s» получена и будет рассмотрена Организационным "
-"комитетом."
+"Заявка вашей команды «%(name)s» получена и будет рассмотрена Организационным"
+" комитетом."
 
 #: apps/teams/services.py:179
 msgid "Application needs correction — International Digital Law Moot"
@@ -2746,86 +3024,113 @@ msgstr ""
 msgid "Reason is required to change an anonymous code."
 msgstr "Для изменения шифра необходима причина."
 
-#: apps/teams/views.py:85
+#: apps/teams/views.py:99
 msgid "Your account has been created. Complete your team application here."
 msgstr "Учётная запись создана. Заполните заявку команды здесь."
 
-#: apps/teams/views.py:132
+#: apps/teams/views.py:154
 msgid "Fill in the team info"
 msgstr "Заполнить данные команды"
 
-#: apps/teams/views.py:136
+#: apps/teams/views.py:158
 #, python-format
 msgid "Members (%(min)s–%(max)s)"
 msgstr "Участники (%(min)s–%(max)s)"
 
-#: apps/teams/views.py:139
+#: apps/teams/views.py:161
 msgid "Add a coach"
 msgstr "Добавить тренера"
 
-#: apps/teams/views.py:140
+#: apps/teams/views.py:162
 msgid "Upload member documents"
 msgstr "Загрузить документы участников"
 
-#: apps/teams/views.py:183 apps/teams/views.py:203
+#: apps/teams/views.py:205 apps/teams/views.py:225
 msgid "You already have a team application for this season."
 msgstr "У вас уже есть заявка команды на этот сезон."
 
-#: apps/teams/views.py:195
+#: apps/teams/views.py:217
 msgid "No active season is open for registration right now."
 msgstr "Сейчас нет активного сезона, открытого для регистрации."
 
-#: apps/teams/views.py:205
+#: apps/teams/views.py:227
 msgid "Application created. Add your team members next."
 msgstr "Заявка создана. Далее добавьте участников команды."
 
-#: apps/teams/views.py:226
+#: apps/teams/views.py:234
+msgid ""
+"The team application was not created. Please correct the highlighted fields."
+msgstr "Заявка команды не создана. Исправьте выделенные поля."
+
+#: apps/teams/views.py:256
 msgid "This application can no longer be edited."
 msgstr "Эту заявку больше нельзя редактировать."
 
-#: apps/teams/views.py:239
+#: apps/teams/views.py:272
+msgid ""
+"The team application was not updated. Please correct the highlighted fields."
+msgstr "Заявка команды не обновлена. Исправьте выделенные поля."
+
+#: apps/teams/views.py:277
 msgid "Application updated."
 msgstr "Заявка обновлена."
 
-#: apps/teams/views.py:289 apps/teams/views.py:325 apps/teams/views.py:354
+#: apps/teams/views.py:327 apps/teams/views.py:371 apps/teams/views.py:408
 msgid "Members cannot be edited right now."
 msgstr "Сейчас участников редактировать нельзя."
 
-#: apps/teams/views.py:302
+#: apps/teams/views.py:340
 msgid "Member added."
 msgstr "Участник добавлен."
 
-#: apps/teams/views.py:323 apps/teams/views.py:352 apps/teams/views.py:426
+#: apps/teams/views.py:347
+msgid "The member was not added. Please correct the highlighted fields."
+msgstr "Участник не добавлен. Исправьте выделенные поля."
+
+#: apps/teams/views.py:369 apps/teams/views.py:406 apps/teams/views.py:485
 msgid "No team application found."
 msgstr "Заявка команды не найдена."
 
-#: apps/teams/views.py:341
+#: apps/teams/views.py:390
+msgid "The member was not updated. Please correct the highlighted fields."
+msgstr "Участник не обновлён. Исправьте выделенные поля."
+
+#: apps/teams/views.py:395
 msgid "Member updated."
 msgstr "Данные участника обновлены."
 
-#: apps/teams/views.py:359
+#: apps/teams/views.py:413
 msgid "Member removed."
 msgstr "Участник удалён."
 
-#: apps/teams/views.py:390
+#: apps/teams/views.py:444
 msgid "The coach cannot be edited right now."
 msgstr "Сейчас данные тренера редактировать нельзя."
 
-#: apps/teams/views.py:398
+#: apps/teams/views.py:452
 msgid "Coach saved."
 msgstr "Тренер сохранён."
 
-#: apps/teams/views.py:433
+#: apps/teams/views.py:457
+msgid "The coach was not saved. Please correct the highlighted fields."
+msgstr "Тренер не сохранён. Исправьте выделенные поля."
+
+#: apps/teams/views.py:492
 msgid "Application submitted"
 msgstr "Заявка отправлена"
 
-#: apps/teams/views.py:452 apps/teams/views.py:477
+#: apps/teams/views.py:511 apps/teams/views.py:536
 msgid "Change requests are only available for approved teams."
 msgstr "Запросы на изменение доступны только утверждённым командам."
 
-#: apps/teams/views.py:490
+#: apps/teams/views.py:549
 msgid "Change request submitted."
 msgstr "Запрос на изменение отправлен."
+
+#: apps/teams/views.py:556
+msgid ""
+"The change request was not submitted. Please correct the highlighted fields."
+msgstr "Запрос на изменение не отправлен. Исправьте выделенные поля."
 
 #: apps/written_evaluations/forms.py:17
 #: templates/management/written_evaluations/assignment.html:78
@@ -2909,8 +3214,8 @@ msgid ""
 "%(code)s/%(side)s: anonymity check not passed (%(status)s) — review before "
 "assigning"
 msgstr ""
-"%(code)s/%(side)s: проверка анонимности не пройдена (%(status)s) — проверьте "
-"перед назначением"
+"%(code)s/%(side)s: проверка анонимности не пройдена (%(status)s) — проверьте"
+" перед назначением"
 
 #: apps/written_evaluations/services.py:114
 #, python-format
@@ -3024,13 +3329,29 @@ msgstr "Просроченные письменные оценки:"
 msgid "Overdue written evaluations — IDL Moot"
 msgstr "Просроченные письменные оценки — IDL Moot"
 
-#: apps/written_evaluations/views.py:41
-msgid "In progress"
-msgstr "В процессе"
-
 #: apps/written_evaluations/views.py:42
 msgid "Draft saved"
 msgstr "Черновик сохранён"
+
+#: apps/written_evaluations/views.py:133
+msgid ""
+"This evaluation is already submitted and can no longer be changed. Ask the "
+"organizers to reopen it."
+msgstr ""
+"Эта оценка уже подана и не может быть изменена. Обратитесь к организаторам "
+"для повторного открытия."
+
+#: apps/written_evaluations/views.py:143
+msgid "Evaluation not saved — check the highlighted fields."
+msgstr "Оценка не сохранена — проверьте выделенные поля."
+
+#: apps/written_evaluations/views.py:164
+msgid "Evaluation submitted."
+msgstr "Оценка подана."
+
+#: apps/written_evaluations/views.py:164
+msgid "Draft saved."
+msgstr "Черновик сохранён."
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:12
 #: templates/accounts/login.html:51 templates/judges/signup.html:36
@@ -3041,8 +3362,8 @@ msgstr "Вход"
 #: templates/accounts/login.html:9
 #: templates/accounts/password_change_done.html:9
 #: templates/accounts/password_change_form.html:9 templates/base.html:10
-#: templates/judges/signup.html:9 templates/management/includes/sidebar.html:42
-#: templates/teams/signup.html:9
+#: templates/judges/signup.html:9
+#: templates/management/includes/sidebar.html:42 templates/teams/signup.html:9
 msgid "Tashkent State University of Law"
 msgstr "Ташкентский государственный юридический университет"
 
@@ -3098,8 +3419,8 @@ msgstr "Пожалуйста, прочитайте перед отправкой
 #: templates/appeals/form.html:19
 msgid ""
 "Appeals against a judge's legal position or score are not accepted. Appeals "
-"may only report procedural violations or irregularities — for example a rule "
-"breach, an anonymity breach, or an administrative error."
+"may only report procedural violations or irregularities — for example a rule"
+" breach, an anonymity breach, or an administrative error."
 msgstr ""
 "Апелляции на правовую позицию судьи или выставленный балл не принимаются. В "
 "апелляции можно сообщать только о процедурных нарушениях или сбоях — "
@@ -3234,7 +3555,8 @@ msgstr "Уведомления"
 #: templates/management/content/site_settings_form.html:4
 #: templates/management/content/sponsors_form.html:4
 #: templates/management/content/sponsors_list.html:4
-#: templates/management/dashboard.html:4 templates/management/dashboard.html:10
+#: templates/management/dashboard.html:4
+#: templates/management/dashboard.html:10
 #: templates/management/institutions/list.html:4
 #: templates/management/institutions/merge.html:4
 #: templates/management/judges/conflicts.html:4
@@ -3336,15 +3658,15 @@ msgstr "Документы"
 msgid "Opportunities"
 msgstr "Возможности"
 
-#: templates/base.html:108 templates/base.html:142
+#: templates/base.html:108 templates/base.html:141
 msgid "FAQ"
 msgstr "Вопросы"
 
-#: templates/base.html:141 templates/public/contact.html:111
+#: templates/base.html:140 templates/public/contact.html:111
 msgid "Rules"
 msgstr "Правила"
 
-#: templates/base.html:144
+#: templates/base.html:143
 msgid "Verify a certificate"
 msgstr "Проверить сертификат"
 
@@ -3687,8 +4009,8 @@ msgstr "Новости пока не опубликованы."
 #: templates/content/opportunities.html:10
 msgid ""
 "Grants, scholarships, internships and other opportunities that may be "
-"awarded to winning teams or participants. This page is informational — it is "
-"not an application form."
+"awarded to winning teams or participants. This page is informational — it is"
+" not an application form."
 msgstr ""
 "Гранты, стипендии, стажировки и другие возможности, которые могут быть "
 "предоставлены командам-победителям или участникам. Эта страница носит "
@@ -3812,6 +4134,10 @@ msgid "Pencil icons open the matching form in the language you are viewing."
 msgstr ""
 "Значок карандаша открывает нужную форму на том языке, который вы "
 "просматриваете."
+
+#: templates/includes/messages.html:29
+msgid "Close"
+msgstr "Закрыть"
 
 #: templates/judges/_form_field.html:18 templates/teams/_form_field.html:18
 #, python-format
@@ -4091,8 +4417,8 @@ msgstr "Области специализации"
 #: templates/judges/expertise_list.html:22
 #, python-format
 msgid ""
-"Expertise areas cannot be edited while your application is in \"%(status)s\" "
-"status."
+"Expertise areas cannot be edited while your application is in \"%(status)s\""
+" status."
 msgstr ""
 "Пока ваша заявка находится в статусе \"%(status)s\", области специализации "
 "нельзя редактировать."
@@ -4174,8 +4500,9 @@ msgstr "Биография"
 #: templates/management/content/sponsors_form.html:22
 #: templates/management/oral_rounds/venue_form.html:25
 #: templates/management/seasons/deadline_form.html:22
-#: templates/management/seasons/form.html:22 templates/teams/coach_form.html:59
-#: templates/teams/member_form.html:63 templates/teams/team_form.html:65
+#: templates/management/seasons/form.html:22
+#: templates/teams/coach_form.html:59 templates/teams/member_form.html:63
+#: templates/teams/team_form.html:65
 msgid "Save"
 msgstr "Сохранить"
 
@@ -4252,8 +4579,8 @@ msgid ""
 "readable form. Pass it to the user by phone; all of their active sessions "
 "will be signed out."
 msgstr ""
-"Новый пароль показывается один раз на следующем экране и никогда не хранится "
-"в читаемом виде. Передайте его пользователю по телефону; все его активные "
+"Новый пароль показывается один раз на следующем экране и никогда не хранится"
+" в читаемом виде. Передайте его пользователю по телефону; все его активные "
 "сессии будут завершены."
 
 #: templates/management/accounts/detail.html:77
@@ -4269,7 +4596,8 @@ msgstr "Разблокировать учётную запись"
 #: templates/management/accounts/detail.html:98
 msgid ""
 "You cannot change this account. Your own password is changed from your "
-"profile, and privileged accounts can only be managed by a superadministrator."
+"profile, and privileged accounts can only be managed by a "
+"superadministrator."
 msgstr ""
 "Вы не можете изменить эту учётную запись. Свой пароль вы меняете в профиле, "
 "а привилегированными учётными записями управляет только суперадминистратор."
@@ -4471,8 +4799,8 @@ msgid "User agent"
 msgstr "User agent"
 
 #: templates/management/audit/list.html:18
-msgid "Actor phone, object id, action…"
-msgstr "Телефон исполнителя, ID объекта, действие…"
+msgid "Actor, action, object id…"
+msgstr "Исполнитель, действие, id объекта…"
 
 #: templates/management/audit/list.html:32
 msgid "Object type"
@@ -4557,8 +4885,8 @@ msgstr ""
 msgid ""
 "Publish this batch now? All approved teams will be notified simultaneously."
 msgstr ""
-"Опубликовать этот пакет сейчас? Все утверждённые команды получат уведомление "
-"одновременно."
+"Опубликовать этот пакет сейчас? Все утверждённые команды получат уведомление"
+" одновременно."
 
 #: templates/management/cases/batch_detail.html:97
 msgid "Publish batch"
@@ -4639,10 +4967,8 @@ msgstr "Новый файл фабулы"
 
 #: templates/management/cases/case_form.html:15
 msgid ""
-"A final version has already been published for at least one season. "
-"Publishing another\n"
-"      \"final\" version does not automatically withdraw the previous one — "
-"check the season carefully."
+"A final version has already been published for at least one season. Publishing another\n"
+"      \"final\" version does not automatically withdraw the previous one — check the season carefully."
 msgstr ""
 "Как минимум для одного сезона финальная версия уже опубликована. Публикация "
 "ещё одной «финальной» версии не отзывает предыдущую автоматически — "
@@ -4722,10 +5048,8 @@ msgstr "Массовая генерация (FR-CER-002, &sect;22)"
 
 #: templates/management/certificates/list.html:23
 msgid ""
-"Issues certificates in the background for all active members and coaches of "
-"approved teams,\n"
-"    plus approved judges. People who already hold a non-revoked certificate "
-"of the same type are\n"
+"Issues certificates in the background for all active members and coaches of approved teams,\n"
+"    plus approved judges. People who already hold a non-revoked certificate of the same type are\n"
 "    skipped."
 msgstr ""
 "В фоновом режиме выдаёт сертификаты всем активным участникам и тренерам "
@@ -5066,7 +5390,8 @@ msgstr "Уровень"
 msgid "No sponsors yet."
 msgstr "Спонсоров пока нет."
 
-#: templates/management/dashboard.html:4 templates/management/dashboard.html:12
+#: templates/management/dashboard.html:4
+#: templates/management/dashboard.html:12
 #: templates/management/includes/page_header.html:13
 #: templates/management/includes/sidebar.html:65
 #: templates/management/includes/sidebar.html:68
@@ -5273,12 +5598,10 @@ msgstr "Объединение дублирующихся вузов"
 
 #: templates/management/institutions/merge.html:15
 msgid ""
-"All teams belonging to the duplicate are repointed to the primary "
-"institution, then the\n"
+"All teams belonging to the duplicate are repointed to the primary institution, then the\n"
 "    duplicate is deleted. This cannot be undone."
 msgstr ""
-"Все команды, относящиеся к дубликату, переносятся в основной вуз, после "
-"чего\n"
+"Все команды, относящиеся к дубликату, переносятся в основной вуз, после чего\n"
 "    дубликат удаляется. Это действие необратимо."
 
 #: templates/management/institutions/merge.html:23
@@ -5353,7 +5676,7 @@ msgid "Workload"
 msgstr "Нагрузка"
 
 #: templates/management/judges/detail.html:40
-#: templates/management/judges/list.html:91
+#: templates/management/judges/list.html:101
 #, python-format
 msgid "%(written)s written / %(oral)s oral"
 msgstr "%(written)s письменных / %(oral)s устных"
@@ -5430,10 +5753,10 @@ msgid "Update workload"
 msgstr "Обновить нагрузку"
 
 #: templates/management/judges/list.html:24
-msgid "Phone, organization, country…"
-msgstr "Телефон, организация, страна…"
+msgid "Name, phone, organization…"
+msgstr "Имя, телефон, организация…"
 
-#: templates/management/judges/list.html:99
+#: templates/management/judges/list.html:109
 msgid "No judges found."
 msgstr "Судьи не найдены."
 
@@ -5447,24 +5770,20 @@ msgstr "Режим сбоя: продлить срок для всех"
 
 #: templates/management/memorandums/deadline_extension.html:9
 msgid ""
-"FR-MEM-009 — use only for a confirmed technical outage. This immediately "
-"moves the\n"
+"FR-MEM-009 — use only for a confirmed technical outage. This immediately moves the\n"
 "selected deadline for every team in the season, not just one."
 msgstr ""
-"FR-MEM-009 — используйте только при подтверждённом техническом сбое. Это "
-"немедленно\n"
+"FR-MEM-009 — используйте только при подтверждённом техническом сбое. Это немедленно\n"
 "    сдвигает выбранный срок для каждой команды сезона, а не для одной."
 
 #: templates/management/memorandums/deadline_extension.html:16
 msgid ""
-"Warning: submitting this form notifies <strong>every approved team</strong> "
-"in the selected\n"
-"    season simultaneously about the new deadline. This action is logged and "
-"cannot\n"
+"Warning: submitting this form notifies <strong>every approved team</strong> in the selected\n"
+"    season simultaneously about the new deadline. This action is logged and cannot\n"
 "    be undone automatically."
 msgstr ""
-"Внимание: отправка этой формы одновременно уведомит <strong>все утверждённые "
-"команды</strong> выбранного сезона о новом сроке. Действие записывается в "
+"Внимание: отправка этой формы одновременно уведомит <strong>все утверждённые"
+" команды</strong> выбранного сезона о новом сроке. Действие записывается в "
 "журнал и не может быть отменено автоматически."
 
 #: templates/management/memorandums/deadline_extension.html:27
@@ -5721,8 +6040,8 @@ msgid ""
 "it cannot be retrieved again."
 msgstr ""
 "Выдаёт одноразовую ссылку с ограниченным сроком действия на страницу "
-"оператора таймера. Сама ссылка показывается один раз в баннере подтверждения "
-"выше — скопируйте её сразу, повторно получить её нельзя."
+"оператора таймера. Сама ссылка показывается один раз в баннере подтверждения"
+" выше — скопируйте её сразу, повторно получить её нельзя."
 
 #: templates/management/oral_rounds/round_detail.html:148
 msgid "Issue operator link"
@@ -6173,7 +6492,8 @@ msgid "No scoring configuration yet."
 msgstr "Настройки оценивания пока не заданы."
 
 #: templates/management/seasons/detail.html:138
-#: templates/management/seasons/list.html:23 templates/teams/dashboard.html:132
+#: templates/management/seasons/list.html:23
+#: templates/teams/dashboard.html:132
 msgid "Deadlines"
 msgstr "Сроки"
 
@@ -6320,8 +6640,8 @@ msgid "Override code"
 msgstr "Изменить шифр"
 
 #: templates/management/teams/list.html:18
-msgid "Name, institution, representative phone…"
-msgstr "Название, вуз, телефон представителя…"
+msgid "Code, name, institution…"
+msgstr "Шифр, название, вуз…"
 
 #: templates/management/teams/list.html:58
 msgid "Code"
@@ -6508,8 +6828,8 @@ msgstr "Сохранить декларацию"
 msgid ""
 "Memorandum submission opens once your team application is approved. Your "
 "team is currently in \"%(status)s\" status — check your <a "
-"href=\"%(v_url)s\" class=\"underline hover:text-gray-900\">dashboard</a> for "
-"details."
+"href=\"%(v_url)s\" class=\"underline hover:text-gray-900\">dashboard</a> for"
+" details."
 msgstr ""
 "Отправка меморандума открывается после утверждения заявки вашей команды. "
 "Ваша команда сейчас в статусе «%(status)s» — подробности см. в <a "
@@ -6550,8 +6870,8 @@ msgid ""
 "See the <a href=\"%(v_url)s\" class=\"underline\">version history</a> for "
 "status."
 msgstr ""
-"Версия загружена, но ещё не прошла сканирование — она не активна. Статус см. "
-"в <a href=\"%(v_url)s\" class=\"underline\">истории версий</a>."
+"Версия загружена, но ещё не прошла сканирование — она не активна. Статус см."
+" в <a href=\"%(v_url)s\" class=\"underline\">истории версий</a>."
 
 #: templates/memorandums/overview.html:82
 msgid "No version uploaded yet."
@@ -6766,8 +7086,8 @@ msgid ""
 "Teams are shown by anonymous code only. Team names and institutions are "
 "never disclosed to judges."
 msgstr ""
-"Команды отображаются только по шифру. Названия команд и вузов судьям никогда "
-"не раскрываются."
+"Команды отображаются только по шифру. Названия команд и вузов судьям никогда"
+" не раскрываются."
 
 #: templates/oral_rounds/judge_rounds.html:33
 #: templates/oral_rounds/team_schedule.html:33
@@ -6792,7 +7112,8 @@ msgstr "Ссылка для подключения"
 msgid "No oral rounds assigned yet."
 msgstr "Устные раунды пока не назначены."
 
-#: templates/oral_rounds/operator.html:9 templates/oral_rounds/operator.html:10
+#: templates/oral_rounds/operator.html:9
+#: templates/oral_rounds/operator.html:10
 msgid "Timer"
 msgstr "Таймер"
 
@@ -6806,7 +7127,8 @@ msgstr "Доступ запрещён"
 
 #: templates/oral_rounds/operator.html:25
 msgid ""
-"This timer link is invalid or has expired. Ask the organizers for a new link."
+"This timer link is invalid or has expired. Ask the organizers for a new "
+"link."
 msgstr ""
 "Эта ссылка на таймер недействительна или истекла. Запросите новую ссылку у "
 "организаторов."
@@ -7001,7 +7323,8 @@ msgstr "Запросов на изменение пока нет."
 #: templates/teams/coach_form.html:19
 #, python-format
 msgid ""
-"The coach cannot be edited while the application is in \"%(status)s\" status."
+"The coach cannot be edited while the application is in \"%(status)s\" "
+"status."
 msgstr ""
 "Тренера нельзя редактировать, пока заявка находится в статусе «%(status)s»."
 
@@ -7088,19 +7411,16 @@ msgstr "Зарегистрируйте свою команду"
 #: templates/teams/signup.html:19
 #, python-format
 msgid ""
-"Registration for the %(season_name)s season is not currently open. You can "
-"still\n"
-"        create an account now — submission will be enforced against the "
-"season deadline."
+"Registration for the %(season_name)s season is not currently open. You can still\n"
+"        create an account now — submission will be enforced against the season deadline."
 msgstr ""
 "Регистрация на сезон %(season_name)s сейчас не открыта. Вы всё равно можете\n"
-"        создать аккаунт сейчас — отправка будет контролироваться по сроку "
-"сезона."
+"        создать аккаунт сейчас — отправка будет контролироваться по сроку сезона."
 
 #: templates/teams/signup.html:22
 msgid ""
-"No competition season is configured yet. You can still create an account now "
-"and start a draft application once registration opens."
+"No competition season is configured yet. You can still create an account now"
+" and start a draft application once registration opens."
 msgstr ""
 "Сезон конкурса пока не настроен. Вы всё равно можете создать аккаунт сейчас "
 "и начать черновик заявки, как только откроется регистрация."
@@ -7161,8 +7481,8 @@ msgid ""
 "Submitted %(submitted_at)s. Submitted evaluations are locked — contact the "
 "organizers if this needs to be reopened."
 msgstr ""
-"Отправлено: %(submitted_at)s. Отправленные оценки заблокированы — обратитесь "
-"к организаторам, если требуется их переоткрыть."
+"Отправлено: %(submitted_at)s. Отправленные оценки заблокированы — обратитесь"
+" к организаторам, если требуется их переоткрыть."
 
 #: templates/written_evaluations/evaluate.html:149
 msgid ""
@@ -7183,6 +7503,9 @@ msgstr "Сохранить черновик"
 #: templates/written_evaluations/evaluate.html:164
 msgid "Back to assignments"
 msgstr "Назад к назначениям"
+
+#~ msgid "Name, institution, representative phone…"
+#~ msgstr "Название, вуз, телефон представителя…"
 
 #~ msgid "Profile completed"
 #~ msgstr "Профиль заполнен"
@@ -7230,8 +7553,8 @@ msgstr "Назад к назначениям"
 #~ msgstr "Ссылка недействительна"
 
 #~ msgid ""
-#~ "This password reset link is invalid or has already been used. Please "
-#~ "request a new one."
+#~ "This password reset link is invalid or has already been used. Please request"
+#~ " a new one."
 #~ msgstr ""
 #~ "Эта ссылка для сброса пароля недействительна или уже использована. "
 #~ "Пожалуйста, запросите новую."
@@ -7243,12 +7566,11 @@ msgstr "Назад к назначениям"
 #~ msgstr "Проверьте почту"
 
 #~ msgid ""
-#~ "If an account exists with the email you entered, we have sent "
-#~ "instructions for resetting your password. The link will expire after a "
-#~ "limited time."
+#~ "If an account exists with the email you entered, we have sent instructions "
+#~ "for resetting your password. The link will expire after a limited time."
 #~ msgstr ""
-#~ "Если аккаунт с указанным email существует, мы отправили инструкции по "
-#~ "сбросу пароля. Срок действия ссылки ограничен."
+#~ "Если аккаунт с указанным email существует, мы отправили инструкции по сбросу"
+#~ " пароля. Срок действия ссылки ограничен."
 
 #~ msgid "Back to sign in"
 #~ msgstr "Вернуться ко входу"
@@ -7257,8 +7579,7 @@ msgstr "Назад к назначениям"
 #~ msgstr "Сбросьте пароль"
 
 #~ msgid ""
-#~ "Enter your account email and we will send you a link to reset your "
-#~ "password."
+#~ "Enter your account email and we will send you a link to reset your password."
 #~ msgstr ""
 #~ "Введите email вашего аккаунта, и мы отправим ссылку для сброса пароля."
 
@@ -7272,25 +7593,24 @@ msgstr "Назад к назначениям"
 #~ msgstr "Ссылка проверки недействительна"
 
 #~ msgid ""
-#~ "This email verification link is invalid or has expired. Please sign in "
-#~ "and request a new verification email, or contact the organizers if the "
-#~ "problem persists."
+#~ "This email verification link is invalid or has expired. Please sign in and "
+#~ "request a new verification email, or contact the organizers if the problem "
+#~ "persists."
 #~ msgstr ""
 #~ "Эта ссылка проверки email недействительна или срок её действия истёк. "
-#~ "Пожалуйста, войдите и запросите новое письмо для проверки, а если "
-#~ "проблема сохраняется — свяжитесь с организаторами."
+#~ "Пожалуйста, войдите и запросите новое письмо для проверки, а если проблема "
+#~ "сохраняется — свяжитесь с организаторами."
 
 #, python-format
 #~ msgid ""
-#~ "You're receiving this email because you requested a password reset for "
-#~ "your account at %(site)s."
+#~ "You're receiving this email because you requested a password reset for your "
+#~ "account at %(site)s."
 #~ msgstr ""
-#~ "Вы получили это письмо, потому что запросили сброс пароля для своей "
-#~ "учётной записи на %(site)s."
+#~ "Вы получили это письмо, потому что запросили сброс пароля для своей учётной "
+#~ "записи на %(site)s."
 
 #~ msgid "Please go to the following page and choose a new password:"
-#~ msgstr ""
-#~ "Пожалуйста, перейдите на следующую страницу и выберите новый пароль:"
+#~ msgstr "Пожалуйста, перейдите на следующую страницу и выберите новый пароль:"
 
 #, python-format
 #~ msgid "Your email, in case you've forgotten: %(username)s"
@@ -7308,40 +7628,39 @@ msgstr "Назад к назначениям"
 #~ msgstr "Здравствуйте, %(email)s,"
 
 #~ msgid ""
-#~ "Please verify your email address for the International Digital Law Moot "
-#~ "by opening the link below:"
+#~ "Please verify your email address for the International Digital Law Moot by "
+#~ "opening the link below:"
 #~ msgstr ""
 #~ "Пожалуйста, подтвердите свой адрес электронной почты для International "
 #~ "Digital Law Moot, открыв ссылку ниже:"
 
 #~ msgid ""
-#~ "This link will expire in 48 hours. If you did not create an account, you "
-#~ "can safely ignore this email."
+#~ "This link will expire in 48 hours. If you did not create an account, you can"
+#~ " safely ignore this email."
 #~ msgstr ""
-#~ "Срок действия ссылки — 48 часов. Если вы не создавали учётную запись, "
-#~ "просто проигнорируйте это письмо."
+#~ "Срок действия ссылки — 48 часов. Если вы не создавали учётную запись, просто"
+#~ " проигнорируйте это письмо."
 
 #, python-format
 #~ msgid ""
-#~ "We've sent a verification link to <strong>%(email)s</strong>. Open it to "
-#~ "activate\n"
+#~ "We've sent a verification link to <strong>%(email)s</strong>. Open it to activate\n"
 #~ "    your account, then sign in to start your judge application."
 #~ msgstr ""
 #~ "Мы отправили ссылку для подтверждения на <strong>%(email)s</strong>. "
-#~ "Откройте её, чтобы активировать аккаунт, затем войдите в систему и "
-#~ "начните заявку судьи."
+#~ "Откройте её, чтобы активировать аккаунт, затем войдите в систему и начните "
+#~ "заявку судьи."
 
 #~ msgid "Go to sign in"
 #~ msgstr "Перейти ко входу"
 
 #~ msgid ""
 #~ "Your account email is not verified yet. Check your inbox for the "
-#~ "verification link we sent when you registered, then come back to your "
-#~ "judge dashboard."
+#~ "verification link we sent when you registered, then come back to your judge "
+#~ "dashboard."
 #~ msgstr ""
-#~ "Электронная почта вашего аккаунта ещё не подтверждена. Найдите во "
-#~ "входящих ссылку для подтверждения, отправленную при регистрации, затем "
-#~ "вернитесь в панель управления судьи."
+#~ "Электронная почта вашего аккаунта ещё не подтверждена. Найдите во входящих "
+#~ "ссылку для подтверждения, отправленную при регистрации, затем вернитесь в "
+#~ "панель управления судьи."
 
 #~ msgid "Email log"
 #~ msgstr "Журнал писем"
@@ -7369,66 +7688,64 @@ msgstr "Назад к назначениям"
 
 #, python-format
 #~ msgid ""
-#~ "We've sent a verification link to <strong>%(email)s</strong>. Open it to "
-#~ "activate\n"
+#~ "We've sent a verification link to <strong>%(email)s</strong>. Open it to activate\n"
 #~ "    your account, then sign in to start your team application."
 #~ msgstr ""
-#~ "Мы отправили ссылку для подтверждения на <strong>%(email)s</strong>. "
-#~ "Откройте её, чтобы активировать\n"
+#~ "Мы отправили ссылку для подтверждения на <strong>%(email)s</strong>. Откройте её, чтобы активировать\n"
 #~ "    аккаунт, затем войдите, чтобы начать заявку команды."
 
 #~ msgid ""
 #~ "Your account email is not verified yet. Check your inbox for the "
-#~ "verification link we sent when you registered, then come back to your "
-#~ "team dashboard."
+#~ "verification link we sent when you registered, then come back to your team "
+#~ "dashboard."
 #~ msgstr ""
-#~ "Электронная почта вашего аккаунта ещё не подтверждена. Проверьте почту — "
-#~ "там ссылка для подтверждения, отправленная при регистрации, — затем "
-#~ "вернитесь в панель управления командой."
+#~ "Электронная почта вашего аккаунта ещё не подтверждена. Проверьте почту — там"
+#~ " ссылка для подтверждения, отправленная при регистрации, — затем вернитесь в"
+#~ " панель управления командой."
 
 #~ msgid ""
 #~ "Official electronic platform of the international moot competition in "
 #~ "digital law, organized by Tashkent State University of Law."
 #~ msgstr ""
-#~ "Официальная электронная платформа международного студенческого конкурса "
-#~ "по цифровому праву, организованного Ташкентским государственным "
-#~ "юридическим университетом."
+#~ "Официальная электронная платформа международного студенческого конкурса по "
+#~ "цифровому праву, организованного Ташкентским государственным юридическим "
+#~ "университетом."
 
 #~ msgid ""
 #~ "The <strong>International Digital Law Moot</strong> is an official "
-#~ "competition organized by Tashkent State University of Law (TSUL), "
-#~ "bringing together student teams from law schools to argue a simulated "
-#~ "digital-law dispute before a panel of practicing and academic judges."
+#~ "competition organized by Tashkent State University of Law (TSUL), bringing "
+#~ "together student teams from law schools to argue a simulated digital-law "
+#~ "dispute before a panel of practicing and academic judges."
 #~ msgstr ""
 #~ "<strong>International Digital Law Moot</strong> — официальный конкурс, "
-#~ "организуемый Ташкентским государственным юридическим университетом "
-#~ "(ТГЮУ), который объединяет студенческие команды юридических вузов для "
-#~ "состязания по смоделированному спору в сфере цифрового права перед "
-#~ "коллегией практикующих и академических судей."
+#~ "организуемый Ташкентским государственным юридическим университетом (ТГЮУ), "
+#~ "который объединяет студенческие команды юридических вузов для состязания по "
+#~ "смоделированному спору в сфере цифрового права перед коллегией практикующих "
+#~ "и академических судей."
 
 #~ msgid ""
 #~ "Teams research and draft written memorandums for both sides of a "
 #~ "hypothetical case, then argue their positions in live oral rounds. "
-#~ "Submissions are evaluated double-blind — judges never see a team's name "
-#~ "or home institution, only an anonymous participant code — so that every "
+#~ "Submissions are evaluated double-blind — judges never see a team's name or "
+#~ "home institution, only an anonymous participant code — so that every "
 #~ "argument is assessed strictly on its merits."
 #~ msgstr ""
 #~ "Команды проводят исследование и готовят письменные меморандумы за обе "
-#~ "стороны гипотетической фабулы, затем отстаивают свои позиции в живых "
-#~ "устных раундах. Работы оцениваются двойным слепым методом — судьи никогда "
-#~ "не видят названия команды или её вуза, только анонимный шифр участника, — "
-#~ "чтобы каждый аргумент оценивался строго по существу."
+#~ "стороны гипотетической фабулы, затем отстаивают свои позиции в живых устных "
+#~ "раундах. Работы оцениваются двойным слепым методом — судьи никогда не видят "
+#~ "названия команды или её вуза, только анонимный шифр участника, — чтобы "
+#~ "каждый аргумент оценивался строго по существу."
 
 #~ msgid ""
-#~ "The competition aims to strengthen participants' skills in legal "
-#~ "research, written advocacy and oral argumentation in the fast-evolving "
-#~ "field of digital and technology law, and to connect the next generation "
-#~ "of lawyers across institutions."
+#~ "The competition aims to strengthen participants' skills in legal research, "
+#~ "written advocacy and oral argumentation in the fast-evolving field of "
+#~ "digital and technology law, and to connect the next generation of lawyers "
+#~ "across institutions."
 #~ msgstr ""
 #~ "Конкурс призван укрепить навыки участников в правовых исследованиях, "
 #~ "письменной и устной юридической аргументации в стремительно развивающейся "
-#~ "сфере цифрового и технологического права, а также объединить новое "
-#~ "поколение юристов из разных вузов."
+#~ "сфере цифрового и технологического права, а также объединить новое поколение"
+#~ " юристов из разных вузов."
 
 #, python-format
 #~ msgid ""
@@ -7438,13 +7755,13 @@ msgstr "Назад к назначениям"
 #~ "text-primary-700 hover:underline\">Calendar</a>."
 #~ msgstr ""
 #~ "Полный свод правил см. на странице <a href=\"%(rules_url)s\" class=\"font-"
-#~ "medium text-primary-700 hover:underline\">Правила и регламент</a>. "
-#~ "Ключевые даты — в разделе <a href=\"%(calendar_url)s\" class=\"font-"
-#~ "medium text-primary-700 hover:underline\">Календарь</a>."
+#~ "medium text-primary-700 hover:underline\">Правила и регламент</a>. Ключевые "
+#~ "даты — в разделе <a href=\"%(calendar_url)s\" class=\"font-medium text-"
+#~ "primary-700 hover:underline\">Календарь</a>."
 
 #~ msgid ""
-#~ "Questions about the competition, registration or rules? Reach the "
-#~ "organizing committee using the details below."
+#~ "Questions about the competition, registration or rules? Reach the organizing"
+#~ " committee using the details below."
 #~ msgstr ""
 #~ "Есть вопросы о конкурсе, регистрации или правилах? Свяжитесь с "
 #~ "организационным комитетом по указанным ниже контактам."

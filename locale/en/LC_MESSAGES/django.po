@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 11:19+0500\n"
+"POT-Creation-Date: 2026-08-25 09:48+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: English\n"
@@ -58,43 +58,51 @@ msgstr ""
 msgid "Recorded in the audit log (FR-AUD-002)."
 msgstr ""
 
-#: apps/accounts/management_views.py:172
+#: apps/accounts/management_views.py:145
+msgid "Could not reset the password. Please correct the errors below."
+msgstr ""
+
+#: apps/accounts/management_views.py:175
 msgid "Your password was reset"
 msgstr ""
 
-#: apps/accounts/management_views.py:174
+#: apps/accounts/management_views.py:177
 msgid ""
 "An administrator reset your password. If this was not expected, contact the "
 "Organizing Committee immediately."
 msgstr ""
 
-#: apps/accounts/management_views.py:202
+#: apps/accounts/management_views.py:187
+msgid "Password reset."
+msgstr ""
+
+#: apps/accounts/management_views.py:209
 msgid "A reason is required."
 msgstr ""
 
-#: apps/accounts/management_views.py:221
+#: apps/accounts/management_views.py:228
 msgid "Your account was blocked"
 msgstr ""
 
-#: apps/accounts/management_views.py:223
+#: apps/accounts/management_views.py:230
 msgid ""
 "An administrator temporarily blocked your account. Contact the Organizing "
 "Committee for details."
 msgstr ""
 
-#: apps/accounts/management_views.py:228
+#: apps/accounts/management_views.py:235
 msgid "Account blocked."
 msgstr ""
 
-#: apps/accounts/management_views.py:232
+#: apps/accounts/management_views.py:239
 msgid "Your account was unblocked"
 msgstr ""
 
-#: apps/accounts/management_views.py:233
+#: apps/accounts/management_views.py:240
 msgid "An administrator restored access to your account."
 msgstr ""
 
-#: apps/accounts/management_views.py:238
+#: apps/accounts/management_views.py:245
 msgid "Account unblocked."
 msgstr ""
 
@@ -140,6 +148,22 @@ msgstr ""
 
 #: apps/accounts/models.py:57 apps/teams/models.py:89 apps/teams/models.py:134
 msgid "last name"
+msgstr ""
+
+#: apps/accounts/views.py:49
+msgid "Signed in."
+msgstr ""
+
+#: apps/accounts/views.py:61
+msgid "Signed out."
+msgstr ""
+
+#: apps/accounts/views.py:80
+msgid "Password changed."
+msgstr ""
+
+#: apps/accounts/views.py:87
+msgid "Could not change the password. Please correct the errors below."
 msgstr ""
 
 #: apps/appeals/forms.py:31 templates/appeals/list.html:42
@@ -208,8 +232,9 @@ msgid "Penalty deactivated."
 msgstr ""
 
 #: apps/appeals/models.py:17 apps/cases/models.py:42 apps/judges/models.py:18
-#: apps/memorandums/models.py:23 apps/teams/models.py:17
-#: apps/teams/models.py:147 apps/written_evaluations/views.py:43
+#: apps/memorandums/models.py:23 apps/oral_rounds/views.py:57
+#: apps/teams/models.py:17 apps/teams/models.py:147
+#: apps/written_evaluations/views.py:43
 #: templates/management/memorandums/list.html:15
 msgid "Submitted"
 msgstr ""
@@ -276,7 +301,7 @@ msgid "Description is required."
 msgstr ""
 
 #: apps/appeals/services.py:67 apps/cases/services.py:84
-#: apps/judges/services.py:55
+#: apps/judges/services.py:61
 #, python-format
 msgid "%(from_status)s → %(to_status)s is not allowed"
 msgstr ""
@@ -325,9 +350,9 @@ msgstr ""
 
 #: apps/appeals/views.py:65 apps/appeals/views.py:96 apps/cases/views.py:114
 #: apps/memorandums/views.py:91 apps/memorandums/views.py:163
-#: apps/memorandums/views.py:239 apps/memorandums/views.py:274
-#: apps/teams/views.py:223 apps/teams/views.py:258 apps/teams/views.py:286
-#: apps/teams/views.py:378
+#: apps/memorandums/views.py:252 apps/memorandums/views.py:287
+#: apps/teams/views.py:253 apps/teams/views.py:296 apps/teams/views.py:324
+#: apps/teams/views.py:432
 msgid "Create your team application first."
 msgstr ""
 
@@ -360,39 +385,51 @@ msgstr ""
 msgid "Admin note"
 msgstr ""
 
+#: apps/cases/management_views.py:109
+msgid "Case file saved as a draft — not published yet."
+msgstr ""
+
 #: apps/cases/management_views.py:129
+msgid "Case file updated."
+msgstr ""
+
+#: apps/cases/management_views.py:139
 msgid "This case file version has already been published."
 msgstr ""
 
-#: apps/cases/management_views.py:132
+#: apps/cases/management_views.py:142
 msgid "Case file published; approved teams notified."
 msgstr ""
 
-#: apps/cases/management_views.py:185
+#: apps/cases/management_views.py:195
 msgid "Select a valid target status."
 msgstr ""
 
-#: apps/cases/management_views.py:198
+#: apps/cases/management_views.py:208
 msgid "Question status updated."
 msgstr ""
 
-#: apps/cases/management_views.py:251 apps/cases/management_views.py:272
+#: apps/cases/management_views.py:236
+msgid "Draft clarification batch created."
+msgstr ""
+
+#: apps/cases/management_views.py:266 apps/cases/management_views.py:287
 msgid "This batch is already published and can no longer be edited."
 msgstr ""
 
-#: apps/cases/management_views.py:256
+#: apps/cases/management_views.py:271
 msgid "Could not add clarification — please check the form."
 msgstr ""
 
-#: apps/cases/management_views.py:262
+#: apps/cases/management_views.py:277
 msgid "Clarification added to the batch."
 msgstr ""
 
-#: apps/cases/management_views.py:276
+#: apps/cases/management_views.py:291
 msgid "Clarification removed."
 msgstr ""
 
-#: apps/cases/management_views.py:294
+#: apps/cases/management_views.py:309
 msgid "Batch published; approved teams notified simultaneously."
 msgstr ""
 
@@ -901,9 +938,45 @@ msgstr ""
 msgid "This season is archived and read-only."
 msgstr ""
 
-#: apps/competitions/views.py:72
+#: apps/competitions/views.py:50
+msgid "Season created."
+msgstr ""
+
+#: apps/competitions/views.py:54 apps/competitions/views.py:98
+msgid "Season set as current."
+msgstr ""
+
+#: apps/competitions/views.py:59
+msgid "Could not create the season. Please correct the errors below."
+msgstr ""
+
+#: apps/competitions/views.py:83
 #, python-format
 msgid "Season \"%(name)s\" has been archived and is now read-only."
+msgstr ""
+
+#: apps/competitions/views.py:96
+msgid "Season updated."
+msgstr ""
+
+#: apps/competitions/views.py:103
+msgid "Could not save the season. Please correct the errors below."
+msgstr ""
+
+#: apps/competitions/views.py:134
+msgid "Deadline created."
+msgstr ""
+
+#: apps/competitions/views.py:139
+msgid "Could not create the deadline. Please correct the errors below."
+msgstr ""
+
+#: apps/competitions/views.py:161
+msgid "Deadline updated."
+msgstr ""
+
+#: apps/competitions/views.py:166
+msgid "Could not save the deadline. Please correct the errors below."
 msgstr ""
 
 #: apps/content/management_forms.py:40
@@ -922,51 +995,111 @@ msgstr ""
 msgid "Markdown is supported: **bold**, [link](/rules/), lists."
 msgstr ""
 
-#: apps/content/management_views.py:136
+#: apps/content/management_views.py:151
 msgid "item"
 msgstr ""
 
-#: apps/content/management_views.py:181
+#: apps/content/management_views.py:179
+msgid "News post added."
+msgstr ""
+
+#: apps/content/management_views.py:192
+msgid "News post saved."
+msgstr ""
+
+#: apps/content/management_views.py:198
 msgid "news post"
 msgstr ""
 
-#: apps/content/management_views.py:213 apps/teams/models.py:159
+#: apps/content/management_views.py:199
+msgid "News post deleted."
+msgstr ""
+
+#: apps/content/management_views.py:218
+msgid "Document added."
+msgstr ""
+
+#: apps/content/management_views.py:227
+msgid "Document saved."
+msgstr ""
+
+#: apps/content/management_views.py:233 apps/teams/models.py:159
 msgid "document"
 msgstr ""
 
-#: apps/content/management_views.py:245
+#: apps/content/management_views.py:234
+msgid "Document deleted."
+msgstr ""
+
+#: apps/content/management_views.py:253
+msgid "Media item added."
+msgstr ""
+
+#: apps/content/management_views.py:262
+msgid "Media item saved."
+msgstr ""
+
+#: apps/content/management_views.py:268
 msgid "media item"
 msgstr ""
 
-#: apps/content/management_views.py:277
+#: apps/content/management_views.py:269
+msgid "Media item deleted."
+msgstr ""
+
+#: apps/content/management_views.py:288
+msgid "Sponsor added."
+msgstr ""
+
+#: apps/content/management_views.py:297
+msgid "Sponsor saved."
+msgstr ""
+
+#: apps/content/management_views.py:303
 msgid "sponsor"
 msgstr ""
 
-#: apps/content/management_views.py:309
+#: apps/content/management_views.py:304
+msgid "Sponsor deleted."
+msgstr ""
+
+#: apps/content/management_views.py:323
+msgid "Opportunity added."
+msgstr ""
+
+#: apps/content/management_views.py:332
+msgid "Opportunity saved."
+msgstr ""
+
+#: apps/content/management_views.py:338
 msgid "opportunity"
 msgstr ""
 
-#: apps/content/management_views.py:362
-msgid "Page saved."
+#: apps/content/management_views.py:339
+msgid "Opportunity deleted."
 msgstr ""
 
 #: apps/content/management_views.py:392
+msgid "Page saved."
+msgstr ""
+
+#: apps/content/management_views.py:422
 msgid "Question added."
 msgstr ""
 
-#: apps/content/management_views.py:414
+#: apps/content/management_views.py:444
 msgid "Question saved."
 msgstr ""
 
-#: apps/content/management_views.py:421
+#: apps/content/management_views.py:451
 msgid "question"
 msgstr ""
 
-#: apps/content/management_views.py:441
+#: apps/content/management_views.py:471
 msgid "Question deleted."
 msgstr ""
 
-#: apps/content/management_views.py:473
+#: apps/content/management_views.py:503
 msgid "Site settings saved."
 msgstr ""
 
@@ -1182,7 +1315,7 @@ msgstr ""
 msgid "About the Competition"
 msgstr ""
 
-#: apps/content/models.py:267 templates/base.html:107 templates/base.html:143
+#: apps/content/models.py:267 templates/base.html:107 templates/base.html:142
 #: templates/public/about.html:58 templates/teams/coach_form.html:51
 #: templates/teams/team_form.html:53
 msgid "Contact"
@@ -1399,47 +1532,47 @@ msgstr ""
 msgid "Max oral rounds"
 msgstr ""
 
-#: apps/judges/management_views.py:137
+#: apps/judges/management_views.py:145
 msgid "Judge application moved to Under Review."
 msgstr ""
 
-#: apps/judges/management_views.py:149
+#: apps/judges/management_views.py:157
 msgid "Judge approved."
 msgstr ""
 
-#: apps/judges/management_views.py:158 apps/teams/management_views.py:173
+#: apps/judges/management_views.py:166 apps/teams/management_views.py:181
 msgid "A rejection reason is required."
 msgstr ""
 
-#: apps/judges/management_views.py:167
+#: apps/judges/management_views.py:175
 msgid "Judge application rejected."
 msgstr ""
 
-#: apps/judges/management_views.py:176
+#: apps/judges/management_views.py:184
 msgid "A suspension reason is required."
 msgstr ""
 
-#: apps/judges/management_views.py:185
+#: apps/judges/management_views.py:193
 msgid "Judge suspended."
 msgstr ""
 
-#: apps/judges/management_views.py:199
+#: apps/judges/management_views.py:207
 msgid "Judge reinstated."
 msgstr ""
 
-#: apps/judges/management_views.py:208
+#: apps/judges/management_views.py:216
 msgid "Enter valid workload limits (0-50)."
 msgstr ""
 
-#: apps/judges/management_views.py:217
+#: apps/judges/management_views.py:225
 msgid "Workload limits updated."
 msgstr ""
 
-#: apps/judges/management_views.py:233
+#: apps/judges/management_views.py:241
 msgid "Select verify or reject."
 msgstr ""
 
-#: apps/judges/management_views.py:247
+#: apps/judges/management_views.py:255
 msgid "Document verification status updated."
 msgstr ""
 
@@ -1596,101 +1729,168 @@ msgstr ""
 msgid "Leave this empty for a season-wide declaration."
 msgstr ""
 
-#: apps/judges/services.py:79 apps/teams/services.py:139
+#: apps/judges/services.py:24
+msgid "Judge application received"
+msgstr ""
+
+#: apps/judges/services.py:27
+msgid ""
+"Your judge application has been received and will be reviewed by the "
+"Organizing Committee."
+msgstr ""
+
+#: apps/judges/services.py:33
+msgid "Judge application approved"
+msgstr ""
+
+#: apps/judges/services.py:35
+msgid "Congratulations! Your judge application has been approved."
+msgstr ""
+
+#: apps/judges/services.py:39
+msgid "Judge application decision"
+msgstr ""
+
+#: apps/judges/services.py:41
+msgid ""
+"We are sorry to inform you that your judge application was not approved."
+msgstr ""
+
+#: apps/judges/services.py:44
+msgid "Judge status update"
+msgstr ""
+
+#: apps/judges/services.py:46
+msgid ""
+"Your judge status has been temporarily suspended. The Organizing Committee "
+"will contact you."
+msgstr ""
+
+#: apps/judges/services.py:85 apps/teams/services.py:139
 #, python-format
 msgid "Cannot submit from status %(status)s"
 msgstr ""
 
-#: apps/judges/services.py:82
+#: apps/judges/services.py:88
 msgid "At least one supporting document is required."
 msgstr ""
 
-#: apps/judges/views.py:77 apps/teams/views.py:84
+#: apps/judges/views.py:92 apps/teams/views.py:98
 msgid "Welcome to the International Digital Law Moot"
 msgstr ""
 
-#: apps/judges/views.py:78
+#: apps/judges/views.py:93
 msgid "Your account has been created. Complete your judge profile here."
 msgstr ""
 
-#: apps/judges/views.py:82 apps/teams/views.py:89
+#: apps/judges/views.py:97 apps/teams/views.py:103
 msgid "Your account has been created."
 msgstr ""
 
-#: apps/judges/views.py:129
+#: apps/judges/views.py:104 apps/teams/views.py:110
+msgid "Your account was not created. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/judges/views.py:152
 msgid "Fill in the profile"
 msgstr ""
 
-#: apps/judges/views.py:130
+#: apps/judges/views.py:153
 msgid "Add at least one expertise area"
 msgstr ""
 
-#: apps/judges/views.py:131
+#: apps/judges/views.py:154
 msgid "Upload at least one document"
 msgstr ""
 
-#: apps/judges/views.py:132 apps/teams/views.py:141
+#: apps/judges/views.py:155 apps/teams/views.py:163
 #: templates/judges/dashboard.html:68 templates/teams/dashboard.html:122
 msgid "Submit application"
 msgstr ""
 
-#: apps/judges/views.py:184
+#: apps/judges/views.py:207
 msgid "Your profile can no longer be edited."
 msgstr ""
 
-#: apps/judges/views.py:189
+#: apps/judges/views.py:212
 msgid "Profile saved."
 msgstr ""
 
-#: apps/judges/views.py:222 apps/judges/views.py:256
+#: apps/judges/views.py:217
+msgid "The profile was not saved. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/judges/views.py:250 apps/judges/views.py:292
 msgid "Expertise areas cannot be edited right now."
 msgstr ""
 
-#: apps/judges/views.py:232
+#: apps/judges/views.py:260
 msgid "This expertise area has already been added."
 msgstr ""
 
-#: apps/judges/views.py:234
+#: apps/judges/views.py:262
+msgid "The expertise area was not added — it is already on your list."
+msgstr ""
+
+#: apps/judges/views.py:265
 msgid "Expertise added."
 msgstr ""
 
-#: apps/judges/views.py:260
+#: apps/judges/views.py:270
+msgid ""
+"The expertise area was not added. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/judges/views.py:296
 msgid "Expertise removed."
 msgstr ""
 
-#: apps/judges/views.py:285 apps/judges/views.py:314
+#: apps/judges/views.py:321 apps/judges/views.py:355
 msgid "Documents cannot be edited right now."
 msgstr ""
 
-#: apps/judges/views.py:292
+#: apps/judges/views.py:328
 msgid "Document uploaded."
 msgstr ""
 
-#: apps/judges/views.py:318
+#: apps/judges/views.py:333
+msgid "The document was not uploaded. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/judges/views.py:359
 msgid "Document removed."
 msgstr ""
 
-#: apps/judges/views.py:342
+#: apps/judges/views.py:383
 msgid "Availability added."
 msgstr ""
 
-#: apps/judges/views.py:364
+#: apps/judges/views.py:388
+msgid ""
+"The availability window was not added. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/judges/views.py:410
 msgid "Availability removed."
 msgstr ""
 
-#: apps/judges/views.py:389
+#: apps/judges/views.py:435
 msgid "Application submitted."
 msgstr ""
 
-#: apps/judges/views.py:416
+#: apps/judges/views.py:462
 msgid "No active season is configured right now."
 msgstr ""
 
-#: apps/judges/views.py:424
+#: apps/judges/views.py:470
 msgid "Declaration created."
 msgstr ""
 
-#: apps/judges/views.py:454
+#: apps/judges/views.py:475
+msgid "The declaration was not created. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/judges/views.py:505
 msgid "Declaration confirmed."
 msgstr ""
 
@@ -1779,7 +1979,11 @@ msgstr ""
 msgid "Anonymity status updated."
 msgstr ""
 
-#: apps/memorandums/management_views.py:247
+#: apps/memorandums/management_views.py:234
+msgid "Deadline not extended — check the highlighted fields and try again."
+msgstr ""
+
+#: apps/memorandums/management_views.py:250
 msgid "Deadline extended for all approved teams; notifications sent."
 msgstr ""
 
@@ -1911,17 +2115,43 @@ msgid ""
 "been extended to %(new_ends_at)s for all teams."
 msgstr ""
 
-#: apps/memorandums/views.py:159 apps/memorandums/views.py:235
-#: apps/memorandums/views.py:270
+#: apps/memorandums/views.py:57
+msgid "Under review by organizers"
+msgstr ""
+
+#: apps/memorandums/views.py:159 apps/memorandums/views.py:248
+#: apps/memorandums/views.py:283
 msgid "Unknown memorandum side."
 msgstr ""
 
-#: apps/memorandums/views.py:203
+#: apps/memorandums/views.py:176
+msgid "Memorandum not uploaded — check the highlighted fields and try again."
+msgstr ""
+
+#: apps/memorandums/views.py:190
+msgid "Upload rejected — this memorandum can no longer be submitted."
+msgstr ""
+
+#: apps/memorandums/views.py:207
+msgid "Memorandum not uploaded — the files did not pass validation."
+msgstr ""
+
+#: apps/memorandums/views.py:212
 #, python-format
 msgid "%(side)s memorandum uploaded — version %(version)s."
 msgstr ""
 
-#: apps/memorandums/views.py:297
+#: apps/memorandums/views.py:217
+msgid ""
+"The uploaded files are being scanned — the result appears on this page "
+"shortly."
+msgstr ""
+
+#: apps/memorandums/views.py:304
+msgid "AI declaration not saved — check the highlighted fields and try again."
+msgstr ""
+
+#: apps/memorandums/views.py:313
 #, python-format
 msgid "%(side)s AI declaration saved."
 msgstr ""
@@ -1983,7 +2213,11 @@ msgid ""
 "Certificate %(serial)s has been issued to you. You can download it as a PDF."
 msgstr ""
 
-#: apps/notifications/views.py:73
+#: apps/notifications/views.py:63
+msgid "Notification marked as read."
+msgstr ""
+
+#: apps/notifications/views.py:74
 msgid "All notifications marked as read."
 msgstr ""
 
@@ -2036,7 +2270,7 @@ msgid "— use suggested winner —"
 msgstr ""
 
 #: apps/oral_rounds/management_views.py:144
-#: apps/oral_rounds/management_views.py:485
+#: apps/oral_rounds/management_views.py:490
 #: apps/results/management_views.py:166 apps/results/management_views.py:189
 #: apps/results/management_views.py:223
 #: apps/written_evaluations/management_views.py:154
@@ -2077,36 +2311,50 @@ msgstr ""
 msgid "Unknown team code(s): %(codes)s"
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:350
+#: apps/oral_rounds/management_views.py:306
+msgid "Round created."
+msgstr ""
+
+#: apps/oral_rounds/management_views.py:355
 msgid "Round schedule updated."
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:366
+#: apps/oral_rounds/management_views.py:371
 #, python-format
 msgid "Assigned %(count)s judge(s)."
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:369
+#: apps/oral_rounds/management_views.py:374
 msgid "This round already has its full judge panel."
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:393
+#: apps/oral_rounds/management_views.py:398
 #, python-format
 msgid "Removed judge %(phone)s from the round."
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:402
+#: apps/oral_rounds/management_views.py:407
 #, python-format
 msgid "Timers ready (%(count)s segments)."
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:419
+#: apps/oral_rounds/management_views.py:424
 #, python-format
 msgid "Operator link issued — copy it now, it will not be shown again: %(url)s"
 msgstr ""
 
-#: apps/oral_rounds/management_views.py:444
+#: apps/oral_rounds/management_views.py:449
 msgid "Round finalized."
+msgstr ""
+
+#: apps/oral_rounds/management_views.py:494
+#, python-format
+msgid "Venue \"%(name)s\" created."
+msgstr ""
+
+#: apps/oral_rounds/management_views.py:514
+#, python-format
+msgid "Venue \"%(name)s\" updated."
 msgstr ""
 
 #: apps/oral_rounds/models.py:12
@@ -2335,6 +2583,14 @@ msgstr ""
 msgid "Winner must be one of the round's teams."
 msgstr ""
 
+#: apps/oral_rounds/views.py:55
+msgid "Not started"
+msgstr ""
+
+#: apps/oral_rounds/views.py:56 apps/written_evaluations/views.py:41
+msgid "In progress"
+msgstr ""
+
 #: apps/oral_rounds/views.py:131 apps/oral_rounds/views.py:142
 msgid "Invalid or expired token."
 msgstr ""
@@ -2347,15 +2603,19 @@ msgstr ""
 msgid "Unknown timer segment."
 msgstr ""
 
-#: apps/oral_rounds/views.py:281
+#: apps/oral_rounds/views.py:244
+msgid "This evaluation has already been submitted."
+msgstr ""
+
+#: apps/oral_rounds/views.py:282
 msgid "Oral evaluation submitted."
 msgstr ""
 
-#: apps/oral_rounds/views.py:347 templates/oral_rounds/team_schedule.html:74
+#: apps/oral_rounds/views.py:348 templates/oral_rounds/team_schedule.html:74
 msgid "Won"
 msgstr ""
 
-#: apps/oral_rounds/views.py:347 templates/oral_rounds/team_schedule.html:76
+#: apps/oral_rounds/views.py:348 templates/oral_rounds/team_schedule.html:76
 msgid "Lost"
 msgstr ""
 
@@ -2509,51 +2769,51 @@ msgstr ""
 msgid "Comment"
 msgstr ""
 
-#: apps/teams/management_views.py:134
+#: apps/teams/management_views.py:142
 msgid "Team moved to Under Review."
 msgstr ""
 
-#: apps/teams/management_views.py:146
+#: apps/teams/management_views.py:154
 msgid "Team approved; anonymous code assigned."
 msgstr ""
 
-#: apps/teams/management_views.py:155
+#: apps/teams/management_views.py:163
 msgid "A comment is required to request corrections."
 msgstr ""
 
-#: apps/teams/management_views.py:164
+#: apps/teams/management_views.py:172
 msgid "Team returned for correction."
 msgstr ""
 
-#: apps/teams/management_views.py:182
+#: apps/teams/management_views.py:190
 msgid "Team rejected."
 msgstr ""
 
-#: apps/teams/management_views.py:191
+#: apps/teams/management_views.py:199
 msgid "A disqualification reason is required."
 msgstr ""
 
-#: apps/teams/management_views.py:200
+#: apps/teams/management_views.py:208
 msgid "Team disqualified."
 msgstr ""
 
-#: apps/teams/management_views.py:214
+#: apps/teams/management_views.py:222
 msgid "Team withdrawn."
 msgstr ""
 
-#: apps/teams/management_views.py:223
+#: apps/teams/management_views.py:231
 msgid "A new code is required."
 msgstr ""
 
-#: apps/teams/management_views.py:236
+#: apps/teams/management_views.py:244
 msgid "Anonymous code updated."
 msgstr ""
 
-#: apps/teams/management_views.py:247
+#: apps/teams/management_views.py:255
 msgid "Select a decision (approve or reject)."
 msgstr ""
 
-#: apps/teams/management_views.py:267
+#: apps/teams/management_views.py:275
 msgid "Change request decision recorded."
 msgstr ""
 
@@ -2699,85 +2959,112 @@ msgstr ""
 msgid "Reason is required to change an anonymous code."
 msgstr ""
 
-#: apps/teams/views.py:85
+#: apps/teams/views.py:99
 msgid "Your account has been created. Complete your team application here."
 msgstr ""
 
-#: apps/teams/views.py:132
+#: apps/teams/views.py:154
 msgid "Fill in the team info"
 msgstr ""
 
-#: apps/teams/views.py:136
+#: apps/teams/views.py:158
 #, python-format
 msgid "Members (%(min)s–%(max)s)"
 msgstr ""
 
-#: apps/teams/views.py:139
+#: apps/teams/views.py:161
 msgid "Add a coach"
 msgstr ""
 
-#: apps/teams/views.py:140
+#: apps/teams/views.py:162
 msgid "Upload member documents"
 msgstr ""
 
-#: apps/teams/views.py:183 apps/teams/views.py:203
+#: apps/teams/views.py:205 apps/teams/views.py:225
 msgid "You already have a team application for this season."
 msgstr ""
 
-#: apps/teams/views.py:195
+#: apps/teams/views.py:217
 msgid "No active season is open for registration right now."
 msgstr ""
 
-#: apps/teams/views.py:205
+#: apps/teams/views.py:227
 msgid "Application created. Add your team members next."
 msgstr ""
 
-#: apps/teams/views.py:226
+#: apps/teams/views.py:234
+msgid ""
+"The team application was not created. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/teams/views.py:256
 msgid "This application can no longer be edited."
 msgstr ""
 
-#: apps/teams/views.py:239
+#: apps/teams/views.py:272
+msgid ""
+"The team application was not updated. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/teams/views.py:277
 msgid "Application updated."
 msgstr ""
 
-#: apps/teams/views.py:289 apps/teams/views.py:325 apps/teams/views.py:354
+#: apps/teams/views.py:327 apps/teams/views.py:371 apps/teams/views.py:408
 msgid "Members cannot be edited right now."
 msgstr ""
 
-#: apps/teams/views.py:302
+#: apps/teams/views.py:340
 msgid "Member added."
 msgstr ""
 
-#: apps/teams/views.py:323 apps/teams/views.py:352 apps/teams/views.py:426
+#: apps/teams/views.py:347
+msgid "The member was not added. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/teams/views.py:369 apps/teams/views.py:406 apps/teams/views.py:485
 msgid "No team application found."
 msgstr ""
 
-#: apps/teams/views.py:341
+#: apps/teams/views.py:390
+msgid "The member was not updated. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/teams/views.py:395
 msgid "Member updated."
 msgstr ""
 
-#: apps/teams/views.py:359
+#: apps/teams/views.py:413
 msgid "Member removed."
 msgstr ""
 
-#: apps/teams/views.py:390
+#: apps/teams/views.py:444
 msgid "The coach cannot be edited right now."
 msgstr ""
 
-#: apps/teams/views.py:398
+#: apps/teams/views.py:452
 msgid "Coach saved."
 msgstr ""
 
-#: apps/teams/views.py:433
+#: apps/teams/views.py:457
+msgid "The coach was not saved. Please correct the highlighted fields."
+msgstr ""
+
+#: apps/teams/views.py:492
 msgid "Application submitted"
 msgstr ""
 
-#: apps/teams/views.py:452 apps/teams/views.py:477
+#: apps/teams/views.py:511 apps/teams/views.py:536
 msgid "Change requests are only available for approved teams."
 msgstr ""
 
-#: apps/teams/views.py:490
+#: apps/teams/views.py:549
 msgid "Change request submitted."
+msgstr ""
+
+#: apps/teams/views.py:556
+msgid ""
+"The change request was not submitted. Please correct the highlighted fields."
 msgstr ""
 
 #: apps/written_evaluations/forms.py:17
@@ -2969,12 +3256,26 @@ msgstr ""
 msgid "Overdue written evaluations — IDL Moot"
 msgstr ""
 
-#: apps/written_evaluations/views.py:41
-msgid "In progress"
-msgstr ""
-
 #: apps/written_evaluations/views.py:42
 msgid "Draft saved"
+msgstr ""
+
+#: apps/written_evaluations/views.py:133
+msgid ""
+"This evaluation is already submitted and can no longer be changed. Ask the "
+"organizers to reopen it."
+msgstr ""
+
+#: apps/written_evaluations/views.py:143
+msgid "Evaluation not saved — check the highlighted fields."
+msgstr ""
+
+#: apps/written_evaluations/views.py:164
+msgid "Evaluation submitted."
+msgstr ""
+
+#: apps/written_evaluations/views.py:164
+msgid "Draft saved."
 msgstr ""
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:12
@@ -3276,15 +3577,15 @@ msgstr ""
 msgid "Opportunities"
 msgstr ""
 
-#: templates/base.html:108 templates/base.html:142
+#: templates/base.html:108 templates/base.html:141
 msgid "FAQ"
 msgstr ""
 
-#: templates/base.html:141 templates/public/contact.html:111
+#: templates/base.html:140 templates/public/contact.html:111
 msgid "Rules"
 msgstr ""
 
-#: templates/base.html:144
+#: templates/base.html:143
 msgid "Verify a certificate"
 msgstr ""
 
@@ -3742,6 +4043,10 @@ msgstr ""
 
 #: templates/includes/admin_bar.html:25
 msgid "Pencil icons open the matching form in the language you are viewing."
+msgstr ""
+
+#: templates/includes/messages.html:29
+msgid "Close"
 msgstr ""
 
 #: templates/judges/_form_field.html:18 templates/teams/_form_field.html:18
@@ -4382,7 +4687,7 @@ msgid "User agent"
 msgstr ""
 
 #: templates/management/audit/list.html:18
-msgid "Actor phone, object id, action…"
+msgid "Actor, action, object id…"
 msgstr ""
 
 #: templates/management/audit/list.html:32
@@ -5241,7 +5546,7 @@ msgid "Workload"
 msgstr ""
 
 #: templates/management/judges/detail.html:40
-#: templates/management/judges/list.html:91
+#: templates/management/judges/list.html:101
 #, python-format
 msgid "%(written)s written / %(oral)s oral"
 msgstr ""
@@ -5318,10 +5623,10 @@ msgid "Update workload"
 msgstr ""
 
 #: templates/management/judges/list.html:24
-msgid "Phone, organization, country…"
+msgid "Name, phone, organization…"
 msgstr ""
 
-#: templates/management/judges/list.html:99
+#: templates/management/judges/list.html:109
 msgid "No judges found."
 msgstr ""
 
@@ -6189,7 +6494,7 @@ msgid "Override code"
 msgstr ""
 
 #: templates/management/teams/list.html:18
-msgid "Name, institution, representative phone…"
+msgid "Code, name, institution…"
 msgstr ""
 
 #: templates/management/teams/list.html:58

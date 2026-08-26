@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: International Digital Law Moot\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 11:19+0500\n"
+"POT-Creation-Date: 2026-08-25 09:48+0500\n"
 "PO-Revision-Date: 2026-08-06 16:00+0500\n"
 "Last-Translator: IDL Moot Platform\n"
 "Language-Team: Uzbek\n"
@@ -58,11 +58,15 @@ msgstr "Sabab"
 msgid "Recorded in the audit log (FR-AUD-002)."
 msgstr "Audit jurnaliga yoziladi (FR-AUD-002)."
 
-#: apps/accounts/management_views.py:172
+#: apps/accounts/management_views.py:145
+msgid "Could not reset the password. Please correct the errors below."
+msgstr "Parol tiklanmadi. Quyidagi xatolarni tuzating."
+
+#: apps/accounts/management_views.py:175
 msgid "Your password was reset"
 msgstr "Parolingiz tiklandi"
 
-#: apps/accounts/management_views.py:174
+#: apps/accounts/management_views.py:177
 msgid ""
 "An administrator reset your password. If this was not expected, contact the "
 "Organizing Committee immediately."
@@ -70,15 +74,19 @@ msgstr ""
 "Administrator parolingizni tikladi. Agar buni kutmagan bo'lsangiz, darhol "
 "Tashkiliy qo'mitaga murojaat qiling."
 
-#: apps/accounts/management_views.py:202
+#: apps/accounts/management_views.py:187
+msgid "Password reset."
+msgstr "Parol tiklandi."
+
+#: apps/accounts/management_views.py:209
 msgid "A reason is required."
 msgstr "Sabab ko'rsatilishi shart."
 
-#: apps/accounts/management_views.py:221
+#: apps/accounts/management_views.py:228
 msgid "Your account was blocked"
 msgstr "Hisobingiz bloklandi"
 
-#: apps/accounts/management_views.py:223
+#: apps/accounts/management_views.py:230
 msgid ""
 "An administrator temporarily blocked your account. Contact the Organizing "
 "Committee for details."
@@ -86,19 +94,19 @@ msgstr ""
 "Administrator hisobingizni vaqtincha bloklab qo'ydi. Tafsilotlar uchun "
 "Tashkiliy qo'mitaga murojaat qiling."
 
-#: apps/accounts/management_views.py:228
+#: apps/accounts/management_views.py:235
 msgid "Account blocked."
 msgstr "Hisob bloklandi."
 
-#: apps/accounts/management_views.py:232
+#: apps/accounts/management_views.py:239
 msgid "Your account was unblocked"
 msgstr "Hisobingiz blokdan chiqarildi"
 
-#: apps/accounts/management_views.py:233
+#: apps/accounts/management_views.py:240
 msgid "An administrator restored access to your account."
 msgstr "Administrator hisobingizga kirishni tikladi."
 
-#: apps/accounts/management_views.py:238
+#: apps/accounts/management_views.py:245
 msgid "Account unblocked."
 msgstr "Hisob blokdan chiqarildi."
 
@@ -146,6 +154,22 @@ msgstr "Ism"
 msgid "last name"
 msgstr "Familiya"
 
+#: apps/accounts/views.py:49
+msgid "Signed in."
+msgstr "Tizimga kirdingiz."
+
+#: apps/accounts/views.py:61
+msgid "Signed out."
+msgstr "Tizimdan chiqdingiz."
+
+#: apps/accounts/views.py:80
+msgid "Password changed."
+msgstr "Parol o'zgartirildi."
+
+#: apps/accounts/views.py:87
+msgid "Could not change the password. Please correct the errors below."
+msgstr "Parol o'zgartirilmadi. Quyidagi xatolarni tuzating."
+
 #: apps/appeals/forms.py:31 templates/appeals/list.html:42
 #, python-format
 msgid "%(stage)s — Round %(number)s"
@@ -188,12 +212,14 @@ msgstr "Ball"
 msgid "Type"
 msgstr "Turi"
 
-#: apps/appeals/management_views.py:56 apps/certificates/management_views.py:68
+#: apps/appeals/management_views.py:56
+#: apps/certificates/management_views.py:68
 #: apps/oral_rounds/management_views.py:72 apps/results/management_views.py:63
 msgid "General"
 msgstr "Umumiy"
 
-#: apps/appeals/management_views.py:58 apps/certificates/management_views.py:70
+#: apps/appeals/management_views.py:58
+#: apps/certificates/management_views.py:70
 #: apps/oral_rounds/management_views.py:74 apps/results/management_views.py:65
 msgid "Invalid input."
 msgstr "Noto'g'ri ma'lumot kiritildi."
@@ -212,8 +238,9 @@ msgid "Penalty deactivated."
 msgstr "Jarima faolsizlantirildi."
 
 #: apps/appeals/models.py:17 apps/cases/models.py:42 apps/judges/models.py:18
-#: apps/memorandums/models.py:23 apps/teams/models.py:17
-#: apps/teams/models.py:147 apps/written_evaluations/views.py:43
+#: apps/memorandums/models.py:23 apps/oral_rounds/views.py:57
+#: apps/teams/models.py:17 apps/teams/models.py:147
+#: apps/written_evaluations/views.py:43
 #: templates/management/memorandums/list.html:15
 msgid "Submitted"
 msgstr "Topshirilgan"
@@ -261,9 +288,9 @@ msgstr "Anonimlikning buzilishi"
 msgid "Ethics Violation"
 msgstr "Odob-axloq qoidalarini buzish"
 
-#: apps/appeals/models.py:76 apps/content/models.py:19 apps/judges/models.py:70
-#: apps/judges/models.py:95 apps/oral_rounds/models.py:16
-#: apps/teams/models.py:81
+#: apps/appeals/models.py:76 apps/content/models.py:19
+#: apps/judges/models.py:70 apps/judges/models.py:95
+#: apps/oral_rounds/models.py:16 apps/teams/models.py:81
 msgid "Other"
 msgstr "Boshqa"
 
@@ -280,7 +307,7 @@ msgid "Description is required."
 msgstr "Tavsif kiritilishi shart."
 
 #: apps/appeals/services.py:67 apps/cases/services.py:84
-#: apps/judges/services.py:55
+#: apps/judges/services.py:61
 #, python-format
 msgid "%(from_status)s → %(to_status)s is not allowed"
 msgstr "%(from_status)s → %(to_status)s o'tishga ruxsat berilmagan"
@@ -329,9 +356,9 @@ msgstr "Sabab ko'rsatilishi shart."
 
 #: apps/appeals/views.py:65 apps/appeals/views.py:96 apps/cases/views.py:114
 #: apps/memorandums/views.py:91 apps/memorandums/views.py:163
-#: apps/memorandums/views.py:239 apps/memorandums/views.py:274
-#: apps/teams/views.py:223 apps/teams/views.py:258 apps/teams/views.py:286
-#: apps/teams/views.py:378
+#: apps/memorandums/views.py:252 apps/memorandums/views.py:287
+#: apps/teams/views.py:253 apps/teams/views.py:296 apps/teams/views.py:324
+#: apps/teams/views.py:432
 msgid "Create your team application first."
 msgstr "Avval jamoa arizasini yarating."
 
@@ -364,39 +391,51 @@ msgstr "Yangi holat"
 msgid "Admin note"
 msgstr "Administrator eslatmasi"
 
+#: apps/cases/management_views.py:109
+msgid "Case file saved as a draft — not published yet."
+msgstr "Fabula qoralama sifatida saqlandi — hali e'lon qilinmadi."
+
 #: apps/cases/management_views.py:129
+msgid "Case file updated."
+msgstr "Fabula yangilandi."
+
+#: apps/cases/management_views.py:139
 msgid "This case file version has already been published."
 msgstr "Fabula faylining ushbu versiyasi allaqachon e'lon qilingan."
 
-#: apps/cases/management_views.py:132
+#: apps/cases/management_views.py:142
 msgid "Case file published; approved teams notified."
 msgstr "Fabula fayli e'lon qilindi; tasdiqlangan jamoalar xabardor qilindi."
 
-#: apps/cases/management_views.py:185
+#: apps/cases/management_views.py:195
 msgid "Select a valid target status."
 msgstr "To'g'ri maqsadli holatni tanlang."
 
-#: apps/cases/management_views.py:198
+#: apps/cases/management_views.py:208
 msgid "Question status updated."
 msgstr "Savol holati yangilandi."
 
-#: apps/cases/management_views.py:251 apps/cases/management_views.py:272
+#: apps/cases/management_views.py:236
+msgid "Draft clarification batch created."
+msgstr "Aniqlashtirishlar to'plami qoralama sifatida yaratildi."
+
+#: apps/cases/management_views.py:266 apps/cases/management_views.py:287
 msgid "This batch is already published and can no longer be edited."
 msgstr "Ushbu to'plam allaqachon e'lon qilingan va uni tahrirlab bo'lmaydi."
 
-#: apps/cases/management_views.py:256
+#: apps/cases/management_views.py:271
 msgid "Could not add clarification — please check the form."
 msgstr "Izohni qo'shib bo'lmadi — formani tekshiring."
 
-#: apps/cases/management_views.py:262
+#: apps/cases/management_views.py:277
 msgid "Clarification added to the batch."
 msgstr "Izoh to'plamga qo'shildi."
 
-#: apps/cases/management_views.py:276
+#: apps/cases/management_views.py:291
 msgid "Clarification removed."
 msgstr "Izoh o'chirildi."
 
-#: apps/cases/management_views.py:294
+#: apps/cases/management_views.py:309
 msgid "Batch published; approved teams notified simultaneously."
 msgstr ""
 "To'plam e'lon qilindi; tasdiqlangan jamoalar bir vaqtda xabardor qilindi."
@@ -518,8 +557,8 @@ msgstr "Rasmiy izohlar e'lon qilindi"
 #: apps/cases/services.py:134
 #, python-format
 msgid ""
-"Official clarifications \"%(title)s\" have been published. All teams receive "
-"this notification at the same time."
+"Official clarifications \"%(title)s\" have been published. All teams receive"
+" this notification at the same time."
 msgstr ""
 "\"%(title)s\" rasmiy izohlari e'lon qilindi. Barcha jamoalar ushbu "
 "bildirishnomani bir vaqtda oladi."
@@ -662,11 +701,11 @@ msgstr "HTML shablon"
 
 #: apps/certificates/models.py:42
 msgid ""
-"Django template: {{ recipient_name }}, {{ role }}, {{ team_name }}, "
-"{{ season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
+"Django template: {{ recipient_name }}, {{ role }}, {{ team_name }}, {{ "
+"season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
 msgstr ""
-"Django shabloni: {{ recipient_name }}, {{ role }}, {{ team_name }}, "
-"{{ season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
+"Django shabloni: {{ recipient_name }}, {{ role }}, {{ team_name }}, {{ "
+"season_name }}, {{ award_title }}, {{ serial_number }}, {{ qr_data_uri }}"
 
 #: apps/certificates/models.py:47
 msgid "background image"
@@ -913,10 +952,46 @@ msgstr "Tavsif (inglizcha)"
 msgid "This season is archived and read-only."
 msgstr "Ushbu mavsum arxivlangan va faqat o'qish uchun mavjud."
 
-#: apps/competitions/views.py:72
+#: apps/competitions/views.py:50
+msgid "Season created."
+msgstr "Mavsum yaratildi."
+
+#: apps/competitions/views.py:54 apps/competitions/views.py:98
+msgid "Season set as current."
+msgstr "Mavsum joriy deb belgilandi."
+
+#: apps/competitions/views.py:59
+msgid "Could not create the season. Please correct the errors below."
+msgstr "Mavsum yaratilmadi. Quyidagi xatolarni tuzating."
+
+#: apps/competitions/views.py:83
 #, python-format
 msgid "Season \"%(name)s\" has been archived and is now read-only."
 msgstr "\"%(name)s\" mavsumi arxivlandi va endi faqat o'qish uchun mavjud."
+
+#: apps/competitions/views.py:96
+msgid "Season updated."
+msgstr "Mavsum yangilandi."
+
+#: apps/competitions/views.py:103
+msgid "Could not save the season. Please correct the errors below."
+msgstr "Mavsum saqlanmadi. Quyidagi xatolarni tuzating."
+
+#: apps/competitions/views.py:134
+msgid "Deadline created."
+msgstr "Muddat yaratildi."
+
+#: apps/competitions/views.py:139
+msgid "Could not create the deadline. Please correct the errors below."
+msgstr "Muddat yaratilmadi. Quyidagi xatolarni tuzating."
+
+#: apps/competitions/views.py:161
+msgid "Deadline updated."
+msgstr "Muddat yangilandi."
+
+#: apps/competitions/views.py:166
+msgid "Could not save the deadline. Please correct the errors below."
+msgstr "Muddat saqlanmadi. Quyidagi xatolarni tuzating."
 
 #: apps/content/management_forms.py:40
 msgid "Uzbek"
@@ -935,51 +1010,111 @@ msgid "Markdown is supported: **bold**, [link](/rules/), lists."
 msgstr ""
 "Markdown qo'llab-quvvatlanadi: **qalin**, [havola](/rules/), ro'yxatlar."
 
-#: apps/content/management_views.py:136
+#: apps/content/management_views.py:151
 msgid "item"
 msgstr "element"
 
-#: apps/content/management_views.py:181
+#: apps/content/management_views.py:179
+msgid "News post added."
+msgstr "Yangilik qo'shildi."
+
+#: apps/content/management_views.py:192
+msgid "News post saved."
+msgstr "Yangilik saqlandi."
+
+#: apps/content/management_views.py:198
 msgid "news post"
 msgstr "yangilik"
 
-#: apps/content/management_views.py:213 apps/teams/models.py:159
+#: apps/content/management_views.py:199
+msgid "News post deleted."
+msgstr "Yangilik o'chirildi."
+
+#: apps/content/management_views.py:218
+msgid "Document added."
+msgstr "Hujjat qo'shildi."
+
+#: apps/content/management_views.py:227
+msgid "Document saved."
+msgstr "Hujjat saqlandi."
+
+#: apps/content/management_views.py:233 apps/teams/models.py:159
 msgid "document"
 msgstr "Hujjat"
 
-#: apps/content/management_views.py:245
+#: apps/content/management_views.py:234
+msgid "Document deleted."
+msgstr "Hujjat o'chirildi."
+
+#: apps/content/management_views.py:253
+msgid "Media item added."
+msgstr "Media fayl qo'shildi."
+
+#: apps/content/management_views.py:262
+msgid "Media item saved."
+msgstr "Media fayl saqlandi."
+
+#: apps/content/management_views.py:268
 msgid "media item"
 msgstr "media element"
 
-#: apps/content/management_views.py:277
+#: apps/content/management_views.py:269
+msgid "Media item deleted."
+msgstr "Media fayl o'chirildi."
+
+#: apps/content/management_views.py:288
+msgid "Sponsor added."
+msgstr "Homiy qo'shildi."
+
+#: apps/content/management_views.py:297
+msgid "Sponsor saved."
+msgstr "Homiy saqlandi."
+
+#: apps/content/management_views.py:303
 msgid "sponsor"
 msgstr "homiy"
 
-#: apps/content/management_views.py:309
+#: apps/content/management_views.py:304
+msgid "Sponsor deleted."
+msgstr "Homiy o'chirildi."
+
+#: apps/content/management_views.py:323
+msgid "Opportunity added."
+msgstr "Imkoniyat qo'shildi."
+
+#: apps/content/management_views.py:332
+msgid "Opportunity saved."
+msgstr "Imkoniyat saqlandi."
+
+#: apps/content/management_views.py:338
 msgid "opportunity"
 msgstr "imkoniyat"
 
-#: apps/content/management_views.py:362
+#: apps/content/management_views.py:339
+msgid "Opportunity deleted."
+msgstr "Imkoniyat o'chirildi."
+
+#: apps/content/management_views.py:392
 msgid "Page saved."
 msgstr "Sahifa saqlandi."
 
-#: apps/content/management_views.py:392
+#: apps/content/management_views.py:422
 msgid "Question added."
 msgstr "Savol qo'shildi."
 
-#: apps/content/management_views.py:414
+#: apps/content/management_views.py:444
 msgid "Question saved."
 msgstr "Savol saqlandi."
 
-#: apps/content/management_views.py:421
+#: apps/content/management_views.py:451
 msgid "question"
 msgstr "savol"
 
-#: apps/content/management_views.py:441
+#: apps/content/management_views.py:471
 msgid "Question deleted."
 msgstr "Savol o'chirildi."
 
-#: apps/content/management_views.py:473
+#: apps/content/management_views.py:503
 msgid "Site settings saved."
 msgstr "Sayt sozlamalari saqlandi."
 
@@ -1195,7 +1330,7 @@ msgstr "imkoniyatlar"
 msgid "About the Competition"
 msgstr "Tanlov haqida"
 
-#: apps/content/models.py:267 templates/base.html:107 templates/base.html:143
+#: apps/content/models.py:267 templates/base.html:107 templates/base.html:142
 #: templates/public/about.html:58 templates/teams/coach_form.html:51
 #: templates/teams/team_form.html:53
 msgid "Contact"
@@ -1375,8 +1510,8 @@ msgstr "(shifr biriktirilmagan)"
 #: templates/management/written_evaluations/list.html:136
 #: templates/management/written_evaluations/scores.html:34
 #: templates/oral_rounds/judge_rounds.html:30
-#: templates/oral_rounds/team_schedule.html:9 templates/results/public.html:101
-#: templates/teams/team_form.html:35
+#: templates/oral_rounds/team_schedule.html:9
+#: templates/results/public.html:101 templates/teams/team_form.html:35
 msgid "Team"
 msgstr "Jamoa"
 
@@ -1412,47 +1547,47 @@ msgstr "Maksimal yozma topshiriqlar"
 msgid "Max oral rounds"
 msgstr "Maksimal og'zaki raundlar"
 
-#: apps/judges/management_views.py:137
+#: apps/judges/management_views.py:145
 msgid "Judge application moved to Under Review."
 msgstr "Hakam arizasi \"Ko'rib chiqilmoqda\" holatiga o'tkazildi."
 
-#: apps/judges/management_views.py:149
+#: apps/judges/management_views.py:157
 msgid "Judge approved."
 msgstr "Hakam tasdiqlandi."
 
-#: apps/judges/management_views.py:158 apps/teams/management_views.py:173
+#: apps/judges/management_views.py:166 apps/teams/management_views.py:181
 msgid "A rejection reason is required."
 msgstr "Rad etish sababi ko'rsatilishi shart."
 
-#: apps/judges/management_views.py:167
+#: apps/judges/management_views.py:175
 msgid "Judge application rejected."
 msgstr "Hakam arizasi rad etildi."
 
-#: apps/judges/management_views.py:176
+#: apps/judges/management_views.py:184
 msgid "A suspension reason is required."
 msgstr "To'xtatib turish sababi ko'rsatilishi shart."
 
-#: apps/judges/management_views.py:185
+#: apps/judges/management_views.py:193
 msgid "Judge suspended."
 msgstr "Hakam faoliyati to'xtatildi."
 
-#: apps/judges/management_views.py:199
+#: apps/judges/management_views.py:207
 msgid "Judge reinstated."
 msgstr "Hakam qayta tiklandi."
 
-#: apps/judges/management_views.py:208
+#: apps/judges/management_views.py:216
 msgid "Enter valid workload limits (0-50)."
 msgstr "Yuklama chegaralarini to'g'ri kiriting (0-50)."
 
-#: apps/judges/management_views.py:217
+#: apps/judges/management_views.py:225
 msgid "Workload limits updated."
 msgstr "Yuklama chegaralari yangilandi."
 
-#: apps/judges/management_views.py:233
+#: apps/judges/management_views.py:241
 msgid "Select verify or reject."
 msgstr "Tekshirish yoki rad etishni tanlang."
 
-#: apps/judges/management_views.py:247
+#: apps/judges/management_views.py:255
 msgid "Document verification status updated."
 msgstr "Hujjat tekshiruvi holati yangilandi."
 
@@ -1611,101 +1746,176 @@ msgstr ""
 msgid "Leave this empty for a season-wide declaration."
 msgstr "Mavsum bo'yicha deklaratsiyada bu maydon bo'sh qoladi."
 
-#: apps/judges/services.py:79 apps/teams/services.py:139
+#: apps/judges/services.py:24
+msgid "Judge application received"
+msgstr "Hakam arizasi qabul qilindi"
+
+#: apps/judges/services.py:27
+msgid ""
+"Your judge application has been received and will be reviewed by the "
+"Organizing Committee."
+msgstr ""
+"Hakamlikka arizangiz qabul qilindi va Tashkiliy qo'mita tomonidan ko'rib "
+"chiqiladi."
+
+#: apps/judges/services.py:33
+msgid "Judge application approved"
+msgstr "Hakam arizasi tasdiqlandi"
+
+#: apps/judges/services.py:35
+msgid "Congratulations! Your judge application has been approved."
+msgstr "Tabriklaymiz! Hakamlikka arizangiz tasdiqlandi."
+
+#: apps/judges/services.py:39
+msgid "Judge application decision"
+msgstr "Hakam arizasi bo'yicha qaror"
+
+#: apps/judges/services.py:41
+msgid ""
+"We are sorry to inform you that your judge application was not approved."
+msgstr "Afsuski, hakamlikka arizangiz tasdiqlanmadi."
+
+#: apps/judges/services.py:44
+msgid "Judge status update"
+msgstr "Hakam maqomi yangilandi"
+
+#: apps/judges/services.py:46
+msgid ""
+"Your judge status has been temporarily suspended. The Organizing Committee "
+"will contact you."
+msgstr ""
+"Hakamlik maqomingiz vaqtincha to'xtatildi. Tashkiliy qo'mita siz bilan "
+"bog'lanadi."
+
+#: apps/judges/services.py:85 apps/teams/services.py:139
 #, python-format
 msgid "Cannot submit from status %(status)s"
 msgstr "%(status)s holatidan topshirib bo'lmaydi"
 
-#: apps/judges/services.py:82
+#: apps/judges/services.py:88
 msgid "At least one supporting document is required."
 msgstr "Kamida bitta tasdiqlovchi hujjat talab qilinadi."
 
-#: apps/judges/views.py:77 apps/teams/views.py:84
+#: apps/judges/views.py:92 apps/teams/views.py:98
 msgid "Welcome to the International Digital Law Moot"
 msgstr "International Digital Law Moot ga xush kelibsiz"
 
-#: apps/judges/views.py:78
+#: apps/judges/views.py:93
 msgid "Your account has been created. Complete your judge profile here."
 msgstr "Hisobingiz yaratildi. Hakam anketasini shu yerda to'ldiring."
 
-#: apps/judges/views.py:82 apps/teams/views.py:89
+#: apps/judges/views.py:97 apps/teams/views.py:103
 msgid "Your account has been created."
 msgstr "Hisobingiz yaratildi."
 
-#: apps/judges/views.py:129
+#: apps/judges/views.py:104 apps/teams/views.py:110
+msgid "Your account was not created. Please correct the highlighted fields."
+msgstr "Hisobingiz yaratilmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/judges/views.py:152
 msgid "Fill in the profile"
 msgstr "Profilni to'ldirish"
 
-#: apps/judges/views.py:130
+#: apps/judges/views.py:153
 msgid "Add at least one expertise area"
 msgstr "Kamida bitta mutaxassislik yo'nalishini qo'shish"
 
-#: apps/judges/views.py:131
+#: apps/judges/views.py:154
 msgid "Upload at least one document"
 msgstr "Kamida bitta hujjat yuklash"
 
-#: apps/judges/views.py:132 apps/teams/views.py:141
+#: apps/judges/views.py:155 apps/teams/views.py:163
 #: templates/judges/dashboard.html:68 templates/teams/dashboard.html:122
 msgid "Submit application"
 msgstr "Arizani topshirish"
 
-#: apps/judges/views.py:184
+#: apps/judges/views.py:207
 msgid "Your profile can no longer be edited."
 msgstr "Profilingizni endi tahrirlab bo'lmaydi."
 
-#: apps/judges/views.py:189
+#: apps/judges/views.py:212
 msgid "Profile saved."
 msgstr "Profil saqlandi."
 
-#: apps/judges/views.py:222 apps/judges/views.py:256
+#: apps/judges/views.py:217
+msgid "The profile was not saved. Please correct the highlighted fields."
+msgstr "Profil saqlanmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/judges/views.py:250 apps/judges/views.py:292
 msgid "Expertise areas cannot be edited right now."
 msgstr "Hozir mutaxassislik yo'nalishlarini tahrirlab bo'lmaydi."
 
-#: apps/judges/views.py:232
+#: apps/judges/views.py:260
 msgid "This expertise area has already been added."
 msgstr "Bu mutaxassislik yo'nalishi allaqachon qo'shilgan."
 
-#: apps/judges/views.py:234
+#: apps/judges/views.py:262
+msgid "The expertise area was not added — it is already on your list."
+msgstr ""
+"Mutaxassislik yo'nalishi qo'shilmadi — u ro'yxatingizda allaqachon bor."
+
+#: apps/judges/views.py:265
 msgid "Expertise added."
 msgstr "Mutaxassislik qo'shildi."
 
-#: apps/judges/views.py:260
+#: apps/judges/views.py:270
+msgid ""
+"The expertise area was not added. Please correct the highlighted fields."
+msgstr ""
+"Mutaxassislik yo'nalishi qo'shilmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/judges/views.py:296
 msgid "Expertise removed."
 msgstr "Mutaxassislik o'chirildi."
 
-#: apps/judges/views.py:285 apps/judges/views.py:314
+#: apps/judges/views.py:321 apps/judges/views.py:355
 msgid "Documents cannot be edited right now."
 msgstr "Hozir hujjatlarni tahrirlab bo'lmaydi."
 
-#: apps/judges/views.py:292
+#: apps/judges/views.py:328
 msgid "Document uploaded."
 msgstr "Hujjat yuklandi."
 
-#: apps/judges/views.py:318
+#: apps/judges/views.py:333
+msgid "The document was not uploaded. Please correct the highlighted fields."
+msgstr "Hujjat yuklanmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/judges/views.py:359
 msgid "Document removed."
 msgstr "Hujjat o'chirildi."
 
-#: apps/judges/views.py:342
+#: apps/judges/views.py:383
 msgid "Availability added."
 msgstr "Bandlik jadvali qo'shildi."
 
-#: apps/judges/views.py:364
+#: apps/judges/views.py:388
+msgid ""
+"The availability window was not added. Please correct the highlighted "
+"fields."
+msgstr "Bandlik oralig'i qo'shilmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/judges/views.py:410
 msgid "Availability removed."
 msgstr "Bandlik jadvali o'chirildi."
 
-#: apps/judges/views.py:389
+#: apps/judges/views.py:435
 msgid "Application submitted."
 msgstr "Ariza topshirildi."
 
-#: apps/judges/views.py:416
+#: apps/judges/views.py:462
 msgid "No active season is configured right now."
 msgstr "Hozircha faol mavsum sozlanmagan."
 
-#: apps/judges/views.py:424
+#: apps/judges/views.py:470
 msgid "Declaration created."
 msgstr "Deklaratsiya yaratildi."
 
-#: apps/judges/views.py:454
+#: apps/judges/views.py:475
+msgid ""
+"The declaration was not created. Please correct the highlighted fields."
+msgstr "Deklaratsiya yaratilmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/judges/views.py:505
 msgid "Declaration confirmed."
 msgstr "Deklaratsiya tasdiqlandi."
 
@@ -1794,7 +2004,13 @@ msgstr "To'g'ri anonimlik holatini tanlang."
 msgid "Anonymity status updated."
 msgstr "Anonimlik holati yangilandi."
 
-#: apps/memorandums/management_views.py:247
+#: apps/memorandums/management_views.py:234
+msgid "Deadline not extended — check the highlighted fields and try again."
+msgstr ""
+"Muddat uzaytirilmadi — belgilangan maydonlarni tekshirib, qayta urinib "
+"ko'ring."
+
+#: apps/memorandums/management_views.py:250
 msgid "Deadline extended for all approved teams; notifications sent."
 msgstr ""
 "Muddat barcha tasdiqlangan jamoalar uchun uzaytirildi; bildirishnomalar "
@@ -1860,8 +2076,7 @@ msgstr "Fayl nomida shifringiz %(code)s bo'lishi shart: %(name)s"
 
 #: apps/memorandums/services.py:98
 #, python-format
-msgid ""
-"File name must not reveal your team or university (\"%(word)s\"): %(name)s"
+msgid "File name must not reveal your team or university (\"%(word)s\"): %(name)s"
 msgstr ""
 "Fayl nomi jamoangiz yoki OTM nomini oshkor qilmasligi kerak (\"%(word)s\"): "
 "%(name)s"
@@ -1873,8 +2088,8 @@ msgstr "Bu memorandum yozma bosqichdan chetlatilgan."
 #: apps/memorandums/services.py:133
 #, python-format
 msgid ""
-"Submissions are closed: more than %(max_hours)s hours past the deadline. The "
-"team is disqualified from the written stage."
+"Submissions are closed: more than %(max_hours)s hours past the deadline. The"
+" team is disqualified from the written stage."
 msgstr ""
 "Topshirish yopilgan: muddat tugaganidan keyin %(max_hours)s soatdan ko'p "
 "vaqt o'tdi. Jamoa yozma bosqichdan chetlatildi."
@@ -1938,17 +2153,48 @@ msgstr ""
 "Tasdiqlangan texnik nosozlik sababli %(deadline_type)s muddati barcha "
 "jamoalar uchun %(new_ends_at)s gacha uzaytirildi."
 
-#: apps/memorandums/views.py:159 apps/memorandums/views.py:235
-#: apps/memorandums/views.py:270
+#: apps/memorandums/views.py:57
+msgid "Under review by organizers"
+msgstr "Tashkilotchilar ko'rib chiqmoqda"
+
+#: apps/memorandums/views.py:159 apps/memorandums/views.py:248
+#: apps/memorandums/views.py:283
 msgid "Unknown memorandum side."
 msgstr "Memorandum tarafi noma'lum."
 
-#: apps/memorandums/views.py:203
+#: apps/memorandums/views.py:176
+msgid "Memorandum not uploaded — check the highlighted fields and try again."
+msgstr ""
+"Memorandum yuklanmadi — belgilangan maydonlarni tekshirib, qayta urinib "
+"ko'ring."
+
+#: apps/memorandums/views.py:190
+msgid "Upload rejected — this memorandum can no longer be submitted."
+msgstr "Yuklash rad etildi — bu memorandumni endi topshirib bo'lmaydi."
+
+#: apps/memorandums/views.py:207
+msgid "Memorandum not uploaded — the files did not pass validation."
+msgstr "Memorandum yuklanmadi — fayllar tekshiruvdan o'tmadi."
+
+#: apps/memorandums/views.py:212
 #, python-format
 msgid "%(side)s memorandum uploaded — version %(version)s."
 msgstr "%(side)s memorandumi yuklandi — versiya %(version)s."
 
-#: apps/memorandums/views.py:297
+#: apps/memorandums/views.py:217
+msgid ""
+"The uploaded files are being scanned — the result appears on this page "
+"shortly."
+msgstr ""
+"Yuklangan fayllar tekshirilmoqda — natija shu sahifada tez orada ko'rinadi."
+
+#: apps/memorandums/views.py:304
+msgid "AI declaration not saved — check the highlighted fields and try again."
+msgstr ""
+"AI deklaratsiyasi saqlanmadi — belgilangan maydonlarni tekshirib, qayta "
+"urinib ko'ring."
+
+#: apps/memorandums/views.py:313
 #, python-format
 msgid "%(side)s AI declaration saved."
 msgstr "%(side)s bo'yicha AI deklaratsiyasi saqlandi."
@@ -1976,8 +2222,8 @@ msgstr "Raund jadvali e'lon qilindi"
 #: apps/notifications/services.py:140
 #, python-format
 msgid ""
-"Round %(number)s of %(stage)s: %(when)s, %(where)s. Claimant %(claimant)s vs "
-"respondent %(respondent)s."
+"Round %(number)s of %(stage)s: %(when)s, %(where)s. Claimant %(claimant)s vs"
+" respondent %(respondent)s."
 msgstr ""
 "%(stage)s bosqichining %(number)s-raundi: %(when)s, %(where)s. Da'vogar "
 "%(claimant)s — javobgar %(respondent)s."
@@ -2014,10 +2260,14 @@ msgstr "Sertifikatingiz tayyor"
 msgid ""
 "Certificate %(serial)s has been issued to you. You can download it as a PDF."
 msgstr ""
-"Sizga %(serial)s sertifikati berildi. Uni PDF ko'rinishida yuklab olishingiz "
-"mumkin."
+"Sizga %(serial)s sertifikati berildi. Uni PDF ko'rinishida yuklab olishingiz"
+" mumkin."
 
-#: apps/notifications/views.py:73
+#: apps/notifications/views.py:63
+msgid "Notification marked as read."
+msgstr "Bildirishnoma o'qilgan deb belgilandi."
+
+#: apps/notifications/views.py:74
 msgid "All notifications marked as read."
 msgstr "Barcha bildirishnomalar o'qilgan deb belgilandi."
 
@@ -2072,7 +2322,7 @@ msgid "— use suggested winner —"
 msgstr "— taklif qilingan g'olib —"
 
 #: apps/oral_rounds/management_views.py:144
-#: apps/oral_rounds/management_views.py:485
+#: apps/oral_rounds/management_views.py:490
 #: apps/results/management_views.py:166 apps/results/management_views.py:189
 #: apps/results/management_views.py:223
 #: apps/written_evaluations/management_views.py:154
@@ -2113,39 +2363,54 @@ msgstr "Bu bosqich reyting bo'yicha juftlik belgilash uchun sozlanmagan."
 msgid "Unknown team code(s): %(codes)s"
 msgstr "Noma'lum jamoa shifr(lar)i: %(codes)s"
 
-#: apps/oral_rounds/management_views.py:350
+#: apps/oral_rounds/management_views.py:306
+msgid "Round created."
+msgstr "Raund yaratildi."
+
+#: apps/oral_rounds/management_views.py:355
 msgid "Round schedule updated."
 msgstr "Raund jadvali yangilandi."
 
-#: apps/oral_rounds/management_views.py:366
+#: apps/oral_rounds/management_views.py:371
 #, python-format
 msgid "Assigned %(count)s judge(s)."
 msgstr "%(count)s ta hakam biriktirildi."
 
-#: apps/oral_rounds/management_views.py:369
+#: apps/oral_rounds/management_views.py:374
 msgid "This round already has its full judge panel."
 msgstr "Bu raundda hakamlar hay'ati allaqachon to'liq."
 
-#: apps/oral_rounds/management_views.py:393
+#: apps/oral_rounds/management_views.py:398
 #, python-format
 msgid "Removed judge %(phone)s from the round."
 msgstr "%(phone)s hakami raunddan chiqarildi."
 
-#: apps/oral_rounds/management_views.py:402
+#: apps/oral_rounds/management_views.py:407
 #, python-format
 msgid "Timers ready (%(count)s segments)."
 msgstr "Taymerlar tayyor (%(count)s ta segment)."
 
-#: apps/oral_rounds/management_views.py:419
+#: apps/oral_rounds/management_views.py:424
 #, python-format
-msgid "Operator link issued — copy it now, it will not be shown again: %(url)s"
+msgid ""
+"Operator link issued — copy it now, it will not be shown again: %(url)s"
 msgstr ""
 "Operator havolasi berildi — hoziroq nusxalab oling, u qayta ko'rsatilmaydi: "
 "%(url)s"
 
-#: apps/oral_rounds/management_views.py:444
+#: apps/oral_rounds/management_views.py:449
 msgid "Round finalized."
 msgstr "Raund yakuniy tasdiqlandi."
+
+#: apps/oral_rounds/management_views.py:494
+#, python-format
+msgid "Venue \"%(name)s\" created."
+msgstr "«%(name)s» zali yaratildi."
+
+#: apps/oral_rounds/management_views.py:514
+#, python-format
+msgid "Venue \"%(name)s\" updated."
+msgstr "«%(name)s» zali yangilandi."
 
 #: apps/oral_rounds/models.py:12
 msgid "Qualifying"
@@ -2375,6 +2640,14 @@ msgstr ""
 msgid "Winner must be one of the round's teams."
 msgstr "G'olib raund jamoalaridan biri bo'lishi shart."
 
+#: apps/oral_rounds/views.py:55
+msgid "Not started"
+msgstr "Boshlanmagan"
+
+#: apps/oral_rounds/views.py:56 apps/written_evaluations/views.py:41
+msgid "In progress"
+msgstr "Jarayonda"
+
 #: apps/oral_rounds/views.py:131 apps/oral_rounds/views.py:142
 msgid "Invalid or expired token."
 msgstr "Token yaroqsiz yoki muddati tugagan."
@@ -2387,15 +2660,19 @@ msgstr "So'rov tanasi yaroqsiz."
 msgid "Unknown timer segment."
 msgstr "Noma'lum taymer segmenti."
 
-#: apps/oral_rounds/views.py:281
+#: apps/oral_rounds/views.py:244
+msgid "This evaluation has already been submitted."
+msgstr "Bu baho allaqachon topshirilgan."
+
+#: apps/oral_rounds/views.py:282
 msgid "Oral evaluation submitted."
 msgstr "Og'zaki baholash topshirildi."
 
-#: apps/oral_rounds/views.py:347 templates/oral_rounds/team_schedule.html:74
+#: apps/oral_rounds/views.py:348 templates/oral_rounds/team_schedule.html:74
 msgid "Won"
 msgstr "G'alaba"
 
-#: apps/oral_rounds/views.py:347 templates/oral_rounds/team_schedule.html:76
+#: apps/oral_rounds/views.py:348 templates/oral_rounds/team_schedule.html:76
 msgid "Lost"
 msgstr "Mag'lubiyat"
 
@@ -2476,7 +2753,8 @@ msgstr "Natijalar turli holatlarda — avval qayta hisoblang."
 #: apps/results/services.py:192
 #, python-format
 msgid "Cannot move results from %(current)s to %(new)s."
-msgstr "Natijalarni %(current)s holatidan %(new)s holatiga o'tkazib bo'lmaydi."
+msgstr ""
+"Natijalarni %(current)s holatidan %(new)s holatiga o'tkazib bo'lmaydi."
 
 #: apps/results/services.py:216
 msgid "Results published — International Digital Law Moot"
@@ -2485,7 +2763,8 @@ msgstr "Natijalar e'lon qilindi — International Digital Law Moot"
 #: apps/results/services.py:217
 #, python-format
 msgid "The final results have been published. Your team ranked #%(rank)s."
-msgstr "Yakuniy natijalar e'lon qilindi. Jamoangiz #%(rank)s o'rinni egalladi."
+msgstr ""
+"Yakuniy natijalar e'lon qilindi. Jamoangiz #%(rank)s o'rinni egalladi."
 
 #: apps/teams/forms.py:110
 msgid "Institution name"
@@ -2522,7 +2801,8 @@ msgstr "Chet tilidagi hujjatlar uchun tasdiqlangan tarjima."
 msgid "Comment for the team"
 msgstr "Jamoa uchun izoh"
 
-#: apps/teams/management_forms.py:43 templates/management/teams/detail.html:131
+#: apps/teams/management_forms.py:43
+#: templates/management/teams/detail.html:131
 msgid "Disqualification reason"
 msgstr "Chetlatish sababi"
 
@@ -2530,7 +2810,8 @@ msgstr "Chetlatish sababi"
 msgid "Withdrawal reason"
 msgstr "Musobaqadan chiqish sababi"
 
-#: apps/teams/management_forms.py:64 templates/management/teams/detail.html:340
+#: apps/teams/management_forms.py:64
+#: templates/management/teams/detail.html:340
 msgid "New code"
 msgstr "Yangi shifr"
 
@@ -2538,12 +2819,14 @@ msgstr "Yangi shifr"
 msgid "decision"
 msgstr "Qaror"
 
-#: apps/teams/management_forms.py:78 templates/management/judges/detail.html:81
+#: apps/teams/management_forms.py:78
+#: templates/management/judges/detail.html:81
 #: templates/management/teams/detail.html:89
 msgid "Approve"
 msgstr "Tasdiqlash"
 
-#: apps/teams/management_forms.py:79 templates/management/judges/detail.html:91
+#: apps/teams/management_forms.py:79
+#: templates/management/judges/detail.html:91
 #: templates/management/judges/detail.html:237
 #: templates/management/teams/detail.html:110
 msgid "Reject"
@@ -2553,51 +2836,51 @@ msgstr "Rad etish"
 msgid "Comment"
 msgstr "Izoh"
 
-#: apps/teams/management_views.py:134
+#: apps/teams/management_views.py:142
 msgid "Team moved to Under Review."
 msgstr "Jamoa \"Ko'rib chiqilmoqda\" holatiga o'tkazildi."
 
-#: apps/teams/management_views.py:146
+#: apps/teams/management_views.py:154
 msgid "Team approved; anonymous code assigned."
 msgstr "Jamoa tasdiqlandi; shifr biriktirildi."
 
-#: apps/teams/management_views.py:155
+#: apps/teams/management_views.py:163
 msgid "A comment is required to request corrections."
 msgstr "Tuzatish so'rash uchun izoh kiritilishi shart."
 
-#: apps/teams/management_views.py:164
+#: apps/teams/management_views.py:172
 msgid "Team returned for correction."
 msgstr "Jamoa tuzatish uchun qaytarildi."
 
-#: apps/teams/management_views.py:182
+#: apps/teams/management_views.py:190
 msgid "Team rejected."
 msgstr "Jamoa rad etildi."
 
-#: apps/teams/management_views.py:191
+#: apps/teams/management_views.py:199
 msgid "A disqualification reason is required."
 msgstr "Chetlatish sababi kiritilishi shart."
 
-#: apps/teams/management_views.py:200
+#: apps/teams/management_views.py:208
 msgid "Team disqualified."
 msgstr "Jamoa chetlatildi."
 
-#: apps/teams/management_views.py:214
+#: apps/teams/management_views.py:222
 msgid "Team withdrawn."
 msgstr "Jamoa tanlovdan chiqdi."
 
-#: apps/teams/management_views.py:223
+#: apps/teams/management_views.py:231
 msgid "A new code is required."
 msgstr "Yangi shifr kiritilishi shart."
 
-#: apps/teams/management_views.py:236
+#: apps/teams/management_views.py:244
 msgid "Anonymous code updated."
 msgstr "Shifr yangilandi."
 
-#: apps/teams/management_views.py:247
+#: apps/teams/management_views.py:255
 msgid "Select a decision (approve or reject)."
 msgstr "Qarorni tanlang (tasdiqlash yoki rad etish)."
 
-#: apps/teams/management_views.py:267
+#: apps/teams/management_views.py:275
 msgid "Change request decision recorded."
 msgstr "O'zgartirish so'rovi bo'yicha qaror qayd etildi."
 
@@ -2705,8 +2988,8 @@ msgstr "Ariza qabul qilindi — International Digital Law Moot"
 #: apps/teams/services.py:161
 #, python-format
 msgid ""
-"Your team application \"%(name)s\" has been received and will be reviewed by "
-"the Organizing Committee."
+"Your team application \"%(name)s\" has been received and will be reviewed by"
+" the Organizing Committee."
 msgstr ""
 "\"%(name)s\" jamoangiz arizasi qabul qilindi va Tashkiliy qo'mita tomonidan "
 "ko'rib chiqiladi."
@@ -2735,8 +3018,7 @@ msgstr "Ariza bo'yicha qaror — International Digital Law Moot"
 msgid ""
 "We are sorry to inform you that your team application \"%(name)s\" was not "
 "approved."
-msgstr ""
-"Afsuski, \"%(name)s\" jamoangiz arizasi tasdiqlanmaganini ma'lum qilamiz."
+msgstr "Afsuski, \"%(name)s\" jamoangiz arizasi tasdiqlanmaganini ma'lum qilamiz."
 
 #: apps/teams/services.py:218
 msgid "Application approved — International Digital Law Moot"
@@ -2755,86 +3037,113 @@ msgstr ""
 msgid "Reason is required to change an anonymous code."
 msgstr "Shifrni o'zgartirish uchun sabab ko'rsatilishi shart."
 
-#: apps/teams/views.py:85
+#: apps/teams/views.py:99
 msgid "Your account has been created. Complete your team application here."
 msgstr "Hisobingiz yaratildi. Jamoa arizasini shu yerda to'ldiring."
 
-#: apps/teams/views.py:132
+#: apps/teams/views.py:154
 msgid "Fill in the team info"
 msgstr "Jamoa ma'lumotlarini to'ldirish"
 
-#: apps/teams/views.py:136
+#: apps/teams/views.py:158
 #, python-format
 msgid "Members (%(min)s–%(max)s)"
 msgstr "A'zolar (%(min)s–%(max)s)"
 
-#: apps/teams/views.py:139
+#: apps/teams/views.py:161
 msgid "Add a coach"
 msgstr "Murabbiy qo'shish"
 
-#: apps/teams/views.py:140
+#: apps/teams/views.py:162
 msgid "Upload member documents"
 msgstr "A'zolar hujjatlarini yuklash"
 
-#: apps/teams/views.py:183 apps/teams/views.py:203
+#: apps/teams/views.py:205 apps/teams/views.py:225
 msgid "You already have a team application for this season."
 msgstr "Ushbu mavsum uchun sizda allaqachon jamoa arizasi mavjud."
 
-#: apps/teams/views.py:195
+#: apps/teams/views.py:217
 msgid "No active season is open for registration right now."
 msgstr "Hozirda ro'yxatdan o'tish uchun ochiq faol mavsum yo'q."
 
-#: apps/teams/views.py:205
+#: apps/teams/views.py:227
 msgid "Application created. Add your team members next."
 msgstr "Ariza yaratildi. Endi jamoa a'zolarini qo'shing."
 
-#: apps/teams/views.py:226
+#: apps/teams/views.py:234
+msgid ""
+"The team application was not created. Please correct the highlighted fields."
+msgstr "Jamoa arizasi yaratilmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/teams/views.py:256
 msgid "This application can no longer be edited."
 msgstr "Ushbu arizani endi tahrirlab bo'lmaydi."
 
-#: apps/teams/views.py:239
+#: apps/teams/views.py:272
+msgid ""
+"The team application was not updated. Please correct the highlighted fields."
+msgstr "Jamoa arizasi yangilanmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/teams/views.py:277
 msgid "Application updated."
 msgstr "Ariza yangilandi."
 
-#: apps/teams/views.py:289 apps/teams/views.py:325 apps/teams/views.py:354
+#: apps/teams/views.py:327 apps/teams/views.py:371 apps/teams/views.py:408
 msgid "Members cannot be edited right now."
 msgstr "Hozir a'zolarni tahrirlab bo'lmaydi."
 
-#: apps/teams/views.py:302
+#: apps/teams/views.py:340
 msgid "Member added."
 msgstr "A'zo qo'shildi."
 
-#: apps/teams/views.py:323 apps/teams/views.py:352 apps/teams/views.py:426
+#: apps/teams/views.py:347
+msgid "The member was not added. Please correct the highlighted fields."
+msgstr "A'zo qo'shilmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/teams/views.py:369 apps/teams/views.py:406 apps/teams/views.py:485
 msgid "No team application found."
 msgstr "Jamoa arizasi topilmadi."
 
-#: apps/teams/views.py:341
+#: apps/teams/views.py:390
+msgid "The member was not updated. Please correct the highlighted fields."
+msgstr "A'zo yangilanmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/teams/views.py:395
 msgid "Member updated."
 msgstr "A'zo ma'lumotlari yangilandi."
 
-#: apps/teams/views.py:359
+#: apps/teams/views.py:413
 msgid "Member removed."
 msgstr "A'zo o'chirildi."
 
-#: apps/teams/views.py:390
+#: apps/teams/views.py:444
 msgid "The coach cannot be edited right now."
 msgstr "Hozir murabbiy ma'lumotlarini tahrirlab bo'lmaydi."
 
-#: apps/teams/views.py:398
+#: apps/teams/views.py:452
 msgid "Coach saved."
 msgstr "Murabbiy saqlandi."
 
-#: apps/teams/views.py:433
+#: apps/teams/views.py:457
+msgid "The coach was not saved. Please correct the highlighted fields."
+msgstr "Murabbiy saqlanmadi. Belgilangan maydonlarni tuzating."
+
+#: apps/teams/views.py:492
 msgid "Application submitted"
 msgstr "Ariza topshirildi"
 
-#: apps/teams/views.py:452 apps/teams/views.py:477
+#: apps/teams/views.py:511 apps/teams/views.py:536
 msgid "Change requests are only available for approved teams."
 msgstr "O'zgartirish so'rovlari faqat tasdiqlangan jamoalar uchun mavjud."
 
-#: apps/teams/views.py:490
+#: apps/teams/views.py:549
 msgid "Change request submitted."
 msgstr "O'zgartirish so'rovi topshirildi."
+
+#: apps/teams/views.py:556
+msgid ""
+"The change request was not submitted. Please correct the highlighted fields."
+msgstr "O'zgartirish so'rovi yuborilmadi. Belgilangan maydonlarni tuzating."
 
 #: apps/written_evaluations/forms.py:17
 #: templates/management/written_evaluations/assignment.html:78
@@ -3034,13 +3343,29 @@ msgstr "Muddati o'tgan yozma baholashlar:"
 msgid "Overdue written evaluations — IDL Moot"
 msgstr "Muddati o'tgan yozma baholashlar — IDL Moot"
 
-#: apps/written_evaluations/views.py:41
-msgid "In progress"
-msgstr "Jarayonda"
-
 #: apps/written_evaluations/views.py:42
 msgid "Draft saved"
 msgstr "Qoralama saqlandi"
+
+#: apps/written_evaluations/views.py:133
+msgid ""
+"This evaluation is already submitted and can no longer be changed. Ask the "
+"organizers to reopen it."
+msgstr ""
+"Bu baho allaqachon topshirilgan va o'zgartirib bo'lmaydi. Qayta ochish uchun"
+" tashkilotchilarga murojaat qiling."
+
+#: apps/written_evaluations/views.py:143
+msgid "Evaluation not saved — check the highlighted fields."
+msgstr "Baho saqlanmadi — belgilangan maydonlarni tekshiring."
+
+#: apps/written_evaluations/views.py:164
+msgid "Evaluation submitted."
+msgstr "Baho topshirildi."
+
+#: apps/written_evaluations/views.py:164
+msgid "Draft saved."
+msgstr "Qoralama saqlandi."
 
 #: templates/accounts/login.html:4 templates/accounts/login.html:12
 #: templates/accounts/login.html:51 templates/judges/signup.html:36
@@ -3051,8 +3376,8 @@ msgstr "Kirish"
 #: templates/accounts/login.html:9
 #: templates/accounts/password_change_done.html:9
 #: templates/accounts/password_change_form.html:9 templates/base.html:10
-#: templates/judges/signup.html:9 templates/management/includes/sidebar.html:42
-#: templates/teams/signup.html:9
+#: templates/judges/signup.html:9
+#: templates/management/includes/sidebar.html:42 templates/teams/signup.html:9
 msgid "Tashkent State University of Law"
 msgstr "Toshkent davlat yuridik universiteti"
 
@@ -3109,8 +3434,8 @@ msgstr "Topshirishdan oldin o'qing:"
 #: templates/appeals/form.html:19
 msgid ""
 "Appeals against a judge's legal position or score are not accepted. Appeals "
-"may only report procedural violations or irregularities — for example a rule "
-"breach, an anonymity breach, or an administrative error."
+"may only report procedural violations or irregularities — for example a rule"
+" breach, an anonymity breach, or an administrative error."
 msgstr ""
 "Hakamning huquqiy pozitsiyasi yoki qo'ygan bali ustidan e'tirozlar qabul "
 "qilinmaydi. E'tirozda faqat protsessual qoidabuzarliklar yoki nosozliklar "
@@ -3245,7 +3570,8 @@ msgstr "Bildirishnomalar"
 #: templates/management/content/site_settings_form.html:4
 #: templates/management/content/sponsors_form.html:4
 #: templates/management/content/sponsors_list.html:4
-#: templates/management/dashboard.html:4 templates/management/dashboard.html:10
+#: templates/management/dashboard.html:4
+#: templates/management/dashboard.html:10
 #: templates/management/institutions/list.html:4
 #: templates/management/institutions/merge.html:4
 #: templates/management/judges/conflicts.html:4
@@ -3347,15 +3673,15 @@ msgstr "Hujjatlar"
 msgid "Opportunities"
 msgstr "Imkoniyatlar"
 
-#: templates/base.html:108 templates/base.html:142
+#: templates/base.html:108 templates/base.html:141
 msgid "FAQ"
 msgstr "Savol-javob"
 
-#: templates/base.html:141 templates/public/contact.html:111
+#: templates/base.html:140 templates/public/contact.html:111
 msgid "Rules"
 msgstr "Qoidalar"
 
-#: templates/base.html:144
+#: templates/base.html:143
 msgid "Verify a certificate"
 msgstr "Sertifikatni tekshirish"
 
@@ -3699,8 +4025,8 @@ msgstr "Hozircha yangiliklar e'lon qilinmagan."
 #: templates/content/opportunities.html:10
 msgid ""
 "Grants, scholarships, internships and other opportunities that may be "
-"awarded to winning teams or participants. This page is informational — it is "
-"not an application form."
+"awarded to winning teams or participants. This page is informational — it is"
+" not an application form."
 msgstr ""
 "G'olib jamoalar yoki ishtirokchilarga taqdim etilishi mumkin bo'lgan "
 "grantlar, stipendiyalar, amaliyotlar va boshqa imkoniyatlar. Ushbu sahifa "
@@ -3823,6 +4149,10 @@ msgstr "Boshqaruv paneli"
 #: templates/includes/admin_bar.html:25
 msgid "Pencil icons open the matching form in the language you are viewing."
 msgstr "Qalamcha tugmasi mos formani siz ko'rayotgan tilda ochadi."
+
+#: templates/includes/messages.html:29
+msgid "Close"
+msgstr "Yopish"
 
 #: templates/judges/_form_field.html:18 templates/teams/_form_field.html:18
 #, python-format
@@ -4065,8 +4395,7 @@ msgstr "Tasdiqlovchi hujjatlar"
 msgid ""
 "Documents cannot be edited while your application is in \"%(status)s\" "
 "status."
-msgstr ""
-"Arizangiz \"%(status)s\" holatida ekan, hujjatlarni tahrirlab bo'lmaydi."
+msgstr "Arizangiz \"%(status)s\" holatida ekan, hujjatlarni tahrirlab bo'lmaydi."
 
 #: templates/judges/documents_list.html:34
 #: templates/management/judges/detail.html:205
@@ -4098,8 +4427,8 @@ msgstr "Mutaxassislik yo'nalishlari"
 #: templates/judges/expertise_list.html:22
 #, python-format
 msgid ""
-"Expertise areas cannot be edited while your application is in \"%(status)s\" "
-"status."
+"Expertise areas cannot be edited while your application is in \"%(status)s\""
+" status."
 msgstr ""
 "Arizangiz \"%(status)s\" holatida ekan, mutaxassislik yo'nalishlarini "
 "tahrirlab bo'lmaydi."
@@ -4181,8 +4510,9 @@ msgstr "Tarjimai hol"
 #: templates/management/content/sponsors_form.html:22
 #: templates/management/oral_rounds/venue_form.html:25
 #: templates/management/seasons/deadline_form.html:22
-#: templates/management/seasons/form.html:22 templates/teams/coach_form.html:59
-#: templates/teams/member_form.html:63 templates/teams/team_form.html:65
+#: templates/management/seasons/form.html:22
+#: templates/teams/coach_form.html:59 templates/teams/member_form.html:63
+#: templates/teams/team_form.html:65
 msgid "Save"
 msgstr "Saqlash"
 
@@ -4276,7 +4606,8 @@ msgstr "Hisobni blokdan chiqarish"
 #: templates/management/accounts/detail.html:98
 msgid ""
 "You cannot change this account. Your own password is changed from your "
-"profile, and privileged accounts can only be managed by a superadministrator."
+"profile, and privileged accounts can only be managed by a "
+"superadministrator."
 msgstr ""
 "Bu hisobni o'zgartira olmaysiz. O'z parolingizni profilingizdan "
 "o'zgartirasiz, imtiyozli hisoblarni esa faqat superadministrator boshqara "
@@ -4479,8 +4810,8 @@ msgid "User agent"
 msgstr "User agent"
 
 #: templates/management/audit/list.html:18
-msgid "Actor phone, object id, action…"
-msgstr "Bajaruvchi telefoni, obyekt ID, amal…"
+msgid "Actor, action, object id…"
+msgstr "Ijrochi, amal, obyekt id…"
 
 #: templates/management/audit/list.html:32
 msgid "Object type"
@@ -4565,8 +4896,8 @@ msgstr ""
 msgid ""
 "Publish this batch now? All approved teams will be notified simultaneously."
 msgstr ""
-"Bu to'plam hozir e'lon qilinsinmi? Barcha tasdiqlangan jamoalarga bir vaqtda "
-"bildirishnoma yuboriladi."
+"Bu to'plam hozir e'lon qilinsinmi? Barcha tasdiqlangan jamoalarga bir vaqtda"
+" bildirishnoma yuboriladi."
 
 #: templates/management/cases/batch_detail.html:97
 msgid "Publish batch"
@@ -4647,10 +4978,8 @@ msgstr "Yangi fabula fayli"
 
 #: templates/management/cases/case_form.html:15
 msgid ""
-"A final version has already been published for at least one season. "
-"Publishing another\n"
-"      \"final\" version does not automatically withdraw the previous one — "
-"check the season carefully."
+"A final version has already been published for at least one season. Publishing another\n"
+"      \"final\" version does not automatically withdraw the previous one — check the season carefully."
 msgstr ""
 "Kamida bitta mavsum uchun yakuniy versiya allaqachon e'lon qilingan. Yana "
 "bitta \"yakuniy\" versiyani e'lon qilish avvalgisini avtomatik ravishda "
@@ -4730,10 +5059,8 @@ msgstr "Ommaviy yaratish (FR-CER-002, &sect;22)"
 
 #: templates/management/certificates/list.html:23
 msgid ""
-"Issues certificates in the background for all active members and coaches of "
-"approved teams,\n"
-"    plus approved judges. People who already hold a non-revoked certificate "
-"of the same type are\n"
+"Issues certificates in the background for all active members and coaches of approved teams,\n"
+"    plus approved judges. People who already hold a non-revoked certificate of the same type are\n"
 "    skipped."
 msgstr ""
 "Tasdiqlangan jamoalarning barcha faol a'zolari va murabbiylari, shuningdek "
@@ -5076,7 +5403,8 @@ msgstr "Daraja"
 msgid "No sponsors yet."
 msgstr "Hozircha homiylar yo'q."
 
-#: templates/management/dashboard.html:4 templates/management/dashboard.html:12
+#: templates/management/dashboard.html:4
+#: templates/management/dashboard.html:12
 #: templates/management/includes/page_header.html:13
 #: templates/management/includes/sidebar.html:65
 #: templates/management/includes/sidebar.html:68
@@ -5283,8 +5611,7 @@ msgstr "Dublikat OTMlarni birlashtirish"
 
 #: templates/management/institutions/merge.html:15
 msgid ""
-"All teams belonging to the duplicate are repointed to the primary "
-"institution, then the\n"
+"All teams belonging to the duplicate are repointed to the primary institution, then the\n"
 "    duplicate is deleted. This cannot be undone."
 msgstr ""
 "Dublikatga tegishli barcha jamoalar asosiy OTMga o'tkaziladi, so'ngra\n"
@@ -5359,7 +5686,7 @@ msgid "Workload"
 msgstr "Yuklama"
 
 #: templates/management/judges/detail.html:40
-#: templates/management/judges/list.html:91
+#: templates/management/judges/list.html:101
 #, python-format
 msgid "%(written)s written / %(oral)s oral"
 msgstr "%(written)s yozma / %(oral)s og'zaki"
@@ -5436,10 +5763,10 @@ msgid "Update workload"
 msgstr "Yuklamani yangilash"
 
 #: templates/management/judges/list.html:24
-msgid "Phone, organization, country…"
-msgstr "Telefon, tashkilot, davlat…"
+msgid "Name, phone, organization…"
+msgstr "Ism, telefon, tashkilot…"
 
-#: templates/management/judges/list.html:99
+#: templates/management/judges/list.html:109
 msgid "No judges found."
 msgstr "Hakamlar topilmadi."
 
@@ -5453,21 +5780,16 @@ msgstr "Uzilish rejimi: barcha uchun muddatni uzaytirish"
 
 #: templates/management/memorandums/deadline_extension.html:9
 msgid ""
-"FR-MEM-009 — use only for a confirmed technical outage. This immediately "
-"moves the\n"
+"FR-MEM-009 — use only for a confirmed technical outage. This immediately moves the\n"
 "selected deadline for every team in the season, not just one."
 msgstr ""
-"FR-MEM-009 — faqat tasdiqlangan texnik uzilish uchun ishlating. Bu amal "
-"mavsumdagi\n"
-"    har bir jamoa uchun tanlangan muddatni darhol o'zgartiradi, faqat "
-"bittasi uchun emas."
+"FR-MEM-009 — faqat tasdiqlangan texnik uzilish uchun ishlating. Bu amal mavsumdagi\n"
+"    har bir jamoa uchun tanlangan muddatni darhol o'zgartiradi, faqat bittasi uchun emas."
 
 #: templates/management/memorandums/deadline_extension.html:16
 msgid ""
-"Warning: submitting this form notifies <strong>every approved team</strong> "
-"in the selected\n"
-"    season simultaneously about the new deadline. This action is logged and "
-"cannot\n"
+"Warning: submitting this form notifies <strong>every approved team</strong> in the selected\n"
+"    season simultaneously about the new deadline. This action is logged and cannot\n"
 "    be undone automatically."
 msgstr ""
 "Ogohlantirish: ushbu forma yuborilganda tanlangan mavsumdagi <strong>barcha "
@@ -6177,7 +6499,8 @@ msgid "No scoring configuration yet."
 msgstr "Hali baholash sozlamalari yo'q."
 
 #: templates/management/seasons/detail.html:138
-#: templates/management/seasons/list.html:23 templates/teams/dashboard.html:132
+#: templates/management/seasons/list.html:23
+#: templates/teams/dashboard.html:132
 msgid "Deadlines"
 msgstr "Muddatlar"
 
@@ -6324,8 +6647,8 @@ msgid "Override code"
 msgstr "Shifrni o'zgartirish"
 
 #: templates/management/teams/list.html:18
-msgid "Name, institution, representative phone…"
-msgstr "Nomi, OTM, vakil telefoni…"
+msgid "Code, name, institution…"
+msgstr "Shifr, nom, OTM…"
 
 #: templates/management/teams/list.html:58
 msgid "Code"
@@ -6438,8 +6761,8 @@ msgid ""
 "Auto-assigns 2 approved judges to every submitted memorandum still short of "
 "judges (FR-ASG-002)."
 msgstr ""
-"Hakamlari yetishmayotgan har bir topshirilgan memorandumga 2 ta tasdiqlangan "
-"hakamni avtomatik biriktiradi (FR-ASG-002)."
+"Hakamlari yetishmayotgan har bir topshirilgan memorandumga 2 ta tasdiqlangan"
+" hakamni avtomatik biriktiradi (FR-ASG-002)."
 
 #: templates/management/written_evaluations/list.html:171
 #, python-format
@@ -6512,8 +6835,8 @@ msgstr "Deklaratsiyani saqlash"
 msgid ""
 "Memorandum submission opens once your team application is approved. Your "
 "team is currently in \"%(status)s\" status — check your <a "
-"href=\"%(v_url)s\" class=\"underline hover:text-gray-900\">dashboard</a> for "
-"details."
+"href=\"%(v_url)s\" class=\"underline hover:text-gray-900\">dashboard</a> for"
+" details."
 msgstr ""
 "Memorandum topshirish jamoangiz arizasi tasdiqlangandan so'ng ochiladi. "
 "Jamoangiz hozirda \"%(status)s\" holatida — tafsilotlar uchun <a "
@@ -6554,8 +6877,8 @@ msgid ""
 "See the <a href=\"%(v_url)s\" class=\"underline\">version history</a> for "
 "status."
 msgstr ""
-"Versiya yuklandi, lekin hali skanerlashdan o'tmadi — u faol emas. Holatni <a "
-"href=\"%(v_url)s\" class=\"underline\">versiyalar tarixida</a> ko'ring."
+"Versiya yuklandi, lekin hali skanerlashdan o'tmadi — u faol emas. Holatni <a"
+" href=\"%(v_url)s\" class=\"underline\">versiyalar tarixida</a> ko'ring."
 
 #: templates/memorandums/overview.html:82
 msgid "No version uploaded yet."
@@ -6793,7 +7116,8 @@ msgstr "Qo'shilish havolasi"
 msgid "No oral rounds assigned yet."
 msgstr "Hozircha og'zaki raundlar biriktirilmagan."
 
-#: templates/oral_rounds/operator.html:9 templates/oral_rounds/operator.html:10
+#: templates/oral_rounds/operator.html:9
+#: templates/oral_rounds/operator.html:10
 msgid "Timer"
 msgstr "Taymer"
 
@@ -6807,7 +7131,8 @@ msgstr "Ruxsat berilmadi"
 
 #: templates/oral_rounds/operator.html:25
 msgid ""
-"This timer link is invalid or has expired. Ask the organizers for a new link."
+"This timer link is invalid or has expired. Ask the organizers for a new "
+"link."
 msgstr ""
 "Bu taymer havolasi yaroqsiz yoki muddati o'tgan. Tashkilotchilardan yangi "
 "havola so'rang."
@@ -7002,7 +7327,8 @@ msgstr "Hozircha o'zgartirish so'rovlari yo'q."
 #: templates/teams/coach_form.html:19
 #, python-format
 msgid ""
-"The coach cannot be edited while the application is in \"%(status)s\" status."
+"The coach cannot be edited while the application is in \"%(status)s\" "
+"status."
 msgstr ""
 "Ariza \"%(status)s\" holatida bo'lganda murabbiyni tahrirlash mumkin emas."
 
@@ -7072,8 +7398,8 @@ msgid ""
 "The member list cannot be edited while the application is in \"%(status)s\" "
 "status."
 msgstr ""
-"Ariza \"%(status)s\" holatida bo'lganda a'zolar ro'yxatini tahrirlash mumkin "
-"emas."
+"Ariza \"%(status)s\" holatida bo'lganda a'zolar ro'yxatini tahrirlash mumkin"
+" emas."
 
 #: templates/teams/members_list.html:66
 msgid "Translation"
@@ -7090,20 +7416,16 @@ msgstr "Jamoangizni ro'yxatdan o'tkazing"
 #: templates/teams/signup.html:19
 #, python-format
 msgid ""
-"Registration for the %(season_name)s season is not currently open. You can "
-"still\n"
-"        create an account now — submission will be enforced against the "
-"season deadline."
+"Registration for the %(season_name)s season is not currently open. You can still\n"
+"        create an account now — submission will be enforced against the season deadline."
 msgstr ""
-"%(season_name)s mavsumiga ro'yxatdan o'tish hozircha ochiq emas. Siz baribir "
-"hozir\n"
-"        hisob yaratishingiz mumkin — topshirish mavsum muddatiga muvofiq "
-"nazorat qilinadi."
+"%(season_name)s mavsumiga ro'yxatdan o'tish hozircha ochiq emas. Siz baribir hozir\n"
+"        hisob yaratishingiz mumkin — topshirish mavsum muddatiga muvofiq nazorat qilinadi."
 
 #: templates/teams/signup.html:22
 msgid ""
-"No competition season is configured yet. You can still create an account now "
-"and start a draft application once registration opens."
+"No competition season is configured yet. You can still create an account now"
+" and start a draft application once registration opens."
 msgstr ""
 "Hozircha tanlov mavsumi sozlanmagan. Siz baribir hozir hisob yaratishingiz "
 "va ro'yxatdan o'tish ochilgach qoralama ariza boshlashingiz mumkin."
@@ -7173,8 +7495,8 @@ msgid ""
 "Once submitted, this evaluation is locked and cannot be changed by you. "
 "Continue?"
 msgstr ""
-"Topshirilgandan so'ng bu baholash qulflanadi va siz uni o'zgartira olmaysiz. "
-"Davom etasizmi?"
+"Topshirilgandan so'ng bu baholash qulflanadi va siz uni o'zgartira olmaysiz."
+" Davom etasizmi?"
 
 #: templates/written_evaluations/evaluate.html:153
 msgid "Submit final evaluation"
@@ -7187,6 +7509,9 @@ msgstr "Qoralamani saqlash"
 #: templates/written_evaluations/evaluate.html:164
 msgid "Back to assignments"
 msgstr "Topshiriqlarga qaytish"
+
+#~ msgid "Name, institution, representative phone…"
+#~ msgstr "Nomi, OTM, vakil telefoni…"
 
 #~ msgid "Profile completed"
 #~ msgstr "Profil to'ldirildi"
@@ -7234,8 +7559,8 @@ msgstr "Topshiriqlarga qaytish"
 #~ msgstr "Havola yaroqsiz"
 
 #~ msgid ""
-#~ "This password reset link is invalid or has already been used. Please "
-#~ "request a new one."
+#~ "This password reset link is invalid or has already been used. Please request"
+#~ " a new one."
 #~ msgstr ""
 #~ "Ushbu parolni tiklash havolasi yaroqsiz yoki allaqachon ishlatilgan. "
 #~ "Iltimos, yangisini so'rang."
@@ -7247,13 +7572,11 @@ msgstr "Topshiriqlarga qaytish"
 #~ msgstr "Elektron pochtangizni tekshiring"
 
 #~ msgid ""
-#~ "If an account exists with the email you entered, we have sent "
-#~ "instructions for resetting your password. The link will expire after a "
-#~ "limited time."
+#~ "If an account exists with the email you entered, we have sent instructions "
+#~ "for resetting your password. The link will expire after a limited time."
 #~ msgstr ""
-#~ "Agar siz kiritgan email manzili bilan hisob mavjud bo'lsa, parolni "
-#~ "tiklash bo'yicha ko'rsatmalarni yubordik. Havolaning amal qilish muddati "
-#~ "cheklangan."
+#~ "Agar siz kiritgan email manzili bilan hisob mavjud bo'lsa, parolni tiklash "
+#~ "bo'yicha ko'rsatmalarni yubordik. Havolaning amal qilish muddati cheklangan."
 
 #~ msgid "Back to sign in"
 #~ msgstr "Kirish sahifasiga qaytish"
@@ -7262,11 +7585,9 @@ msgstr "Topshiriqlarga qaytish"
 #~ msgstr "Parolingizni tiklang"
 
 #~ msgid ""
-#~ "Enter your account email and we will send you a link to reset your "
-#~ "password."
+#~ "Enter your account email and we will send you a link to reset your password."
 #~ msgstr ""
-#~ "Hisobingiz email manzilini kiriting — parolni tiklash havolasini "
-#~ "yuboramiz."
+#~ "Hisobingiz email manzilini kiriting — parolni tiklash havolasini yuboramiz."
 
 #~ msgid "Send reset link"
 #~ msgstr "Tiklash havolasini yuborish"
@@ -7278,9 +7599,9 @@ msgstr "Topshiriqlarga qaytish"
 #~ msgstr "Tekshiruv havolasi yaroqsiz"
 
 #~ msgid ""
-#~ "This email verification link is invalid or has expired. Please sign in "
-#~ "and request a new verification email, or contact the organizers if the "
-#~ "problem persists."
+#~ "This email verification link is invalid or has expired. Please sign in and "
+#~ "request a new verification email, or contact the organizers if the problem "
+#~ "persists."
 #~ msgstr ""
 #~ "Ushbu email tekshiruv havolasi yaroqsiz yoki muddati tugagan. Iltimos, "
 #~ "tizimga kiring va yangi tekshiruv xatini so'rang, muammo davom etsa "
@@ -7288,8 +7609,8 @@ msgstr "Topshiriqlarga qaytish"
 
 #, python-format
 #~ msgid ""
-#~ "You're receiving this email because you requested a password reset for "
-#~ "your account at %(site)s."
+#~ "You're receiving this email because you requested a password reset for your "
+#~ "account at %(site)s."
 #~ msgstr ""
 #~ "Siz ushbu xatni %(site)s saytidagi hisobingiz uchun parolni tiklashni "
 #~ "so'raganingiz sababli olmoqdasiz."
@@ -7313,23 +7634,22 @@ msgstr "Topshiriqlarga qaytish"
 #~ msgstr "Assalomu alaykum, %(email)s,"
 
 #~ msgid ""
-#~ "Please verify your email address for the International Digital Law Moot "
-#~ "by opening the link below:"
+#~ "Please verify your email address for the International Digital Law Moot by "
+#~ "opening the link below:"
 #~ msgstr ""
-#~ "Iltimos, International Digital Law Moot uchun elektron pochta "
-#~ "manzilingizni quyidagi havolani ochib tasdiqlang:"
+#~ "Iltimos, International Digital Law Moot uchun elektron pochta manzilingizni "
+#~ "quyidagi havolani ochib tasdiqlang:"
 
 #~ msgid ""
-#~ "This link will expire in 48 hours. If you did not create an account, you "
-#~ "can safely ignore this email."
+#~ "This link will expire in 48 hours. If you did not create an account, you can"
+#~ " safely ignore this email."
 #~ msgstr ""
 #~ "Ushbu havolaning amal qilish muddati — 48 soat. Agar siz hisob yaratmagan "
 #~ "bo'lsangiz, ushbu xatga e'tibor bermasangiz ham bo'ladi."
 
 #, python-format
 #~ msgid ""
-#~ "We've sent a verification link to <strong>%(email)s</strong>. Open it to "
-#~ "activate\n"
+#~ "We've sent a verification link to <strong>%(email)s</strong>. Open it to activate\n"
 #~ "    your account, then sign in to start your judge application."
 #~ msgstr ""
 #~ "Biz <strong>%(email)s</strong> manziliga tasdiqlash havolasini yubordik. "
@@ -7341,12 +7661,12 @@ msgstr "Topshiriqlarga qaytish"
 
 #~ msgid ""
 #~ "Your account email is not verified yet. Check your inbox for the "
-#~ "verification link we sent when you registered, then come back to your "
-#~ "judge dashboard."
+#~ "verification link we sent when you registered, then come back to your judge "
+#~ "dashboard."
 #~ msgstr ""
-#~ "Hisobingiz elektron pochtasi hali tasdiqlanmagan. Ro'yxatdan "
-#~ "o'tganingizda yuborilgan tasdiqlash havolasini pochtangizdan toping, "
-#~ "so'ngra hakam boshqaruv paneliga qayting."
+#~ "Hisobingiz elektron pochtasi hali tasdiqlanmagan. Ro'yxatdan o'tganingizda "
+#~ "yuborilgan tasdiqlash havolasini pochtangizdan toping, so'ngra hakam "
+#~ "boshqaruv paneliga qayting."
 
 #~ msgid "Email log"
 #~ msgstr "Email jurnali"
@@ -7374,61 +7694,58 @@ msgstr "Topshiriqlarga qaytish"
 
 #, python-format
 #~ msgid ""
-#~ "We've sent a verification link to <strong>%(email)s</strong>. Open it to "
-#~ "activate\n"
+#~ "We've sent a verification link to <strong>%(email)s</strong>. Open it to activate\n"
 #~ "    your account, then sign in to start your team application."
 #~ msgstr ""
-#~ "Biz <strong>%(email)s</strong> manziliga tasdiqlash havolasini yubordik. "
-#~ "Hisobingizni faollashtirish uchun\n"
+#~ "Biz <strong>%(email)s</strong> manziliga tasdiqlash havolasini yubordik. Hisobingizni faollashtirish uchun\n"
 #~ "    uni oching, so'ngra jamoa arizangizni boshlash uchun tizimga kiring."
 
 #~ msgid ""
 #~ "Your account email is not verified yet. Check your inbox for the "
-#~ "verification link we sent when you registered, then come back to your "
-#~ "team dashboard."
+#~ "verification link we sent when you registered, then come back to your team "
+#~ "dashboard."
 #~ msgstr ""
-#~ "Hisobingiz elektron pochtasi hali tasdiqlanmagan. Ro'yxatdan "
-#~ "o'tganingizda yuborilgan tasdiqlash havolasini pochtangizdan tekshiring, "
-#~ "so'ngra jamoa boshqaruv paneliga qayting."
+#~ "Hisobingiz elektron pochtasi hali tasdiqlanmagan. Ro'yxatdan o'tganingizda "
+#~ "yuborilgan tasdiqlash havolasini pochtangizdan tekshiring, so'ngra jamoa "
+#~ "boshqaruv paneliga qayting."
 
 #~ msgid ""
 #~ "Official electronic platform of the international moot competition in "
 #~ "digital law, organized by Tashkent State University of Law."
 #~ msgstr ""
-#~ "Toshkent davlat yuridik universiteti tomonidan tashkil etilgan raqamli "
-#~ "huquq bo'yicha xalqaro talabalar tanlovining rasmiy elektron platformasi."
+#~ "Toshkent davlat yuridik universiteti tomonidan tashkil etilgan raqamli huquq"
+#~ " bo'yicha xalqaro talabalar tanlovining rasmiy elektron platformasi."
 
 #~ msgid ""
 #~ "The <strong>International Digital Law Moot</strong> is an official "
-#~ "competition organized by Tashkent State University of Law (TSUL), "
-#~ "bringing together student teams from law schools to argue a simulated "
-#~ "digital-law dispute before a panel of practicing and academic judges."
+#~ "competition organized by Tashkent State University of Law (TSUL), bringing "
+#~ "together student teams from law schools to argue a simulated digital-law "
+#~ "dispute before a panel of practicing and academic judges."
 #~ msgstr ""
 #~ "<strong>International Digital Law Moot</strong> — Toshkent davlat yuridik "
 #~ "universiteti (TDYU) tomonidan tashkil etiladigan rasmiy tanlov bo'lib, u "
-#~ "huquq yo'nalishidagi OTMlarning talaba jamoalarini birlashtiradi: "
-#~ "jamoalar amaliyotchi va akademik hakamlar hay'ati oldida raqamli huquq "
-#~ "bo'yicha faraziy nizoni himoya qiladi."
+#~ "huquq yo'nalishidagi OTMlarning talaba jamoalarini birlashtiradi: jamoalar "
+#~ "amaliyotchi va akademik hakamlar hay'ati oldida raqamli huquq bo'yicha "
+#~ "faraziy nizoni himoya qiladi."
 
 #~ msgid ""
 #~ "Teams research and draft written memorandums for both sides of a "
 #~ "hypothetical case, then argue their positions in live oral rounds. "
-#~ "Submissions are evaluated double-blind — judges never see a team's name "
-#~ "or home institution, only an anonymous participant code — so that every "
+#~ "Submissions are evaluated double-blind — judges never see a team's name or "
+#~ "home institution, only an anonymous participant code — so that every "
 #~ "argument is assessed strictly on its merits."
 #~ msgstr ""
-#~ "Jamoalar faraziy fabulaning har ikkala tomoni uchun tadqiqot olib boradi "
-#~ "va yozma memorandumlar tayyorlaydi, so'ngra o'z pozitsiyalarini jonli "
-#~ "og'zaki raundlarda himoya qiladi. Ishlar ikki tomonlama anonim tarzda "
-#~ "baholanadi — hakamlar jamoaning nomini yoki OTMini emas, faqat "
-#~ "ishtirokchining shifrini ko'radi — shu tariqa har bir dalil faqat "
-#~ "mazmuniga ko'ra baholanadi."
+#~ "Jamoalar faraziy fabulaning har ikkala tomoni uchun tadqiqot olib boradi va "
+#~ "yozma memorandumlar tayyorlaydi, so'ngra o'z pozitsiyalarini jonli og'zaki "
+#~ "raundlarda himoya qiladi. Ishlar ikki tomonlama anonim tarzda baholanadi — "
+#~ "hakamlar jamoaning nomini yoki OTMini emas, faqat ishtirokchining shifrini "
+#~ "ko'radi — shu tariqa har bir dalil faqat mazmuniga ko'ra baholanadi."
 
 #~ msgid ""
-#~ "The competition aims to strengthen participants' skills in legal "
-#~ "research, written advocacy and oral argumentation in the fast-evolving "
-#~ "field of digital and technology law, and to connect the next generation "
-#~ "of lawyers across institutions."
+#~ "The competition aims to strengthen participants' skills in legal research, "
+#~ "written advocacy and oral argumentation in the fast-evolving field of "
+#~ "digital and technology law, and to connect the next generation of lawyers "
+#~ "across institutions."
 #~ msgstr ""
 #~ "Tanlovning maqsadi — ishtirokchilarning jadal rivojlanayotgan raqamli va "
 #~ "texnologiya huquqi sohasida huquqiy tadqiqot, yozma va og'zaki himoya "
@@ -7449,8 +7766,8 @@ msgstr "Topshiriqlarga qaytish"
 #~ "sahifasiga qarang."
 
 #~ msgid ""
-#~ "Questions about the competition, registration or rules? Reach the "
-#~ "organizing committee using the details below."
+#~ "Questions about the competition, registration or rules? Reach the organizing"
+#~ " committee using the details below."
 #~ msgstr ""
 #~ "Tanlov, ro'yxatdan o'tish yoki qoidalar bo'yicha savollaringiz bormi? "
 #~ "Quyidagi ma'lumotlar orqali tashkiliy qo'mita bilan bog'laning."
