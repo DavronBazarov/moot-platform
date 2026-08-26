@@ -2,8 +2,8 @@ from django.conf import settings
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 
+from apps.common.email import EMAIL_MAX_LENGTH
 from apps.common.models import BaseModel
-from apps.common.phone import PHONE_MAX_LENGTH, uz_phone_validator
 from apps.common.storages import private_storage
 from apps.common.validators import document_validator
 from apps.competitions.models import Season
@@ -34,7 +34,9 @@ class Team(BaseModel):
     representative_user = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="teams"
     )
-    phone = models.CharField(max_length=50, blank=True)
+    # TZ §12.4. IXTIYORIY: vakilning `User.email` i baribir majburiy va
+    # noyob, ya'ni jamoa hech qachon bog'lanib bo'lmaydigan bo'lmaydi.
+    contact_email = models.EmailField(_("contact email"), max_length=EMAIL_MAX_LENGTH, blank=True)
     status = models.CharField(max_length=30, choices=TeamStatus.choices, default=TeamStatus.DRAFT)
     anonymous_code = models.CharField(max_length=20, blank=True, default="")
     submitted_at = models.DateTimeField(null=True, blank=True)
@@ -90,13 +92,13 @@ class TeamMember(BaseModel):
     middle_name = models.CharField(_("middle name"), max_length=150, blank=True)
     birth_date = models.DateField(_("date of birth"), null=True, blank=True)
     # FR-TEAM-005 ("bir talaba — bir jamoa") AYNAN shu maydon bo'yicha
-    # tekshiriladi (`apps/teams/services.py`), shuning uchun majburiy va
-    # `apps.common.phone` orqali normallashtirilgan holda saqlanadi.
-    phone = models.CharField(
-        _("phone number"),
-        max_length=PHONE_MAX_LENGTH,
-        validators=[uz_phone_validator],
-    )
+    # tekshiriladi (`apps/teams/services.py`), shuning uchun majburiy.
+    #
+    # DB CheckConstraint ATAYLAB yo'q: bu maydon login identifikatori emas,
+    # cheklov esa django-admin'da `Foo@Bar.uz` yozgan administratorga
+    # IntegrityError 500 berardi. Solishtirish so'rovda `Lower()` bilan
+    # ketadi, forma esa `NormalizedEmailField` orqali kichik harfda yozadi.
+    email = models.EmailField(_("email"), max_length=EMAIL_MAX_LENGTH)
     study_level = models.CharField(
         _("study level"), max_length=20, choices=StudyLevel.choices, default=StudyLevel.BACHELOR
     )
@@ -134,7 +136,7 @@ class Coach(BaseModel):
     last_name = models.CharField(_("last name"), max_length=150)
     position = models.CharField(_("position"), max_length=255, blank=True)
     institution = models.CharField(_("institution"), max_length=255, blank=True)
-    phone = models.CharField(max_length=50, blank=True)
+    email = models.EmailField(_("email"), max_length=EMAIL_MAX_LENGTH, blank=True)
 
     class Meta:
         verbose_name_plural = _("coaches")

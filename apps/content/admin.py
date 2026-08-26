@@ -84,7 +84,7 @@ class SiteSettingAdmin(admin.ModelAdmin):
     """Yagona yozuv — ikkinchisini qo'shishga ruxsat yo'q (`SiteSetting.save()`
     ham buni to'sadi, bu esa tugmani ko'rsatmaydi)."""
 
-    list_display = ["organizer_name", "contact_email", "contact_phone", "updated_at"]
+    list_display = ["organizer_name", "contact_email", "updated_at"]
     search_fields = translated_search_fields("organizer_name", "address")
 
     def has_add_permission(self, request) -> bool:

@@ -347,7 +347,6 @@ class SiteSetting(BaseModel):
     address_ru = models.CharField(_("Address (Russian)"), max_length=255, blank=True)
     address_en = models.CharField(_("Address (English)"), max_length=255, blank=True)
     contact_email = models.EmailField(_("Contact email"), blank=True)
-    contact_phone = models.CharField(_("Contact phone"), max_length=50, blank=True)
     telegram_url = models.URLField(_("Telegram"), blank=True)
     facebook_url = models.URLField(_("Facebook"), blank=True)
     instagram_url = models.URLField(_("Instagram"), blank=True)

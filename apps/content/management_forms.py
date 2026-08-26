@@ -288,7 +288,6 @@ class SiteSettingForm(TranslatedModelFormMixin, TailwindFormMixin, forms.ModelFo
         model = SiteSetting
         fields = [
             "contact_email",
-            "contact_phone",
             "telegram_url",
             "facebook_url",
             "instagram_url",

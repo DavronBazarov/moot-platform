@@ -16,7 +16,7 @@ from django.forms import (
 from django.utils.translation import gettext_lazy as _
 
 from apps.accounts.models import Roles, User
-from apps.common.form_fields import DEFAULT_COUNTRY, NormalizedEmailField, UzPhoneField
+from apps.common.form_fields import DEFAULT_COUNTRY, NormalizedEmailField
 from apps.common.form_styles import CHECKBOX_CLASSES, FILE_INPUT_CLASSES, INPUT_CLASSES
 from apps.institutions.models import Institution
 from apps.teams.models import Coach, Team, TeamChangeRequest, TeamMember
@@ -123,21 +123,18 @@ class TeamForm(ModelForm):
 
     class Meta:
         model = Team
-        fields = ("name", "phone", "consent_confirmed")
-        # Ixtiyoriy, lekin to'ldirilsa loyihadagi boshqa raqamlar kabi
-        # normallashgan holda saqlanadi. `Team.phone` da model validatori
+        fields = ("name", "contact_email", "consent_confirmed")
+        # Ixtiyoriy, lekin to'ldirilsa loyihadagi boshqa manzillar kabi
+        # kichik harfda saqlanadi. `Team.contact_email` da model validatori
         # yo'q, shuning uchun kafolatni AYNAN shu maydon beradi.
-        field_classes = {"phone": UzPhoneField}
-        # `Team.phone` da `verbose_name` yo'q — avtomatik "Phone" yorlig'i
-        # tarjima qilinmasdi.
-        labels = {"phone": _("Phone number")}
+        field_classes = {"contact_email": NormalizedEmailField}
 
     field_order = [
         "name",
         "institution",
         "country",
         "city",
-        "phone",
+        "contact_email",
         "consent_confirmed",
     ]
 
@@ -169,11 +166,10 @@ class TeamForm(ModelForm):
 class MemberForm(ModelForm):
     """Team member form (FR-TEAM-004).
 
-    The member's phone number is the identity key behind FR-TEAM-005 ("one
+    The member's email address is the identity key behind FR-TEAM-005 ("one
     student — one team per season", `apps.teams.services`), so it uses
-    `UzPhoneField`, which normalizes it: the check compares stored values
-    directly and would otherwise let the same student in twice under two
-    spellings of the same number.
+    `NormalizedEmailField`, which lower-cases it: the check would otherwise
+    let the same student in twice under two spellings of one address.
     """
 
     class Meta:
@@ -183,7 +179,7 @@ class MemberForm(ModelForm):
             "last_name",
             "middle_name",
             "birth_date",
-            "phone",
+            "email",
             "study_level",
             "course",
             "student_document",
@@ -194,7 +190,7 @@ class MemberForm(ModelForm):
             "student_document": ClearableFileInput(attrs={"accept": DOCUMENT_ACCEPT}),
             "translated_document": ClearableFileInput(attrs={"accept": DOCUMENT_ACCEPT}),
         }
-        field_classes = {"phone": UzPhoneField}
+        field_classes = {"email": NormalizedEmailField}
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)
@@ -210,12 +206,9 @@ class CoachForm(ModelForm):
 
     class Meta:
         model = Coach
-        fields = ("first_name", "last_name", "position", "institution", "phone")
-        # Ixtiyoriy maydon, lekin to'ldirilsa normallashgan holda saqlanadi.
-        field_classes = {"phone": UzPhoneField}
-        # `Coach.phone` da `verbose_name` yo'q — avtomatik "Phone" yorlig'i
-        # tarjima qilinmasdi.
-        labels = {"phone": _("Phone number")}
+        fields = ("first_name", "last_name", "position", "institution", "email")
+        # Ixtiyoriy maydon, lekin to'ldirilsa kichik harfda saqlanadi.
+        field_classes = {"email": NormalizedEmailField}
 
     def __init__(self, *args, **kwargs) -> None:
         super().__init__(*args, **kwargs)

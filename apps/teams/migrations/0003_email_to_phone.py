@@ -10,7 +10,6 @@ baza tozalanib qaytadan seed qilinadi.
 
 from django.db import migrations, models
 
-import apps.common.phone
 
 
 class Migration(migrations.Migration):
@@ -28,7 +27,6 @@ class Migration(migrations.Migration):
             field=models.CharField(
                 default="",
                 max_length=32,
-                validators=[apps.common.phone.UzPhoneValidator()],
                 verbose_name="phone number",
             ),
             preserve_default=False,

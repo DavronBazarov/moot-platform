@@ -8,11 +8,12 @@ import string
 
 from django.core.exceptions import ValidationError
 from django.db import IntegrityError, transaction
+from django.db.models.functions import Lower
 from django.utils import timezone
 from django.utils.translation import gettext as _
 
 from apps.audit.services import log_action
-from apps.common.phone import format_uz_phone, normalize_uz_phone
+from apps.common.email import normalize_email
 from apps.notifications.services import notify_user
 from apps.teams.models import Team, TeamStatus
 
@@ -75,32 +76,38 @@ def validate_team_composition(team: Team) -> None:
 
 
 def validate_student_uniqueness(team: Team) -> None:
-    """FR-TEAM-005: bir talaba bir mavsumda faqat bitta jamoada (TELEFON bo'yicha).
+    """FR-TEAM-005: bir talaba bir mavsumda faqat bitta jamoada (EMAIL bo'yicha).
 
-    Talabaning shaxsini telefon raqami aniqlaydi. Raqam bazada
-    `apps.common.phone` orqali yagona ko'rinishda (`+998XXXXXXXXX`) saqlanadi,
-    shuning uchun solishtirish to'g'ridan-to'g'ri qiymat bo'yicha ketadi —
-    bir odam ikki xil yozuv formati bilan ikki jamoaga yozila olmaydi.
+    Talabaning shaxsini email manzili aniqlaydi. `TeamMember.email` da
+    `User.email` dagi kabi DB cheklovi YO'Q (u login identifikatori emas),
+    shuning uchun solishtirish `Lower()` bilan ketadi: seed yoki django-admin
+    orqali aralash registrda yozilgan qator ham topiladi va bir odam ikki
+    jamoaga `Ivan@x.uz` / `ivan@x.uz` bo'lib yozila olmaydi.
+
+    Gmail nuqta/plus alias'lari ATAYLAB hisobga olinmaydi: universitet
+    domenida `a.b@` va `ab@` — ikki xil odam, ularni birlashtirish begona
+    talabani jimgina rad etardi.
     """
     from apps.teams.models import TeamMember
 
-    phones = []
+    emails = []
     for member in team.members.filter(is_active=True):
         try:
-            phones.append(normalize_uz_phone(member.phone))
+            emails.append(normalize_email(member.email))
         except ValidationError:
             raise ValidationError(
-                _("Member %(name)s has an invalid phone number.")
+                _("Member %(name)s has an invalid email address.")
                 % {"name": f"{member.last_name} {member.first_name}".strip()}
             ) from None
-    if len(set(phones)) != len(phones):
-        raise ValidationError(_("Duplicate member phone numbers inside the team."))
+    if len(set(emails)) != len(emails):
+        raise ValidationError(_("Duplicate member email addresses inside the team."))
 
     clash = (
-        TeamMember.objects.filter(
+        TeamMember.objects.annotate(email_key=Lower("email"))
+        .filter(
             team__season=team.season,
             is_active=True,
-            phone__in=phones,
+            email_key__in=emails,
         )
         .exclude(team=team)
         .exclude(team__status__in=[TeamStatus.REJECTED, TeamStatus.WITHDRAWN])
@@ -108,8 +115,8 @@ def validate_student_uniqueness(team: Team) -> None:
     )
     if clash:
         raise ValidationError(
-            _("Student %(phone)s is already registered in another team this season.")
-            % {"phone": format_uz_phone(clash.phone)}
+            _("Student %(email)s is already registered in another team this season.")
+            % {"email": clash.email}
         )
 
 
