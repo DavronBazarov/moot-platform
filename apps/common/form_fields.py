@@ -20,9 +20,10 @@ from __future__ import annotations
 from typing import Any
 
 from django.core.exceptions import ValidationError
-from django.forms import CharField, DateTimeField, DateTimeInput, TextInput
+from django.forms import CharField, DateTimeField, DateTimeInput, EmailField, EmailInput, TextInput
 from django.template.loader import render_to_string
 
+from apps.common.email import EMAIL_MAX_LENGTH, INVALID_EMAIL_MESSAGE, normalize_email
 from apps.common.form_styles import INPUT_CLASSES
 from apps.common.phone import (
     COUNTRY_CODE,
@@ -39,6 +40,10 @@ PHONE_INPUT_CLASSES = f"{INPUT_CLASSES} input-phone"
 # The national part only — the country code is drawn, not typed.
 PHONE_PLACEHOLDER = "90 123 45 67"
 PHONE_WRAPPER_TEMPLATE = "common/widgets/uz_phone.html"
+
+# ATAYLAB tarjima qilinmaydi: bu manzil namunasi, matn emas — uch tilda ham
+# bir xil o'qiladi va tarjimon uni tasodifan buzib qo'ymaydi.
+EMAIL_PLACEHOLDER = "name@example.com"
 
 
 class UzPhoneInput(TextInput):
@@ -163,6 +168,61 @@ class UzPhoneField(CharField):
             return normalize_uz_phone(value)
         except ValidationError:
             raise ValidationError(INVALID_PHONE_MESSAGE, code="invalid_phone") from None
+
+
+# ── Email ────────────────────────────────────────────────────────────────────
+
+
+class NormalizedEmailInput(EmailInput):
+    """Email box wired for the browsers and password managers people use.
+
+    Every attribute here exists because its absence produced a real failure
+    somewhere: iOS Safari capitalises the first letter of a text field, and a
+    person who cannot see that their address starts with `A` gets an
+    "incorrect email or password" they cannot explain.
+    """
+
+    def __init__(self, attrs: dict[str, Any] | None = None) -> None:
+        defaults: dict[str, Any] = {
+            "class": INPUT_CLASSES,
+            # `username`, NOT `email`: password managers pair the identifier
+            # with `current-password` through this exact token. `email` makes
+            # them offer a contact address instead of the saved login.
+            "autocomplete": "username",
+            "autocapitalize": "none",
+            "autocorrect": "off",
+            "spellcheck": "false",
+            "inputmode": "email",
+            "placeholder": EMAIL_PLACEHOLDER,
+        }
+        defaults.update(attrs or {})
+        super().__init__(defaults)
+
+
+class NormalizedEmailField(EmailField):
+    """`EmailField` that always yields a lower-cased address — or a clear error.
+
+    Normalization lives in `to_python()` rather than a per-form `clean_email()`,
+    so a form that forgets to write one still cannot store `Foo@X.COM`.
+    Uniqueness checks stay in the forms that need them, and they may compare
+    with a plain `=` because what reaches them is already normalized — writing
+    `__iexact` there would quietly paper over a value that skipped this field.
+    """
+
+    widget = NormalizedEmailInput
+
+    def __init__(self, **kwargs: Any) -> None:
+        kwargs.setdefault("max_length", EMAIL_MAX_LENGTH)
+        super().__init__(**kwargs)
+
+    def to_python(self, value: Any) -> Any:
+        value = super().to_python(value)
+        if value in self.empty_values:
+            return value
+        try:
+            return normalize_email(value)
+        except ValidationError:
+            raise ValidationError(INVALID_EMAIL_MESSAGE, code="invalid_email") from None
 
 
 # ── datetime-local ───────────────────────────────────────────────────────────
