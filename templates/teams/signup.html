@@ -5,8 +5,8 @@
 
 {% block content %}
 <div class="mx-auto flex max-w-md flex-col items-center py-8">
-  <img src="{% static 'img/logo_uz-512.png' %}" class="mb-6 h-16 w-16"
-       alt="{% translate 'Tashkent State University of Law' %}">
+  <img src="{% static 'img/idl-emblem.png' %}" class="mb-6 h-16 w-16"
+       alt="International Digital Law Moot">
 
   <div class="card w-full">
     <h1 class="page-title">{% translate "Register your team" %}</h1>
@@ -50,7 +50,7 @@
 
   <p class="mt-6 text-sm text-gray-500">
     {% translate "Already have an account?" %}
-    <a href="{% url 'accounts:login' %}" class="font-bold text-primary-600 hover:underline">
+    <a href="{% url 'accounts:login' %}" class="font-semibold text-primary-600 hover:underline">
       {% translate "Sign in" %}
     </a>
   </p>

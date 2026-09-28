@@ -56,18 +56,18 @@
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
                 {% if member.student_document %}
                   <a href="{% url 'team_files:member-document' member.pk 'student' %}"
-                     class="inline-flex items-center gap-1 font-bold text-primary-600 hover:underline">
+                     class="inline-flex items-center gap-1 font-semibold text-primary-600 hover:underline">
                     {% icon "document-text" "h-5 w-5" %}{% translate "Student doc" %}
                   </a>
                 {% endif %}
                 {% if member.translated_document %}
                   <a href="{% url 'team_files:member-document' member.pk 'translated' %}"
-                     class="inline-flex items-center gap-1 font-bold text-primary-600 hover:underline">
+                     class="inline-flex items-center gap-1 font-semibold text-primary-600 hover:underline">
                     {% icon "translate" "h-5 w-5" %}{% translate "Translation" %}
                   </a>
                 {% endif %}
                 {% if not member.student_document and not member.translated_document %}
-                  <span class="text-gray-400">&mdash;</span>
+                  <span class="text-gray-500">&mdash;</span>
                 {% endif %}
               </div>
             </td>

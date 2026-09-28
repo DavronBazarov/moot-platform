@@ -4,7 +4,7 @@
 {% block title %}{% translate "News" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mb-8 max-w-2xl">
+<div class="mb-8 prose-measure">
   <h1 class="page-title">{% translate "News" %}</h1>
   <p class="mt-3 text-gray-500">{% translate "Latest updates from the competition." %}</p>
 </div>
@@ -14,20 +14,20 @@
     {% for news in news_list %}
       {% if forloop.first and not page_obj.has_previous %}
         {# ── Bosh yangilik: butun qatorni egallaydi, rasm yonma-yon ─────── #}
-        <article class="card-flat group overflow-hidden shadow-soft transition hover:shadow-lift
+        <article class="card-flat group overflow-hidden transition
                         md:col-span-2 xl:col-span-3">
           <div class="grid grid-cols-1 md:grid-cols-2">
             {% if news.cover_image %}
               <img src="{{ news.cover_image.url }}" alt="{{ news.title }}"
                    class="h-56 w-full object-cover md:h-full md:min-h-72">
             {% else %}
-              <div class="flex h-56 w-full items-center justify-center bg-gradient-primary text-white md:h-full md:min-h-72">
+              <div class="flex h-56 w-full items-center justify-center bg-primary-700 text-white md:h-full md:min-h-72">
                 {% icon "newspaper" "h-12 w-12 opacity-80" %}
               </div>
             {% endif %}
             <div class="flex flex-col justify-center p-6 sm:p-8">
               <p class="eyebrow">{{ news.published_at|date:"D, d M Y" }}</p>
-              <h2 class="mt-3 text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+              <h2 class="mt-3 font-serif text-2xl font-semibold tracking-tight text-gray-900 sm:text-3xl">
                 <a href="{% url 'content:news_detail' news.slug %}"
                    class="transition hover:text-primary-600">{{ news.title }}</a>
               </h2>
@@ -44,7 +44,7 @@
           </div>
         </article>
       {% else %}
-        <article class="card-flat flex flex-col overflow-hidden shadow-soft transition hover:shadow-lift">
+        <article class="card-flat flex flex-col overflow-hidden transition">
           {% if news.cover_image %}
             <img src="{{ news.cover_image.url }}" alt="{{ news.title }}" class="h-44 w-full object-cover">
           {% else %}
@@ -63,7 +63,7 @@
             {% endif %}
             <div class="mt-auto flex flex-wrap items-center gap-3 pt-5">
               <a href="{% url 'content:news_detail' news.slug %}"
-                 class="inline-flex items-center gap-1 text-sm font-bold text-primary-600 hover:underline">
+                 class="inline-flex items-center gap-1 text-sm font-semibold text-primary-600 hover:underline">
                 {% translate "Read more" %}{% icon "arrow-right" "h-5 w-5" %}
               </a>
               {% edit_link 'content_mgmt:news_edit' news.pk %}

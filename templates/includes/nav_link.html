@@ -1,12 +1,19 @@
 {% comment %}
 Ochiq portal yuqori menyusining bitta bandi.
-Parametrlar: url (majburiy), label (majburiy).
+Parametrlar: url (majburiy), label (majburiy), li_class (ixtiyoriy — bandning
+o'ziga qo'shiladigan sinf; u <li> ga tushadi, chunki <ul> ning bevosita farzandi
+faqat <li> bo'lishi mumkin: include'ni <span> ichiga o'rash yaroqsiz HTML beradi).
 Faol holat manzil bo'yicha — til prefiksi (/ru/...) bilan ham to'g'ri ishlaydi.
+
+Faol band to'ldirilgan tabletka EMAS, ostiga chizilgan yozuv: yuqori chiziqda
+yagona to'ldirilgan element "Kirish" tugmasi bo'lib qolsin — aks holda ikkita
+bir xil og'irlikdagi rangli blok raqobatlashadi va qaysi biri AMAL ekani
+bir qarashda ko'rinmaydi.
 {% endcomment %}
-<li>
+<li{% if li_class %} class="{{ li_class }}"{% endif %}>
   <a href="{{ url }}"
-     class="block rounded-full px-3.5 py-2 transition
-            {% if request.path == url %}bg-primary-500 text-white shadow-soft{% else %}text-gray-700 hover:bg-gray-100 hover:text-gray-900{% endif %}">
+     class="block border-b-2 px-3 py-2 transition
+            {% if request.path == url %}border-primary-500 font-semibold text-primary-700{% else %}border-transparent text-gray-700 hover:border-gray-300 hover:text-gray-900{% endif %}">
     {{ label }}
   </a>
 </li>

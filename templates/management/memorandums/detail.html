@@ -27,18 +27,18 @@
 <div class="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
   <div class="card">
     <p class="text-sm font-semibold text-gray-500">{% translate "Late minutes" %}</p>
-    <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ memorandum.late_minutes }}</p>
+    <p class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">{{ memorandum.late_minutes }}</p>
   </div>
   <div class="card">
     <p class="text-sm font-semibold text-gray-500">{% translate "Penalty points" %}</p>
-    <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ memorandum.penalty_points }}</p>
+    <p class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">{{ memorandum.penalty_points }}</p>
     {% if memorandum.penalty_overridden %}
       <span class="mt-2 inline-flex {% badge_class 'amber' %}">{% translate "overridden" %}</span>
     {% endif %}
   </div>
   <div class="card">
     <p class="text-sm font-semibold text-gray-500">{% translate "Late exception granted" %}</p>
-    <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">
+    <p class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">
       {% if memorandum.late_exception_granted %}{% translate "Yes" %}{% else %}{% translate "No" %}{% endif %}
     </p>
   </div>
@@ -97,11 +97,11 @@
           {% for version in versions %}
             <li class="relative mb-7 ml-6 last:mb-0">
               <span class="absolute -left-9 flex h-6 w-6 items-center justify-center rounded-full ring-4 ring-white
-                           {% if version.is_active %}bg-gradient-primary text-white{% else %}bg-gray-100 text-gray-500{% endif %}">
+                           {% if version.is_active %}bg-primary-500 text-white{% else %}bg-gray-100 text-gray-500{% endif %}">
                 {% icon "document-text" "h-4 w-4" %}
               </span>
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-sm font-bold text-gray-900">#{{ version.version_number }}</span>
+                <span class="font-mono text-sm font-semibold text-gray-900">#{{ version.version_number }}</span>
                 {% if version.is_active %}
                   <span class="{% badge_class 'primary' %}">{% translate "Active" %}</span>
                 {% endif %}

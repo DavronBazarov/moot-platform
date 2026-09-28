@@ -34,15 +34,15 @@
         </div>
       </div>
       <div class="flex flex-wrap gap-3">
-        <div class="rounded-xl bg-gray-50 px-5 py-3">
+        <div class="rounded-card bg-gray-50 px-5 py-3">
           <p class="eyebrow">{% translate "Workload" %}</p>
-          <p class="mt-1 text-sm font-bold text-gray-900">
+          <p class="mt-1 text-sm font-semibold text-gray-900">
             {% blocktranslate with written=judge.max_written_assignments oral=judge.max_oral_rounds %}{{ written }} written / {{ oral }} oral{% endblocktranslate %}
           </p>
         </div>
-        <div class="rounded-xl bg-gray-50 px-5 py-3">
+        <div class="rounded-card bg-gray-50 px-5 py-3">
           <p class="eyebrow">{% translate "Documents" %}</p>
-          <p class="mt-1 text-2xl font-extrabold leading-tight text-gray-900">{{ documents|length }}</p>
+          <p class="mt-1 text-2xl font-semibold leading-tight text-gray-900">{{ documents|length }}</p>
         </div>
       </div>
     </div>
@@ -55,7 +55,7 @@
       <div class="alert alert-error" role="alert">
         <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
         <div class="flex-1">
-          <span class="font-bold">{% translate "Rejection reason:" %}</span> {{ judge.rejection_reason }}
+          <span class="font-semibold">{% translate "Rejection reason:" %}</span> {{ judge.rejection_reason }}
         </div>
       </div>
     </section>
@@ -83,7 +83,7 @@
       </form>
 
       <form method="post" action="{% url 'judges_mgmt:reject' judge.pk %}"
-            class="mt-5 max-w-md rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+            class="mt-5 max-w-md rounded-card border border-gray-200 bg-gray-50/60 p-4">
         {% csrf_token %}
         <label for="judge-reject-reason" class="label">{% translate "Rejection reason" %}</label>
         <textarea id="judge-reject-reason" name="reason" rows="3" required class="input"></textarea>
@@ -95,7 +95,7 @@
 
     {% if judge.status == "approved" %}
       <form method="post" action="{% url 'judges_mgmt:suspend' judge.pk %}"
-            class="mt-4 max-w-md rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+            class="mt-4 max-w-md rounded-card border border-gray-200 bg-gray-50/60 p-4">
         {% csrf_token %}
         <label for="judge-suspend-reason" class="label">{% translate "Suspension reason" %}</label>
         <textarea id="judge-suspend-reason" name="reason" rows="3" required class="input"></textarea>
@@ -168,7 +168,7 @@
     </dl>
     {% if judge.biography %}
       <p class="mt-6 border-t border-gray-100 pt-5 text-sm text-gray-600">
-        <span class="font-bold text-gray-900">{% translate "Biography:" %}</span> {{ judge.biography }}
+        <span class="font-semibold text-gray-900">{% translate "Biography:" %}</span> {{ judge.biography }}
       </p>
     {% endif %}
   </section>
@@ -179,8 +179,8 @@
     {% if expertises %}
       <ul class="flex flex-wrap gap-2">
         {% for expertise in expertises %}
-          <li class="rounded-full bg-primary-50 px-4 py-2 text-sm text-primary-800">
-            <span class="font-bold">{{ expertise.get_area_display }}</span>
+          <li class="rounded-badge bg-primary-50 px-4 py-2 text-sm text-primary-800">
+            <span class="font-semibold">{{ expertise.get_area_display }}</span>
             {% if expertise.note %}<span class="text-primary-700"> — {{ expertise.note }}</span>{% endif %}
           </li>
         {% endfor %}

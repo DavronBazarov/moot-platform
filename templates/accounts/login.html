@@ -5,8 +5,8 @@
 
 {% block content %}
 <div class="mx-auto flex max-w-md flex-col items-center py-8">
-  <img src="{% static 'img/logo_uz-512.png' %}" class="mb-6 h-16 w-16"
-       alt="{% translate 'Tashkent State University of Law' %}">
+  <img src="{% static 'img/idl-emblem.png' %}" class="mb-6 h-16 w-16"
+       alt="International Digital Law Moot">
 
   <div class="card w-full">
     <h1 class="page-title">{% translate "Sign in" %}</h1>
@@ -45,9 +45,9 @@
       ro'yxatdan o'tishda xato yozilgan holatda YAGONA chiqish yo'li bo'lib
       qoladi, ya'ni aloqa manzili ikkinchi darajali satr sifatida qoladi.
       {% endcomment %}
-      <div class="rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-500">
+      <div class="rounded-card bg-gray-50 px-4 py-3 text-sm text-gray-500">
         <a href="{% url 'accounts:password-reset' %}"
-           class="font-bold text-primary-600 hover:underline">
+           class="font-semibold text-primary-600 hover:underline">
           {% translate "Forgot your password?" %}
         </a>
         <p class="mt-1">
@@ -66,7 +66,7 @@
     {% if google_login_enabled %}
       <div class="mt-6 flex items-center gap-3">
         <span class="h-px flex-1 bg-gray-200"></span>
-        <span class="text-xs font-bold uppercase tracking-wide text-gray-400">{% translate "or" %}</span>
+        <span class="text-xs font-semibold uppercase tracking-wide text-gray-500">{% translate "or" %}</span>
         <span class="h-px flex-1 bg-gray-200"></span>
       </div>
 
@@ -95,11 +95,11 @@
 
   <p class="mt-6 text-sm text-gray-500">
     {% translate "Not registered yet?" %}
-    <a href="{% url 'teams:signup' %}" class="font-bold text-primary-600 hover:underline">
+    <a href="{% url 'teams:signup' %}" class="font-medium text-primary-600 hover:underline">
       {% translate "Team Registration" %}
     </a>
     &middot;
-    <a href="{% url 'judges:signup' %}" class="font-bold text-primary-600 hover:underline">
+    <a href="{% url 'judges:signup' %}" class="font-medium text-primary-600 hover:underline">
       {% translate "Judge Registration" %}
     </a>
   </p>

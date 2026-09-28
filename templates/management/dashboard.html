@@ -4,17 +4,17 @@
 {% block title %}{% translate "Dashboard" %} — {% translate "Management" %}{% endblock %}
 
 {% block management_content %}
-{# ── Salomlashuv paneli — gradient, imzo burchak ─────────────────────── #}
-<section class="rounded-2xl bg-gradient-primary p-7 text-white shadow-lift sm:p-9">
-  <p class="text-xs font-bold uppercase tracking-widest text-white/70">
+{# ── Salomlashuv paneli — bir tusli siyoh yuza, chegara bilan ────────── #}
+<section class="rounded-card bg-primary-700 p-7 text-white sm:p-9">
+  <p class="eyebrow text-white/70">
     {% translate "Management" %}
   </p>
-  <h1 class="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">{% translate "Dashboard" %}</h1>
+  <h1 class="page-title mt-2 text-white">{% translate "Dashboard" %}</h1>
   {% if current_season %}
     <p class="mt-3 text-white/85">
       {% translate "Current season:" %}
-      <span class="font-bold text-white">{{ current_season.name }}</span>
-      <span class="ml-2 inline-flex items-center rounded-full bg-white/15 px-3 py-1 text-xs font-bold">
+      <span class="font-semibold text-white">{{ current_season.name }}</span>
+      <span class="ml-2 inline-flex items-center rounded-badge bg-white/15 px-3 py-1 text-xs font-semibold">
         {{ current_season.get_status_display }}
       </span>
     </p>
@@ -29,19 +29,19 @@
     <div class="flex items-start justify-between gap-3">
       <div>
         <p class="text-sm font-semibold text-gray-500">{% translate "Seasons" %}</p>
-        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ season_count }}</p>
+        <p class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">{{ season_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-xl
-                   bg-gradient-primary text-white">{% icon "collection" "h-6 w-6" %}</span>
+      <span class="flex h-12 w-12 items-center justify-center rounded-card
+                   bg-primary-500 text-white">{% icon "collection" "h-6 w-6" %}</span>
     </div>
   </div>
   <div class="card">
     <div class="flex items-start justify-between gap-3">
       <div>
         <p class="text-sm font-semibold text-gray-500">{% translate "Published news" %}</p>
-        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ published_news_count }}</p>
+        <p class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">{{ published_news_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-xl
+      <span class="flex h-12 w-12 items-center justify-center rounded-card
                    bg-primary-100 text-primary-700">{% icon "newspaper" "h-6 w-6" %}</span>
     </div>
   </div>
@@ -49,9 +49,9 @@
     <div class="flex items-start justify-between gap-3">
       <div>
         <p class="text-sm font-semibold text-gray-500">{% translate "Active sponsors" %}</p>
-        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ active_sponsor_count }}</p>
+        <p class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">{{ active_sponsor_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-xl
+      <span class="flex h-12 w-12 items-center justify-center rounded-card
                    bg-secondary-500 text-gray-900">{% icon "star" "h-6 w-6" %}</span>
     </div>
   </div>
@@ -59,9 +59,9 @@
     <div class="flex items-start justify-between gap-3">
       <div>
         <p class="text-sm font-semibold text-gray-500">{% translate "Public documents" %}</p>
-        <p class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ public_document_count }}</p>
+        <p class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">{{ public_document_count }}</p>
       </div>
-      <span class="flex h-12 w-12 items-center justify-center rounded-xl
+      <span class="flex h-12 w-12 items-center justify-center rounded-card
                    bg-green-100 text-green-800">{% icon "document-text" "h-6 w-6" %}</span>
     </div>
   </div>

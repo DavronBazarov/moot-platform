@@ -4,7 +4,7 @@
 {% block title %}{% translate "Opportunities" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mb-8 max-w-2xl">
+<div class="mb-8 prose-measure">
   <h1 class="page-title">{% translate "Opportunities" %}</h1>
   <p class="mt-3 text-gray-500">
     {% blocktranslate trimmed %}Grants, scholarships, internships and other opportunities that may be awarded to
@@ -17,7 +17,7 @@
     {% for opportunity in opportunities %}
       <article class="card flex flex-col">
         <div class="flex items-start justify-between gap-3">
-          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-card
                        bg-secondary-500 text-gray-900">
             {% icon "briefcase" %}
           </span>

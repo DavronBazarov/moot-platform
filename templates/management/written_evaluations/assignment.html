@@ -58,11 +58,11 @@
       {% with evaluation=assignment.evaluation %}
         {% if evaluation %}
           {# Jami ball — eng muhim raqam, yirik ko'rsatiladi #}
-          <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl
+          <div class="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-card
                       bg-gray-50 p-5">
             <div>
               <p class="eyebrow">{% translate "Total" %}</p>
-              <p class="mt-1 text-4xl font-extrabold tracking-tight text-gray-900">
+              <p class="mt-1 text-4xl font-semibold tracking-tight text-gray-900">
                 {{ evaluation.total_score|default:"—" }} / 30
               </p>
             </div>
@@ -153,7 +153,7 @@
             <li class="flex items-center justify-between gap-3 py-2.5 first:pt-0 last:pb-0">
               <a href="{% url 'wev_mgmt:assignment' other.pk %}"
                  class="truncate transition hover:text-primary-600
-                        {% if other.pk == assignment.pk %}font-bold text-gray-900{% else %}text-gray-500{% endif %}">
+                        {% if other.pk == assignment.pk %}font-semibold text-gray-900{% else %}text-gray-500{% endif %}">
                 {{ other.judge.user.display_name }}
               </a>
               <span class="{% badge_class 'gray' %}">{{ other.get_status_display }}</span>

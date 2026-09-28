@@ -8271,3 +8271,7 @@ msgstr "Назад к назначениям"
 
 #~ msgid "Audit"
 #~ msgstr "Аудит"
+
+#: templates/base.html
+msgid "More"
+msgstr "Ещё"

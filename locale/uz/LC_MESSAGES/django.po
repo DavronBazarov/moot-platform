@@ -8274,3 +8274,7 @@ msgstr "Topshiriqlarga qaytish"
 
 #~ msgid "Audit"
 #~ msgstr "Audit"
+
+#: templates/base.html
+msgid "More"
+msgstr "Ko'proq"

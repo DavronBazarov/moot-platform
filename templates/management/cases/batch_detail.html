@@ -25,11 +25,11 @@
         {% blocktranslate with count=clarifications|length %}Clarifications ({{ count }}){% endblocktranslate %}
       </h2>
       {% for clarification in clarifications %}
-        <div class="mb-4 rounded-2xl border border-gray-200 p-4 last:mb-0">
+        <div class="mb-4 rounded-card border border-gray-200 p-4 last:mb-0">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
               <p class="eyebrow">#{{ clarification.display_order }}</p>
-              <p class="mt-1.5 text-sm font-bold text-gray-900">{{ clarification.public_question }}</p>
+              <p class="mt-1.5 text-sm font-semibold text-gray-900">{{ clarification.public_question }}</p>
               <p class="mt-2 whitespace-pre-line text-sm leading-relaxed text-gray-600">{{ clarification.answer }}</p>
               {% if clarification.question %}
                 <p class="mt-2 text-xs text-gray-500">

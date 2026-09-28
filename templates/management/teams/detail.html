@@ -34,13 +34,13 @@
         </div>
       </div>
       <div class="flex flex-wrap gap-3">
-        <div class="rounded-xl bg-gray-50 px-5 py-3">
+        <div class="rounded-card bg-gray-50 px-5 py-3">
           <p class="eyebrow">{% translate "Anonymous code" %}</p>
-          <p class="mt-1 font-mono text-lg font-bold text-gray-900">{{ team.anonymous_code|default:"—" }}</p>
+          <p class="mt-1 font-mono text-lg font-semibold text-gray-900">{{ team.anonymous_code|default:"—" }}</p>
         </div>
-        <div class="rounded-xl bg-gray-50 px-5 py-3">
+        <div class="rounded-card bg-gray-50 px-5 py-3">
           <p class="eyebrow">{% translate "Members" %}</p>
-          <p class="mt-1 text-2xl font-extrabold leading-tight text-gray-900">{{ members|length }}</p>
+          <p class="mt-1 text-2xl font-semibold leading-tight text-gray-900">{{ members|length }}</p>
         </div>
       </div>
     </div>
@@ -54,7 +54,7 @@
         <div class="alert alert-info" role="status">
           <span class="mt-px flex-shrink-0">{% icon "annotation" %}</span>
           <div class="flex-1">
-            <span class="font-bold">{% translate "Admin comment:" %}</span> {{ team.admin_comment }}
+            <span class="font-semibold">{% translate "Admin comment:" %}</span> {{ team.admin_comment }}
           </div>
         </div>
       {% endif %}
@@ -62,7 +62,7 @@
         <div class="alert alert-error mt-3" role="alert">
           <span class="mt-px flex-shrink-0">{% icon "x-circle" %}</span>
           <div class="flex-1">
-            <span class="font-bold">{% translate "Rejection reason:" %}</span> {{ team.rejection_reason }}
+            <span class="font-semibold">{% translate "Rejection reason:" %}</span> {{ team.rejection_reason }}
           </div>
         </div>
       {% endif %}
@@ -92,7 +92,7 @@
 
       <div class="mt-5 grid gap-4 sm:grid-cols-2">
         <form method="post" action="{% url 'teams_mgmt:needs-correction' team.pk %}"
-              class="rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+              class="rounded-card border border-gray-200 bg-gray-50/60 p-4">
           {% csrf_token %}
           <label for="team-correction-comment" class="label">{% translate "Comment for the team" %}</label>
           <textarea id="team-correction-comment" name="comment" rows="3" required class="input"></textarea>
@@ -102,7 +102,7 @@
         </form>
 
         <form method="post" action="{% url 'teams_mgmt:reject' team.pk %}"
-              class="rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+              class="rounded-card border border-gray-200 bg-gray-50/60 p-4">
           {% csrf_token %}
           <label for="team-reject-reason" class="label">{% translate "Rejection reason" %}</label>
           <textarea id="team-reject-reason" name="reason" rows="3" required class="input"></textarea>
@@ -116,7 +116,7 @@
     {% if team.status == "approved" %}
       <div class="mt-4 grid gap-4 sm:grid-cols-2">
         <form method="post" action="{% url 'teams_mgmt:withdraw' team.pk %}"
-              class="rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+              class="rounded-card border border-gray-200 bg-gray-50/60 p-4">
           {% csrf_token %}
           <label for="team-withdraw-reason" class="label">{% translate "Withdrawal reason (optional)" %}</label>
           <textarea id="team-withdraw-reason" name="reason" rows="2" class="input"></textarea>
@@ -126,7 +126,7 @@
         </form>
 
         <form method="post" action="{% url 'teams_mgmt:disqualify' team.pk %}"
-              class="rounded-2xl border border-gray-200 bg-gray-50/60 p-4">
+              class="rounded-card border border-gray-200 bg-gray-50/60 p-4">
           {% csrf_token %}
           <label for="team-disqualify-reason" class="label">{% translate "Disqualification reason" %}</label>
           <textarea id="team-disqualify-reason" name="reason" rows="2" required class="input"></textarea>
@@ -230,7 +230,7 @@
                       </a>
                     {% endif %}
                     {% if not member.student_document and not member.translated_document %}
-                      <span class="text-gray-400">—</span>
+                      <span class="text-gray-500">—</span>
                     {% endif %}
                   </div>
                 </td>
@@ -285,9 +285,9 @@
   <section class="card">
     <h2 class="card-title mb-5">{% translate "Change requests" %}</h2>
     {% for cr in change_requests %}
-      <div class="mb-4 rounded-2xl border border-gray-200 p-4 last:mb-0">
+      <div class="mb-4 rounded-card border border-gray-200 p-4 last:mb-0">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-sm font-bold text-gray-900">{{ cr.requested_by.display_name }}</span>
+          <span class="text-sm font-semibold text-gray-900">{{ cr.requested_by.display_name }}</span>
           {% if cr.status == "approved" %}
             <span class="{% badge_class 'green' %}">{{ cr.get_status_display }}</span>
           {% elif cr.status == "rejected" %}

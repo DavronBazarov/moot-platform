@@ -17,12 +17,12 @@
   <div class="space-y-6 lg:col-span-2">
     <section class="card">
       <h2 class="eyebrow mb-4">{% translate "Before" %}</h2>
-      <pre class="overflow-x-auto rounded-xl bg-gray-50 p-4 font-mono text-xs text-gray-700">{{ before_json|default:"—" }}</pre>
+      <pre class="overflow-x-auto rounded-card bg-gray-50 p-4 font-mono text-xs text-gray-700">{{ before_json|default:"—" }}</pre>
     </section>
 
     <section class="card">
       <h2 class="eyebrow mb-4">{% translate "After" %}</h2>
-      <pre class="overflow-x-auto rounded-xl bg-gray-50 p-4 font-mono text-xs text-gray-700">{{ after_json|default:"—" }}</pre>
+      <pre class="overflow-x-auto rounded-card bg-gray-50 p-4 font-mono text-xs text-gray-700">{{ after_json|default:"—" }}</pre>
     </section>
 
     {% if audit_log.reason %}

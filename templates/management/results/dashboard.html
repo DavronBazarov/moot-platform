@@ -37,12 +37,12 @@
     <ol class="flex flex-wrap items-start">
       <li class="flex flex-1 items-center">
         <div class="flex flex-col items-center gap-2 text-center">
-          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-extrabold
-            {% if current_status == "calculated" %}bg-gradient-primary text-white shadow-lift
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold
+            {% if current_status == "calculated" %}bg-primary-500 text-white
             {% else %}bg-green-100 text-green-800{% endif %}">
             {% if current_status == "calculated" %}1{% else %}{% icon "check" "h-6 w-6" %}{% endif %}
           </span>
-          <span class="text-xs font-bold {% if current_status == "calculated" %}text-gray-900{% else %}text-gray-500{% endif %}">
+          <span class="text-xs font-medium {% if current_status == "calculated" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Calculated" %}
           </span>
         </div>
@@ -50,13 +50,13 @@
       </li>
       <li class="flex flex-1 items-center">
         <div class="flex flex-col items-center gap-2 text-center">
-          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-extrabold
-            {% if current_status == "under_review" %}bg-gradient-primary text-white shadow-lift
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold
+            {% if current_status == "under_review" %}bg-primary-500 text-white
             {% elif current_status == "approved" or current_status == "published" %}bg-green-100 text-green-800
-            {% else %}bg-gray-100 text-gray-400{% endif %}">
+            {% else %}bg-gray-100 text-gray-500{% endif %}">
             {% if current_status == "approved" or current_status == "published" %}{% icon "check" "h-6 w-6" %}{% else %}2{% endif %}
           </span>
-          <span class="text-xs font-bold {% if current_status == "under_review" %}text-gray-900{% else %}text-gray-500{% endif %}">
+          <span class="text-xs font-medium {% if current_status == "under_review" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Under Review" %}
           </span>
         </div>
@@ -64,13 +64,13 @@
       </li>
       <li class="flex flex-1 items-center">
         <div class="flex flex-col items-center gap-2 text-center">
-          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-extrabold
-            {% if current_status == "approved" %}bg-gradient-primary text-white shadow-lift
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold
+            {% if current_status == "approved" %}bg-primary-500 text-white
             {% elif current_status == "published" %}bg-green-100 text-green-800
-            {% else %}bg-gray-100 text-gray-400{% endif %}">
+            {% else %}bg-gray-100 text-gray-500{% endif %}">
             {% if current_status == "published" %}{% icon "check" "h-6 w-6" %}{% else %}3{% endif %}
           </span>
-          <span class="text-xs font-bold {% if current_status == "approved" %}text-gray-900{% else %}text-gray-500{% endif %}">
+          <span class="text-xs font-medium {% if current_status == "approved" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Approved" %}
           </span>
         </div>
@@ -78,11 +78,11 @@
       </li>
       <li class="flex items-center">
         <div class="flex flex-col items-center gap-2 text-center">
-          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-extrabold
-            {% if current_status == "published" %}bg-gradient-primary text-white shadow-lift{% else %}bg-gray-100 text-gray-400{% endif %}">
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-semibold
+            {% if current_status == "published" %}bg-primary-500 text-white{% else %}bg-gray-100 text-gray-500{% endif %}">
             4
           </span>
-          <span class="text-xs font-bold {% if current_status == "published" %}text-gray-900{% else %}text-gray-500{% endif %}">
+          <span class="text-xs font-medium {% if current_status == "published" %}text-gray-900{% else %}text-gray-500{% endif %}">
             {% translate "Published" %}
           </span>
         </div>
@@ -92,9 +92,9 @@
     <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-gray-100 pt-5">
       <div>
         <p class="eyebrow">{% translate "Workflow status:" %}</p>
-        <p class="mt-1 text-lg font-bold tracking-tight text-gray-900">{{ current_status_label }}</p>
+        <p class="mt-1 text-lg font-semibold tracking-tight text-gray-900">{{ current_status_label }}</p>
         {% if mixed_status %}
-          <p class="mt-1 text-xs font-bold text-amber-800">{% translate "Mixed states — recalculate before advancing." %}</p>
+          <p class="mt-1 text-xs font-semibold text-amber-800">{% translate "Mixed states — recalculate before advancing." %}</p>
         {% endif %}
       </div>
       {% if next_status %}

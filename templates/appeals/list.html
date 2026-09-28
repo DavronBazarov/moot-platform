@@ -47,7 +47,7 @@
         {% endif %}
 
         {# ── Dalil fayllari ──────────────────────────────────────────────── #}
-        <div class="mt-4 rounded-2xl border border-gray-200 bg-gray-50 p-4">
+        <div class="mt-4 rounded-card border border-gray-200 bg-gray-50 p-4">
           <p class="dl-label">
             {% blocktranslate with count=row.appeal.evidence.all|length %}Evidence ({{ count }}){% endblocktranslate %}
           </p>
@@ -58,7 +58,7 @@
                 <span class="min-w-0 truncate">{{ item.description|default:item.file.name }}</span>
               </li>
             {% empty %}
-              <li class="text-gray-400">{% translate "No evidence files attached." %}</li>
+              <li class="text-gray-500">{% translate "No evidence files attached." %}</li>
             {% endfor %}
           </ul>
         </div>
@@ -67,7 +67,7 @@
           <div class="alert alert-success mt-4">
             <span class="mt-px flex-shrink-0">{% icon "check-circle" %}</span>
             <div class="flex-1">
-              <p class="font-bold">{% translate "Decision:" %}</p>
+              <p class="font-semibold">{% translate "Decision:" %}</p>
               <p class="mt-1">{{ row.appeal.decision }}</p>
             </div>
           </div>

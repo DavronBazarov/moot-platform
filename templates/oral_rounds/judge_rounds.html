@@ -68,7 +68,7 @@
                       {% if row.round.venue.room %}({{ row.round.venue.room }}){% endif %}
                       {% if row.round.venue.meeting_url %}
                         <a href="{{ row.round.venue.meeting_url }}" target="_blank" rel="noopener"
-                           class="mt-1 flex items-center gap-1 text-xs font-bold text-primary-600 hover:underline">
+                           class="mt-1 flex items-center gap-1 text-xs font-medium text-primary-600 hover:underline">
                           {% icon "external-link" "h-4 w-4" %}{% translate "Join link" %}
                         </a>
                       {% endif %}

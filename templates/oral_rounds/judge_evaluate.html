@@ -26,29 +26,29 @@
       <dl class="dl mt-5">
         <div>
           <dt class="dl-label">{% translate "Legal knowledge" %}</dt>
-          <dd class="dl-value font-bold">
+          <dd class="dl-value font-semibold">
             {{ evaluation.legal_knowledge_score }} / {{ criteria_max.legal_knowledge_score }}
           </dd>
         </div>
         <div>
           <dt class="dl-label">{% translate "Answers" %}</dt>
-          <dd class="dl-value font-bold">{{ evaluation.answers_score }} / {{ criteria_max.answers_score }}</dd>
+          <dd class="dl-value font-semibold">{{ evaluation.answers_score }} / {{ criteria_max.answers_score }}</dd>
         </div>
         <div>
           <dt class="dl-label">{% translate "Advocacy" %}</dt>
-          <dd class="dl-value font-bold">
+          <dd class="dl-value font-semibold">
             {{ evaluation.advocacy_score }} / {{ criteria_max.advocacy_score }}
           </dd>
         </div>
         <div>
           <dt class="dl-label">{% translate "Rebuttal" %}</dt>
-          <dd class="dl-value font-bold">
+          <dd class="dl-value font-semibold">
             {{ evaluation.rebuttal_score }} / {{ criteria_max.rebuttal_score }}
           </dd>
         </div>
         <div>
           <dt class="dl-label">{% translate "Etiquette" %}</dt>
-          <dd class="dl-value font-bold">
+          <dd class="dl-value font-semibold">
             {{ evaluation.etiquette_score }} / {{ criteria_max.etiquette_score }}
           </dd>
         </div>
@@ -62,9 +62,9 @@
       {% endif %}
     </section>
 
-    <aside class="card bg-gradient-primary text-white">
-      <p class="text-xs font-bold uppercase tracking-widest text-white/70">{% translate "Total" %}</p>
-      <p class="mt-2 text-5xl font-extrabold tracking-tight">{{ evaluation.total_score }}</p>
+    <aside class="card bg-primary-700 text-white">
+      <p class="text-xs font-semibold uppercase tracking-widest text-white/70">{% translate "Total" %}</p>
+      <p class="mt-2 text-5xl font-semibold tracking-tight">{{ evaluation.total_score }}</p>
       <p class="mt-1 text-sm font-semibold text-white/80">/ 75</p>
       <p class="mt-5 border-t border-white/20 pt-4 text-xs text-white/80">
         {% blocktranslate with submitted_at=evaluation.submitted_at|date:"Y-m-d H:i" %}Submitted {{ submitted_at }}. Submitted evaluations are locked —
@@ -143,11 +143,11 @@
         {% endfor %}
       </div>
 
-      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl
+      <div class="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-card
                   border border-primary-200 bg-primary-50 px-5 py-4">
         <span class="eyebrow text-primary-700">{% translate "Running total:" %}</span>
-        <span class="text-3xl font-extrabold tracking-tight text-primary-800">
-          <span id="eval-total">0</span><span class="ml-1 text-base font-bold text-primary-600">/ 75</span>
+        <span class="text-3xl font-semibold tracking-tight text-primary-800">
+          <span id="eval-total">0</span><span class="ml-1 text-base font-medium text-primary-600">/ 75</span>
         </span>
       </div>
 

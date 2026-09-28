@@ -68,7 +68,7 @@
             </td>
             <td class="cell-strong py-2.5">{{ audit_log.actor.display_name|default:system_label }}</td>
             <td class="cell-code py-2.5">
-              {{ audit_log.object_type }}{% if audit_log.object_id %}<span class="text-gray-400">#{{ audit_log.object_id }}</span>{% endif %}
+              {{ audit_log.object_type }}{% if audit_log.object_id %}<span class="text-gray-500">#{{ audit_log.object_id }}</span>{% endif %}
             </td>
             <td class="cell-code whitespace-nowrap py-2.5">{{ audit_log.created_at|date:"Y-m-d H:i" }}</td>
             <td class="py-2.5">{{ audit_log.reason|truncatechars:80|default:"—" }}</td>

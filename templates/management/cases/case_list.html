@@ -62,7 +62,7 @@
               {% if case_file.is_final %}
                 <span class="{% badge_class 'primary' %}">{% translate "Final" %}</span>
               {% else %}
-                <span class="text-gray-400">—</span>
+                <span class="text-gray-500">—</span>
               {% endif %}
               {% if case_file.season_id in final_published_season_ids and not case_file.published_at %}
                 <span class="ml-1 {% badge_class 'amber' %}">

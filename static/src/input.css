@@ -10,60 +10,93 @@
 @source "../../apps/**/*.py";
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   IDL MOOT — DIZAYN TIZIMI
+   ░░ KOMMUTATOR — VIZUAL YO'NALISH ░░
 
-   Butun platformaning ko'rinishi shu fayldan boshqariladi. Shablonlarda uzun
-   utility zanjirlari emas, ma'noli sinflar ishlatiladi (`.btn`, `.card`, …).
-   Tugmaning burchagini yoki palitrani o'zgartirish — shu yerda bitta o'zgarish.
+   Platformaning BUTUN ko'rinishi shu bitta blokdan keladi. Yo'nalishni
+   almashtirish = quyidagi qiymatlarni almashtirish; 122 ta shablonning
+   bironta qatoriga tegilmaydi.
 
+   Hozir faol: A — INSTITUTSIONAL
+     o'yma bosh harflar (Cinzel) · serif kontent (Source Serif 4) ·
+     interfeys grotesk (Inter) · 2-4px radius · gradientsiz · soyasiz.
+
+   Boshqa yo'nalishlar — qiymatlari "Shakl" bo'limidagi izohlarda tayyor:
+     B — HUQUQ JURNALI  : radius 0, yirik serif sarlavha, qora hairline
+     C — ISH STOLI      : radius 4-6px, faqat grotesk, zich jadval
+
+   Rang emblemadan olingan: dafna gulchambari va wordmark #4A1A8C
+   (siyohrang), globus va konturlar #17798B (ko'k-yashil).
    Qo'llanma: docs/design-system.md
    ═══════════════════════════════════════════════════════════════════════════ */
 
 @theme {
-    /* ── Primary ──────────────────────────────────────────────── #246BFD
-       100–500 — buyurtmachi bergan qiymatlar. 50 va 600–900 shulardan
-       hisoblangan: matn va hover uchun to'qroq pog'onalar kerak.            */
-    --color-primary-50: #f7faff;
-    --color-primary-100: #e9f0ff;
-    --color-primary-200: #a7c4fe;
-    --color-primary-300: #7ca6fe;
-    --color-primary-400: #5089fd;
-    --color-primary-500: #246bfd;
-    --color-primary-600: #1e58cf;
-    --color-primary-700: #1847a7;
-    --color-primary-800: #12367e;
-    --color-primary-900: #0d275b;
-    --color-primary-950: #081838;
+    /* ── 1. PALITRA ─────────────────────────────────────────────────────────
+       Primary — emblemaning siyohrangi. 500 — logotip faylidan PIKSEL
+       bo'yicha olingan qiymat (`static/img/idl-emblem.png` dagi eng ko'p
+       uchraydigan ink, 44.7%), qolgan pog'onalar shundan hisoblangan.
+       Oq matn #350E77 ustida 14.18:1 (AAA). Eski #246BFD gradienti esa
+       yorug' uchida (#5089FD) atigi 3.31:1 berardi — ya'ni AA ni ham
+       bajarmasdi.                                                           */
+    --color-primary-50: #f6f4fb;
+    --color-primary-100: #ebe6f6;
+    --color-primary-200: #d3c8ea;
+    --color-primary-300: #b09dd8;
+    --color-primary-400: #7a5cb4;
+    --color-primary-500: #350e77;
+    --color-primary-600: #2d0c65;
+    --color-primary-700: #260a54;
+    --color-primary-800: #1c0740;
+    --color-primary-900: #12042a;
+    --color-primary-950: #0a0219;
 
-    /* ── Secondary — sariq aksent ─────────────────────────────── #FFD300 */
-    --color-secondary-50: #fffdf2;
-    --color-secondary-100: #fffbe6;
-    --color-secondary-200: #ffed99;
-    --color-secondary-300: #ffe566;
-    --color-secondary-400: #ffdc33;
-    --color-secondary-500: #ffd300;
-    --color-secondary-600: #d1ad00;
-    --color-secondary-700: #a38700;
-    --color-secondary-800: #756100;
-    --color-secondary-900: #4d3f00;
+    /* ── Secondary — emblemaning ko'k-yashili ────────────────────────────
+       Ikkilamchi amal, havola, faol holat. 500 — emblemadagi globus va
+       konturlarning rangi, o'sha fayldan olingan. Oq fonda 6.88:1 (AA),
+       oq matn ostida ham 6.88:1 — ya'ni ikkala yo'nalishda ham yaroqli.
+       ESLATMA: bu maydon ilgari sariq (#FFD300) edi va administrator
+       qatlami ham shu tokenni ishlatardi — u endi `amber-*` ga ko'chirildi,
+       ya'ni sariq faqat "bu sayt kontenti emas" degan ma'noda qoldi.        */
+    --color-secondary-50: #f1f8f9;
+    --color-secondary-100: #ddeef1;
+    --color-secondary-200: #b9dde3;
+    --color-secondary-300: #86c3cd;
+    --color-secondary-400: #3f97a7;
+    --color-secondary-500: #116372;
+    --color-secondary-600: #0e525f;
+    --color-secondary-700: #0b414b;
+    --color-secondary-800: #083039;
+    --color-secondary-900: #062228;
 
-    /* ── Greyscale — Tailwind'ning `gray-*` shkalasi almashtiriladi ────── */
-    --color-gray-50: #fafafa;
-    --color-gray-100: #f5f5f5;
-    --color-gray-200: #eeeeee;
-    --color-gray-300: #e0e0e0;
-    --color-gray-400: #bdbdbd;
-    --color-gray-500: #9e9e9e;
-    --color-gray-600: #757575;
-    --color-gray-700: #616161;
-    --color-gray-800: #424242;
-    --color-gray-900: #212121;
-    --color-gray-950: #121212;
+    /* ── Neytral — siyohrang tomon ozgina og'dirilgan ────────────────────
+       Sof kulrang emblemaning yonida "tanlanmagan" bo'lib ko'rinadi.
+       Eski shkala juda och edi: gray-500 (#9E9E9E) oq fonda 2.68:1 bo'lsa
+       ham HAR BIR sahifa sarlavhasi ostidagi izoh matni edi. Yangisida
+       500 — 5.14:1, 600 — 7.18:1, ya'ni matn uchun yaroqli.
+       400 (2.69:1) ataylab och qoldirildi: u FAQAT bezak ikonkasi va
+       ajratuvchi uchun, matn uchun emas.                                    */
+    --color-gray-50: #f8f7fa;
+    --color-gray-100: #f1eff5;
+    --color-gray-200: #e5e2ec;
+    --color-gray-300: #cfcadb;
+    --color-gray-400: #a29ab3;
+    --color-gray-500: #726a80;
+    --color-gray-600: #5c5468;
+    --color-gray-700: #484152;
+    --color-gray-800: #332e3c;
+    --color-gray-900: #1b1428;
+    --color-gray-950: #110c1a;
+
+    /* Forma maydonining chegarasi. Alohida token, chunki WCAG 1.4.11 matn
+       bo'lmagan element uchun 3:1 talab qiladi va neytral shkalaning
+       bironta pog'onasi bunga to'g'ri kelmaydi: gray-300 — 1.6:1 (juda
+       och), gray-500 — 5.14:1 (juda quyuq, maydon "qutiga" aylanadi).
+       #8D84A1 = 3.53:1.                                                     */
+    --color-field: #8d84a1;
 
     /* ── Holat ranglari ───────────────────────────────────────────────────
-       #07BD74 / #FACC15 / #F75555 — to'ldirish uchun. Matn sifatida ular oq
-       fonda o'qilmaydi (2.46 / 1.53 / 3.29 : 1), shuning uchun yorliqlar
-       uchun 800-pog'ona ishlatiladi: masalan #E1F7EE fonda #045E3A = 7.03:1.  */
+       To'ldirish uchun 500, MATN uchun 800: #07BD74 oq fonda 2.46:1,
+       #FACC15 — 1.53:1, ya'ni ular yorliq matni bo'la olmaydi.
+       #E1F7EE fonda #045E3A = 7.03:1.                                       */
     --color-green-50: #f0fbf7;
     --color-green-100: #e1f7ee;
     --color-green-200: #bfeedb;
@@ -98,25 +131,185 @@
     --color-red-900: #591f1f;
 
     /* ── To'q fon — og'zaki raund taymeri (zalda proyektorda) ─────────── */
-    --color-dark-1: #181a20;
-    --color-dark-2: #1f222a;
-    --color-dark-3: #35383f;
+    --color-dark-1: #17131f;
+    --color-dark-2: #211b2c;
+    --color-dark-3: #372f46;
 
-    /* ── Shriftlar ────────────────────────────────────────────────────────
-       Urbanist'da kirill YO'Q (latin + latin-ext). Ruscha matn Inter bilan
-       chiqadi — brauzer `unicode-range` orqali harf-harf hal qiladi.        */
-    --font-sans: "Urbanist Variable", "Inter Variable", ui-sans-serif, system-ui,
-        -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif,
+    /* ── 2. SHRIFTLAR ───────────────────────────────────────────────────────
+       Uch rol, uch oila — qat'iy qoida:
+         font-display  Cinzel        — FAQAT bosh harflar: wordmark, eyebrow,
+                                       bo'lim raqami. Kirill YO'Q (latin +
+                                       latin-ext), ruscha matnda serif'ga
+                                       tushadi — shuning uchun undan uzun
+                                       matn uchun foydalanilmaydi.
+         font-serif    Source Serif 4 — KONTENT: sarlavhalar, nizom, fabula,
+                                       yangilik matni. Kirill bor.
+         font-sans     Inter          — INTERFEYS: tugma, forma, jadval,
+                                       nishon, boshqaruv paneli.
+       Nega bunday: hujjat o'qiladi, interfeys ishlatiladi. Boshqaruv
+       panelidagi zich jadvalda serif o'qishni sekinlashtiradi, nizom
+       matnida esa grotesk vakolat bermaydi.
+
+       Urbanist fayllari joyida qoldirildi (C yo'nalishiga qaytish bitta
+       qator o'zgarishi bo'lib qolsin).                                      */
+    --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system,
+        "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif,
         "Apple Color Emoji", "Segoe UI Emoji";
+    --font-serif: "Source Serif 4 Variable", Charter, "Bitstream Charter",
+        Georgia, "Times New Roman", serif;
+    --font-display: "Cinzel Variable", "Source Serif 4 Variable", Georgia, serif;
     --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
         "Liberation Mono", "Courier New", monospace;
 
-    /* ── Soyalar ─────────────────────────────────────────────────────── */
-    --shadow-soft: 0 1px 2px rgb(33 33 33 / 0.05), 0 8px 24px -14px rgb(33 33 33 / 0.18);
-    --shadow-lift: 0 2px 4px rgb(33 33 33 / 0.06), 0 16px 32px -18px rgb(33 33 33 / 0.28);
+    /* ── 3. SHAKL — YO'NALISH AYNAN SHU YERDA ALMASHADI ────────────────────
+       Komponentlar `rounded-full` / `rounded-2xl` kabi qattiq qiymatlarni
+       EMAS, shu tokenlarni ishlatadi (`rounded-btn`, `rounded-card`, …).
+
+       A — Institutsional (faol) : btn 3px · card 4px · input 3px · badge 2px
+       B — Huquq jurnali         : hammasi 0
+       C — Ish stoli             : btn 6px · card 8px · input 6px · badge 4px
+       Eski (SaaS)               : btn 9999px · card 16px · input 12px        */
+    --radius-btn: 3px;
+    --radius-card: 4px;
+    --radius-input: 3px;
+    --radius-badge: 2px;
+    --radius-nav: 3px;
+
+    /* ── Soyalar ───────────────────────────────────────────────────────────
+       A da yuzalar soya bilan emas, CHIZIQ bilan ajraladi: `soft` deyarli
+       ko'rinmas. `lift` esa qoladi — u bezak emas, vazifa: qalqib chiquvchi
+       menyu, toast va modal ostidagi kontentdan ajralishi SHART.
+       B: ikkalasi ham none. C: soft'ni qaytarish mumkin.                    */
+    --shadow-soft: 0 1px 0 rgb(27 20 40 / 0.03);
+    --shadow-lift: 0 2px 6px -2px rgb(27 20 40 / 0.14), 0 12px 28px -18px rgb(27 20 40 / 0.4);
+
+    /* ── Gradient ─────────────────────────────────────────────────────────
+       A/B da gradient yo'q — `none` bo'lsa `bg-gradient-primary` bir tusli
+       rangga tushadi (quyidagi @utility ga qarang). C ga qaytarish uchun:
+       linear-gradient(286deg, #4a1a8c 0%, #6b35b5 100%)                     */
+    --gradient-primary: none;
+    --gradient-danger: none;
+
+    /* ── 4. KENGLIK ───────────────────────────────────────────────────────
+       Ikki xil kenglik, ikki xil vazifa:
+
+       `--container-page` (110rem = 1760px) — QOBIQ kengligi. Ataylab keng:
+       ikki yonda katta bo'sh yo'lak qolsa sayt "siqilgan" ko'rinadi. Lekin
+       cheksiz ham emas — 2560px monitorda kontent chekkadan chekkaga
+       cho'zilsa, sichqoncha yo'li uzayadi va jadval ustunlari uziladi.
+
+       `--container-text` (46rem ≈ 70 belgi) — O'QISH kengligi. Nizom,
+       fabula, yangilik tanasi shu bilan cheklanadi: ko'z 70 belgidan uzun
+       satrda keyingi qatorning boshini topolmaydi.
+
+       Hero va shunga o'xshash to'liq bandlar ikkalasidan ham tashqarida —
+       ular ekran chetidan chetigacha yoyiladi (`base.html` dagi `hero`
+       bloki), ichidagi matn esa yana `container-page` ga qaytadi.
+       Boshqaruv paneli ataylab cheklanmaydi — u jadval bilan ishlaydi.      */
+    --container-page: 110rem;
+    --container-text: 46rem;
 }
 
 /* ── Shriftlar (o'zimizda hosted — tashqi CDN'ga bog'liqlik yo'q) ────────── */
+
+/* Interfeys — Inter */
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+        U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("../fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+        U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Inter Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 100 900;
+    src: url("../fonts/inter-cyrillic-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Kontent — Source Serif 4 (kursiv bilan: nizom va fabula matnida kerak) */
+@font-face {
+    font-family: "Source Serif 4 Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../fonts/source-serif-4-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+        U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Source Serif 4 Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../fonts/source-serif-4-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+        U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: "Source Serif 4 Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../fonts/source-serif-4-cyrillic-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+    font-family: "Source Serif 4 Variable";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../fonts/source-serif-4-latin-wght-italic.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+        U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Source Serif 4 Variable";
+    font-style: italic;
+    font-display: swap;
+    font-weight: 200 900;
+    src: url("../fonts/source-serif-4-cyrillic-wght-italic.woff2") format("woff2-variations");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+/* Bosh harflar — Cinzel. Kirill yo'q: ruscha eyebrow serif bilan chiqadi. */
+@font-face {
+    font-family: "Cinzel Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400 900;
+    src: url("../fonts/cinzel-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+        U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Cinzel Variable";
+    font-style: normal;
+    font-display: swap;
+    font-weight: 400 900;
+    src: url("../fonts/cinzel-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+        U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
+        U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Eski geometrik grotesk — C yo'nalishiga qaytish uchun joyida qoldirildi.
+   Hech qayerda chaqirilmagan bo'lsa brauzer uni yuklamaydi. */
 @font-face {
     font-family: "Urbanist Variable";
     font-style: normal;
@@ -137,38 +330,29 @@
         U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020,
         U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-@font-face {
-    font-family: "Inter Variable";
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 900;
-    src: url("../fonts/inter-cyrillic-wght-normal.woff2") format("woff2-variations");
-    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-    font-family: "Inter Variable";
-    font-style: normal;
-    font-display: swap;
-    font-weight: 100 900;
-    src: url("../fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
-    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-        U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD;
-}
 
+/* ── Gradient utility'lari ──────────────────────────────────────────────────
+   Nom o'zgarmadi (shablonlarda ishlatiladi), lekin qiymati endi tokendan
+   keladi: `--gradient-primary: none` bo'lsa bir tusli rang qoladi.           */
 @utility bg-gradient-primary {
-    background-image: linear-gradient(286deg, #246bfd 0%, #5089ff 100%);
+    background-image: var(--gradient-primary);
+    background-color: var(--color-primary-500);
 }
 @utility bg-gradient-success {
-    background-image: linear-gradient(286deg, #22bb9c 0%, #35debc 100%);
+    background-image: none;
+    background-color: var(--color-green-700);
 }
 @utility bg-gradient-warning {
-    background-image: linear-gradient(286deg, #facc15 0%, #ffe580 100%);
+    background-image: none;
+    background-color: var(--color-amber-500);
 }
 @utility bg-gradient-danger {
-    background-image: linear-gradient(286deg, #ff4d67 0%, #ff8a9b 100%);
+    background-image: var(--gradient-danger);
+    background-color: var(--color-red-700);
 }
 @utility bg-gradient-dark {
-    background-image: linear-gradient(286deg, #181a20 0%, #35383f 100%);
+    background-image: none;
+    background-color: var(--color-dark-1);
 }
 
 @layer base {
@@ -202,30 +386,26 @@
     /* ═══ Tugmalar ═══════════════════════════════════════════════════════
        Yumaloq (pill) shakl — C yo'nalishining asosiy belgisi.              */
     .btn {
-        @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5
-               text-sm font-bold transition duration-150
+        @apply inline-flex items-center justify-center gap-2 rounded-btn px-5 py-2.5
+               text-sm font-semibold transition duration-150
                focus:outline-none focus:ring-4 disabled:pointer-events-none disabled:opacity-50;
     }
-    .btn:hover {
-        @apply -translate-y-0.5;
-    }
     .btn-primary {
-        @apply bg-gradient-primary text-white shadow-soft
-               hover:shadow-lift focus:ring-primary-300;
+        @apply bg-primary-500 text-white hover:bg-primary-600 focus:ring-primary-200;
     }
     .btn-secondary {
-        @apply bg-secondary-500 text-gray-900 hover:bg-secondary-400 focus:ring-secondary-300;
+        @apply bg-secondary-500 text-white hover:bg-secondary-600 focus:ring-secondary-200;
     }
     .btn-outline {
-        @apply border border-gray-300 bg-white text-gray-900
-               hover:border-primary-300 hover:bg-primary-50 hover:text-primary-700
+        @apply border border-field bg-white text-gray-900
+               hover:border-primary-500 hover:bg-primary-50 hover:text-primary-700
                focus:ring-gray-200;
     }
     .btn-ghost {
         @apply text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus:ring-gray-200;
     }
     .btn-danger {
-        @apply bg-gradient-danger text-white shadow-soft hover:shadow-lift focus:ring-red-200;
+        @apply bg-red-700 text-white hover:bg-red-800 focus:ring-red-200;
     }
     .btn-sm {
         @apply px-3.5 py-1.5 text-xs;
@@ -235,7 +415,7 @@
     }
     /* Faqat ikonka — jadval qatoridagi amallar */
     .btn-icon {
-        @apply inline-flex items-center justify-center rounded-full p-2 text-gray-500
+        @apply inline-flex items-center justify-center rounded-btn p-2 text-gray-600
                transition hover:bg-gray-100 hover:text-gray-900
                focus:outline-none focus:ring-4 focus:ring-gray-200;
     }
@@ -249,15 +429,15 @@
        bilan mazmundan ataylab ajratiladi, tashrifchi ko'radigan dizaynga
        qo'shilib ketmasin.                                                  */
     .btn-edit-inline {
-        @apply inline-flex items-center gap-1.5 rounded-full border border-dashed
-               border-secondary-600 bg-secondary-50 px-2.5 py-1 text-xs font-bold
+        @apply inline-flex items-center gap-1.5 rounded-btn border border-dashed
+               border-amber-700 bg-amber-50 px-2.5 py-1 text-xs font-semibold
                text-gray-900 opacity-75 transition
-               hover:bg-secondary-300 hover:opacity-100
-               focus:outline-none focus:ring-4 focus:ring-secondary-300;
+               hover:bg-amber-200 hover:opacity-100
+               focus:outline-none focus:ring-4 focus:ring-amber-300;
     }
     .admin-bar {
-        @apply flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-secondary-600
-               bg-secondary-100 px-4 py-1.5 text-xs font-bold text-gray-900
+        @apply flex flex-wrap items-center gap-x-4 gap-y-1 border-b border-amber-700
+               bg-amber-100 px-4 py-1.5 text-xs font-semibold text-gray-900
                sm:px-6 lg:px-10 2xl:px-16;
     }
     .admin-bar a {
@@ -266,13 +446,13 @@
 
     /* ═══ Yuzalar ════════════════════════════════════════════════════════ */
     .card {
-        @apply rounded-2xl border border-gray-200 bg-white p-5 shadow-soft sm:p-6;
+        @apply rounded-card border border-gray-200 bg-white p-5 sm:p-6;
     }
     .card-flat {
-        @apply rounded-2xl border border-gray-200 bg-white;
+        @apply rounded-card border border-gray-200 bg-white;
     }
     .card-title {
-        @apply text-lg font-bold tracking-tight text-gray-900;
+        @apply font-serif text-lg font-semibold text-gray-900;
     }
     .card-sub {
         @apply mt-1 text-sm text-gray-500;
@@ -280,13 +460,57 @@
 
     /* ═══ Sarlavhalar ════════════════════════════════════════════════════ */
     .page-title {
-        @apply text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl;
+        @apply font-serif text-3xl font-semibold tracking-tight text-gray-900 sm:text-4xl;
     }
     .section-title {
-        @apply text-xl font-bold tracking-tight text-gray-900 sm:text-2xl;
+        @apply font-serif text-xl font-semibold tracking-tight text-gray-900 sm:text-2xl;
     }
     .eyebrow {
-        @apply text-xs font-bold uppercase tracking-widest text-gray-500;
+        @apply font-display text-xs font-semibold uppercase tracking-[0.2em] text-secondary-700;
+    }
+
+    /* ═══ Kenglik ════════════════════════════════════════════════════════
+       Ochiq saytda header, main va footer BIRDEK shu sinfni oladi —
+       aks holda kontent 2560px monitorda 200+ belgilik satrga cho'ziladi. */
+    .container-page {
+        @apply mx-auto w-full max-w-page;
+    }
+    /* To'liq band — ekran chetidan chetigacha. `base.html` dagi `hero`
+       bloki `<main>` dan TASHQARIDA turadi, shuning uchun bu yerda
+       `100vw` hiylasi kerak emas: band tabiiy holda to'liq kenglikda.
+       Ichidagi kontent `container-page` bilan yana markazga qaytariladi. */
+    .band {
+        @apply relative w-full overflow-hidden;
+    }
+    .band-dark {
+        @apply bg-primary-700 text-white;
+    }
+    /* Emblema suv belgisi. `select-none` va `pointer-events-none` — u
+       bezak, matn tanlashga yoki bosishga aralashmasin. Kichik ekranda
+       umuman chizilmaydi: u yerda joy matnniki. */
+    .band-mark {
+        @apply pointer-events-none absolute select-none;
+    }
+    /* Emblema ostidagi yumshoq nur — u fonga "yopishtirilgan" emas,
+       "yoritilgan" bo'lib ko'rinsin. Rang emblemaning o'z ko'k-yashilidan
+       olinadi, ya'ni yo'nalish almashsa nur ham o'zi bilan ko'chadi. */
+    .band-glow {
+        @apply pointer-events-none absolute inset-0;
+        background:
+            radial-gradient(
+                52% 74% at 82% 50%,
+                color-mix(in srgb, var(--color-secondary-500) 34%, transparent),
+                transparent 70%
+            ),
+            radial-gradient(
+                40% 60% at 8% 100%,
+                color-mix(in srgb, var(--color-primary-400) 22%, transparent),
+                transparent 72%
+            );
+    }
+    /* Uzun matn (nizom, fabula, yangilik tanasi) — ~70 belgi. */
+    .prose-measure {
+        @apply max-w-text;
     }
 
     /* ═══ Markdown matni ═════════════════════════════════════════════════
@@ -295,6 +519,9 @@
        admin yozgan matn ko'rinishsiz qolmasligi uchun ular shu yerda
        qaytariladi. Bitta joy, ya'ni butun saytdagi barcha admin matni
        bir xil ko'rinadi.                                                   */
+    .prose-page {
+        @apply font-serif text-[1.0625rem] leading-relaxed text-gray-800;
+    }
     .prose-page > * + * {
         @apply mt-4;
     }
@@ -302,19 +529,20 @@
         @apply leading-relaxed;
     }
     .prose-page h2 {
-        @apply mt-8 text-xl font-bold tracking-tight text-gray-900;
+        @apply mt-8 font-serif text-2xl font-semibold text-gray-900;
     }
     .prose-page h3 {
-        @apply mt-6 text-lg font-bold tracking-tight text-gray-900;
+        @apply mt-6 font-serif text-xl font-semibold text-gray-900;
     }
     .prose-page h4 {
-        @apply mt-5 text-base font-bold text-gray-900;
+        @apply mt-5 font-serif text-lg font-semibold text-gray-900;
     }
     .prose-page strong {
-        @apply font-bold text-gray-900;
+        @apply font-semibold text-gray-900;
     }
     .prose-page a {
-        @apply font-bold text-primary-600 hover:underline;
+        @apply font-medium text-secondary-700 underline decoration-secondary-300
+               underline-offset-2 hover:text-secondary-800;
     }
     .prose-page ul {
         @apply list-disc space-y-1 ps-6;
@@ -323,13 +551,13 @@
         @apply list-decimal space-y-1 ps-6;
     }
     .prose-page blockquote {
-        @apply border-s-4 border-primary-200 ps-4 italic text-gray-500;
+        @apply border-s-2 border-secondary-300 ps-4 italic text-gray-600;
     }
     .prose-page code {
-        @apply rounded-lg bg-gray-100 px-1.5 py-0.5 font-mono text-sm text-gray-900;
+        @apply rounded-input bg-gray-100 px-1.5 py-0.5 font-mono text-sm text-gray-900;
     }
     .prose-page pre {
-        @apply overflow-x-auto rounded-xl bg-dark-1 p-4 text-sm text-white;
+        @apply overflow-x-auto rounded-card bg-dark-1 p-4 text-sm text-white;
     }
     .prose-page pre code {
         @apply bg-transparent p-0 text-white;
@@ -345,33 +573,34 @@
         @apply border border-gray-200 px-3 py-2 text-left;
     }
     .prose-page th {
-        @apply bg-gray-50 font-bold text-gray-900;
+        @apply bg-gray-50 font-semibold text-gray-900;
     }
 
     /* ═══ Jadval ═════════════════════════════════════════════════════════ */
     .table-wrap {
-        @apply overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-soft;
+        @apply overflow-hidden rounded-card border border-gray-200 bg-white;
     }
     .table-scroll {
         @apply overflow-x-auto;
     }
     .table {
-        @apply w-full text-left text-sm text-gray-600;
+        @apply w-full text-left text-sm text-gray-700;
     }
     .table thead {
-        @apply bg-gray-50 text-xs font-bold uppercase tracking-wider text-gray-700;
+        @apply border-b border-gray-200 bg-gray-50 text-xs font-semibold uppercase
+               tracking-wider text-gray-600;
     }
     .table th {
-        @apply px-4 py-3.5 font-bold;
+        @apply px-4 py-3 font-semibold;
     }
     .table tbody {
         @apply divide-y divide-gray-100;
     }
     .table tbody tr {
-        @apply transition hover:bg-primary-50/50;
+        @apply transition hover:bg-gray-50;
     }
     .table td {
-        @apply px-4 py-3.5;
+        @apply px-4 py-3;
     }
     .table .cell-strong {
         @apply font-semibold text-gray-900;
@@ -383,16 +612,16 @@
     /* ═══ Formalar ═══════════════════════════════════════════════════════
        `apps/common/form_styles.py` vidjetlarga aynan shu sinflarni beradi.  */
     .input {
-        @apply block w-full rounded-xl border border-gray-300 bg-gray-50 p-2.5 text-sm
-               text-gray-900 placeholder-gray-400 transition
-               focus:border-primary-500 focus:bg-white focus:ring-4 focus:ring-primary-100;
+        @apply block w-full rounded-input border border-field bg-white p-2.5 text-sm
+               text-gray-900 placeholder-gray-500 transition
+               focus:border-primary-500 focus:ring-4 focus:ring-primary-100;
     }
     .input-checkbox {
-        @apply h-5 w-5 rounded-md border-gray-300 bg-gray-50 text-primary-500
+        @apply h-5 w-5 rounded-badge border-field bg-white text-primary-500
                focus:ring-4 focus:ring-primary-200;
     }
     .input-radio {
-        @apply h-5 w-5 border-gray-300 bg-gray-50 text-primary-500
+        @apply h-5 w-5 border-field bg-white text-primary-500
                focus:ring-4 focus:ring-primary-200;
     }
     /* The browser draws the button itself, so it can only be positioned from
@@ -408,19 +637,19 @@
        property here happens to override one of Flowbite's, but a margin it
        sets and we do not simply survives. */
     .input-file {
-        @apply block w-full cursor-pointer rounded-xl border border-gray-300 bg-gray-50
-               p-1.5 text-sm text-gray-900 file:ms-0 file:mr-3 file:rounded-lg file:border-0
-               file:bg-gray-200 file:px-4 file:py-1 file:text-sm file:font-bold
+        @apply block w-full cursor-pointer rounded-input border border-field bg-white
+               p-1.5 text-sm text-gray-900 file:ms-0 file:mr-3 file:rounded-btn file:border-0
+               file:bg-gray-200 file:px-4 file:py-1 file:text-sm file:font-semibold
                file:text-gray-700 file:transition hover:file:bg-gray-300;
     }
     .label {
-        @apply mb-2 block text-sm font-bold text-gray-900;
+        @apply mb-2 block text-sm font-semibold text-gray-900;
     }
     .help {
         @apply mt-1 text-xs text-gray-500;
     }
     .field-error {
-        @apply mt-1 text-xs font-bold text-red-700;
+        @apply mt-1 text-xs font-semibold text-red-800;
     }
 
     /* ═══ Email maydoni ═══════════════════════════════════════════════════
@@ -442,7 +671,7 @@
         @apply grid grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2;
     }
     .dl-label {
-        @apply text-xs font-bold uppercase tracking-wider text-gray-500;
+        @apply text-xs font-semibold uppercase tracking-wider text-gray-500;
     }
     .dl-value {
         @apply mt-1 text-sm text-gray-900;
@@ -450,7 +679,7 @@
 
     /* ═══ Bildirishnoma bloklari ═════════════════════════════════════════ */
     .alert {
-        @apply flex items-start gap-3 rounded-2xl border p-4 text-sm font-medium;
+        @apply flex items-start gap-3 rounded-card border p-4 text-sm font-medium;
     }
 
     /* ═══ Toast — o'ng yuqorida qalqib chiquvchi xabar ════════════════════
@@ -462,8 +691,8 @@
                sm:left-auto sm:right-6 sm:w-96;
     }
     .toast {
-        @apply pointer-events-auto flex items-start gap-3 rounded-2xl border p-4
-               text-sm font-medium shadow-lg shadow-gray-900/10;
+        @apply pointer-events-auto flex items-start gap-3 rounded-card border p-4
+               text-sm font-medium shadow-lift;
         animation: toast-in 0.2s ease-out both;
     }
     .toast-hiding {
@@ -472,7 +701,7 @@
         transition: opacity 0.25s ease, transform 0.25s ease;
     }
     .toast-close {
-        @apply -m-1 flex-shrink-0 rounded-lg p-1 opacity-50 transition
+        @apply -m-1 flex-shrink-0 rounded-btn p-1 opacity-50 transition
                hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none;
     }
     .alert-info {
@@ -490,7 +719,7 @@
 
     /* ═══ Bo'sh holat ════════════════════════════════════════════════════ */
     .empty-state {
-        @apply flex flex-col items-center gap-3 px-4 py-12 text-center text-gray-400;
+        @apply flex flex-col items-center gap-3 px-4 py-12 text-center text-gray-500;
     }
     .empty-state-text {
         @apply text-sm font-medium;
@@ -541,7 +770,7 @@
        (border-r va border-b) bitta chiziqda tutashadi. */
     .sidebar-brand {
         @apply flex flex-shrink-0 items-center gap-3 border-b border-gray-200 px-4
-               text-lg font-extrabold tracking-tight text-gray-900
+               font-serif text-lg font-semibold text-gray-900
                transition hover:bg-gray-50;
         height: var(--admin-header-h);
     }
@@ -573,11 +802,11 @@
         @apply relative;
     }
     .nav-item {
-        @apply flex items-center rounded-full px-3 py-2.5 text-sm font-semibold text-gray-700
+        @apply flex items-center rounded-nav px-3 py-2.5 text-sm font-medium text-gray-700
                transition duration-150 hover:bg-gray-100 hover:text-gray-900;
     }
     .nav-item-active {
-        @apply bg-primary-500 text-white shadow-soft hover:bg-primary-600 hover:text-white;
+        @apply bg-primary-500 font-semibold text-white hover:bg-primary-600 hover:text-white;
     }
     .nav-icon {
         @apply h-5 w-5 flex-shrink-0 text-gray-400 transition duration-150
@@ -587,14 +816,14 @@
         @apply text-white group-hover:text-white;
     }
     .nav-sub {
-        @apply block rounded-full py-2 pl-11 pr-3 text-sm font-medium text-gray-600
+        @apply block rounded-nav py-2 pl-11 pr-3 text-sm font-medium text-gray-600
                transition hover:bg-gray-100 hover:text-gray-900;
     }
     .nav-sub-active {
-        @apply bg-primary-50 font-bold text-primary-700;
+        @apply bg-primary-50 font-semibold text-primary-700;
     }
     .nav-group-label {
-        @apply flex w-full items-center rounded-full px-3 py-2.5 text-sm font-semibold
+        @apply flex w-full items-center rounded-nav px-3 py-2.5 text-sm font-medium
                text-gray-700 transition hover:bg-gray-100;
     }
     /* Yozuv shablonda emas, shu yerda joylashadi: rels holatida uni `sr-only`
@@ -678,7 +907,7 @@
            kabi JS hiylalari kerak bo'lmaydi. */
         body.js.sidebar-collapsed .nav-flyout {
             @apply absolute left-full top-0 z-50 w-60 overflow-y-auto
-                   rounded-r-2xl border border-gray-200 bg-white p-2 shadow-lift;
+                   rounded-r-card border border-gray-200 bg-white p-2 shadow-lift;
             border-left-width: 0;
             /* Panel yon menyuning to'liq bo'yidan chiqib ketmasin: rels
                `fixed`, ya'ni tashqariga tushgan qismga aylantirib bo'lmaydi.
@@ -729,12 +958,12 @@
             @apply pl-3;
         }
         body.js.sidebar-collapsed .nav-flyout-title {
-            @apply block px-3 pb-2 pt-1 text-xs font-bold uppercase tracking-wider text-gray-500;
+            @apply block px-3 pb-2 pt-1 text-xs font-semibold uppercase tracking-wider text-gray-500;
         }
         /* Yakka havola (Dashboard) uchun ayni mexanizm — oddiy yorliq.
            `.nav-flyout` dan keyin turishi SHART: `w-60` ni bosadi.          */
         body.js.sidebar-collapsed .nav-flyout-tip {
-            @apply w-auto whitespace-nowrap px-3 py-2 text-sm font-semibold text-gray-900;
+            @apply w-auto whitespace-nowrap px-3 py-2 text-sm font-medium text-gray-900;
         }
         /* Rels holatida ham qaysi bo'limda ekaningiz ko'rinib tursin.
            `:has()` loyihada allaqachon ishlatiladi (`.nav-node:has(...)`),
@@ -751,7 +980,7 @@
        Faol/nofaol sinflar Flowbite'ga `data-tabs-active-classes` orqali
        beriladi — u DOM'da almashtiradi, shuning uchun ikkalasi ham kerak.  */
     .lang-tab {
-        @apply inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-bold transition;
+        @apply inline-flex items-center gap-2 border-b-2 px-4 py-2.5 text-sm font-semibold transition;
     }
     .lang-tab-active {
         @apply border-primary-500 text-primary-700;

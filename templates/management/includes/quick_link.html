@@ -1,11 +1,11 @@
 {% load ui %}
 {% comment %}Tez havola kartochkasi. Parametrlar: url, label, icon_name.{% endcomment %}
 <a href="{{ url }}"
-   class="group flex items-center gap-3 rounded-2xl border border-gray-200 bg-white px-4 py-3.5
-          text-sm font-bold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300
-          hover:text-primary-700 hover:shadow-lift">
+   class="group flex items-center gap-3 rounded-card border border-gray-200 bg-white px-4 py-3.5
+          text-sm font-semibold text-gray-700 transition hover:-translate-y-0.5 hover:border-primary-300
+          hover:text-primary-700">
   <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-500
-               transition group-hover:bg-gradient-primary group-hover:text-white">
+               transition group-hover:bg-primary-500 group-hover:text-white">
     {% icon icon_name "h-4 w-4" %}
   </span>
   {{ label }}

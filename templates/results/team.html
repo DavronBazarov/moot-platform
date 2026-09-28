@@ -27,31 +27,31 @@
 
   <dl class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
     {# ── Yakuniy ball — eng muhim raqam, kattaroq va gradientli ────────── #}
-    <div class="rounded-2xl bg-gradient-primary p-6 text-white shadow-lift sm:col-span-2">
-      <dt class="text-xs font-bold uppercase tracking-widest text-white/70">{% translate "Final score" %}</dt>
-      <dd class="mt-2 text-5xl font-extrabold tracking-tight">{{ result.final_score|default:"—" }}</dd>
+    <div class="rounded-card bg-primary-700 p-6 text-white sm:col-span-2">
+      <dt class="text-xs font-semibold uppercase tracking-widest text-white/70">{% translate "Final score" %}</dt>
+      <dd class="mt-2 text-5xl font-semibold tracking-tight">{{ result.final_score|default:"—" }}</dd>
     </div>
 
     {% if not pending_publication %}
       <div class="card">
         <dt class="dl-label">{% translate "Rank" %}</dt>
-        <dd class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ result.rank|default:"—" }}</dd>
+        <dd class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">{{ result.rank|default:"—" }}</dd>
       </div>
     {% endif %}
 
     <div class="card">
       <dt class="dl-label">{% translate "Wins" %}</dt>
-      <dd class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ result.wins }}</dd>
+      <dd class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">{{ result.wins }}</dd>
     </div>
 
     <div class="card">
       <dt class="dl-label">{% translate "Written %" %}</dt>
-      <dd class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ result.written_percent|default:"—" }}</dd>
+      <dd class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">{{ result.written_percent|default:"—" }}</dd>
     </div>
 
     <div class="card">
       <dt class="dl-label">{% translate "Oral %" %}</dt>
-      <dd class="mt-2 text-4xl font-extrabold tracking-tight text-gray-900">{{ result.oral_percent|default:"—" }}</dd>
+      <dd class="mt-2 text-4xl font-semibold tracking-tight text-gray-900">{{ result.oral_percent|default:"—" }}</dd>
     </div>
   </dl>
 {% else %}
@@ -71,10 +71,10 @@
         {% for cert in certificates %}
           <li class="card flex flex-wrap items-center justify-between gap-4">
             <div class="flex min-w-0 items-center gap-4">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-card
                            bg-green-100 text-green-800">{% icon "badge-check" "h-6 w-6" %}</span>
               <div class="min-w-0">
-                <p class="font-bold text-gray-900">
+                <p class="card-title">
                   {{ cert.get_recipient_type_display }}
                   {% if cert.award_title %} — {{ cert.award_title }}{% endif %}
                 </p>

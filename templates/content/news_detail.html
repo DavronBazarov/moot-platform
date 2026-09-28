@@ -4,7 +4,7 @@
 {% block title %}{{ news.title }} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mx-auto max-w-3xl">
+<div class="mx-auto prose-measure">
   <a href="{% url 'content:news_list' %}" class="btn btn-outline btn-sm">
     {% icon "arrow-left" "h-5 w-5" %}{% translate "Back to news" %}
   </a>
@@ -23,7 +23,7 @@
 
     {% if news.cover_image %}
       <img src="{{ news.cover_image.url }}" alt="{{ news.title }}"
-           class="mt-7 max-h-[28rem] w-full rounded-2xl object-cover shadow-soft">
+           class="mt-7 max-h-[28rem] w-full rounded-card border border-gray-200 object-cover">
     {% endif %}
 
     <div class="card mt-7 space-y-4 leading-relaxed text-gray-600">

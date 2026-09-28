@@ -4,13 +4,13 @@
 {% block title %}{{ page.title }} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mx-auto max-w-2xl">
+<div>
   <div class="flex flex-wrap items-center gap-3">
     <h1 class="page-title">{{ page.title }}</h1>
     {% edit_link 'content_mgmt:page_edit' 'contact' %}
   </div>
   {% if page.body %}
-    <div class="prose-page mt-3 text-gray-500">{{ page.body|markdown }}</div>
+    <div class="prose-page prose-measure mt-3 text-gray-500">{{ page.body|markdown }}</div>
   {% endif %}
 
   {% comment %}
@@ -21,7 +21,7 @@
     <dl class="divide-y divide-gray-100">
       {% if site_settings.organizer_name %}
         <div class="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
-          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-card
                        bg-primary-100 text-primary-700">
             {% icon "office-building" %}
           </span>
@@ -34,7 +34,7 @@
 
       {% if site_settings.contact_email %}
         <div class="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
-          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-card
                        bg-primary-100 text-primary-700">
             {% icon "mail" %}
           </span>
@@ -42,7 +42,7 @@
             <dt class="dl-label">{% translate "Email" %}</dt>
             <dd class="dl-value">
               <a href="mailto:{{ site_settings.contact_email }}"
-                 class="font-bold text-primary-600 hover:underline">{{ site_settings.contact_email }}</a>
+                 class="font-semibold text-primary-600 hover:underline">{{ site_settings.contact_email }}</a>
             </dd>
           </div>
         </div>
@@ -50,7 +50,7 @@
 
       {% if site_settings.address %}
         <div class="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
-          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl
+          <span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-card
                        bg-primary-100 text-primary-700">
             {% icon "location-marker" %}
           </span>

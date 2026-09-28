@@ -4,7 +4,7 @@
 {% block title %}{% translate "Sponsors" %} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mb-8 max-w-2xl">
+<div class="mb-8 prose-measure">
   <h1 class="page-title">{% translate "Sponsors & Partners" %}</h1>
   <p class="mt-3 text-gray-500">{% translate "Organizations supporting the International Digital Law Moot." %}</p>
 </div>
@@ -21,7 +21,7 @@
         <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
           {% for sponsor in sponsors %}
             <article class="card flex flex-col items-center text-center">
-              <div class="flex h-24 w-full items-center justify-center rounded-2xl bg-gray-50 p-4">
+              <div class="flex h-24 w-full items-center justify-center rounded-card bg-gray-50 p-4">
                 <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}" class="max-h-16 w-auto object-contain">
               </div>
 

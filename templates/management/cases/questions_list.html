@@ -59,7 +59,7 @@
             {# Bu sahifa faqat administratorga ochiq, shuning uchun shifr yonida jamoa nomi ham turadi. #}
             <td>
               <a href="{% url 'teams_mgmt:detail' question.team.pk %}"
-                 class="cell-code font-bold transition hover:text-primary-600">
+                 class="cell-code font-semibold transition hover:text-primary-600">
                 {{ question.team.anonymous_code|default:"—" }}</a>
               <span class="mt-0.5 block text-xs text-gray-500">{{ question.team.name }}</span>
             </td>
@@ -96,7 +96,7 @@
                   </button>
                 </form>
               {% else %}
-                <span class="text-sm text-gray-400">
+                <span class="text-sm text-gray-500">
                   {% translate "No transitions available from this status." %}
                 </span>
               {% endif %}

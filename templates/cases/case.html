@@ -19,8 +19,8 @@
   <ul class="grid grid-cols-1 gap-4">
     {% for case_file in case_files %}
       <li class="card flex flex-wrap items-center gap-5">
-        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
-                     {% if case_file.is_final %}bg-gradient-primary text-white{% else %}bg-primary-100 text-primary-700{% endif %}">
+        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-card
+                     {% if case_file.is_final %}bg-primary-500 text-white{% else %}bg-primary-100 text-primary-700{% endif %}">
           {% icon "document-text" "h-6 w-6" %}
         </span>
 

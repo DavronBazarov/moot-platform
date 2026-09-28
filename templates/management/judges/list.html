@@ -70,7 +70,7 @@
                   <a href="{% url 'judges_mgmt:detail' judge.pk %}"
                      class="transition hover:text-primary-600">{{ full_name }}</a>
                 {% else %}
-                  <span class="text-gray-400">—</span>
+                  <span class="text-gray-500">—</span>
                 {% endif %}
               {% endwith %}
             </td>
@@ -93,7 +93,7 @@
               {% for expertise in judge.expertises.all %}
                 {{ expertise.get_area_display }}{% if not forloop.last %}, {% endif %}
               {% empty %}
-                <span class="text-gray-400">—</span>
+                <span class="text-gray-500">—</span>
               {% endfor %}
             </td>
             <td>{{ judge.documents_count }}</td>

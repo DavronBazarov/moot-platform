@@ -6,8 +6,8 @@
 {% block content %}
 <section class="mx-auto max-w-2xl py-8">
   <div class="text-center">
-    <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-xl
-                 bg-gradient-primary text-white shadow-soft">
+    <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-card
+                 bg-primary-500 text-white">
       {% icon "badge-check" "h-7 w-7" %}
     </span>
     <h1 class="page-title mt-5">{% translate "Certificate Verification" %}</h1>
@@ -38,12 +38,12 @@
       {# ── Haqiqiy sertifikat ────────────────────────────────────────────── #}
       <div class="card mt-7 border-green-200">
         <div class="flex items-center gap-5">
-          <span class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-xl
-                       bg-gradient-success text-white shadow-soft">
+          <span class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-card
+                       bg-green-700 text-white">
             {% icon "check-circle" "h-9 w-9" %}
           </span>
           <div class="min-w-0">
-            <p class="text-2xl font-extrabold tracking-tight text-green-800 sm:text-3xl">
+            <p class="text-2xl font-semibold tracking-tight text-green-800 sm:text-3xl">
               {% translate "Valid certificate" %}
             </p>
             <p class="mt-1 font-mono text-sm text-gray-500">{{ certificate.serial_number }}</p>
@@ -83,12 +83,12 @@
       {# ── Bekor qilingan sertifikat ─────────────────────────────────────── #}
       <div class="card mt-7 border-red-200">
         <div class="flex items-center gap-5">
-          <span class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-xl
-                       bg-gradient-danger text-white shadow-soft">
+          <span class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-card
+                       bg-red-700 text-white">
             {% icon "x-circle" "h-9 w-9" %}
           </span>
           <div class="min-w-0">
-            <p class="text-2xl font-extrabold tracking-tight text-red-800 sm:text-3xl">
+            <p class="text-2xl font-semibold tracking-tight text-red-800 sm:text-3xl">
               {% translate "Certificate revoked" %}
             </p>
             <p class="mt-1 font-mono text-sm text-gray-500">{{ certificate.serial_number }}</p>
@@ -102,12 +102,12 @@
       {# ── Topilmadi ─────────────────────────────────────────────────────── #}
       <div class="card mt-7 border-red-200">
         <div class="flex items-center gap-5">
-          <span class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-xl
+          <span class="flex h-16 w-16 flex-shrink-0 items-center justify-center rounded-card
                        bg-red-100 text-red-700">
             {% icon "exclamation-circle" "h-9 w-9" %}
           </span>
           <div class="min-w-0">
-            <p class="text-2xl font-extrabold tracking-tight text-red-800 sm:text-3xl">
+            <p class="text-2xl font-semibold tracking-tight text-red-800 sm:text-3xl">
               {% translate "Not found" %}
             </p>
             <p class="mt-1 text-sm text-gray-500">{% translate "No certificate matches this number or code." %}</p>

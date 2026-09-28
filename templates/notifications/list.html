@@ -42,18 +42,18 @@
               {% if not notification.is_read %}
                 <span class="{% badge_class 'primary' %}">{% translate "Unread" %}</span>
               {% endif %}
-              <p class="min-w-0 text-sm {% if not notification.is_read %}font-bold text-gray-900{% else %}font-semibold text-gray-500{% endif %}">
+              <p class="min-w-0 text-sm {% if not notification.is_read %}font-semibold text-gray-900{% else %}font-semibold text-gray-500{% endif %}">
                 {{ notification.title }}
               </p>
             </div>
             {% if notification.message %}
               <p class="mt-1.5 text-sm text-gray-500">{{ notification.message }}</p>
             {% endif %}
-            <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-gray-400">
+            <div class="mt-2 flex flex-wrap items-center gap-3 text-xs text-gray-500">
               <span>{{ notification.created_at|date:"Y-m-d H:i" }}</span>
               {% if notification.url %}
                 <a href="{{ notification.url }}"
-                   class="font-bold text-primary-600 hover:underline">{% translate "View" %}</a>
+                   class="font-medium text-primary-600 hover:underline">{% translate "View" %}</a>
               {% endif %}
             </div>
           </div>

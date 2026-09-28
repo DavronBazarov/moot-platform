@@ -9,7 +9,7 @@ kontrast bermaydi, shuning uchun yorliq matni har doim 800-pog'onada:
 masalan #E1F7EE fonda #045E3A = 7.03:1 (WCAG AA).
 """
 
-BADGE_BASE = "inline-flex items-center rounded-full px-3 py-1 text-xs font-bold"
+BADGE_BASE = "inline-flex items-center rounded-badge px-2.5 py-1 text-xs font-semibold"
 
 BADGE_COLORS = {
     "gray": "bg-gray-100 text-gray-800",
@@ -18,9 +18,10 @@ BADGE_COLORS = {
     "red": "bg-red-100 text-red-800",
     "amber": "bg-amber-100 text-amber-800",
     # `blue` va `purple` — eski nomlar; tizimda ikkita rang oilasi bor,
-    # shuning uchun ular primary/secondary ga yo'naltiriladi.
-    "blue": "bg-primary-100 text-primary-800",
-    "purple": "bg-secondary-100 text-secondary-800",
+    # shuning uchun ular rang bo'yicha eng yaqiniga yo'naltiriladi:
+    # primary endi siyohrang (#4A1A8C), secondary — ko'k-yashil (#17798B).
+    "blue": "bg-secondary-100 text-secondary-800",
+    "purple": "bg-primary-100 text-primary-800",
 }
 
 DEFAULT_COLOR = "gray"

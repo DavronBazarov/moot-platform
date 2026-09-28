@@ -17,10 +17,10 @@
     {% for result in results|slice:"1:2" %}
       <article class="card order-2 sm:order-1">
         <div class="flex items-center gap-3">
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
-                       bg-gray-200 text-xl font-extrabold text-gray-800">{{ result.rank }}</span>
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-card
+                       bg-gray-200 text-xl font-semibold text-gray-800">{{ result.rank }}</span>
           <div class="min-w-0">
-            <p class="truncate text-base font-bold text-gray-900">{{ result.team.name }}</p>
+            <p class="card-title truncate">{{ result.team.name }}</p>
             {% if result.team.institution %}
               <p class="truncate text-xs text-gray-500">{{ result.team.institution.name }}</p>
             {% endif %}
@@ -29,24 +29,24 @@
         <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-gray-100 pt-4">
           <div>
             <dt class="dl-label">{% translate "Final score" %}</dt>
-            <dd class="mt-0.5 text-xl font-extrabold text-gray-900">{{ result.final_score|default:"—" }}</dd>
+            <dd class="mt-0.5 text-xl font-semibold text-gray-900">{{ result.final_score|default:"—" }}</dd>
           </div>
           <div>
             <dt class="dl-label">{% translate "Wins" %}</dt>
-            <dd class="mt-0.5 text-xl font-extrabold text-gray-900">{{ result.wins }}</dd>
+            <dd class="mt-0.5 text-xl font-semibold text-gray-900">{{ result.wins }}</dd>
           </div>
         </dl>
       </article>
     {% endfor %}
 
     {% for result in results|slice:":1" %}
-      <article class="order-1 rounded-2xl bg-gradient-primary p-7 text-white shadow-lift sm:order-2">
+      <article class="order-1 rounded-card bg-primary-700 p-7 text-white sm:order-2">
         <div class="flex items-center gap-4">
-          <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl
-                       bg-white/20 text-3xl font-extrabold text-white">{{ result.rank }}</span>
+          <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-card
+                       bg-white/20 text-3xl font-semibold text-white">{{ result.rank }}</span>
           <div class="min-w-0">
-            <p class="text-xs font-bold uppercase tracking-widest text-white/70">{% translate "Winner" %}</p>
-            <p class="truncate text-xl font-extrabold tracking-tight">{{ result.team.name }}</p>
+            <p class="text-xs font-semibold uppercase tracking-widest text-white/70">{% translate "Winner" %}</p>
+            <p class="truncate font-serif text-xl font-semibold tracking-tight">{{ result.team.name }}</p>
             {% if result.team.institution %}
               <p class="truncate text-sm text-white/80">{{ result.team.institution.name }}</p>
             {% endif %}
@@ -54,12 +54,12 @@
         </div>
         <dl class="mt-5 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/25 pt-5">
           <div>
-            <dt class="text-xs font-bold uppercase tracking-widest text-white/70">{% translate "Final score" %}</dt>
-            <dd class="mt-0.5 text-3xl font-extrabold">{{ result.final_score|default:"—" }}</dd>
+            <dt class="text-xs font-semibold uppercase tracking-widest text-white/70">{% translate "Final score" %}</dt>
+            <dd class="mt-0.5 text-3xl font-semibold">{{ result.final_score|default:"—" }}</dd>
           </div>
           <div>
-            <dt class="text-xs font-bold uppercase tracking-widest text-white/70">{% translate "Wins" %}</dt>
-            <dd class="mt-0.5 text-3xl font-extrabold">{{ result.wins }}</dd>
+            <dt class="text-xs font-semibold uppercase tracking-widest text-white/70">{% translate "Wins" %}</dt>
+            <dd class="mt-0.5 text-3xl font-semibold">{{ result.wins }}</dd>
           </div>
         </dl>
       </article>
@@ -68,10 +68,10 @@
     {% for result in results|slice:"2:3" %}
       <article class="card order-3 sm:order-3">
         <div class="flex items-center gap-3">
-          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
-                       bg-secondary-200 text-xl font-extrabold text-gray-900">{{ result.rank }}</span>
+          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-card
+                       bg-secondary-200 text-xl font-semibold text-gray-900">{{ result.rank }}</span>
           <div class="min-w-0">
-            <p class="truncate text-base font-bold text-gray-900">{{ result.team.name }}</p>
+            <p class="card-title truncate">{{ result.team.name }}</p>
             {% if result.team.institution %}
               <p class="truncate text-xs text-gray-500">{{ result.team.institution.name }}</p>
             {% endif %}
@@ -80,11 +80,11 @@
         <dl class="mt-4 flex flex-wrap gap-x-6 gap-y-2 border-t border-gray-100 pt-4">
           <div>
             <dt class="dl-label">{% translate "Final score" %}</dt>
-            <dd class="mt-0.5 text-xl font-extrabold text-gray-900">{{ result.final_score|default:"—" }}</dd>
+            <dd class="mt-0.5 text-xl font-semibold text-gray-900">{{ result.final_score|default:"—" }}</dd>
           </div>
           <div>
             <dt class="dl-label">{% translate "Wins" %}</dt>
-            <dd class="mt-0.5 text-xl font-extrabold text-gray-900">{{ result.wins }}</dd>
+            <dd class="mt-0.5 text-xl font-semibold text-gray-900">{{ result.wins }}</dd>
           </div>
         </dl>
       </article>
@@ -132,7 +132,7 @@
       <ul class="grid grid-cols-1 gap-4 md:grid-cols-2">
         {% for award in awards %}
           <li class="card flex items-center gap-4">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-card
                          bg-secondary-500 text-gray-900">{% icon "star" "h-6 w-6" %}</span>
             <div class="min-w-0">
               <p class="card-title">{{ award.title }}</p>

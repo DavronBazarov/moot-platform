@@ -4,7 +4,7 @@
 {% block title %}{{ page.title }} — International Digital Law Moot{% endblock %}
 
 {% block content %}
-<div class="mx-auto max-w-3xl">
+<div class="mx-auto prose-measure">
 
   <div class="mb-8">
     <div class="flex flex-wrap items-center gap-3">
@@ -36,7 +36,7 @@
                     data-accordion-target="#faq-body-{{ forloop.counter }}"
                     aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
                     aria-controls="faq-body-{{ forloop.counter }}">
-              <span class="text-base font-bold tracking-tight text-gray-900">{{ item.question }}</span>
+              <span class="font-serif text-base font-semibold tracking-tight text-gray-900">{{ item.question }}</span>
               <span class="mt-0.5 flex-shrink-0 text-gray-400 transition-transform
                            group-aria-expanded:rotate-180">
                 {% icon "chevron-down" "h-5 w-5" %}
@@ -65,9 +65,9 @@
 
   {# Javob topilmasa — keyingi qadam #}
   <div class="card mt-6 flex flex-col items-center gap-3 py-8 text-center">
-    <span class="flex h-12 w-12 items-center justify-center rounded-xl
+    <span class="flex h-12 w-12 items-center justify-center rounded-card
                  bg-primary-100 text-primary-700">{% icon "mail" "h-6 w-6" %}</span>
-    <p class="text-lg font-bold text-gray-900">{% translate "Did not find your answer?" %}</p>
+    <p class="card-title">{% translate "Did not find your answer?" %}</p>
     <a href="{% url 'content:contact' %}" class="btn btn-primary">
       {% icon "mail" "h-5 w-5" %}{% translate "Contact the organizers" %}
     </a>

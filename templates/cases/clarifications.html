@@ -6,7 +6,7 @@
 {% block content %}
 <header class="mb-6">
   <h1 class="page-title">{% translate "Official Clarifications" %}</h1>
-  <p class="mt-2 max-w-3xl text-gray-500">
+  <p class="mt-2 prose-measure text-gray-500">
     {% if season %}
       {% blocktranslate with season_name=season.name %}Clarifications published for {{ season_name }}, in the order they were released. All teams receive each batch at the same time.{% endblocktranslate %}
     {% else %}
@@ -36,11 +36,11 @@
         {% if group.clarifications %}
           <ol class="mt-5 grid grid-cols-1 gap-3">
             {% for clarification in group.clarifications %}
-              <li class="rounded-2xl border border-gray-200 bg-gray-50 p-4">
+              <li class="rounded-card border border-gray-200 bg-gray-50 p-4">
                 <p class="eyebrow">
                   {% blocktranslate with counter=forloop.counter %}Question {{ counter }}{% endblocktranslate %}
                 </p>
-                <p class="mt-1.5 font-bold text-gray-900">{{ clarification.public_question }}</p>
+                <p class="mt-1.5 font-semibold text-gray-900">{{ clarification.public_question }}</p>
                 <p class="mt-2 text-sm text-gray-600">{{ clarification.answer }}</p>
               </li>
             {% endfor %}

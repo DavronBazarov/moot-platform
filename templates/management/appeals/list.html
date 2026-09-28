@@ -49,7 +49,7 @@
           <tr>
             <td>
               <a href="{% url 'appeals_mgmt:detail' appeal.pk %}"
-                 class="cell-code font-bold transition hover:text-primary-600">
+                 class="cell-code font-semibold transition hover:text-primary-600">
                 {{ appeal.team.anonymous_code|default:"—" }}
               </a>
               <div class="mt-0.5 text-xs text-gray-500">{{ appeal.team.name }}</div>

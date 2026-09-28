@@ -1,26 +1,40 @@
 {% extends "base.html" %}
 {% load i18n static ui %}
 
-{% block content %}
+{% comment %}
+  Hero — suzuvchi kartochka emas, sahifaning BOSHLANISHI: ekran chetidan
+  chetigacha yoyilgan to'q siyoh band. U `content` blokida EMAS, `hero`
+  blokida — ya'ni `<main>` konteyneridan tashqarida, shuning uchun manfiy
+  margin ham, `100vw` ham kerak emas.
 
-{# ── Hero ──────────────────────────────────────────────────────────────── #}
-<section class="rounded-2xl bg-gradient-primary px-6 py-9 text-white shadow-lift sm:px-9 sm:py-11">
-  <div class="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
+  Fonda emblema: o'ng tomonda, kesilgan holda, 12% shaffoflikda. U bezak,
+  shuning uchun `aria-hidden` va `pointer-events-none`; kichik ekranda
+  umuman chizilmaydi (`hidden md:block`) — u yerda joy matnniki.
+{% endcomment %}
+{% block hero %}
+<section class="band band-dark">
+  <span class="band-glow" aria-hidden="true"></span>
+  <img src="{% static 'img/idl-emblem-white.webp' %}" alt="" aria-hidden="true" loading="lazy"
+       class="band-mark top-1/2 hidden -translate-y-1/2 opacity-[0.16] md:block
+              md:right-4 md:w-[17rem] lg:right-8 lg:w-[21rem] 2xl:right-12 2xl:w-[24rem]">
+
+  <div class="container-page relative grid items-center gap-10 px-4 py-14 sm:px-6
+              sm:py-20 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:px-10 2xl:px-14">
     <div>
       {% if current_season %}
-        <span class="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5
-                     text-sm font-bold backdrop-blur">
-          <span class="h-2 w-2 rounded-full bg-secondary-500"></span>
+        <span class="inline-flex items-center gap-2 rounded-badge border border-white/25 px-3 py-1
+                     font-display text-xs font-semibold uppercase tracking-[0.18em]">
+          <span class="h-1.5 w-1.5 rounded-full bg-secondary-300"></span>
           {{ current_season.name }} &middot; {{ current_season.get_status_display }}
         </span>
       {% endif %}
 
       {# Sarlavha va tavsif admin panelidan tahrirlanadi (`home-hero` sahifasi) #}
-      <h1 class="mt-4 text-3xl font-extrabold leading-[1.1] tracking-tight sm:text-4xl xl:text-5xl">
+      <h1 class="mt-5 font-serif text-4xl font-semibold leading-tight sm:text-5xl 2xl:text-6xl">
         {{ hero.title }}
       </h1>
 
-      <div class="prose-page mt-4 max-w-xl text-white/85">{{ hero.body|markdown }}</div>
+      <div class="prose-page mt-5 max-w-text text-white/85">{{ hero.body|markdown }}</div>
 
       <div class="mt-4">{% edit_link 'content_mgmt:page_edit' 'home-hero' %}</div>
 
@@ -29,8 +43,8 @@
           {% icon "user-group" %}{% translate "Team Registration" %}
         </a>
         <a href="{% url 'judges:signup' %}"
-           class="btn btn-lg border border-white/30 bg-white/10 text-white
-                  hover:bg-white/20 focus:ring-white/30">
+           class="btn btn-lg border border-white/40 text-white
+                  hover:bg-white/10 focus:ring-white/30">
           {% icon "scale" %}{% translate "Judge Registration" %}
         </a>
       </div>
@@ -48,12 +62,12 @@
       </div>
     </div>
 
-    {# Muddatlar — oq kartochka gradient ustida #}
-    <div class="rounded-2xl bg-white p-6 text-gray-900 shadow-lift sm:p-7">
+    {# Muddatlar — to'q band ustidagi oq kartochka #}
+    <div class="rounded-card bg-white p-6 text-gray-900 shadow-lift sm:p-7">
       <div class="flex items-center justify-between gap-3">
         <h2 class="card-title">{% translate "Key Upcoming Deadlines" %}</h2>
-        <span class="flex h-10 w-10 items-center justify-center rounded-xl
-                     bg-primary-100 text-primary-700">{% icon "calendar" "h-6 w-6" %}</span>
+        <span class="flex h-10 w-10 items-center justify-center rounded-card
+                     bg-primary-50 text-primary-700">{% icon "calendar" "h-6 w-6" %}</span>
       </div>
 
       {% if upcoming_deadlines %}
@@ -63,14 +77,14 @@
             <li class="flex items-baseline gap-3 border-l-2 py-1 pl-4
                        {% if deadline.is_hard_deadline %}border-red-400{% else %}border-gray-200{% endif %}">
               <div class="min-w-0 flex-1">
-                <p class="text-sm font-bold text-gray-900">{{ deadline.get_type_display }}</p>
+                <p class="text-sm font-semibold text-gray-900">{{ deadline.get_type_display }}</p>
                 <p class="mt-0.5 text-sm text-gray-500">
                   {{ deadline.ends_at|date:"D, d M Y H:i" }}
                   {% if current_season %}({{ current_season.timezone }}){% endif %}
                 </p>
               </div>
               {% if deadline.is_hard_deadline %}
-                <span class="flex-shrink-0 text-xs font-semibold uppercase tracking-wide text-gray-400">
+                <span class="flex-shrink-0 text-xs font-semibold uppercase tracking-wide text-gray-500">
                   {% translate "Hard deadline" %}
                 </span>
               {% endif %}
@@ -78,7 +92,7 @@
           {% endfor %}
         </ol>
         <a href="{% url 'content:calendar' %}"
-           class="mt-5 inline-flex items-center gap-1.5 text-sm font-bold text-primary-600 hover:underline">
+           class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary-700 hover:underline">
           {% translate "View full calendar" %}{% icon "arrow-right" "h-5 w-5" %}
         </a>
       {% else %}
@@ -89,6 +103,9 @@
     </div>
   </div>
 </section>
+{% endblock %}
+
+{% block content %}
 
 {# ── So'nggi yangiliklar ──────────────────────────────────────────────── #}
 {% if latest_news %}
@@ -96,23 +113,23 @@
     <div class="mb-7 flex items-end justify-between gap-4">
       <h2 class="section-title">{% translate "Latest News" %}</h2>
       <a href="{% url 'content:news_list' %}"
-         class="inline-flex items-center gap-1.5 text-sm font-bold text-primary-600 hover:underline">
+         class="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary-700 hover:underline">
         {% translate "All news" %}{% icon "arrow-right" "h-5 w-5" %}
       </a>
     </div>
     <div class="grid gap-6 md:grid-cols-3">
       {% for news in latest_news %}
-        <article class="card-flat group flex flex-col overflow-hidden shadow-soft transition
-                        hover:-translate-y-1 hover:shadow-lift">
+        <article class="card-flat group flex flex-col overflow-hidden transition
+                        hover:-translate-y-1">
           {% if news.cover_image %}
             <img src="{{ news.cover_image.url }}" alt="{{ news.title }}" class="h-44 w-full object-cover">
           {% else %}
             {# Rasm bo'lmasa bo'sh quti emas, yupqa rangli chiziq #}
-            <div class="h-1.5 w-full bg-gradient-primary"></div>
+            <div class="h-1.5 w-full bg-primary-500"></div>
           {% endif %}
           <div class="flex flex-1 flex-col p-5">
             <p class="eyebrow">{{ news.published_at|date:"D, d M Y" }}</p>
-            <h3 class="mt-2 text-lg font-bold tracking-tight text-gray-900">
+            <h3 class="card-title mt-2">
               <a href="{% url 'content:news_detail' news.slug %}"
                  class="transition group-hover:text-primary-600">{{ news.title }}</a>
             </h3>
@@ -136,7 +153,7 @@
         {% edit_link 'content_mgmt:sponsors_list' %}
       </div>
       <a href="{% url 'content:sponsors' %}"
-         class="inline-flex items-center gap-1.5 text-sm font-bold text-primary-600 hover:underline">
+         class="inline-flex items-center gap-1.5 text-sm font-semibold text-secondary-700 hover:underline">
         {% translate "All sponsors" %}{% icon "arrow-right" "h-5 w-5" %}
       </a>
     </div>
@@ -146,20 +163,20 @@
         {% for value, label, group in sponsor_groups %}
           {% for sponsor in group %}
             <a {% if sponsor.website %}href="{{ sponsor.website }}" target="_blank" rel="noopener noreferrer"{% endif %}
-               class="group relative flex items-center gap-4 rounded-2xl border p-4 transition
-                      hover:-translate-y-0.5 hover:shadow-lift
+               class="group relative flex items-center gap-4 rounded-card border p-4 transition
+                      hover:-translate-y-0.5
                       {% if forloop.parentloop.first %}border-primary-200 bg-primary-50/60 hover:border-primary-400 sm:col-span-2{% else %}border-gray-200 bg-white hover:border-primary-300{% endif %}">
               <span class="flex h-14 w-14 flex-shrink-0 items-center justify-center overflow-hidden
-                           rounded-xl bg-white p-2 shadow-soft">
+                           rounded-card border border-gray-200 bg-white p-2">
                 <img src="{{ sponsor.logo.url }}" alt="{{ sponsor.name }}"
                      class="max-h-10 w-auto object-contain">
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block text-xs font-bold uppercase tracking-wider
-                             {% if forloop.parentloop.first %}text-primary-600{% else %}text-gray-400{% endif %}">
+                <span class="block text-xs font-semibold uppercase tracking-wider
+                             {% if forloop.parentloop.first %}text-primary-600{% else %}text-gray-500{% endif %}">
                   {{ label }}
                 </span>
-                <span class="mt-0.5 block font-bold leading-snug text-gray-900 transition
+                <span class="mt-0.5 block font-semibold leading-snug text-gray-900 transition
                              group-hover:text-primary-600">
                   {{ sponsor.name }}
                 </span>
@@ -180,21 +197,21 @@
 {# ── Aloqa ────────────────────────────────────────────────────────────── #}
 <section class="mt-14">
   <div class="card flex flex-col items-center gap-3 py-9 text-center">
-    <span class="flex h-12 w-12 items-center justify-center rounded-xl
+    <span class="flex h-12 w-12 items-center justify-center rounded-card
                  bg-primary-100 text-primary-700">{% icon "mail" "h-6 w-6" %}</span>
-    <p class="text-lg font-bold text-gray-900">{% translate "Questions about the competition?" %}</p>
-    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-bold">
+    <p class="card-title">{% translate "Questions about the competition?" %}</p>
+    <div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm font-semibold">
       {% if site_settings.contact_email %}
-        <a href="mailto:{{ site_settings.contact_email }}" class="text-primary-600 hover:underline">
+        <a href="mailto:{{ site_settings.contact_email }}" class="text-secondary-700 hover:underline">
           {{ site_settings.contact_email }}
         </a>
         <span class="text-gray-300">&middot;</span>
       {% endif %}
-      <a href="{% url 'content:faq' %}" class="text-primary-600 hover:underline">
+      <a href="{% url 'content:faq' %}" class="text-secondary-700 hover:underline">
         {% translate "Frequently Asked Questions" %}
       </a>
       <span class="text-gray-300">&middot;</span>
-      <a href="{% url 'content:contact' %}" class="text-primary-600 hover:underline">
+      <a href="{% url 'content:contact' %}" class="text-secondary-700 hover:underline">
         {% translate "Contact page" %}
       </a>
     </div>

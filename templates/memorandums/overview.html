@@ -20,8 +20,8 @@
       </div>
 
       {# -- Deadline (TZ §16.8: always shown with timezone) -------------------- #}
-      <div class="mt-4 flex items-start gap-3 rounded-2xl bg-gray-50 p-4">
-        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl
+      <div class="mt-4 flex items-start gap-3 rounded-card bg-gray-50 p-4">
+        <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-card
                      {% if card.is_past %}bg-red-100 text-red-700{% else %}bg-primary-100 text-primary-700{% endif %}">
           {% icon "clock" "h-6 w-6" %}
         </span>
@@ -29,11 +29,11 @@
           <p class="dl-label">{% translate "Deadline" %}</p>
           <p class="mt-1 text-gray-500">
             {% if card.deadline %}
-              <span class="font-bold text-gray-900">
+              <span class="font-semibold text-gray-900">
                 {{ card.deadline.ends_at|date:"Y-m-d H:i" }} (Asia/Tashkent)
               </span>
               {% if card.is_past %}
-                <span class="font-bold text-red-700">{% translate "— deadline passed" %}</span>
+                <span class="font-semibold text-red-700">{% translate "— deadline passed" %}</span>
               {% else %}
                 <span class="text-gray-500">{% blocktranslate with hours=card.hours_left|floatformat:1 %}— {{ hours }}h left{% endblocktranslate %}</span>
               {% endif %}
@@ -46,8 +46,8 @@
 
       {% if card.memorandum and card.active_version %}
         {# -- Active version -------------------------------------------------- #}
-        <div class="mt-4 rounded-2xl border border-gray-200 bg-white p-4 text-sm">
-          <p class="font-bold text-gray-900">
+        <div class="mt-4 card-flat p-4 text-sm">
+          <p class="font-semibold text-gray-900">
             {% blocktranslate with version=card.active_version.version_number %}Active version {{ version }}{% endblocktranslate %}
           </p>
           <p class="mt-1 text-gray-500">
@@ -76,7 +76,7 @@
           {% blocktranslate with v_url=versions_url %}A version was uploaded but has not passed the scan yet — it is not active. See the <a href="{{ v_url }}" class="underline">version history</a> for status.{% endblocktranslate %}
         </p>
       {% else %}
-        <div class="mt-4 rounded-2xl border border-dashed border-gray-300 bg-gray-50">
+        <div class="mt-4 rounded-card border border-dashed border-gray-300 bg-gray-50">
           <div class="empty-state py-8">
             {% icon "cloud-upload" "h-10 w-10" %}
             <span class="empty-state-text">{% translate "No version uploaded yet." %}</span>

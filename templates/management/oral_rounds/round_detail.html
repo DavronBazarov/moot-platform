@@ -12,13 +12,13 @@
 {% endwith %}
 
 {# ── Raund identifikatori: shifrlar yirik, nomlar ikkilamchi ─────────────── #}
-<section class="mb-6 rounded-2xl bg-gradient-primary p-6 text-white shadow-lift sm:p-8">
+<section class="mb-6 rounded-card border border-gray-200 bg-primary-700 p-6 text-white sm:p-8">
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
-      <p class="text-xs font-bold uppercase tracking-widest text-white/70">{% translate "Teams" %}</p>
-      <p class="mt-2 font-mono text-2xl font-extrabold tracking-tight sm:text-3xl">
+      <p class="eyebrow text-white/70">{% translate "Teams" %}</p>
+      <p class="mt-2 font-mono text-2xl font-semibold tracking-tight sm:text-3xl">
         {{ round.claimant_team.anonymous_code }}
-        <span class="mx-2 font-sans text-sm font-bold uppercase tracking-widest text-white/60">
+        <span class="mx-2 font-sans text-sm font-semibold uppercase tracking-widest text-white/60">
           {% translate "vs" %}
         </span>
         {{ round.respondent_team.anonymous_code }}
@@ -27,7 +27,7 @@
         {% blocktranslate with claimant=round.claimant_team.name respondent=round.respondent_team.name %}{{ claimant }} vs {{ respondent }}{% endblocktranslate %}
       </p>
     </div>
-    <span class="inline-flex items-center rounded-full bg-white/15 px-4 py-1.5 text-sm font-bold">
+    <span class="inline-flex items-center rounded-badge bg-white/15 px-4 py-1.5 text-sm font-semibold">
       {{ round.get_status_display }}
     </span>
   </div>
@@ -155,22 +155,22 @@
       <dl class="mt-5 space-y-3 text-sm">
         <div class="flex items-center justify-between gap-3">
           <dt class="text-gray-500">{% blocktranslate with code=round.claimant_team.anonymous_code %}{{ code }} average{% endblocktranslate %}</dt>
-          <dd class="text-lg font-extrabold tracking-tight text-gray-900">{{ claimant_average|default:"—" }}</dd>
+          <dd class="text-lg font-semibold tracking-tight text-gray-900">{{ claimant_average|default:"—" }}</dd>
         </div>
         <div class="flex items-center justify-between gap-3">
           <dt class="text-gray-500">{% blocktranslate with code=round.respondent_team.anonymous_code %}{{ code }} average{% endblocktranslate %}</dt>
-          <dd class="text-lg font-extrabold tracking-tight text-gray-900">{{ respondent_average|default:"—" }}</dd>
+          <dd class="text-lg font-semibold tracking-tight text-gray-900">{{ respondent_average|default:"—" }}</dd>
         </div>
         <div class="flex items-center justify-between gap-3 border-t border-gray-100 pt-3">
           <dt class="text-gray-500">{% translate "Suggested winner" %}</dt>
-          <dd class="font-mono text-sm font-bold text-gray-900">
+          <dd class="font-mono text-sm font-semibold text-gray-900">
             {% if suggested_winner %}{{ suggested_winner.anonymous_code }}{% else %}{% translate "— tie / pending —" %}{% endif %}
           </dd>
         </div>
         {% if round.winner_team %}
           <div class="flex items-center justify-between gap-3 border-t border-gray-100 pt-3">
             <dt class="text-gray-500">{% translate "Finalized winner" %}</dt>
-            <dd class="font-mono text-sm font-bold text-green-800">{{ round.winner_team.anonymous_code }}</dd>
+            <dd class="font-mono text-sm font-semibold text-green-800">{{ round.winner_team.anonymous_code }}</dd>
           </div>
         {% endif %}
       </dl>

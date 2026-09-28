@@ -1,9 +1,10 @@
 # Design system
 
-The whole look of the platform is defined in **one file**: `static/src/input.css`.
-Templates use semantic classes (`btn`, `card`, `table`) rather than long utility
-chains, so changing a button radius or the accent colour is a one-line edit
-instead of a sweep across 122 templates.
+The whole look of the platform is defined in **one file**: `static/src/input.css`,
+and inside that file by **one block** — the switchboard at the top. Templates use
+semantic classes (`btn`, `card`, `table`) and shape tokens (`rounded-card`,
+`shadow-lift`) rather than long utility chains, so swapping the visual direction
+is an edit to a dozen values instead of a sweep across 136 templates.
 
 Read this before writing or changing any template.
 
@@ -20,22 +21,65 @@ Tailwind scans `templates/**`, `apps/**/templates/**`, `apps/**/*.py` and the
 Flowbite package. The Python entry matters: classes coming from `form_styles.py`
 and the badge palettes would otherwise never reach the stylesheet.
 
+## The switchboard
+
+The current direction is **A — institutional**: engraved capitals, serif content,
+grotesk interface, 2–4px corners, no gradients, surfaces separated by a line
+rather than a shadow. Everything that carries that decision lives in the `@theme`
+block at the top of `input.css`, grouped as palette → type → shape → width.
+
+Switching direction means editing those values, nothing else. The alternatives
+are written into the comments beside each one:
+
+| | A — institutional (current) | B — law review | C — desk |
+|---|---|---|---|
+| `--radius-btn` | `3px` | `0` | `6px` |
+| `--radius-card` | `4px` | `0` | `8px` |
+| `--gradient-primary` | `none` | `none` | a gradient |
+| headings | `font-serif` | large serif display | `font-sans` |
+| `--shadow-soft` | all but invisible | `none` | a real shadow |
+
+This only holds as long as templates ask for tokens. A hardcoded `rounded-2xl`
+in a template is a place the switchboard cannot reach, so `make check` runs
+`scripts/check_classes.py`, which fails on any class that has no rule in the
+built stylesheet — including tokens that were renamed out from under a template.
+
 ## Tokens
+
+The palette comes from the emblem: the laurel and wordmark are violet, the globe
+and the outlines are teal. The yellow that used to be `secondary` was not in the
+emblem at all and now survives only in `amber-*`, where it means "administrator
+tooling" rather than "call to action".
 
 | Token | Value | Use |
 |---|---|---|
-| `primary-500` | `#246BFD` | Accent: primary buttons, active nav, links |
-| `primary-600` | `#1E58CF` | Hover, and link text where contrast matters |
-| `primary-100` | `#E9F0FF` | Soft accent surfaces, badges |
-| `secondary-500` | `#FFD300` | Secondary call to action, highlight |
-| `gray-900 … gray-50` | `#212121 … #FAFAFA` | Text, borders, page ground |
+| `primary-500` | `#4A1A8C` | Accent: primary buttons, active nav. White on it is 11.55 : 1 |
+| `primary-700` | `#331060` | Hero and other large violet fields |
+| `primary-50/100` | `#F7F4FC` `#EDE5F9` | Soft accent surfaces, badges |
+| `secondary-500` | `#17798B` | Secondary action, links (5.07 : 1 on white) |
+| `secondary-700` | `#0F5766` | Link text where the contrast has to carry (8.15 : 1) |
+| `gray-900 … gray-50` | `#1B1428 … #F8F7FA` | Text, borders, page ground — biased towards the violet |
+| `field` | `#8D84A1` | Form borders only: WCAG 1.4.11 wants 3 : 1 and no grey step fits |
 | `green-500` `amber-500` `red-500` | `#07BD74` `#FACC15` `#F75555` | Status **fills** |
 | `green-800` `amber-800` `red-800` | derived | Status **text** — the fills fail contrast |
-| `dark-1/2/3` | `#181A20` `#1F222A` `#35383F` | The operator timer screen only |
+| `dark-1/2/3` | `#17131F` `#211B2C` `#372F46` | The operator timer screen only |
 
-Fonts: **Urbanist** for Latin, **Inter** for Cyrillic. Urbanist has no Cyrillic
-coverage and the interface is served in Russian, so both are declared with
-`unicode-range` and the browser switches per glyph.
+Shape and width are tokens too, and templates use them by name:
+`rounded-btn` · `rounded-card` · `rounded-input` · `rounded-badge` · `rounded-nav` ·
+`shadow-soft` · `shadow-lift` · `container-page` · `max-w-text`.
+
+### Three typefaces, three jobs
+
+| Role | Family | Where |
+|---|---|---|
+| `font-display` | Cinzel | Capitals only: wordmark, `eyebrow`, section marks. **No Cyrillic** — Russian falls back to the serif, so never set long text in it |
+| `font-serif` | Source Serif 4 | Content: headings, rules, the case, news bodies. Cyrillic included, italics included |
+| `font-sans` | Inter | Interface: buttons, forms, tables, badges, the management panel |
+
+A document is read; an interface is operated. Serif in a dense management table
+slows reading down, and grotesk in the rules text carries no authority — that is
+the whole reason the split exists. All three are self-hosted with `unicode-range`
+per subset, so the browser picks per glyph and there is no CDN dependency.
 
 Contrast is why the status scale has two halves: `#07BD74` on white is 2.46 : 1
 and `#FACC15` is 1.53 : 1, both far below the 4.5 : 1 needed for text. Use the
@@ -44,7 +88,7 @@ fill for surfaces and the 800 step for any label sitting on it — `#045E3A` on
 
 ## Component classes
 
-Buttons — pills; the primary one carries the gradient.
+Buttons — `rounded-btn` corners, flat fills, no hover lift.
 
 ```html
 <button class="btn btn-primary">Save</button>
@@ -60,7 +104,7 @@ Buttons — pills; the primary one carries the gradient.
 Surfaces:
 
 ```html
-<div class="card">…</div>              <!-- rounded-2xl, standard panel -->
+<div class="card">…</div>              <!-- rounded-card + border, standard panel -->
 <div class="card-flat">…</div>         <!-- no padding, for media cards -->
 <h2 class="card-title">…</h2><p class="card-sub">…</p>
 ```
@@ -97,12 +141,19 @@ them. Add positioning utilities only: `class="input pl-10"`.
 Other: `dl` / `dl-label` / `dl-value` for detail pages · `alert alert-info|success|warning|error`
 · `page-title` / `section-title` / `eyebrow` · `nav-item` / `nav-sub` for the sidebar.
 
-Extra utilities: `bg-gradient-primary`,
-`bg-gradient-success`, `bg-gradient-warning`, `bg-gradient-danger`,
-`bg-gradient-dark`, `shadow-soft`, `shadow-lift`.
+Width: `container-page` on the shell (header, `<main>`, footer already carry it —
+do not add a second `max-w-*` inside a page), `max-w-text` or `prose-measure` for
+long reading text.
 
-Corners are symmetric throughout: `rounded-2xl` for panels, `rounded-xl` for
-small tiles, `rounded-full` for buttons and pills.
+Extra utilities: `shadow-soft`, `shadow-lift`, and the `bg-gradient-*` names,
+which are kept for compatibility but now resolve to a flat colour through
+`--gradient-primary` / `--gradient-danger`.
+
+Corners come from the tokens, never from a raw Tailwind step: `rounded-card` for
+panels and tiles, `rounded-btn` for buttons, `rounded-input` for fields,
+`rounded-badge` for status pills, `rounded-nav` for sidebar rows. `rounded-full`
+stays only where the shape is genuinely a circle — an avatar, a status dot, the
+unread counter.
 
 ## Admin-authored text
 
@@ -138,7 +189,9 @@ Visibility is not protection (TZ §18.2) — the target view enforces the role.
 `oral_rounds/`, `written_evaluations/`, `memorandums/`): an editing affordance
 there sits directly against the anonymity boundary (TZ §18.3).
 
-Classes: `.admin-bar`, `.btn-edit-inline`.
+Classes: `.admin-bar`, `.btn-edit-inline`. They are built on `amber-*`, not on
+`secondary-*`: the accent colour moved to teal, and the administrator layer has to
+keep reading as "not site content" whatever the direction does to the palette.
 
 ## Icons
 
@@ -158,7 +211,7 @@ inside `make check` to catch typos.
 
 Copy from these rather than inventing a variation:
 
-- `templates/home.html` — gradient hero, deadlines card
+- `templates/home.html` — full-bleed violet hero, deadlines card
 - `templates/accounts/login.html` — centred form card
 - `templates/management/dashboard.html` — gradient panel, stat tiles, quick links
 - `templates/management/teams/list.html` — breadcrumb, filter bar, table, empty state
@@ -180,3 +233,10 @@ Copy from these rather than inventing a variation:
    using the `dark-1/2/3` tokens directly, because it is projected in the room.
 7. Never re-introduce `slate-*`, `rounded-md`, or hand-written button/card/input
    utility chains.
+8. **Never hardcode a shape.** No `rounded-2xl`, `rounded-xl`, `rounded-full` on a
+   button, no `shadow-lift` on a static surface, no `font-extrabold`. Use the
+   tokens; if none fits, add one to the switchboard rather than an exception to a
+   template.
+9. A heading that *is* the page title gets `page-title`, a section heading gets
+   `section-title`, a card heading gets `card-title`. Repeating the utility chain
+   instead is how a direction switch stops being a one-file edit.
